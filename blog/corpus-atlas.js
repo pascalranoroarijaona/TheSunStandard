@@ -14,6 +14,7 @@
         // Track 3: Applied Energy & Living Ecology
         { track: 'ecology', file: 'ornoir_ornum.html', badge: 'L0–L5', fr: "De l'Or Noir à l'Or Numérique (2026–2044)", en: 'From Black Gold to Digital Gold (2026–2044)' },
         { track: 'ecology', file: 'wood-wide-web.html', badge: 'MYCÉLIUM', fr: 'The Wood Wide Web : La Blockchain & la Forêt', en: 'The Wood Wide Web: Blockchain & Forest' },
+        { track: 'ecology', file: 'ancestral-wisdom.html', badge: 'KUT-SÜR', fr: 'Sagesses Ancestrales : Kut-Sür, Fihavanana & Pachamama', en: 'Ancestral Wisdom: Kut-Sür, Fihavanana & Pachamama' },
         { track: 'ecology', file: 'weboflife.html', badge: 'MEGA-POD', fr: 'La Toile de la Vie (Web of Life · H3)', en: 'Web of Life: Planetary Mega-POD (H3)' },
         { track: 'ecology', file: 'horizon-zero-2044.html', badge: 'HORIZON 0', fr: 'Horizon Zéro 2044 : Éveil de la Noosphère', en: 'Horizon Zero 2044: Noosphere Awakening' }
     ];
