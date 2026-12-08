@@ -16,7 +16,10 @@
         { track: 'ecology', file: 'wood-wide-web.html', badge: 'MYCÉLIUM', fr: 'The Wood Wide Web : La Blockchain & la Forêt', en: 'The Wood Wide Web: Blockchain & Forest' },
         { track: 'ecology', file: 'ancestral-wisdom.html', badge: 'KUT-SÜR', fr: 'Sagesses Ancestrales : Kut-Sür, Fihavanana & Pachamama', en: 'Ancestral Wisdom: Kut-Sür, Fihavanana & Pachamama' },
         { track: 'ecology', file: 'weboflife.html', badge: 'MEGA-POD', fr: 'La Toile de la Vie (Web of Life · H3)', en: 'Web of Life: Planetary Mega-POD (H3)' },
-        { track: 'ecology', file: 'horizon-zero-2044.html', badge: 'HORIZON 0', fr: 'Horizon Zéro 2044 : Éveil de la Noosphère', en: 'Horizon Zero 2044: Noosphere Awakening' }
+        { track: 'ecology', file: 'horizon-zero-2044.html', badge: 'HORIZON 0', fr: 'Horizon Zéro 2044 : Éveil de la Noosphère', en: 'Horizon Zero 2044: Noosphere Awakening' },
+
+        // Track 4: Cosmic Poetics & Aquaphysics
+        { track: 'poetry', file: 'age-du-dos-droit.html', badge: '2087 · 100 ANS', fr: "L'Âge du Dos Droit : Aquaphysique Poétique Cosmique", en: 'The Age of the Straight Back: Cosmic Poetic Aquaphysics' }
     ];
 
     function injectCorpusAtlas() {
@@ -52,7 +55,7 @@
                 color: #00e5ff;
             }
             .atlas-tracks {
-                display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;
+                display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;
             }
             .atlas-col {
                 background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.07);
@@ -115,6 +118,7 @@
                 ${renderCol('tetralogy', 'I. La Tétralogie Fondatrice', 'I. The Core Tetralogy', '#ffcc00')}
                 ${renderCol('math', 'II. Temps Complexe & Spectre', 'II. Complex Time & Spectrum', '#00e5ff')}
                 ${renderCol('ecology', 'III. Énergie, Forêt & Mega-POD', 'III. Energy, Forest & Mega-POD', '#44ee77')}
+                ${renderCol('poetry', 'IV. Love, Poétique & Aquaphysique', 'IV. Love, Poetics & Aquaphysics', '#c084fc')}
             </div>
         `;
 
