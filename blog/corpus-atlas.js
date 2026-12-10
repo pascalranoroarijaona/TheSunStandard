@@ -9,6 +9,7 @@
 
         // Track 2: Spectral & Complex Time Bridges
         { track: 'math', file: 'nakamoto-riemann.html', badge: 'ZÊTA · 144', fr: "L'Invariant Critique : Riemann & Nakamoto", en: 'The Critical Invariant: Riemann & Nakamoto' },
+        { track: 'math', file: 'fokker-planck.html', badge: 'FOKKER · σ→0', fr: 'Fokker–Planck : Condensation des Richesses', en: 'Fokker–Planck: Wealth Condensation' },
         { track: 'math', file: 'horloge-cosmo-btc-cadran-mu.html', badge: 'KMS · MU', fr: 'Cadran Mu : Temps Thermique Complexe', en: 'Mu Dial: Complex Thermal Time' },
 
         // Track 3: Applied Energy & Living Ecology
