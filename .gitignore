@@ -1,0 +1,57 @@
+# ==========================================
+# ENVIRONNEMENTS VIRTUELS PYTHON
+# ==========================================
+venv/
+.venv/
+env/
+.env/
+ENV/
+virtualenv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ==========================================
+# FICHIERS TEMPORAIRES & SYSTÈME (macOS / IDE)
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*.bak
+*.swp
+*~
+.vscode/
+.idea/
+
+# ==========================================
+# ARTEFACTS DE COMPILATION PDFLATEX / LATEX
+# ==========================================
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*.idx
+*.ilg
+*.ind
+*.thm
+*.xdv
+
+# Note : On garde les sources .lean, mais on ignore les résidus de compilation ci-dessus.

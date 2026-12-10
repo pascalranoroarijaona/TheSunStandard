@@ -1,0 +1,53 @@
+name: Nostr + OpenTimestamps PDF Pipeline
+
+on:
+  push:
+    paths:
+      - '**/*.pdf'
+  workflow_dispatch:
+
+concurrency:
+  group: ots-nostr-pdf-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sign-and-stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install opentimestamps-client coincurve websockets
+
+      - name: Stamp PDFs and Broadcast to Nostr
+        env:
+          NOSTR_HEX_KEY: ${{ secrets.NOSTR_HEX_KEY }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          python scripts/ots_nostr_sign_all.py
+
+      - name: Commit and Push .ots Proof Files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          
+          # Stage all generated and updated .ots files
+          git add **/*.ots
+          
+          if git diff --staged --quiet; then
+            echo "No new .ots timestamp proofs to commit."
+          else
+            git commit -m "chore(ots): update OpenTimestamps proof files [skip ci]"
+            git push
+          fi

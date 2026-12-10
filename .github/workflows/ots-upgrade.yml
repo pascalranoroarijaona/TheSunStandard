@@ -1,0 +1,37 @@
+name: Upgrade OpenTimestamps Proofs
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # Runs daily at 03:00 UTC
+  workflow_dispatch:
+
+jobs:
+  upgrade-ots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python & OTS Client
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install OpenTimestamps Client
+        run: pip install opentimestamps-client
+
+      - name: Upgrade OTS Files
+        run: |
+          find . -name "*.ots" -exec ots upgrade {} +
+
+      - name: Commit Upgraded Proofs
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add **/*.ots
+          if git diff --staged --quiet; then
+            echo "No OTS upgrades confirmed yet."
+          else
+            git commit -m "chore(ots): upgrade OpenTimestamps proofs to Bitcoin blockchain [skip ci]"
+            git push
+          fi

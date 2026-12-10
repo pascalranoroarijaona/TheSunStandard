@@ -269,7 +269,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <a href="https://www.thesunstandard.net/" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #ffcc00;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/logo-sunstandard.jpg" alt="The Sun Standard" class="unified-card-logo" onerror="this.style.display='none'">
+                    <img src="../assets/images/logo-sunstandard.jpg" alt="The Sun Standard" class="unified-card-logo" onerror="this.style.display='none'">
                     <h4>☀️ The Sun Standard</h4>
                 </div>
                 <p>
@@ -286,7 +286,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <a href="https://www.regenerativecompute.io/" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #44ee77;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/logo-lemuriatech.jpg" alt="Lemuria Technologies" class="unified-card-logo" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='img/logo-lemuriatech.jpg';}else{this.style.display='none';}">
+                    <img src="../assets/images/logo-lemuriatech.jpg" alt="Lemuria Technologies" class="unified-card-logo" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/logo-lemuriatech.jpg';}else{this.style.display='none';}">
                     <h4>🌱 Regenerative Compute</h4>
                 </div>
                 <p>
@@ -303,7 +303,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <a href="https://github.com/pascalranoroarijaona/Trinity" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #00e5ff;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/logo-trinity.png" alt="Protocole Trinité" class="unified-card-logo" onerror="this.style.display='none'">
+                    <img src="../assets/images/logo-trinity.png" alt="Protocole Trinité" class="unified-card-logo" onerror="this.style.display='none'">
                     <h4>👁️ Protocole Trinité</h4>
                 </div>
                 <p>
@@ -320,7 +320,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <a href="https://github.com/pascalranoroarijaona/WebOfLife" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #34d399;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/weboflife.jpg" alt="Web of Life" class="unified-card-logo" onerror="this.style.display='none'">
+                    <img src="../assets/images/weboflife.jpg" alt="Web of Life" class="unified-card-logo" onerror="this.style.display='none'">
                     <h4>🕸️ Web of Life (Mega-POD)</h4>
                 </div>
                 <p>
@@ -337,7 +337,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <a href="https://github.com/pascalranoroarijaona/wellbeing-framework" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #fb923c;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/logo-wellbeingframework.png" alt="Wellbeing Framework" class="unified-card-logo" onerror="this.style.display='none'">
+                    <img src="../assets/images/logo-wellbeingframework.png" alt="Wellbeing Framework" class="unified-card-logo" onerror="this.style.display='none'">
                     <h4>🌿 Wellbeing Framework (WU)</h4>
                 </div>
                 <p>
@@ -354,7 +354,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <a href="https://github.com/pascalranoroarijaona/sufficiency-protocol" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #c084fc;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/logo-sufficiencyprotocol.png" alt="Sufficiency Protocol" class="unified-card-logo" onerror="this.style.display='none'">
+                    <img src="../assets/images/logo-sufficiencyprotocol.png" alt="Sufficiency Protocol" class="unified-card-logo" onerror="this.style.display='none'">
                     <h4>⚙️ Protocole de Suffisance</h4>
                 </div>
                 <p>
@@ -371,7 +371,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <a href="https://github.com/pascalranoroarijaona/wellbeing-identity" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #22d3ee;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/logo-kayawellbeing.png" alt="Kaya Wellbeing Identity" class="unified-card-logo" onerror="this.style.display='none'">
+                    <img src="../assets/images/logo-kayawellbeing.png" alt="Kaya Wellbeing Identity" class="unified-card-logo" onerror="this.style.display='none'">
                     <h4>🪪 Kaya Wellbeing Identity</h4>
                 </div>
                 <p>
@@ -389,8 +389,8 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
             <div>
                 <div class="unified-card-head">
                     <div class="unified-card-logo-dual">
-                        <img src="img/logo-homobiodiversitas.png" alt="Homo Biodiversitas" onerror="this.style.display='none'">
-                        <img src="img/HorizonZero.png" alt="Horizon Zéro" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-homobiodiversitas.png" alt="Homo Biodiversitas" onerror="this.style.display='none'">
+                        <img src="../assets/images/HorizonZero.png" alt="Horizon Zéro" onerror="this.style.display='none'">
                     </div>
                     <h4>📚 Homo Biodiversitas &amp; Horizon Zéro</h4>
                 </div>
@@ -409,7 +409,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <div class="unified-res-card" style="--card-accent: #10b981;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/logo-angovo.png" alt="Projet ONG Angovo Madagascar" class="unified-card-logo" onerror="this.style.display='none'">
+                    <img src="../assets/images/logo-angovo.png" alt="Projet ONG Angovo Madagascar" class="unified-card-logo" onerror="this.style.display='none'">
                     <h4>🇲🇬 Angovo · ONG Madagascar</h4>
                 </div>
                 <p>
@@ -426,7 +426,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <a href="https://www.livre-bitcoin.fr/" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #f7931a;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/JohnNashPoW.png" alt="Le Livre Bitcoin" class="unified-card-logo" onerror="this.style.display='none'">
+                    <img src="../assets/images/JohnNashPoW.png" alt="Le Livre Bitcoin" class="unified-card-logo" onerror="this.style.display='none'">
                     <h4>📘 Le Livre Bitcoin</h4>
                 </div>
                 <p>
@@ -443,7 +443,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <div class="unified-res-card" style="--card-accent: #fbbf24;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/logo-simbtc.png" alt="Simulateur Bitcoin" class="unified-card-logo" onerror="this.style.display='none'">
+                    <img src="../assets/images/logo-simbtc.png" alt="Simulateur Bitcoin" class="unified-card-logo" onerror="this.style.display='none'">
                     <h4><a href="https://www.simulateur-bitcoin.fr/" target="_blank" rel="noopener">⛏️ Simulateur Bitcoin</a></h4>
                 </div>
                 <p>
@@ -461,7 +461,7 @@ UNIFIED_AUTHOR_HTML = """<!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (
         <div class="unified-res-card" style="--card-accent: #38bdf8;">
             <div>
                 <div class="unified-card-head">
-                    <img src="img/logo-countbtc.png" alt="Compteur Bitcoin" class="unified-card-logo" onerror="this.style.display='none'">
+                    <img src="../assets/images/logo-countbtc.png" alt="Compteur Bitcoin" class="unified-card-logo" onerror="this.style.display='none'">
                     <h4><a href="https://www.compteur-bitcoin.fr/" target="_blank" rel="noopener">📈 Compteur Bitcoin</a></h4>
                 </div>
                 <p>
@@ -482,14 +482,14 @@ def get_author_html(img_prefix=""):
     """Retourne le bloc HTML auteur avec le préfixe de chemin d'image adapté (ex: 'blog/' pour ../index.html)."""
     if not img_prefix:
         return UNIFIED_AUTHOR_HTML
-    html = UNIFIED_AUTHOR_HTML.replace('src="img/', f'src="{img_prefix}img/')
-    html = html.replace("this.src='img/", f"this.src='{img_prefix}img/")
+    html = UNIFIED_AUTHOR_HTML.replace('src="../assets/images/', f'src="{img_prefix}img/')
+    html = html.replace("this.src='../assets/images/", f"this.src='{img_prefix}img/")
     return html
 
 
-def replace_author_block(html_text, img_prefix=""):
+def replace_author_block(html_text, is_root=False):
     """Trouve le bloc <section class="...unified-author-card"> ou <div class="...author-section"> et le remplace."""
-    author_html = get_author_html(img_prefix)
+    author_html = get_author_html(is_root)
     sec_pattern = re.compile(
         r'(?:<!--[^\n]*AUTEUR[^\n]*-->\s*)?<section\s+class=["\'][^"\']*\bunified-author-card\b[^"\']*["\'][^>]*>.*?</section>',
         re.IGNORECASE | re.DOTALL
@@ -523,9 +523,9 @@ def replace_author_block(html_text, img_prefix=""):
     return new_html, True
 
 
-def insert_if_missing(html_text, img_prefix=""):
+def insert_if_missing(html_text, is_root=False):
     """Insère la section auteur avant le formulaire de feedback ou avant le footer si absente."""
-    author_html = get_author_html(img_prefix)
+    author_html = get_author_html(is_root)
     for anchor in ['<div class="feedback-container">', '<div class="article-navigation">', '<footer>']:
         idx = html_text.find(anchor)
         if idx != -1:
@@ -534,54 +534,50 @@ def insert_if_missing(html_text, img_prefix=""):
 
 
 def main():
-    articles = [
-        "../index.html",
-        "focker-planck.html",
-        "HailMary.html",
-        "horizon-zero-2044.html",
-        "HorizonZeroArchitecture.html",
-        "horloge-cosmo-btc-cadran-mu.html",
-        "index.html",
-        "l-univers-participatif.html",
-        "le-monde-est-complexe.html",
-        "matrice-inversee.html",
-        "nakamoto-riemann.html",
-        "nautile-nakamoto.html",
-        "ornoir_ornum.html",
-        "starship_arche_thermodynamique_c_ur_vibrant.html",
-        "weboflife.html",
-        "wood-wide-web.html"
+    from pathlib import Path
+    repo_root = Path(__file__).resolve().parent.parent
+    pages_dir = repo_root / "pages"
+
+    targets = [(repo_root / "index.html", True)] + [
+        (pages_dir / name, False) for name in [
+            "age-du-dos-droit.html",
+            "ancestral-wisdom.html",
+            "fokker-planck.html",
+            "HailMary.html",
+            "horizon-zero-2044.html",
+            "HorizonZeroArchitecture.html",
+            "horloge-cosmo-btc-cadran-mu.html",
+            "index_1.html",
+            "l-univers-participatif.html",
+            "le-monde-est-complexe.html",
+            "matrice-inversee.html",
+            "nakamoto-riemann.html",
+            "nautile-nakamoto.html",
+            "ornoir_ornum.html",
+            "starship_arche_thermodynamique_c_ur_vibrant.html",
+            "weboflife.html",
+            "wood-wide-web.html"
+        ]
     ]
 
-    for fname in articles:
-        if not os.path.exists(fname):
-            print(f"[IGNORÉ] Fichier introuvable : {fname}")
+    for fpath, is_root in targets:
+        if not fpath.exists():
+            print(f"[IGNORÉ] Fichier introuvable : {fpath}")
             continue
 
-        with open(fname, "r", encoding="utf-8") as f:
-            content = f.read()
-
-        # Si le fichier est dans le dossier parent (../index.html), ajuster les chemins vers blog/img/
-        # (sauf si le dossier racine possède son propre dossier ../img/)
-        img_prefix = ""
-        if fname.startswith("../") and not os.path.exists("../img"):
-            img_prefix = "blog/"
-
-        updated_content, replaced = replace_author_block(content, img_prefix=img_prefix)
+        content = fpath.read_text(encoding="utf-8")
+        updated_content, replaced = replace_author_block(content, is_root=is_root)
         action = "Mis à jour"
 
         if not replaced:
-            updated_content, replaced = insert_if_missing(content, img_prefix=img_prefix)
+            updated_content, replaced = insert_if_missing(content, is_root=is_root)
             action = "Inséré (était absent)"
 
         if replaced:
-            if not os.path.exists(fname + ".bak"):
-                shutil.copyfile(fname, fname + ".bak")
-            with open(fname, "w", encoding="utf-8") as f:
-                f.write(updated_content)
-            print(f"[OK - {action}] {fname}")
+            fpath.write_text(updated_content, encoding="utf-8")
+            print(f"[OK - {action}] {fpath.relative_to(repo_root)}")
         else:
-            print(f"[ERREUR] Impossible de localiser l'emplacement dans {fname}")
+            print(f"[ERREUR] Impossible de localiser l'emplacement dans {fpath.relative_to(repo_root)}")
 
 
 if __name__ == "__main__":
