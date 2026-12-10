@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFDV8LWZSL"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LFDV8LWZSL');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Distribution des Richesses : Équation de Fokker–Planck (σ → 0) | L'Étalon Solaire</title>
+    <link rel="canonical" href="https://www.thesunstandard.net/blog/Fokker-planck.html" />
+    <meta name="description" content="De la diffusion multiplicative fiduciaire (σ² > 0, Effet Cantillon, queue de Pareto) à la condensation de phase déterministe de Liouville (σ → 0) par l'équation de Fokker–Planck." />
+
+    <!-- Open Graph / Social Preview Tags -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Condensation des Richesses & Transition de Phase : L'Équation de Fokker–Planck" />
+    <meta property="og:description" content="Comment la suppression du bruit monétaire (σ → 0) transforme la dispersion entropique de Pareto en un état stationnaire homéostatique." />
+    <meta property="og:url" content="https://www.thesunstandard.net/blog/Fokker-planck.html" />
+    <meta property="og:image" content="https://www.thesunstandard.net/blog/img/logo-sunstandard.jpg" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+        svg: { fontCache: 'global' }
+      };
+    </script>
+    <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-deep: #080a0b;
+            --text-main: #e0e0e0;
+            --text-muted: #888888;
+            --sun-yellow: #ffcc00;
+            --sun-orange: #ff6600;
+            --bio-green: #44ee77;
+            --stone-grey: #2a2d30;
+            --purple-l4: #b366ff;
+            --cyan-l2: #00e5ff;
+            --orange-l1: #f7931a;
+            --teal-l0: #00bfa5;
+            --crimson-err: #f43f5e;
+            --border-glow: rgba(0, 229, 255, 0.22);
+            --font-main: 'Georgia', serif;
+            --font-ui: 'Inter', 'Helvetica Neue', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #04060a;
+            color: #e2e8f0;
+            font-family: var(--font-main);
+            line-height: 1.85;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.08) 0%, rgba(247, 147, 26, 0.04) 38%, transparent 68%),
+                radial-gradient(circle at 88% 45%, rgba(68, 238, 119, 0.04) 0%, transparent 55%);
+        }
+
+        /* --- Barre de progression & Badge de lecture unifiés --- */
+        #reading-progress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+            background: linear-gradient(90deg, var(--cyan-l2), var(--sun-yellow), var(--orange-l1), var(--bio-green));
+            z-index: 9999;
+        }
+        #reading-progress-percent {
+            position: fixed; left: 1rem; bottom: 1rem; z-index: 9999;
+            min-width: 78px; text-align: center; padding: 0.48rem 0.8rem;
+            border: 1px solid rgba(0, 229, 255, 0.45); border-radius: 8px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(247, 147, 26, 0.06)), rgba(4, 6, 12, 0.9);
+            color: var(--cyan-l2); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.22); backdrop-filter: blur(8px);
+            pointer-events: none; user-select: none;
+        }
+
+        /* --- Système Bilingue Zero-JS --- */
+        body.lang-en [lang="fr"] { display: none !important; }
+        body.lang-fr [lang="en"] { display: none !important; }
+
+        /* Navigation Unifiée */
+        nav.top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 130;
+            display: flex; align-items: center; justify-content: space-between; gap: 0.9rem;
+            padding: 0.8rem 1.6rem; background: rgba(4, 6, 10, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.28); font-family: var(--font-ui);
+        }
+        nav.top-nav .logo { font-size: 0.86rem; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--cyan-l2); text-decoration: none; white-space: nowrap; }
+        nav.top-nav .nav-links { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; justify-content: center; }
+        nav.top-nav .nav-links a { color: #8b9bb0; text-decoration: none; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; transition: 0.2s; }
+        nav.top-nav .nav-links a:hover { color: #fff; background: rgba(0, 229, 255, 0.15); }
+        .nav-right-tools { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+        .nav-dl-btn {
+            background: rgba(0, 229, 255, 0.13); border: 1px solid rgba(0, 229, 255, 0.45);
+            color: var(--cyan-l2); border-radius: 7px; padding: 4px 10px;
+            font-size: 0.73rem; font-family: var(--font-mono); font-weight: 700; cursor: pointer; transition: 0.22s;
+        }
+        .nav-dl-btn:hover { background: rgba(0, 229, 255, 0.26); color: #fff; transform: translateY(-1px); }
+
+        .lang-toggle {
+            display: flex; gap: 8px; align-items: center;
+            border-left: 1px solid rgba(255, 255, 255, 0.12); padding-left: 0.85rem;
+        }
+        .lang-toggle button {
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px; padding: 4px 9px; font-size: 0.78rem; font-family: var(--font-mono);
+            color: white; cursor: pointer; opacity: 0.52; transition: all 0.25s ease; filter: grayscale(100%);
+        }
+        .lang-toggle button:hover { opacity: 0.92; transform: translateY(-1px); }
+        body.lang-en #btn-en, body.lang-fr #btn-fr {
+            opacity: 1; filter: grayscale(0%); border-color: var(--cyan-l2);
+            background: rgba(0, 229, 255, 0.16); box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+        }
+        @media (max-width: 980px) {
+            nav.top-nav .nav-links { display: none; }
+        }
+
+        /* Conteneur de l'Article */
+        article {
+            max-width: 1050px; margin: 6.8rem auto 5.5rem; padding: 0 1.8rem;
+            font-size: 1.12rem; color: #d4dce6;
+        }
+        #nomenclature-fp, #architecture-fp, #simulateur-fp, #niveaux-fp, #references-fp {
+            scroll-margin-top: 5.5rem;
+        }
+
+        /* --- Hero Header avec Pluie Stochastique --- */
+        header.matrix-hero {
+            position: relative; text-align: center; margin-bottom: 3.5rem;
+            padding: 4.5rem 2rem 3.5rem;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-bottom: 2px solid var(--orange-l1);
+            border-radius: 14px; overflow: hidden;
+            background: rgba(5, 8, 13, 0.9);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.85), inset 0 0 60px rgba(0, 229, 255, 0.06);
+            font-family: var(--font-ui);
+        }
+        #fpMatrixCanvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1; opacity: 0.65;
+        }
+        .matrix-hero-content { position: relative; z-index: 2; }
+        h1 {
+            font-size: 2.75rem; font-weight: 800; color: #fff; margin-bottom: 0.6rem;
+            letter-spacing: -0.5px; text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 229, 255, 0.45);
+        }
+        .subtitle {
+            font-size: 1.16rem; color: var(--sun-yellow); font-style: italic;
+            max-width: 880px; margin: 0 auto; line-height: 1.6;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Tiroirs (Details/Summary) */
+        details {
+            margin-bottom: 1.8rem; background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid var(--stone-grey); border-radius: 0 8px 8px 0;
+            overflow: hidden; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.35); font-family: var(--font-ui);
+        }
+        details[open] {
+            background: rgba(4, 7, 12, 0.78);
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.6);
+        }
+        summary {
+            padding: 1.4rem 1.5rem; cursor: pointer; font-weight: 600; font-size: 1.16rem;
+            color: #fff; outline: none; list-style: none; display: flex; align-items: center;
+            gap: 15px; background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::before {
+            content: '▶'; color: inherit; font-size: 0.9rem; transition: transform 0.2s ease;
+        }
+        details[open] > summary::before { transform: rotate(90deg); }
+
+        .drawer-content {
+            padding: 1.8rem 1.8rem 1.8rem 2.3rem; color: #b8c7d9; font-family: var(--font-main);
+        }
+        .drawer-content p { margin-bottom: 1rem; text-align: justify; }
+
+        .level-1 { border-color: var(--cyan-l2); }
+        .level-1 > summary { color: var(--cyan-l2); }
+        .level-2 { border-color: var(--orange-l1); }
+        .level-2 > summary { color: var(--orange-l1); }
+        .level-3 { border-color: var(--sun-yellow); }
+        .level-3 > summary { color: var(--sun-yellow); }
+        .level-4 { border-color: var(--bio-green); }
+        .level-4 > summary { color: var(--bio-green); }
+
+        .math-block {
+            background: rgba(0, 0, 0, 0.65); padding: 1.5rem; border-radius: 8px;
+            margin: 1.5rem 0; text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 1.08rem; font-family: var(--font-ui); overflow-x: auto;
+            color: var(--sun-yellow);
+        }
+
+        /* Nomenclature Grid */
+        .nomenclature-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1rem; margin-top: 1rem;
+        }
+        .nom-card {
+            background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.07);
+            border-left: 3px solid var(--sun-orange); border-radius: 6px; padding: 1rem 1.1rem;
+            font-family: var(--font-ui);
+        }
+        .nom-card strong { color: var(--sun-yellow); font-family: var(--font-mono); font-size: 0.95rem; }
+        .nom-card p { margin: 0.35rem 0 0; font-size: 0.85rem; color: #b0c4de; line-height: 1.5; }
+
+        /* --- Coupe SVG --- */
+        .cross-section-container {
+            margin: 3.5rem 0; padding: 2rem; background: #04070b;
+            border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 14px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.85), inset 0 0 35px rgba(0, 229, 255, 0.04);
+            font-family: var(--font-ui);
+        }
+        .cross-section-svg {
+            width: 100%; height: auto; border-radius: 10px;
+            background: linear-gradient(180deg, #050914 0%, #091322 50%, #06080c 100%);
+            border: 1px solid rgba(255,255,255,0.08); display: block;
+        }
+        .flow-line { stroke-dasharray: 6, 6; animation: flowMove 1.6s linear infinite; }
+        @keyframes flowMove { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+
+        /* --- Simulateur Interactif Plotly + KPIs --- */
+        .simulator-box {
+            background: #070a10; border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px; padding: 2.2rem; margin: 3.5rem 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.75);
+            font-family: var(--font-ui);
+        }
+        .sim-presets-bar {
+            display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .sim-preset-btn {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(0, 229, 255, 0.3);
+            color: #d4d4d4; padding: 0.45rem 0.95rem; border-radius: 20px;
+            font-size: 0.78rem; font-family: var(--font-mono); cursor: pointer; transition: all 0.25s ease;
+        }
+        .sim-preset-btn:hover, .sim-preset-btn.active {
+            background: rgba(0, 229, 255, 0.16); border-color: var(--cyan-l2); color: #fff;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+        }
+        .sim-outputs-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem; background: #04060a; border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px; padding: 1.2rem; margin-top: 1.5rem;
+        }
+        .sim-metric {
+            padding: 0.85rem; background: rgba(255,255,255,0.015);
+            border: 1px solid rgba(255,255,255,0.04); border-radius: 6px;
+            border-left: 3px solid var(--cyan-l2);
+        }
+        .sim-metric-label { font-size: 0.72rem; color: #8899aa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.2rem; }
+        .sim-metric-value { font-size: 1.28rem; font-family: var(--font-mono); color: #fff; font-weight: bold; }
+
+        /* Références, Feedback & Navigation */
+        .references-section {
+            margin: 3.5rem 0; padding: 2rem; background: rgba(11, 15, 23, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; font-size: 0.92rem;
+        }
+        .references-section h3 { color: var(--sun-yellow); font-family: var(--font-ui); margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 1px; }
+        .ref-item { margin-bottom: 1rem; padding-left: 1.8rem; position: relative; color: #cbd5e1; }
+        .ref-item::before { content: '[' counter(ref-counter) ']'; counter-increment: ref-counter; position: absolute; left: 0; color: var(--orange-l1); font-family: var(--font-mono); font-size: 0.82rem; }
+        body { counter-reset: ref-counter; }
+        .ref-item a { color: var(--cyan-l2); text-decoration: none; }
+        .ref-item a:hover { text-decoration: underline; }
+
+        .feedback-container {
+            margin: 4rem auto; padding: 2.2rem; background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 12px;
+            max-width: 700px; text-align: center;
+        }
+        .feedback-textarea {
+            width: 100%; background: #050505; border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 8px; color: #fff; padding: 1rem; font-family: var(--font-main);
+            font-size: 1rem; min-height: 120px; resize: vertical; margin: 1rem 0; outline: none;
+        }
+        .feedback-submit {
+            background: rgba(0, 229, 255, 0.08); border: 1px solid var(--cyan-l2); color: var(--cyan-l2);
+            padding: 10px 28px; border-radius: 30px; cursor: pointer; font-family: var(--font-ui);
+            font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; transition: 0.3s;
+        }
+        .feedback-submit:hover { background: rgba(0, 229, 255, 0.22); }
+
+        .article-navigation {
+            display: flex; gap: 2rem; margin-top: 3.5rem; margin-bottom: 2rem; justify-content: space-between;
+        }
+        .nav-card {
+            flex: 1; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 170, 0, 0.2);
+            border-radius: 12px; padding: 1.6rem; text-align: center; text-decoration: none;
+            transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .nav-card:hover { background: rgba(0, 229, 255, 0.05); border-color: var(--cyan-l2); transform: translateY(-4px); }
+        .nav-direction { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-muted); margin-bottom: 0.6rem; font-family: var(--font-ui); }
+        .nav-title { font-size: 1.15rem; font-weight: 800; color: var(--sun-yellow); line-height: 1.4; font-family: var(--font-ui); }
+
+        footer {
+            font-family: var(--font-ui); text-align: center; padding: 3rem 2rem;
+            border-top: 1px solid rgba(255, 204, 0, 0.2); color: var(--text-muted); font-size: 0.82rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.95rem; }
+            .article-navigation { flex-direction: column; }
+        }
+    </style>
+</head>
+<body class="lang-fr">
+<div id="reading-progress"></div>
+<div id="reading-progress-percent" aria-label="Progression de lecture">Lecture : 0%</div>
+
+<nav class="top-nav" aria-label="Navigation principale">
+    <a href="index.html" class="logo">📊 L'Étalon Solaire · Fokker–Planck</a>
+    <div class="nav-links">
+        <a href="#nomenclature-fp"><span lang="fr">1. Variables</span><span lang="en">1. Variables</span></a>
+        <a href="#architecture-fp"><span lang="fr">2. Transition σ→0</span><span lang="en">2. σ→0 Transition</span></a>
+        <a href="#simulateur-fp"><span lang="fr">3. Simulateur</span><span lang="en">3. Simulator</span></a>
+        <a href="#niveaux-fp"><span lang="fr">4. Démonstrations</span><span lang="en">4. Proofs</span></a>
+        <a href="#references-fp"><span lang="fr">5. Références</span><span lang="en">5. References</span></a>
+    </div>
+    <div class="nav-right-tools">
+        <button type="button" class="nav-dl-btn" onclick="downloadFPHTML()" title="Télécharger Fokker-planck.html">⬇️ .HTML</button>
+        <div class="lang-toggle" role="group" aria-label="Changement de langue">
+            <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English">EN 🇬🇧</button>
+            <button type="button" onclick="setLang('fr')" id="btn-fr" aria-label="Français">FR 🇫🇷</button>
+        </div>
+    </div>
+</nav>
+
+<article>
+    <header class="matrix-hero">
+        <canvas id="fpMatrixCanvas"></canvas>
+        <div class="matrix-hero-content">
+            <div style="margin-bottom: 1rem;">
+                <span lang="fr" style="display: inline-block; padding: 5px 15px; border-radius: 999px; background: rgba(0, 229, 255, 0.13); border: 1px solid rgba(0, 229, 255, 0.45); color: var(--cyan-l2); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">
+                    Pont Mathématique de la Tétralogie · Physique Statistique & Éconophysique
+                </span>
+                <span lang="en" style="display: inline-block; padding: 5px 15px; border-radius: 999px; background: rgba(0, 229, 255, 0.13); border: 1px solid rgba(0, 229, 255, 0.45); color: var(--cyan-l2); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">
+                    Mathematical Bridge of the Tetralogy · Statistical Physics & Econophysics
+                </span>
+            </div>
+            <h1>
+                <span lang="fr">Distribution des Richesses · Équation de Fokker–Planck</span>
+                <span lang="en">Wealth Distribution · The Fokker–Planck Equation</span>
+            </h1>
+            <div class="subtitle">
+                <span lang="fr">De la Dispersion Entropique Fiduciaire ($\sigma^2(\theta) x^2$, Effet Cantillon & Queue de Pareto) à la Condensation Déterministe de Liouville ($\sigma \to 0$) : Thermodynamique de l'État Stationnaire.</span>
+                <span lang="en">From Discretionary Fiat Diffusion ($\sigma^2(\theta) x^2$, Cantillon Effect & Pareto Tail) to Deterministic Liouville Condensation ($\sigma \to 0$): Thermodynamics of the Steady State.</span>
+            </div>
+            <p style="margin-top: 1.4rem; color: #94a3b8; font-size: 0.88rem; font-family: var(--font-mono);">
+                <span lang="fr">2026-04-18 // ÉCONOPHYSIQUE & MÉCANIQUE STATISTIQUE — L'ÉTALON SOLAIRE</span>
+                <span lang="en">2026-04-18 // ECONOPHYSICS & STATISTICAL MECHANICS — THE SUN STANDARD</span>
+            </p>
+        </div>
+    </header>
+
+    <!-- BOÎTE D'EXPORT AUTONOME UNIFIÉE -->
+    <div class="export-toolkit-bar" style="margin: -1.5rem auto 2.8rem; padding: 1.15rem 1.4rem; background: linear-gradient(90deg, rgba(0, 229, 255, 0.08) 0%, rgba(247, 147, 26, 0.07) 52%, rgba(68, 238, 119, 0.07) 100%); border: 1px solid rgba(0, 229, 255, 0.34); border-left: 4px solid var(--cyan-l2); border-radius: 12px; font-family: var(--font-ui); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; box-shadow: 0 12px 32px rgba(0,0,0,0.5);">
+        <div style="font-size: 0.88rem; color: #e2e8f0; max-width: 630px;">
+            <span lang="fr">📊 <strong>Don't Trust, Verify — Code & Modèle Éconophysique :</strong> Téléchargez le code source autonome (<code>Fokker-planck.html</code> — Solveur interactif de densité log-normale/Pareto, transition de Liouville $\sigma \to 0$ et métriques de Gini/Cantillon) pour l'auditer localement.</span>
+            <span lang="en">📊 <strong>Don't Trust, Verify — Econophysics Model:</strong> Download the standalone HTML source (<code>Fokker-planck.html</code>—interactive log-normal/Pareto density solver, Liouville $\sigma \to 0$ phase transition, and Gini/Cantillon metrics) for local audit.</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" onclick="downloadFPHTML()" style="background: rgba(0, 229, 255, 0.16); border: 1px solid #00e5ff; color: #00e5ff; border-radius: 999px; padding: 7px 14px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; cursor: pointer;">
+                <span lang="fr">⬇️ Télécharger l'HTML</span><span lang="en">⬇️ Download HTML</span>
+            </button>
+            <button type="button" onclick="copyFPHTML()" style="background: rgba(68, 238, 119, 0.16); border: 1px solid #44ee77; color: #44ee77; border-radius: 999px; padding: 7px 14px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; cursor: pointer;">
+                <span lang="fr">📋 Copier le code</span><span lang="en">📋 Copy Source</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PRINCIPE FONDATEUR -->
+    <div style="margin: 0 auto 2.5rem; padding: 2rem; background: rgba(255, 204, 0, 0.03); border: 1px solid rgba(255, 204, 0, 0.25); border-left: 4px solid var(--sun-yellow); border-radius: 8px; font-family: var(--font-ui); box-shadow: 0 8px 25px rgba(0,0,0,0.35);">
+        <h3 style="color: var(--sun-yellow); text-transform: uppercase; letter-spacing: 2px; font-size: 1.15rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+            <span>⚖️</span>
+            <span lang="fr">Le Principe Fondateur : Advection Productive vs Diffusion Monétaire</span>
+            <span lang="en">The Foundational Principle: Productive Advection vs Monetary Diffusion</span>
+        </h3>
+        <div style="font-family: var(--font-main); font-size: 1.05rem; line-height: 1.82; color: #d4d4d4; text-align: justify;">
+            <p lang="fr" style="margin-bottom: 1rem;">
+                Si nous passons de l'agent économique individuel à l'économie globale entière en utilisant la physique statistique du consensus distribué, la densité de probabilité $p(x,t)$ de la distribution des richesses obéit à l'<strong>équation de Fokker–Planck</strong> (ou équation directe de Kolmogorov). Elle révèle que l'inégalité extrême n'est pas une fatalité biologique, mais le résultat d'un terme de diffusion multiplicative $\sigma^2(\theta)x^2$ engendré par l'arbitraire monétaire.
+            </p>
+            <p lang="en" style="margin-bottom: 1rem;">
+                Transitioning from an individual economic agent to the macroscopic global economy via the statistical physics of distributed consensus, the probability density $p(x,t)$ of wealth distribution obeys the <strong>Fokker–Planck equation</strong> (Kolmogorov Forward Equation). It proves that extreme wealth concentration is not a biological inevitability, but the direct physical consequence of a multiplicative diffusion term $\sigma^2(\theta)x^2$ injected by discretionary monetary policy.
+            </p>
+            <div class="math-block">
+                $$\frac{\partial p(x,t)}{\partial t} = -\frac{\partial}{\partial x} \underbrace{\left[ A(x) p(x,t) \right]}_{\text{Flux Convectif (Croissance Réelle)}} + \frac{1}{2} \frac{\partial^2}{\partial x^2} \underbrace{\left[ \sigma^2(\theta) x^2 p(x,t) \right]}_{\text{Flux Diffusif (Bruit &amp; Inégalité)}}$$
+            </div>
+        </div>
+    </div>
+
+    <!-- NOMENCLATURE ÉCONOPHYSIQUE -->
+    <section id="nomenclature-fp" style="margin: 2.5rem 0; padding: 1.8rem; background: rgba(0, 229, 255, 0.02); border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 12px;">
+        <h3 style="color: var(--cyan-l2); font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 1.5px; font-size: 1.1rem; margin-bottom: 1rem;">
+            <span lang="fr">📐 Nomenclature Éconophysique &amp; Variables d'État</span>
+            <span lang="en">📐 Econophysics Nomenclature &amp; State Variables</span>
+        </h3>
+        <div class="nomenclature-grid">
+            <div class="nom-card">
+                <strong>$t$ · Temps Continu</strong>
+                <p><span lang="fr">Paramètre d'évolution dynamique de l'état thermodynamique et monétaire du système.</span><span lang="en">Continuous time parameter tracking the dynamic evolution of the thermodynamic and monetary state.</span></p>
+            </div>
+            <div class="nom-card">
+                <strong>$x$ · Capital &amp; Néguentropie</strong>
+                <p><span lang="fr">Richesse physique réelle ou capital productif : ordre néguentropique extrait avec succès de l'environnement.</span><span lang="en">Real physical wealth or productive capital: accumulated negentropy extracted from the environment.</span></p>
+            </div>
+            <div class="nom-card">
+                <strong>$\theta$ · Paramètre de Politique</strong>
+                <p><span lang="fr">Vecteur d'émission monétaire. Variable politique stochastique en régime fiat ; constante algorithmique sous Bitcoin.</span><span lang="en">Monetary issuance vector. A stochastic political variable under fiat; a fixed algorithmic constant under Bitcoin.</span></p>
+            </div>
+            <div class="nom-card">
+                <strong>$p(x,t)$ · Densité de Probabilité</strong>
+                <p><span lang="fr">Distribution macroscopique des richesses (Boltzmann–Gibbs pour les salaires, queue de Pareto pour les actifs).</span><span lang="en">Macroscopic wealth probability density (Boltzmann–Gibbs for wages, heavy-tailed Pareto for leveraged assets).</span></p>
+            </div>
+            <div class="nom-card">
+                <strong>$A(x)$ · Dérive Convective</strong>
+                <p><span lang="fr">Flux additif lié au travail réel, à la productivité énergétique et à la création de valeur biophysique.</span><span lang="en">Additive drift driven by real labor, energetic productivity, and biophysical value creation.</span></p>
+            </div>
+            <div class="nom-card">
+                <strong>$\sigma^2(\theta)x^2$ · Diffusion Multiplicative</strong>
+                <p><span lang="fr">Force centrifuge de l'Effet Cantillon : le bruit monétaire multiplie quadratiquement les écarts de capital.</span><span lang="en">Centrifugal force of the Cantillon Effect: monetary noise multiplies capital disparities quadratically.</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARCHITECTURE EN COUPE SVG : DE FOKKER-PLANCK À LIOUVILLE -->
+    <section class="cross-section-container" id="architecture-fp">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h3 style="color: var(--cyan-l2); font-size: 1.35rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.4rem;">
+                <span lang="fr">🌉 Transition de Phase : De la Dispersion Fiat à la Condensation de Liouville</span>
+                <span lang="en">🌉 Phase Transition: From Fiat Dispersion to Liouville Condensation</span>
+            </h3>
+            <p style="color: #94a3b8; font-size: 0.92rem; max-width: 800px; margin: 0 auto;">
+                <span lang="fr">Lorsque la variance d'émission s'annule ($\sigma \to 0$), l'équation de Fokker–Planck perd son opérateur diffusif du second ordre et se condense en équation de continuité de Liouville.</span>
+                <span lang="en">When issuance variance vanishes ($\sigma \to 0$), the Fokker–Planck equation sheds its second-order diffusive operator and condenses into Liouville's continuity equation.</span>
+            </p>
+        </div>
+
+        <svg class="cross-section-svg" viewBox="0 0 940 320" xmlns="http://www.w3.org/2000/svg">
+            <!-- Gauche : Régime Fiat -->
+            <rect x="35" y="30" width="360" height="250" rx="10" fill="rgba(244, 63, 94, 0.06)" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="215" y="60" font-family="'Fira Code', monospace" font-size="12" font-weight="bold" fill="#f43f5e" text-anchor="middle">RÉGIME FIAT DISCRÉTIONNAIRE (σ² &gt; 0)</text>
+            <text x="215" y="85" font-family="'Fira Code', monospace" font-size="10.5" fill="#fff" text-anchor="middle">∂p/∂t = -∂[A(x)p]/∂x + ½ ∂²[σ²(θ)x²p]/∂x²</text>
+            <text x="215" y="115" font-family="'Inter', sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">• Bruit monétaire stochastique θ(t)</text>
+            <text x="215" y="138" font-family="'Inter', sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">• Effet Cantillon multiplicatif (∝ x²)</text>
+            <text x="215" y="161" font-family="'Inter', sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">• Érosion de la classe moyenne &amp; queue de Pareto</text>
+            <text x="215" y="184" font-family="'Inter', sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">• Préférence temporelle élevée (spéculation)</text>
+            <rect x="75" y="212" width="280" height="44" rx="6" fill="rgba(244,63,94,0.14)" stroke="rgba(244,63,94,0.4)"/>
+            <text x="215" y="238" font-family="'Fira Code', monospace" font-size="10.5" fill="#fca5a5" text-anchor="middle">ENTROPIE MONÉTAIRE GALOPANTE</text>
+
+            <!-- Flèche de transition -->
+            <path d="M 405 155 L 535 155" fill="none" stroke="#ffcc00" stroke-width="3" class="flow-line"/>
+            <text x="470" y="138" font-family="'Fira Code', monospace" font-size="11" font-weight="bold" fill="#ffcc00" text-anchor="middle">lim σ²(θ) → 0</text>
+            <text x="470" y="178" font-family="'Inter', sans-serif" font-size="9.5" fill="#00e5ff" text-anchor="middle">Protocole Déterministe</text>
+
+            <!-- Droite : Étalon Solaire / Bitcoin -->
+            <rect x="545" y="30" width="360" height="250" rx="10" fill="rgba(68, 238, 119, 0.06)" stroke="#44ee77" stroke-width="1.5"/>
+            <text x="725" y="60" font-family="'Fira Code', monospace" font-size="12" font-weight="bold" fill="#44ee77" text-anchor="middle">SINGULARITÉ DÉTERMINISTE (σ → 0)</text>
+            <text x="725" y="85" font-family="'Fira Code', monospace" font-size="10.5" fill="#fff" text-anchor="middle">∂p/∂t + ∂[A(x)p]/∂x = 0  (Éq. de Liouville)</text>
+            <text x="725" y="115" font-family="'Inter', sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">• Offre algorithmique invariante (21M / 144 blocs/j)</text>
+            <text x="725" y="138" font-family="'Inter', sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">• Annihilation du levier parasite Cantillon</text>
+            <text x="725" y="161" font-family="'Inter', sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">• Condensation vers l'efficacité thermodynamique A(x)</text>
+            <text x="725" y="184" font-family="'Inter', sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">• Maintenance homéostatique &amp; alignement biosphère</text>
+            <rect x="585" y="212" width="280" height="44" rx="6" fill="rgba(68,238,119,0.14)" stroke="rgba(68,238,119,0.4)"/>
+            <text x="725" y="238" font-family="'Fira Code', monospace" font-size="10.5" fill="#86efac" text-anchor="middle">ÉTAT STATIONNAIRE BIOPHYSIQUE</text>
+        </svg>
+    </section>
+
+    <!-- SIMULATEUR INTERACTIF FOKKER-PLANCK -->
+    <div class="simulator-box" id="simulateur-fp">
+        <h3 style="color: var(--sun-yellow); text-transform: uppercase; letter-spacing: 2px; text-align: center; margin-bottom: 0.5rem;">
+            <span lang="fr">🎛️ Simulateur de Transition de Phase : Fokker–Planck ⇄ Liouville</span>
+            <span lang="en">🎛️ Phase Transition Simulator: Fokker–Planck ⇄ Liouville</span>
+        </h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); text-align: center; max-width: 800px; margin: 0 auto 1.5rem;">
+            <span lang="fr">Observez comment la distribution macroscopique des richesses $p(x)$ réagit au bruit monétaire $\sigma$. Un $\sigma$ élevé (Fiat) vide la classe moyenne et étire la queue de Pareto ; réduire $\sigma \to 0$ condense la société vers un équilibre stationnaire.</span>
+            <span lang="en">Observe how the macroscopic wealth distribution $p(x)$ reacts to monetary noise $\sigma$. High $\sigma$ (Fiat) hollows out the middle class into a Pareto tail; lowering $\sigma \to 0$ condenses society into a stable steady state.</span>
+        </p>
+
+        <div class="sim-presets-bar">
+            <button type="button" class="sim-preset-btn" onclick="setSigmaPreset(0.15, this)">
+                <span lang="fr">☀️ 1. Étalon Solaire / Bitcoin (σ = 0.15)</span>
+                <span lang="en">☀️ 1. Sun Standard / Bitcoin (σ = 0.15)</span>
+            </button>
+            <button type="button" class="sim-preset-btn" onclick="setSigmaPreset(0.45, this)">
+                <span lang="fr">⚖️ 2. Étalon-Or Historique (σ = 0.45)</span>
+                <span lang="en">⚖️ 2. Classical Gold Standard (σ = 0.45)</span>
+            </button>
+            <button type="button" class="sim-preset-btn active" onclick="setSigmaPreset(0.80, this)">
+                <span lang="fr">🏦 3. Régime Fiat Actuel (σ = 0.80)</span>
+                <span lang="en">🏦 3. Current Fiat Regime (σ = 0.80)</span>
+            </button>
+            <button type="button" class="sim-preset-btn" onclick="setSigmaPreset(1.35, this)">
+                <span lang="fr">🔥 4. Hyper-Financiarisation / QE (σ = 1.35)</span>
+                <span lang="en">🔥 4. Hyper-Financialization / QE (σ = 1.35)</span>
+            </button>
+        </div>
+
+        <div id="plot-fokker" style="width: 100%; height: 390px;"></div>
+
+        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;">
+            <div style="font-family: var(--font-ui); font-size: 1rem; color: #fff;">
+                <span lang="en">Monetary Noise (Diffusion $\sigma$) : </span>
+                <span lang="fr">Bruit Monétaire (Diffusion $\sigma$) : </span>
+                <span id="sigma-val" style="color: var(--sun-yellow); font-family: var(--font-mono); font-weight: bold; font-size: 1.2rem;">0.80</span>
+            </div>
+            <input type="range" id="sigma-slider" min="0.10" max="1.50" step="0.05" value="0.80" style="width: 85%; max-width: 460px; cursor: pointer; accent-color: var(--cyan-l2);">
+            <div style="display:flex; justify-content:space-between; width:85%; max-width:460px; font-size:0.78rem; color:#8899aa; font-family:var(--font-mono);">
+                <span>Liouville ($\sigma \to 0$)</span>
+                <span>Pareto / Fiat ($\sigma \gg 0$)</span>
+            </div>
+        </div>
+
+        <div class="sim-outputs-grid">
+            <div class="sim-metric" style="border-left-color: var(--cyan-l2);">
+                <div class="sim-metric-label"><span lang="fr">1. Régime Thermodynamique</span><span lang="en">1. Thermodynamic Regime</span></div>
+                <div class="sim-metric-value" id="fp-regime" style="color: var(--orange-l1);">DIFFUSION FIAT</div>
+            </div>
+            <div class="sim-metric" style="border-left-color: var(--sun-yellow);">
+                <div class="sim-metric-label"><span lang="fr">2. Coefficient de Gini Théorique</span><span lang="en">2. Theoretical Gini Index</span></div>
+                <div class="sim-metric-value" id="fp-gini" style="color: var(--sun-yellow);">0.43</div>
+            </div>
+            <div class="sim-metric" style="border-left-color: var(--purple-l4);">
+                <div class="sim-metric-label"><span lang="fr">3. Ratio Queue / Médiane (P90/P50)</span><span lang="en">3. Tail / Median Ratio (P90/P50)</span></div>
+                <div class="sim-metric-value" id="fp-ratio" style="color: var(--purple-l4);">2.79×</div>
+            </div>
+            <div class="sim-metric" style="border-left-color: var(--bio-green);">
+                <div class="sim-metric-label"><span lang="fr">4. Entropie Différentielle H(p)</span><span lang="en">4. Differential Entropy H(p)</span></div>
+                <div class="sim-metric-value" id="fp-entropy" style="color: var(--bio-green);">2.19 nats</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TIROIRS DÉTAILLÉS (NIVEAUX 1 À 4) -->
+    <div id="niveaux-fp"></div>
+
+    <details class="level-1" open>
+        <summary>
+            <span lang="fr">Niveau 1 : Un Standard Établi en Éconophysique (Yakovenko &amp; Bouchaud)</span>
+            <span lang="en">Level 1: An Established Standard in Econophysics (Yakovenko &amp; Bouchaud)</span>
+        </summary>
+        <div class="drawer-content">
+            <p lang="fr">L'utilisation de l'équation de Fokker–Planck n'est pas un simple exercice théorique ; c'est le standard de référence en Éconophysique. Les recherches pionnières menées par des physiciens comme <strong>Victor Yakovenko (2000)</strong> et <strong>Jean-Philippe Bouchaud (2000)</strong> ont démontré que l'économie macroscopique se comporte très exactement comme un système thermodynamique complexe. En dérivant cette équation à partir de données empiriques réelles — déclarations fiscales de l'IRS et données bancaires globales —, les physiciens ont prouvé que la richesse de la société obéit strictement à cette loi.</p>
+            <p lang="en">Using the Fokker–Planck equation is not merely a theoretical exercise; it is the gold standard of Econophysics. Pioneering research by physicists like <strong>Victor Yakovenko (2000)</strong> and <strong>Jean-Philippe Bouchaud (2000)</strong> demonstrated that the macroscopic economy behaves precisely like a complex thermodynamic system. By deriving this equation from empirical data—such as IRS tax returns and global banking records—physicists proved that society's wealth obeys this formula.</p>
+            <p lang="fr">La réalité empirique correspond aux deux composantes de l'équation : les <strong>97 % inférieurs</strong> de la société, soumis aux forces additives du travail salarié (Flux Convectif $A(x)$), forment une distribution exponentielle de Boltzmann–Gibbs. Pendant ce temps, les <strong>3 % supérieurs</strong> sont propulsés dans une distribution de Pareto à queue épaisse par les forces multiplicatives des actifs financiers (Flux Diffusif $\sigma^2 x^2$).</p>
+            <p lang="en">Empirical reality matches the equation's two components: the <strong>bottom 97%</strong> of society, subjected to the additive forces of wage labor (Convective Flow $A(x)$), form an exponential Boltzmann–Gibbs distribution. Meanwhile, the <strong>top 3%</strong> are propelled into a heavy-tailed Pareto distribution by the multiplicative forces of financial assets (Diffusive Flow $\sigma^2 x^2$).</p>
+        </div>
+    </details>
+
+    <details class="level-2">
+        <summary>
+            <span lang="fr">Niveau 2 : Pourquoi le Régime Fiat Dicte la Concentration Extrême (Effet Cantillon)</span>
+            <span lang="en">Level 2: Why Fiat Dictates Extreme Wealth Concentration (The Cantillon Effect)</span>
+        </summary>
+        <div class="drawer-content">
+            <p lang="fr">Pourquoi un régime fiat discrétionnaire assure-t-il mathématiquement l'érosion de la classe moyenne ? La réponse réside dans la physique du terme de Flux Diffusif : $\sigma^2(\theta) x^2$. Le bruit monétaire $\sigma^2$ généré par les manipulations des banques centrales (création monétaire, taux directeurs arbitraires) n'affecte pas l'économie de manière additive ; il agit de manière <strong>multiplicative</strong> sur le capital existant $x^2$.</p>
+            <p lang="en">Why does a discretionary fiat regime mathematically ensure the hollowing out of the middle class? The answer lies in the physics of the Diffusive Flow term: $\sigma^2(\theta) x^2$. Monetary noise $\sigma^2$ generated by central bank manipulations (money printing, arbitrary interest rates) does not affect the economy additively; it acts <strong>multiplicatively</strong> on existing capital $x^2$.</p>
+            <p lang="fr">Cela crée une force centrifuge massive. Ceux qui possèdent déjà des actifs financiers ou immobiliers ($x$) voient leur richesse nominale se multiplier proportionnellement au bruit monétaire injecté : c'est la formalisation mathématique de l'<strong>Effet Cantillon</strong>. Tant que $\sigma^2 \gg 0$, l'équation ne peut jamais se stabiliser dans un état stationnaire ($\partial p / \partial t = 0$).</p>
+            <p lang="en">This creates a massive centrifugal force. Those who possess physical or financial assets ($x$) see their nominal wealth multiply proportionally to the monetary noise injected: this is the mathematical formalization of the <strong>Cantillon Effect</strong>. As long as $\sigma^2 \gg 0$, the system cannot settle into a healthy steady state ($\partial p / \partial t = 0$).</p>
+        </div>
+    </details>
+
+    <details class="level-3">
+        <summary>
+            <span lang="fr">Niveau 3 : La Singularité Déterministe ($\sigma \to 0$) &amp; L'Équation de Liouville</span>
+            <span lang="en">Level 3: The Deterministic Singularity ($\sigma \to 0$) &amp; Liouville's Equation</span>
+        </summary>
+        <div class="drawer-content">
+            <p lang="fr">Si nous remplaçons une autorité centrale discrétionnaire par un calendrier d'émission algorithmique strict et immuable (comme les 21 millions d'unités et le rythme invariant de 144 blocs/jour de Bitcoin), le paramètre d'émission $\theta$ cesse d'être une variable aléatoire. Il devient une constante mathématique et la variance monétaire macroscopique s'effondre asymptotiquement vers zéro :</p>
+            <p lang="en">If we replace a discretionary central authority with a strict, algorithmically fixed supply schedule (such as Bitcoin's 21 million cap and invariant 144-block/day rhythm), the monetary issuance parameter $\theta$ ceases to be a random variable. It becomes an immutable mathematical constant, and macroscopic monetary noise asymptotically collapses to zero:</p>
+
+            <div class="math-block">
+                $$\lim_{t \to \infty} \sigma^2(\theta_t) = 0 \quad \Longrightarrow \quad \frac{\partial p(x,t)}{\partial t} + \frac{\partial}{\partial x} \left[ A(x) p(x,t) \right] = 0$$
+            </div>
+
+            <p lang="fr">L'équation aux dérivées partielles se simplifie radicalement en une pure équation de continuité de <strong>Liouville</strong>. Sans la force centrifuge de l'entropie monétaire, la densité de probabilité se condense sur le chemin du Flux Convectif $A(x)$ — exactement comme un gaz qui se refroidit et se condense à l'état liquide. La richesse devient strictement gouvernée par l'efficacité thermodynamique réelle plutôt que par le levier financier.</p>
+            <p lang="en">The partial differential equation simplifies into a pure <strong>Liouville</strong> continuity equation. Without the centrifugal force of monetary entropy, the probability density condenses onto the Convective Flow path $A(x)$—analogous to a gas cooling into a liquid state. Capital allocation becomes governed by real thermodynamic efficiency rather than financial leverage.</p>
+        </div>
+    </details>
+
+    <details class="level-4">
+        <summary>
+            <span lang="fr">Niveau 4 : De la Spéculation à l'Homéostasie &amp; Alignement avec la Biosphère</span>
+            <span lang="en">Level 4: From Speculation to Homeostasis &amp; Alignment with the Biosphere</span>
+        </summary>
+        <div class="drawer-content">
+            <p lang="fr">Lorsque $\sigma \to 0$, la prime de couverture spéculative contre l'inflation disparaît. Parce que la monnaie de base conserve sa valeur thermodynamique à travers le temps sans fuite, le capital n'est plus contraint de chercher du rendement en exploitant l'économie réelle. Les investisseurs abaissent leur préférence temporelle (taux d'escompte $\rho$), finançant la <strong>maintenance homéostatique</strong>, la régénération des sols et la recherche fondamentale.</p>
+            <p lang="en">When $\sigma \to 0$, the speculative inflation-hedging premium vanishes. Because base money holds its thermodynamic value across time without leakage, capital is no longer forced to extract yield parasitically. Investors lower their time preference (discount rate $\rho$), funding <strong>homeostatic maintenance</strong>, soil regeneration, and fundamental research.</p>
+            <p lang="fr">En fin de compte, une politique monétaire déterministe force le registre économique à obéir à la <strong>Première Loi de la Thermodynamique</strong> : il devient impossible de créer des créances financières plus vite que la réalité physique ne peut produire d'exergie. C'est la définition mathématique de l'État Stationnaire Économique (Herman Daly).</p>
+            <p lang="en">Ultimately, deterministic monetary policy forces the economic ledger to obey the <strong>First Law of Thermodynamics</strong>: it becomes impossible to conjure financial claims faster than physical reality produces exergy. This is the mathematical definition of the Economic Steady State.</p>
+        </div>
+    </details>
+
+    <!-- RÉFÉRENCES SCIENTIFIQUES -->
+    <div class="references-section" id="references-fp">
+        <h3><span lang="en">Scientific References</span><span lang="fr">Références Scientifiques</span></h3>
+        
+        <div class="ref-item">
+            Drăgulescu, A., &amp; Yakovenko, V. M. (2000). <em>Statistical mechanics of money</em>. The European Physical Journal B, 17(4), 723–729. <a href="https://doi.org/10.1007/s100510070114" target="_blank" rel="noopener">DOI: 10.1007/s100510070114</a>
+        </div>
+        
+        <div class="ref-item">
+            Bouchaud, J.-P., &amp; Mézard, M. (2000). <em>Wealth condensation in a simple model of economy</em>. Physica A: Statistical Mechanics and its Applications, 282(3–4), 536–545. <a href="https://doi.org/10.1016/S0378-4371(00)00205-3" target="_blank" rel="noopener">DOI: 10.1016/S0378-4371(00)00205-3</a>
+        </div>
+
+        <div class="ref-item">
+            Daly, H. E. (1991). <em>Steady-State Economics</em> (2nd ed.). Island Press, Washington, D.C.
+        </div>
+
+        <div class="ref-item">
+            Ranoroarijaona, P., &amp; Yii, J. (2026). <em>A Phenomenological Statistical-Physics Framework for Distributed Consensus: Phase Transitions and Thermodynamic Stability</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.19160047" target="_blank" rel="noopener">DOI: 10.5281/zenodo.19160047</a>
+        </div>
+    </div>
+
+    <!-- ENCADRÉ CITATION ACADÉMIQUE & BIBTEX -->
+    <div style="margin: 3rem auto; padding: 1.8rem 2rem; background: rgba(0, 229, 255, 0.03); border: 1px solid rgba(0, 229, 255, 0.25); border-left: 4px solid var(--cyan-l2); border-radius: 10px; font-family: var(--font-ui);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem;">
+            <h4 style="color: var(--sun-yellow); margin: 0; font-size: 1.02rem; text-transform: uppercase; letter-spacing: 1.5px;">
+                <span>📌</span>
+                <span lang="fr">Citer cet article de recherche</span>
+                <span lang="en">Cite This Research Article</span>
+            </h4>
+            <button type="button" onclick="copyBibtexFP(this)" style="background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.4); color: var(--cyan-l2); padding: 6px 14px; border-radius: 20px; font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer;">
+                <span lang="fr">📋 Copier le BibTeX</span>
+                <span lang="en">📋 Copy BibTeX</span>
+            </button>
+        </div>
+        <pre id="bibtex-fp-block" style="background: #050709; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 6px; padding: 1rem 1.2rem; color: #44ee77; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto; margin: 0;">@misc{Ranoroarijaona2026FokkerPlanck,
+  author = {Ranoroarijaona, Pascal},
+  title = {Wealth Distribution and Phase Condensation: The Fokker-Planck Equation},
+  year = {2026},
+  publisher = {The Sun Standard},
+  howpublished = {\url{https://www.thesunstandard.net/blog/Fokker-planck.html}}
+}</pre>
+    </div>
+
+    <!-- SECTION FEEDBACK FORMSPREE -->
+    <div class="feedback-container">
+        <h3 style="color: var(--sun-yellow); font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 2px;">
+            <span lang="fr">Aidez à affiner ce manuscrit</span>
+            <span lang="en">Help Refine This Manuscript</span>
+        </h3>
+        <form id="feedback-form" action="https://formspree.io/f/xrejrzrz" method="POST">
+            <input type="hidden" name="article_title" value="Distribution des richesses : Equation de Fokker Planck">
+            <textarea name="feedback" class="feedback-textarea" required placeholder="Vos commentaires éconophysiques... / Your econophysics feedback..."></textarea>
+            <button type="submit" class="feedback-submit" id="feedback-btn">
+                <span lang="en">Submit Feedback</span>
+                <span lang="fr">Envoyer le retour</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- NAVIGATION INTER-ARTICLES UNIFIÉE -->
+    <div class="article-navigation">
+        <a href="nakamoto-riemann.html" class="nav-card">
+            <div class="nav-direction">
+                <span lang="en">← Spectral Bridge</span>
+                <span lang="fr">← Pont Spectral</span>
+            </div>
+            <div class="nav-title">
+                <span lang="en">The Critical Invariant · Riemann &amp; Nakamoto (144 Blocks/Day)</span>
+                <span lang="fr">L'Invariant Critique · Riemann &amp; Nakamoto (144 Blocs/Jour)</span>
+            </div>
+        </a>
+        <a href="horloge-cosmo-btc-cadran-mu.html" class="nav-card">
+            <div class="nav-direction">
+                <span lang="en">Thermal Time →</span>
+                <span lang="fr">Temps Thermique →</span>
+            </div>
+            <div class="nav-title">
+                <span lang="en">The Cosmic Bitcoin Clock &amp; The True Dial of Mu</span>
+                <span lang="fr">L'Horloge Cosmique Bitcoin &amp; Le Vrai Cadran de Mu</span>
+            </div>
+        </a>
+    </div>
+</article>
+
+<footer>
+    <div style="font-size: 1.02rem; font-weight: 700; letter-spacing: 3px; color: var(--sun-yellow); margin-bottom: 0.8rem;">
+        ☀ L'ÉTALON SOLAIRE · THE SUN STANDARD
+    </div>
+    <p>Pascal Ranoroarijaona · Information Physics &amp; Lemuria Technologies · 2026</p>
+</footer>
+
+<div id="sun-toast" style="position: fixed; bottom: 26px; right: 26px; z-index: 10000; background: rgba(4, 15, 22, 0.96); border: 1px solid #00e5ff; color: #00e5ff; padding: 13px 22px; border-radius: 10px; font-family: 'Fira Code', monospace; font-size: 0.82rem; font-weight: 700; box-shadow: 0 12px 32px rgba(0,0,0,0.78); opacity: 0; pointer-events: none; transform: translateY(12px); transition: 0.28s ease;" role="status" aria-live="polite"></div>
+
+<script>
+// 1. SIMULATEUR PLOTLY + MÉTRIQUES DE GINI / PARETO / ENTROPIE
+function erfApprox(x) {
+    const sign = x >= 0 ? 1 : -1;
+    x = Math.abs(x);
+    const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+    const t = 1.0 / (1.0 + p * x);
+    const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+    return sign * y;
+}
+
+function drawFokkerPlot(sigma) {
+    const plotDiv = document.getElementById('plot-fokker');
+    if (!plotDiv || typeof Plotly === 'undefined') return;
+    const fr = document.body.classList.contains('lang-fr');
+
+    const xValues = [], yValues = [];
+    const mu = 0.8;
+    for (let i = 0.02; i <= 6.0; i += 0.02) {
+        xValues.push(i);
+        const y = (1 / (i * sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-Math.pow(Math.log(i) - mu, 2) / (2 * Math.pow(sigma, 2)));
+        yValues.push(y);
+    }
+
+    const colorRatio = Math.min(1, Math.max(0, (sigma - 0.10) / 1.40));
+    const r = Math.round(68 + colorRatio * (244 - 68));
+    const g = Math.round(238 - colorRatio * (238 - 63));
+    const b = Math.round(119 - colorRatio * (119 - 94));
+    const lineColor = `rgb(${r}, ${g}, ${b})`;
+
+    const trace = {
+        x: xValues,
+        y: yValues,
+        type: 'scatter',
+        mode: 'lines',
+        line: { color: lineColor, width: 3.5 },
+        fill: 'tozeroy',
+        fillcolor: `rgba(${r}, ${g}, ${b}, 0.18)`
+    };
+
+    const layout = {
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: { t: 20, b: 50, l: 55, r: 20 },
+        xaxis: { title: fr ? 'Capital Réel (x)' : 'Real Capital (x)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)' },
+        yaxis: { title: fr ? 'Densité de Probabilité p(x)' : 'Probability Density p(x)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)', range: [0, Math.max(...yValues) * 1.12] },
+        font: { family: 'Inter, sans-serif' }
+    };
+
+    Plotly.react(plotDiv, [trace], layout, { displayModeBar: false, responsive: true });
+
+    // Mise à jour des KPIs éconophysiques exacts pour une log-normale(mu, sigma)
+    const gini = erfApprox(sigma / 2.0);
+    const p90p50 = Math.exp(1.28155 * sigma);
+    const diffEntropy = mu + 0.5 * Math.log(2 * Math.PI * Math.E * sigma * sigma);
+
+    const regimeEl = document.getElementById('fp-regime');
+    if (sigma <= 0.25) {
+        regimeEl.textContent = fr ? 'CONDENSATION LIOUVILLE' : 'LIOUVILLE CONDENSATION';
+        regimeEl.style.color = '#44ee77';
+    } else if (sigma <= 0.55) {
+        regimeEl.textContent = fr ? 'ÉQUILIBRE MODÉRÉ' : 'MODERATE EQUILIBRIUM';
+        regimeEl.style.color = '#00e5ff';
+    } else {
+        regimeEl.textContent = fr ? 'DISPERSION CANTILLON' : 'CANTILLON DISPERSION';
+        regimeEl.style.color = '#f43f5e';
+    }
+
+    document.getElementById('fp-gini').textContent = gini.toFixed(2);
+    document.getElementById('fp-ratio').textContent = p90p50.toFixed(2) + '×';
+    document.getElementById('fp-entropy').textContent = diffEntropy.toFixed(2) + ' nats';
+}
+
+function setSigmaPreset(val, btn) {
+    document.querySelectorAll('.sim-preset-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const slider = document.getElementById('sigma-slider');
+    const display = document.getElementById('sigma-val');
+    if (slider) slider.value = val;
+    if (display) display.textContent = val.toFixed(2);
+    drawFokkerPlot(val);
+}
+
+// 2. PLUIE STOCHASTIQUE HERO CANVAS
+(function initFPRain() {
+    const canvas = document.getElementById('fpMatrixCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const header = canvas.parentElement;
+    const glyphs = ['∂p/∂t', 'σ→0', 'A(x)', 'σ²x²', '21M', '144', 'Liouville', 'Gini', 'p(x,t)', 'Pareto'];
+    const palette = ['#00e5ff', '#ffcc00', '#f7931a', '#44ee77'];
+    let cols = 0, rows = 0, drops = [], speeds = [], anim = null, visible = true;
+    const colW = 56, rowH = 28;
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = header.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.max(6, Math.floor(rect.width / colW));
+        rows = Math.ceil(rect.height / rowH);
+        drops = Array.from({ length: cols }, () => Math.random() * rows);
+        speeds = Array.from({ length: cols }, () => 0.04 + Math.random() * 0.05);
+    }
+
+    function draw() {
+        const rect = header.getBoundingClientRect();
+        ctx.fillStyle = 'rgba(5, 8, 13, 0.12)';
+        ctx.fillRect(0, 0, rect.width, rect.height);
+        ctx.font = '11px "Fira Code", monospace';
+        ctx.textAlign = 'center';
+        for (let i = 0; i < cols; i++) {
+            drops[i] -= speeds[i];
+            if (drops[i] < -1) drops[i] = rows + Math.random() * 5;
+            if (Math.random() > 0.87) {
+                ctx.fillStyle = palette[Math.floor(Math.random() * palette.length)];
+                ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * colW + colW / 2, drops[i] * rowH);
+            }
+        }
+        if (visible) anim = requestAnimationFrame(draw);
+    }
+
+    const obs = new IntersectionObserver(es => {
+        es.forEach(e => {
+            visible = e.isIntersecting;
+            if (visible && !anim) anim = requestAnimationFrame(draw);
+            else if (!visible && anim) { cancelAnimationFrame(anim); anim = null; }
+        });
+    }, { threshold: 0.05 });
+    obs.observe(header);
+    window.addEventListener('resize', resize);
+    resize();
+    anim = requestAnimationFrame(draw);
+})();
+
+// 3. PROGRESSION, I18N & EXPORT HTML
+window.updateReadingProgressUI = function () {
+    const progressTop = document.getElementById('reading-progress');
+    const progressPercent = document.getElementById('reading-progress-percent');
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+    if (progressTop) progressTop.style.width = `${progress}%`;
+    if (progressPercent) {
+        const isEn = document.body.classList.contains('lang-en');
+        progressPercent.textContent = `${isEn ? 'Reading' : 'Lecture'} : ${Math.round(progress)}%`;
+    }
+};
+window.addEventListener('scroll', window.updateReadingProgressUI, { passive: true });
+
+function setLang(lang) {
+    lang = (lang || 'fr').toLowerCase() === 'en' ? 'en' : 'fr';
+    document.body.className = 'lang-' + lang;
+    try { localStorage.setItem('sun-std-lang', lang); } catch (e) {}
+    try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lg', lang.toUpperCase());
+        window.history.replaceState({}, '', url);
+    } catch (e) {}
+    const slider = document.getElementById('sigma-slider');
+    if (slider) drawFokkerPlot(parseFloat(slider.value));
+    window.updateReadingProgressUI();
+}
+
+function copyBibtexFP(btn) {
+    const txt = document.getElementById('bibtex-fp-block').innerText;
+    navigator.clipboard.writeText(txt).then(() => {
+        const fr = document.body.classList.contains('lang-fr');
+        const orig = btn.innerHTML;
+        btn.innerHTML = fr ? '✅ Copié !' : '✅ Copied!';
+        setTimeout(() => { btn.innerHTML = orig; }, 2000);
+    });
+}
+
+function getCleanFPHTML() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('mjx-container, style#MJX-SVG-styles, style#MJX-CHTML-styles').forEach(el => el.remove());
+    const plot = clone.querySelector('#plot-fokker');
+    if (plot) plot.innerHTML = '';
+    const toast = clone.querySelector('#sun-toast');
+    if (toast) toast.style.opacity = '0';
+    return "<!doctype html>\n" + clone.outerHTML;
+}
+
+function showFPToast(msgFr, msgEn) {
+    const t = document.getElementById('sun-toast');
+    if (!t) return;
+    t.textContent = document.body.classList.contains('lang-fr') ? msgFr : msgEn;
+    t.style.opacity = '1';
+    t.style.transform = 'translateY(0)';
+    setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(12px)'; }, 3000);
+}
+
+window.downloadFPHTML = function() {
+    const src = getCleanFPHTML();
+    const blob = new Blob([src], { type: 'text/html;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'Fokker-planck.html';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => window.URL.revokeObjectURL(url), 1500);
+    showFPToast('✅ Fokker-planck.html téléchargé !', '✅ Fokker-planck.html downloaded!');
+};
+
+window.copyFPHTML = function() {
+    navigator.clipboard.writeText(getCleanFPHTML()).catch(() => {});
+    showFPToast('📋 Code HTML complet copié !', '📋 Complete HTML source copied!');
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+    const slider = document.getElementById('sigma-slider');
+    const display = document.getElementById('sigma-val');
+    if (slider) {
+        slider.addEventListener('input', function() {
+            const val = parseFloat(this.value);
+            if (display) display.textContent = val.toFixed(2);
+            drawFokkerPlot(val);
+        });
+    }
+    const params = new URLSearchParams(window.location.search);
+    const initLang = params.get('lg') || (function(){ try { return localStorage.getItem('sun-std-lang'); } catch(e){ return null; } })() || 'fr';
+    setLang(initLang);
+});
+</script>
+<script defer src="corpus-atlas.js"></script>
+</body>
+</html>
