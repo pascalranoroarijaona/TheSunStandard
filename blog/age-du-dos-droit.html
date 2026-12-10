@@ -1524,6 +1524,398 @@ end NakamotoQuantumGravity`;
     })();
     </script>
 
+    <!-- PORTRAIT GÉNÉRATIF DE JOHN NASH EN JAVASCRIPT (HOMMAGE ÉQUILIBRE & CAPITAL LIFE) -->
+    <section id="john-nash-portrait-section" aria-label="Portrait Génératif de John Nash" style="margin: 3.2rem auto 2.4rem; max-width: 1020px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 46, 147, 0.55); background: radial-gradient(circle at 50% 35%, #23061e 0%, #0d020b 65%, #060105 100%); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.86), 0 0 42px rgba(255, 0, 127, 0.22); font-family: var(--font-ui);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 1.05rem 1.45rem; background: linear-gradient(90deg, rgba(255, 0, 127, 0.2) 0%, rgba(255, 204, 0, 0.09) 100%); border-bottom: 1px solid rgba(255, 46, 147, 0.3);">
+            <div>
+                <div style="font-family: var(--font-mono); font-size: 0.71rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--sun-yellow);">
+                    <span lang="fr">🎨 Portrait Mathématique Génératif · Canvas 2D JavaScript</span>
+                    <span lang="en">🎨 Generative Mathematical Portrait · JavaScript 2D Canvas</span>
+                </div>
+                <h3 style="margin: 2px 0 0; font-size: 1.12rem; font-weight: 800; color: #ffffff; letter-spacing: 0.4px;">
+                    John Forbes Nash Jr. (1928 – 2015) · <span style="color: var(--fuchsia-soft);">« We Are All John Nash »</span>
+                </h3>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="ui-btn active" id="nash-style-portrait">
+                    ✨ <span lang="fr">Gravure Cosmique</span><span lang="en">Cosmic Engraving</span>
+                </button>
+                <button type="button" class="ui-btn" id="nash-style-chalk">
+                    📐 <span lang="fr">Tableau Noir Princeton</span><span lang="en">Princeton Chalkboard</span>
+                </button>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: minmax(280px, 420px) 1fr; align-items: center; gap: 1.4rem; padding: 1.4rem;" class="nash-portrait-grid">
+            <style>
+                @media (max-width: 820px) { .nash-portrait-grid { grid-template-columns: 1fr !important; } }
+            </style>
+            <div style="position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 204, 0, 0.42); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.75), inset 0 0 28px rgba(255, 0, 127, 0.18); background: #070107;">
+                <canvas id="johnNashPortraitCanvas" style="display: block; width: 100%; height: 100%; cursor: pointer;"></canvas>
+            </div>
+
+            <div style="padding: 0.4rem 0.6rem;">
+                <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--cosmic-cyan); margin-bottom: 0.55rem; letter-spacing: 0.8px;">
+                    ∀ i, s*ᵢ ∈ argmax uᵢ(sᵢ, s*₋ᵢ)  ·  ∏ (uᵢ - dᵢ)  ·  CAPITAL LIFE
+                </div>
+                <blockquote style="margin: 0 0 1.1rem; padding-left: 1rem; border-left: 3px solid var(--sun-yellow); font-family: var(--font-main); font-style: italic; font-size: 1.08rem; color: #fff; line-height: 1.65;">
+                    <span lang="fr">« Le meilleur résultat s'obtient lorsque chaque membre du groupe fait ce qui est le mieux pour lui-même <strong>ET</strong> pour le groupe. »</span>
+                    <span lang="en">"The best result comes from everyone in the group doing what's best for himself <strong>AND</strong> the group."</span>
+                </blockquote>
+                <p style="font-size: 0.92rem; color: #f5d0fe; line-height: 1.68; margin-bottom: 1rem; text-align: left;">
+                    <span lang="fr">De la théorie des jeux non-coopératifs aux variétés riemanniennes plongées, l'héritage de <strong>John Nash</strong> éclaire la transition du <em>libertarianisme</em> vers le <strong>Lifetarianisme</strong> : un équilibre harmonique où la coopération vérifiée par la preuve mathématique remplace les jeux à somme nulle.</span>
+                    <span lang="en">From non-cooperative game theory to isometric Riemannian embeddings, <strong>John Nash's</strong> legacy illuminates the shift from <em>libertarianism</em> to <strong>Lifetarianism</strong>: a harmonic equilibrium where mathematically verified cooperation replaces zero-sum games.</span>
+                </p>
+                <div style="font-family: var(--font-mono); font-size: 0.74rem; color: #f9a8d4;">
+                    💡 <span lang="fr">Survolez le portrait pour orienter le regard de Nash · Cliquez pour diffuser l'Équilibre de Nash.</span>
+                    <span lang="en">Hover over the portrait to shift Nash's gaze · Click to radiate the Nash Equilibrium.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function() {
+        const cv = document.getElementById('johnNashPortraitCanvas');
+        if (!cv) return;
+        const ctx = cv.getContext('2d');
+
+        let W = 0, H = 0, dpr = 1;
+        let mouseX = 0.5, mouseY = 0.45;
+        let pulse = 0;
+        let chalkMode = false;
+
+        const FORMULAS = [
+            'uᵢ(s*ᵢ, s*₋ᵢ) ≥ uᵢ(sᵢ, s*₋ᵢ)',
+            'max ∏ (xᵢ - dᵢ)',
+            'gᵢⱼ = ∂f/∂xⁱ · ∂f/∂xʲ',
+            '∇²u = 0  ·  C¹ Nash-Kuiper',
+            'ω(X σ_{a+iβh}(Y)) = ω(σₐ(Y) X)',
+            'Capital Life > Capital Dette',
+            '432 Hz · Wu Wei · Fihavanana'
+        ];
+
+        function resize() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = cv.clientWidth;
+            H = cv.clientHeight;
+            cv.width = W * dpr;
+            cv.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        new ResizeObserver(resize).observe(cv);
+        resize();
+
+        cv.addEventListener('pointermove', e => {
+            const r = cv.getBoundingClientRect();
+            mouseX = (e.clientX - r.left) / r.width;
+            mouseY = (e.clientY - r.top) / r.height;
+        });
+        cv.addEventListener('pointerleave', () => {
+            mouseX = 0.5;
+            mouseY = 0.45;
+        });
+        cv.addEventListener('click', () => { pulse = 1.0; });
+
+        const btnPortrait = document.getElementById('nash-style-portrait');
+        const btnChalk = document.getElementById('nash-style-chalk');
+        if (btnPortrait && btnChalk) {
+            btnPortrait.addEventListener('click', () => {
+                chalkMode = false;
+                btnPortrait.classList.add('active');
+                btnChalk.classList.remove('active');
+                pulse = 0.8;
+            });
+            btnChalk.addEventListener('click', () => {
+                chalkMode = true;
+                btnChalk.classList.add('active');
+                btnPortrait.classList.remove('active');
+                pulse = 0.8;
+            });
+        }
+
+        function drawHairStrand(ctx, cx, cy, s, dx, dy, ctrlX, ctrlY, endX, endY, lw, alpha) {
+            ctx.beginPath();
+            ctx.moveTo(cx + dx * s, cy + dy * s);
+            ctx.quadraticCurveTo(cx + ctrlX * s, cy + ctrlY * s, cx + endX * s, cy + endY * s);
+            ctx.lineWidth = lw;
+            ctx.strokeStyle = chalkMode ? `rgba(255, 255, 255, ${alpha})` : `rgba(253, 242, 248, ${alpha})`;
+            ctx.stroke();
+        }
+
+        let last = performance.now();
+        function render(now) {
+            requestAnimationFrame(render);
+            const dt = Math.min((now - last) / 1000, 0.05);
+            last = now;
+            const t = now * 0.001;
+            pulse = Math.max(0, pulse - dt * 0.85);
+
+            ctx.clearRect(0, 0, W, H);
+            const cx = W * 0.5;
+            const cy = H * 0.53;
+            const s = Math.min(W, H) / 400;
+
+            // 1. Fond cosmique ou tableau noir Princeton
+            const bg = ctx.createRadialGradient(cx, cy - 20 * s, 15 * s, cx, cy, 240 * s);
+            if (chalkMode) {
+                bg.addColorStop(0, '#13241d');
+                bg.addColorStop(0.65, '#091410');
+                bg.addColorStop(1, '#040907');
+            } else {
+                bg.addColorStop(0, '#2e0826');
+                bg.addColorStop(0.58, '#130311');
+                bg.addColorStop(1, '#060106');
+            }
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Halo d'équations de Nash flottantes
+            ctx.save();
+            ctx.font = `500 ${Math.max(9, Math.round(10 * s))}px "Fira Code", monospace`;
+            ctx.textAlign = 'center';
+            FORMULAS.forEach((f, idx) => {
+                const ang = t * 0.14 + (idx * Math.PI * 2) / FORMULAS.length;
+                const rx = (138 + (idx % 2) * 18) * s;
+                const ry = (128 + (idx % 3) * 14) * s;
+                const fx = cx + Math.cos(ang) * rx;
+                const fy = cy - 12 * s + Math.sin(ang) * ry;
+                ctx.fillStyle = chalkMode
+                    ? 'rgba(180, 245, 210, 0.24)'
+                    : (idx % 2 === 0 ? 'rgba(255, 204, 0, 0.25)' : 'rgba(244, 114, 182, 0.28)');
+                ctx.fillText(f, fx, fy);
+            });
+            ctx.restore();
+
+            // 3. Auréole géométrique & onde au clic
+            const haloR = (118 + Math.sin(t * 1.8) * 3) * s;
+            ctx.strokeStyle = chalkMode ? 'rgba(120, 230, 180, 0.32)' : 'rgba(255, 204, 0, 0.42)';
+            ctx.lineWidth = 1.4 * s;
+            ctx.beginPath();
+            ctx.arc(cx, cy - 18 * s, haloR, 0, Math.PI * 2);
+            ctx.stroke();
+
+            if (pulse > 0.01) {
+                ctx.strokeStyle = chalkMode
+                    ? `rgba(68, 238, 119, ${pulse})`
+                    : `rgba(255, 0, 127, ${pulse})`;
+                ctx.lineWidth = 3 * s;
+                ctx.beginPath();
+                ctx.arc(cx, cy - 18 * s, haloR + (1 - pulse) * 85 * s, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Décalage subtil du visage selon la souris
+            const lookX = (mouseX - 0.5) * 9 * s;
+            const lookY = (mouseY - 0.5) * 6 * s;
+
+            ctx.save();
+            ctx.translate(lookX * 0.45, lookY * 0.45);
+
+            // 4. Costume années 1950 (Princeton) & Cravate
+            const suitFill = chalkMode ? '#0d1c16' : '#180516';
+            const lineMain = chalkMode ? '#e6fff2' : '#fdf2f8';
+            const accentGold = chalkMode ? '#6ee7b7' : '#ffcc00';
+            const accentPink = chalkMode ? '#34d399' : '#ff2e93';
+
+            // Épaules et veste
+            ctx.fillStyle = suitFill;
+            ctx.strokeStyle = lineMain;
+            ctx.lineWidth = 2.2 * s;
+            ctx.beginPath();
+            ctx.moveTo(cx - 128 * s, H + 10);
+            ctx.quadraticCurveTo(cx - 115 * s, cy + 96 * s, cx - 44 * s, cy + 78 * s);
+            ctx.lineTo(cx + 44 * s, cy + 78 * s);
+            ctx.quadraticCurveTo(cx + 115 * s, cy + 96 * s, cx + 128 * s, H + 10);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Chemise blanche en V + Col
+            ctx.fillStyle = chalkMode ? 'rgba(220, 255, 235, 0.14)' : 'rgba(255, 240, 250, 0.14)';
+            ctx.beginPath();
+            ctx.moveTo(cx - 32 * s, cy + 78 * s);
+            ctx.lineTo(cx, cy + 158 * s);
+            ctx.lineTo(cx + 32 * s, cy + 78 * s);
+            ctx.closePath();
+            ctx.fill();
+
+            // Revers de veste & Cravate sobre
+            ctx.strokeStyle = accentPink;
+            ctx.lineWidth = 1.8 * s;
+            ctx.beginPath();
+            ctx.moveTo(cx - 42 * s, cy + 78 * s);
+            ctx.lineTo(cx - 14 * s, cy + 165 * s);
+            ctx.moveTo(cx + 42 * s, cy + 78 * s);
+            ctx.lineTo(cx + 14 * s, cy + 165 * s);
+            ctx.stroke();
+
+            // Noeud de cravate
+            ctx.fillStyle = accentGold;
+            ctx.beginPath();
+            ctx.moveTo(cx - 8 * s, cy + 95 * s);
+            ctx.lineTo(cx + 8 * s, cy + 95 * s);
+            ctx.lineTo(cx + 5 * s, cy + 110 * s);
+            ctx.lineTo(cx - 5 * s, cy + 110 * s);
+            ctx.closePath();
+            ctx.fill();
+
+            // Cou
+            ctx.fillStyle = suitFill;
+            ctx.strokeStyle = lineMain;
+            ctx.lineWidth = 2 * s;
+            ctx.beginPath();
+            ctx.moveTo(cx - 26 * s, cy + 46 * s);
+            ctx.lineTo(cx - 29 * s, cy + 86 * s);
+            ctx.lineTo(cx + 29 * s, cy + 86 * s);
+            ctx.lineTo(cx + 26 * s, cy + 46 * s);
+            ctx.fill();
+            ctx.stroke();
+
+            // 5. Visage anguleux et noble de John Nash
+            const faceGrad = ctx.createLinearGradient(cx - 55 * s, cy - 85 * s, cx + 55 * s, cy + 65 * s);
+            if (chalkMode) {
+                faceGrad.addColorStop(0, '#183026');
+                faceGrad.addColorStop(1, '#0b1813');
+            } else {
+                faceGrad.addColorStop(0, '#360b2e');
+                faceGrad.addColorStop(0.55, '#1d0519');
+                faceGrad.addColorStop(1, '#10020e');
+            }
+
+            ctx.fillStyle = faceGrad;
+            ctx.strokeStyle = lineMain;
+            ctx.lineWidth = 2.4 * s;
+            ctx.beginPath();
+            ctx.moveTo(cx - 54 * s, cy - 38 * s); // tempe gauche
+            ctx.bezierCurveTo(cx - 58 * s, cy + 2 * s, cx - 46 * s, cy + 34 * s, cx - 22 * s, cy + 54 * s); // mâchoire gauche
+            ctx.quadraticCurveTo(cx, cy + 66 * s, cx + 22 * s, cy + 54 * s); // menton ferme
+            ctx.bezierCurveTo(cx + 46 * s, cy + 34 * s, cx + 58 * s, cy + 2 * s, cx + 54 * s, cy - 38 * s); // mâchoire droite
+            ctx.bezierCurveTo(cx + 52 * s, cy - 88 * s, cx - 52 * s, cy - 88 * s, cx - 54 * s, cy - 38 * s); // front haut
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Oreilles
+            ctx.beginPath();
+            ctx.ellipse(cx - 56 * s, cy - 6 * s, 6 * s, 14 * s, -0.08, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.ellipse(cx + 56 * s, cy - 6 * s, 6 * s, 14 * s, 0.08, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // 6. Chevelure coiffée en arrière avec raie latérale emblématique (années 50)
+            ctx.fillStyle = chalkMode ? '#1c382c' : '#260620';
+            ctx.beginPath();
+            ctx.moveTo(cx - 55 * s, cy - 34 * s);
+            ctx.bezierCurveTo(cx - 66 * s, cy - 86 * s, cx - 22 * s, cy - 112 * s, cx + 25 * s, cy - 102 * s);
+            ctx.bezierCurveTo(cx + 62 * s, cy - 92 * s, cx + 64 * s, cy - 55 * s, cx + 54 * s, cy - 32 * s);
+            ctx.quadraticCurveTo(cx + 44 * s, cy - 66 * s, cx + 10 * s, cy - 68 * s);
+            ctx.quadraticCurveTo(cx - 32 * s, cy - 72 * s, cx - 55 * s, cy - 34 * s);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = lineMain;
+            ctx.lineWidth = 2.1 * s;
+            ctx.stroke();
+
+            // Mèches gravées
+            drawHairStrand(ctx, cx, cy, s, -34, -76, -12, -96, 26, -88, 1.5 * s, 0.75);
+            drawHairStrand(ctx, cx, cy, s, -44, -64, -22, -88, 16, -80, 1.3 * s, 0.65);
+            drawHairStrand(ctx, cx, cy, s, 18, -94, 42, -82, 50, -52, 1.4 * s, 0.7);
+
+            // 7. Traits du visage (regard pénétrant suivant la souris)
+            ctx.save();
+            ctx.translate(lookX * 0.55, lookY * 0.45);
+
+            // Sourcils expressifs
+            ctx.strokeStyle = lineMain;
+            ctx.lineWidth = 2.6 * s;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx - 38 * s, cy - 26 * s);
+            ctx.quadraticCurveTo(cx - 22 * s, cy - 32 * s, cx - 9 * s, cy - 26 * s);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(cx + 9 * s, cy - 26 * s);
+            ctx.quadraticCurveTo(cx + 22 * s, cy - 32 * s, cx + 38 * s, cy - 26 * s);
+            ctx.stroke();
+
+            // Yeux & Pupilles lumineuses
+            [-23, 23].forEach(ex => {
+                ctx.fillStyle = '#090208';
+                ctx.strokeStyle = lineMain;
+                ctx.lineWidth = 1.6 * s;
+                ctx.beginPath();
+                ctx.ellipse(cx + ex * s, cy - 16 * s, 9.5 * s, 5.2 * s, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Iris doré / émeraude
+                ctx.fillStyle = accentGold;
+                ctx.beginPath();
+                ctx.arc(cx + ex * s + lookX * 0.25, cy - 16 * s + lookY * 0.2, 3.3 * s, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Reflet de lumière
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(cx + ex * s + lookX * 0.25 - 1 * s, cy - 17.2 * s + lookY * 0.2, 1.1 * s, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Arête du nez
+            ctx.strokeStyle = lineMain;
+            ctx.lineWidth = 1.9 * s;
+            ctx.beginPath();
+            ctx.moveTo(cx - 2 * s, cy - 20 * s);
+            ctx.lineTo(cx - 5 * s, cy + 8 * s);
+            ctx.quadraticCurveTo(cx, cy + 12 * s, cx + 7 * s, cy + 8 * s);
+            ctx.stroke();
+
+            // Pommettes & Sillons (gravure artistique)
+            ctx.strokeStyle = chalkMode ? 'rgba(180,255,220,0.35)' : 'rgba(244,114,182,0.42)';
+            ctx.lineWidth = 1.2 * s;
+            ctx.beginPath();
+            ctx.moveTo(cx - 36 * s, cy + 2 * s);
+            ctx.quadraticCurveTo(cx - 26 * s, cy + 18 * s, cx - 18 * s, cy + 28 * s);
+            ctx.moveTo(cx + 36 * s, cy + 2 * s);
+            ctx.quadraticCurveTo(cx + 26 * s, cy + 18 * s, cx + 18 * s, cy + 28 * s);
+            ctx.stroke();
+
+            // Bouche sereine (demi-sourire confiant)
+            ctx.strokeStyle = lineMain;
+            ctx.lineWidth = 2.1 * s;
+            ctx.beginPath();
+            ctx.moveTo(cx - 17 * s, cy + 27 * s);
+            ctx.quadraticCurveTo(cx, cy + 31.5 * s, cx + 17 * s, cy + 26.5 * s);
+            ctx.stroke();
+
+            ctx.strokeStyle = accentPink;
+            ctx.lineWidth = 1.3 * s;
+            ctx.beginPath();
+            ctx.moveTo(cx - 9 * s, cy + 34 * s);
+            ctx.quadraticCurveTo(cx, cy + 36.5 * s, cx + 9 * s, cy + 34 * s);
+            ctx.stroke();
+
+            ctx.restore();
+            ctx.restore();
+
+            // 8. Cartouche signature en bas du Canvas
+            ctx.textAlign = 'center';
+            ctx.font = `700 ${Math.max(10, Math.round(11 * s))}px "Fira Code", monospace`;
+            ctx.fillStyle = accentGold;
+            ctx.fillText('JOHN FORBES NASH JR.', cx, H - 24 * s);
+
+            ctx.font = `500 ${Math.max(9, Math.round(9.5 * s))}px "Fira Code", monospace`;
+            ctx.fillStyle = chalkMode ? '#a7f3d0' : '#f9a8d4';
+            ctx.fillText('NASH EQUILIBRIUM · CAPITAL LIFE · 432 Hz', cx, H - 10 * s);
+        }
+
+        requestAnimationFrame(render);
+    })();
+    </script>
+
     <!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (HABILLAGE ROSE FUCHSIA) -->
     <section class="author-section unified-author-card" aria-label="À propos de l'auteur et ressources">
         <style>
