@@ -1,4 +1,4 @@
-/* /blog/corpus-atlas.js — Unified Navigation Atlas & Live Timechain Telemetry */
+/* /assets/js/corpus-atlas.js — Unified Navigation Atlas & Live Timechain Telemetry */
 (function () {
     const CORPUS = [
         // Track 1: The Core Tetralogy
