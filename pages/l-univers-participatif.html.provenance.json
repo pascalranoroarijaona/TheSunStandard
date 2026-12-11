@@ -1,12 +1,12 @@
 {
-  "id": "aa1286d0a95c8e17797109fad4c85d13669d9e37b43a2101f00f40e672c76146",
+  "id": "3603038654a30b1f31cc0b4ae3fe3e4cff7cb728af8d4b768cd8ee3e44cf52aa",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1796951271,
+  "created_at": 1796952660,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "7d69a83e35b8d9a3a95783cd38c31d30beb5a2f5f5eadd040007ce5938dc7012"
+      "55900dd638a0f00e9ca9ae8ad408eb14ac509bc543da01ae0ac7bde66dc89a40"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "1"
+      "2"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 1)\n\n• SHA256: 7d69a83e35b8d9a3a95783cd38c31d30beb5a2f5f5eadd040007ce5938dc7012\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "631eeb0e0b898589a60637d6635bec43439b52f63d323f4d8f8092de8d3c3aa380f62659cc5a9dd7fd7dcff330dd309f9c858103d85545baad382f9401429323"
+  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 2)\n\n• SHA256: 55900dd638a0f00e9ca9ae8ad408eb14ac509bc543da01ae0ac7bde66dc89a40\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "c4463466ad9fb2faa0b3b0abeca39edbbee7e5963d82c72bcd30a7ba227cd638887340827c67e5d7d1bd0f15f9f30f6631106bb52acd541b0c381e8941b36879"
 }
