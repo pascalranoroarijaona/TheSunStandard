@@ -1,12 +1,12 @@
 {
-  "id": "84c11277e84f1f3738446126b7d7a9891008296005263c28a9e6fc14af743068",
+  "id": "f7639d58a7ee40c35ff280ed1ecc506fc396a4faa856a2095ab23daa136781bb",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1796951225,
+  "created_at": 1796970952,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "424f5bbdaf6eae980f0294e6d1b6d923b70b556cd21248eb32f6c58bea245455"
+      "03abd96e2222baddfaa88d595ebb2d98e551451c240f43eee63e9e6cf9e3f9cd"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "1"
+      "2"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ancestral-wisdom.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: ancestral-wisdom.html (rev 1)\n\n• SHA256: 424f5bbdaf6eae980f0294e6d1b6d923b70b556cd21248eb32f6c58bea245455\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ancestral-wisdom.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ancestral-wisdom.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "2676907228cd0ffc0e8a4937e5198b52f3efd3b2b5b8a1e1debff92f9edff2a3728eafd10b8bff34b1b10f162fa80c462e8633f4a3139a5d5dba4b4af039cdbe"
+  "content": "📄 Trinity Proof of Provenance: ancestral-wisdom.html (rev 2)\n\n• SHA256: 03abd96e2222baddfaa88d595ebb2d98e551451c240f43eee63e9e6cf9e3f9cd\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ancestral-wisdom.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ancestral-wisdom.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "44c1408632e8c0b1808dc48e391790727af961fd992c010bd6f5fbb59098627dc4c111676e5205baef0de6ecebff1f31dfd3cbb6d0faa5d6b9d06f7c2385bd50"
 }
