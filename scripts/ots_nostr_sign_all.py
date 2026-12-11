@@ -115,8 +115,33 @@ def stamp_with_ots(filepath: str, retries: int = 3) -> bool:
     return False
 
 
+BECH32_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
+
+def normalize_nostr_privkey(raw_key: str) -> str:
+    """Nettoie les espaces/guillemets et convertit automatiquement une clé nsec1... en hex (64 chars)."""
+    key = raw_key.strip().strip('"').strip("'").strip()
+    if key.lower().startswith("nsec1"):
+        pos = key.rfind("1")
+        data = [BECH32_CHARSET.find(c) for c in key[pos + 1:].lower()]
+        if -1 in data or len(data) < 6:
+            raise ValueError("Format nsec1 invalide dans NOSTR_HEX_KEY.")
+        # Conversion 5-bit -> 8-bit (en retirant les 6 caractères de checksum Bech32)
+        acc, bits, out = 0, 0, bytearray()
+        for value in data[:-6]:
+            acc = (acc << 5) | value
+            bits += 5
+            while bits >= 8:
+                bits -= 8
+                out.append((acc >> bits) & 0xFF)
+        key = bytes(out).hex()
+    if len(key) != 64:
+        raise ValueError(f"Clé privée Nostr invalide : longueur {len(key)} au lieu de 64 caractères hex.")
+    return key
+
+
 def create_nostr_event(privkey_hex: str, file_path: str, file_hash: str, version_num: int = 1) -> dict:
-    privkey = PrivateKey.from_hex(privkey_hex)
+    clean_hex = normalize_nostr_privkey(privkey_hex)
+    privkey = PrivateKey.from_hex(clean_hex)
     pubkey_hex = privkey.public_key.format(compressed=True)[1:].hex()
 
     filename = os.path.basename(file_path)
