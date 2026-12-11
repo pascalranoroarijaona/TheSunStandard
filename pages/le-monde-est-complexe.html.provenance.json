@@ -1,12 +1,12 @@
 {
-  "id": "d26e2364a745f9d58d53d8f0e19dd6e8cb33385cc9e27ff0b3645e1741cb7a58",
+  "id": "9a25790995220492528c48d659061c4dcbdab407e77a5b7595523451b39d5b09",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1796951278,
+  "created_at": 1796952668,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "68afb61f571b306a08e42d1a0cd56a5a06c3b0a08d5ff09817b013364f718845"
+      "a94890bd3d6216e0d7f5f9884a082d912017291a2fdd66c236e03c205a6bb869"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "1"
+      "2"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: le-monde-est-complexe.html (rev 1)\n\n• SHA256: 68afb61f571b306a08e42d1a0cd56a5a06c3b0a08d5ff09817b013364f718845\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "348a532a06711754956fe0b58fd161796f743a37e97e26b899ddaa70ede9c836f97d27de814978c87f77a622ca1bebb9c18d0d96af915a785b5a2fceb67be68f"
+  "content": "📄 Trinity Proof of Provenance: le-monde-est-complexe.html (rev 2)\n\n• SHA256: a94890bd3d6216e0d7f5f9884a082d912017291a2fdd66c236e03c205a6bb869\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "ce8343ac189b27d6dce7f8785aa4afa8ddbd21dcfefe9ec8ab8d5a8e4a46637ef9cf7a0cae1c19fc37c946ec6b5135c36a7e8a40a0710866139ff3e39114c74a"
 }
