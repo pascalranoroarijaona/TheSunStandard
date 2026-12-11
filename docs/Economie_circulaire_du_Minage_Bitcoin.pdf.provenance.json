@@ -1,0 +1,66 @@
+{
+  "id": "f2746db8a678aba79d82d647d062a0584589ca4b6f14b8dcf95e962992a2d68c",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1796951132,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "801bffd27909bc7d39500c352a81e2f9208111e18525f078c892d9b28ff7597f"
+    ],
+    [
+      "filename",
+      "Economie_circulaire_du_Minage_Bitcoin.pdf"
+    ],
+    [
+      "path",
+      "docs/Economie_circulaire_du_Minage_Bitcoin.pdf"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Economie_circulaire_du_Minage_Bitcoin.pdf"
+    ],
+    [
+      "m",
+      "application/pdf"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Economie_circulaire_du_Minage_Bitcoin.pdf.ots"
+    ],
+    [
+      "title",
+      "Economie_circulaire_du_Minage_Bitcoin.pdf"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for Economie_circulaire_du_Minage_Bitcoin.pdf"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "pdf"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Economie_circulaire_du_Minage_Bitcoin.pdf"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: Economie_circulaire_du_Minage_Bitcoin.pdf (rev 1)\n\n• SHA256: 801bffd27909bc7d39500c352a81e2f9208111e18525f078c892d9b28ff7597f\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Economie_circulaire_du_Minage_Bitcoin.pdf\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Economie_circulaire_du_Minage_Bitcoin.pdf.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "b44cff15deb2275f02c156c744abb41e02b8a37f8900a82fca75385a14e7392a80be4b5349d2e911ab41cce007fca2505db1d6423a17399fd6edb3d5dc897b3b"
+}

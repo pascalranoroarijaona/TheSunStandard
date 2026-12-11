@@ -1,0 +1,66 @@
+{
+  "id": "7c03703ca621a3884d39e541b08087bb11c01c5e2435d275f00a1401078f4f0d",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1796951124,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "389fe9a05e9dbe36ad20aef7911573e045755db81d1e41dd606e2d568f99fbcf"
+    ],
+    [
+      "filename",
+      "Cosmology.pdf"
+    ],
+    [
+      "path",
+      "docs/Cosmology.pdf"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Cosmology.pdf"
+    ],
+    [
+      "m",
+      "application/pdf"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Cosmology.pdf.ots"
+    ],
+    [
+      "title",
+      "Cosmology.pdf"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for Cosmology.pdf"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "pdf"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Cosmology.pdf"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: Cosmology.pdf (rev 1)\n\n• SHA256: 389fe9a05e9dbe36ad20aef7911573e045755db81d1e41dd606e2d568f99fbcf\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Cosmology.pdf\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Cosmology.pdf.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "da96507f76c6b0edb3bf967fbc9534ced298100ed275943903d5cabcaaf2160982217f888fa5c7f73e13b907c6d4bf5d26964fc1456216ab881768652c3a438e"
+}

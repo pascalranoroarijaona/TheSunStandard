@@ -1,0 +1,66 @@
+{
+  "id": "bca70194acda60d5e6f345ad8d91930862da6176823af108462763f0f544069e",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1796951116,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "425c28cd4317d479a3de90f25a0f50b20a94a9ba9cd864dcb773ff0365bb4dda"
+    ],
+    [
+      "filename",
+      "Circular_Economy_for_Bitcoin_ASICs.pdf"
+    ],
+    [
+      "path",
+      "docs/Circular_Economy_for_Bitcoin_ASICs.pdf"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Circular_Economy_for_Bitcoin_ASICs.pdf"
+    ],
+    [
+      "m",
+      "application/pdf"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Circular_Economy_for_Bitcoin_ASICs.pdf.ots"
+    ],
+    [
+      "title",
+      "Circular_Economy_for_Bitcoin_ASICs.pdf"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for Circular_Economy_for_Bitcoin_ASICs.pdf"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "pdf"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Circular_Economy_for_Bitcoin_ASICs.pdf"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: Circular_Economy_for_Bitcoin_ASICs.pdf (rev 1)\n\n• SHA256: 425c28cd4317d479a3de90f25a0f50b20a94a9ba9cd864dcb773ff0365bb4dda\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Circular_Economy_for_Bitcoin_ASICs.pdf\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Circular_Economy_for_Bitcoin_ASICs.pdf.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "5ed01002153b9a0b977f0686cb462b60bef5e8b767e77db7d1b4431a0dc9174896b337fe42a06124f9ce7d6a04a6d70002fd641192382c0b4174813761b21cb1"
+}

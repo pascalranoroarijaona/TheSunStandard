@@ -1,0 +1,66 @@
+{
+  "id": "932d4263b23e2206db072fc903d7912c18fe4da22692dcc4d866bc8b31f2517e",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1796951148,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "19242f2d1370ed4341684edd3b1dfe051122223881629806d72453f676344306"
+    ],
+    [
+      "filename",
+      "HomoBiodiversitas.pdf"
+    ],
+    [
+      "path",
+      "docs/HomoBiodiversitas.pdf"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/HomoBiodiversitas.pdf"
+    ],
+    [
+      "m",
+      "application/pdf"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/HomoBiodiversitas.pdf.ots"
+    ],
+    [
+      "title",
+      "HomoBiodiversitas.pdf"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for HomoBiodiversitas.pdf"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "pdf"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/HomoBiodiversitas.pdf"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: HomoBiodiversitas.pdf (rev 1)\n\n• SHA256: 19242f2d1370ed4341684edd3b1dfe051122223881629806d72453f676344306\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/HomoBiodiversitas.pdf\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/HomoBiodiversitas.pdf.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "3a27a94b5110ad01faba07bfa6441313d88b829bbb625a7d45d7d47b954876a9979c76f0f0188a9ed2c0f46b37753ea89e79583ee21d8734abef27de4eda0095"
+}

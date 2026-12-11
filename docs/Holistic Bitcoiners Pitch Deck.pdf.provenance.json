@@ -1,0 +1,66 @@
+{
+  "id": "2aa19db01d929bb993543dd34cc0793242166dd4c2ef103f9b9366e1535d5b48",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1796951140,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "b3c4587cc60831588ff62daf53f8dbb176cb1773b46e97402159c7aef6ae5576"
+    ],
+    [
+      "filename",
+      "Holistic Bitcoiners Pitch Deck.pdf"
+    ],
+    [
+      "path",
+      "docs/Holistic Bitcoiners Pitch Deck.pdf"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Holistic Bitcoiners Pitch Deck.pdf"
+    ],
+    [
+      "m",
+      "application/pdf"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Holistic Bitcoiners Pitch Deck.pdf.ots"
+    ],
+    [
+      "title",
+      "Holistic Bitcoiners Pitch Deck.pdf"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for Holistic Bitcoiners Pitch Deck.pdf"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "pdf"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Holistic Bitcoiners Pitch Deck.pdf"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: Holistic Bitcoiners Pitch Deck.pdf (rev 1)\n\n• SHA256: b3c4587cc60831588ff62daf53f8dbb176cb1773b46e97402159c7aef6ae5576\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Holistic Bitcoiners Pitch Deck.pdf\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/Holistic Bitcoiners Pitch Deck.pdf.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "e0c26cc7e709c1080cf448fbe325925ad03c78de7f3d809d3d132f4bebf1fa2d1213eb0de8ac22459dd4dc7da3690f05e8f9c97995a47afa58dfc805811a68a2"
+}

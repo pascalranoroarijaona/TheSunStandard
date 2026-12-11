@@ -1,0 +1,66 @@
+{
+  "id": "7f01765d832c03d32ecf2e49961eef4ea94d974cbb094a3dc935cc047ceb3328",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1796951156,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "6516928f18b0cd501da8832c0e1fdb6cd7e5d00f0588d92ca0163abe4568a388"
+    ],
+    [
+      "filename",
+      "HorizonZeroArchitecture.pdf"
+    ],
+    [
+      "path",
+      "docs/HorizonZeroArchitecture.pdf"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/HorizonZeroArchitecture.pdf"
+    ],
+    [
+      "m",
+      "application/pdf"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/HorizonZeroArchitecture.pdf.ots"
+    ],
+    [
+      "title",
+      "HorizonZeroArchitecture.pdf"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for HorizonZeroArchitecture.pdf"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "pdf"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/HorizonZeroArchitecture.pdf"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: HorizonZeroArchitecture.pdf (rev 1)\n\n• SHA256: 6516928f18b0cd501da8832c0e1fdb6cd7e5d00f0588d92ca0163abe4568a388\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/HorizonZeroArchitecture.pdf\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/HorizonZeroArchitecture.pdf.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "c60f7b7c2926e32ff28d7e7a02020e9bbde4c4dac0689e3a14b10d0e7ae4132e9b0834d3d9c4a3f6ccf3a36c66a559a745d9b3822257dae2c9b39b4f391eadfa"
+}

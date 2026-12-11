@@ -1,0 +1,66 @@
+{
+  "id": "e9d087636f3103ecbba9d8374831181bf0246b9ae0c9bbd33399e87e91d3acb7",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1796951186,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "fe6990f4448b2cec6dbc1a111e0c8f6bbcb9ad2b4c6d426c75d05ff814f69f14"
+    ],
+    [
+      "filename",
+      "sun_standard_fr.pdf"
+    ],
+    [
+      "path",
+      "docs/sun_standard_fr.pdf"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/sun_standard_fr.pdf"
+    ],
+    [
+      "m",
+      "application/pdf"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/sun_standard_fr.pdf.ots"
+    ],
+    [
+      "title",
+      "sun_standard_fr.pdf"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for sun_standard_fr.pdf"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "pdf"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/sun_standard_fr.pdf"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: sun_standard_fr.pdf (rev 1)\n\n• SHA256: fe6990f4448b2cec6dbc1a111e0c8f6bbcb9ad2b4c6d426c75d05ff814f69f14\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/sun_standard_fr.pdf\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/sun_standard_fr.pdf.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "20d8f4065b4692e6e026d6381807f4bbfac6d7ab7d5be2418a97062db69d219125e32ba2664b85d4e697449e3b9da9968bce7f721ce0dda7e15bf82037d3ba75"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "a17f7737cea860863b73767ee500247110ce903e139616ea665405aa0fd0a6f4",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1796951108,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "1a3503c5c8e2fe2430499d308dd2e2df21f032e6528c56605bfec2e6b7050e0b"
+    ],
+    [
+      "filename",
+      "BitBioLife.pdf"
+    ],
+    [
+      "path",
+      "docs/BitBioLife.pdf"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/BitBioLife.pdf"
+    ],
+    [
+      "m",
+      "application/pdf"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/BitBioLife.pdf.ots"
+    ],
+    [
+      "title",
+      "BitBioLife.pdf"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for BitBioLife.pdf"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "pdf"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/BitBioLife.pdf"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: BitBioLife.pdf (rev 1)\n\n• SHA256: 1a3503c5c8e2fe2430499d308dd2e2df21f032e6528c56605bfec2e6b7050e0b\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/BitBioLife.pdf\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/BitBioLife.pdf.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "2eb2e8a3858e2aba475e60d9d808e7f14ef79422dd1ec7577b51626a74e632908a54b87eb16e25c879c4a5601a7ec77eeddb82730da24c7489317daf2abb4848"
+}
