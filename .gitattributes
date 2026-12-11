@@ -1,0 +1,8 @@
+# Preserve exact byte-for-byte SHA-256 hashes across Windows, macOS, and Linux CI
+*.html text eol=lf
+*.htm  text eol=lf
+*.lean text eol=lf
+*.json text eol=lf
+*.py   text eol=lf
+*.pdf  binary
+*.ots  binary

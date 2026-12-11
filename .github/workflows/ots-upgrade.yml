@@ -5,6 +5,9 @@ on:
     - cron: '0 3 * * *' # Runs daily at 03:00 UTC
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   upgrade-ots:
     runs-on: ubuntu-latest
@@ -22,16 +25,21 @@ jobs:
 
       - name: Upgrade OTS Files
         run: |
-          find . -name "*.ots" -exec ots upgrade {} +
+          find . -not -path '*/.*' -name "*.ots" -exec ots upgrade {} + || true
 
-      - name: Commit Upgraded Proofs
+      - name: Commit and Push Trinity Proofs
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add **/*.ots
+
+          # Stage new, modified, and archived proofs
+          git add -A '*.ots' '*.provenance.json' '.trinity-archive/**'
+
           if git diff --staged --quiet; then
-            echo "No OTS upgrades confirmed yet."
+            echo "No new or updated Trinity proofs to commit."
           else
-            git commit -m "chore(ots): upgrade OpenTimestamps proofs to Bitcoin blockchain [skip ci]"
-            git push
+            git commit -m "chore(trinity): update .ots and .provenance.json proofs [skip ci]"
+            # Pull with rebase in case you pushed another edit while the workflow was running
+            git pull --rebase --autostash origin ${{ github.ref_name }}
+            git push origin ${{ github.ref_name }}
           fi

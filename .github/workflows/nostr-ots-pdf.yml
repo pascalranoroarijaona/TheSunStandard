@@ -1,13 +1,19 @@
-name: Nostr + OpenTimestamps PDF Pipeline
+name: Nostr + OpenTimestamps Attestation Pipeline
 
 on:
   push:
     paths:
       - '**/*.pdf'
+      - '**/*.html'
+      - '**/*.htm'
+      - '**/*.lean'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
-  group: ots-nostr-pdf-${{ github.ref }}
+  group: ots-nostr-stamp-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -29,7 +35,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install opentimestamps-client coincurve websockets
 
-      - name: Stamp PDFs and Broadcast to Nostr
+      - name: Stamp PDF, HTML & Lean Files and Broadcast to Nostr
         env:
           NOSTR_HEX_KEY: ${{ secrets.NOSTR_HEX_KEY }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -37,17 +43,19 @@ jobs:
         run: |
           python scripts/ots_nostr_sign_all.py
 
-      - name: Commit and Push .ots Proof Files
+      - name: Commit and Push Trinity Proofs
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          
-          # Stage all generated and updated .ots files
-          git add **/*.ots
-          
+
+          # Stage new, modified, and archived proofs
+          git add -A '*.ots' '*.provenance.json' '.trinity-archive/**'
+
           if git diff --staged --quiet; then
-            echo "No new .ots timestamp proofs to commit."
+            echo "No new or updated Trinity proofs to commit."
           else
-            git commit -m "chore(ots): update OpenTimestamps proof files [skip ci]"
-            git push
+            git commit -m "chore(trinity): update .ots and .provenance.json proofs [skip ci]"
+            # Pull with rebase in case you pushed another edit while the workflow was running
+            git pull --rebase --autostash origin ${{ github.ref_name }}
+            git push origin ${{ github.ref_name }}
           fi
