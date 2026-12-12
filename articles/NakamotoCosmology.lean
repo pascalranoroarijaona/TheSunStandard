@@ -292,6 +292,20 @@ theorem daa_minkowski_homeostasis {R : Type} [CommRing R] (h : CausalHorizonPatc
   rw [add_neg_lit h.Lambda_DAA_g, add_zero_lit (h.R_ricci - h.half_R_g)] at h1
   exact sub_eq_zero_imp_eq h.R_ricci h.half_R_g h1
 
+-- ============================================================================
+-- 8. INVARIANCE D'ECHELLE DU DAA & DECOMPOSITION DU BIAIS ADIABATIQUE KMS
+-- ============================================================================
+
+theorem daa_scale_invariance {R : Type} [CommRing R]
+    (s D_old W_old : R) :
+    (s * D_old) * W_old = D_old * (s * W_old) := by
+  rw [CommRing.mul_comm s D_old, CommRing.mul_assoc]
+
+theorem kms_adiabatic_bias_decomp {R : Type} [CommRing R]
+    (tau0 bias : R) :
+    (tau0 - bias) + bias = tau0 := by
+  rw [CommRing.sub_def, CommRing.add_assoc, neg_add_lit, add_zero_lit]
+
 -- Audit final du noyau Lean 4 (affiche chaque signature et certifie 0 axiome externe)
 #check @asymptotic_planck_limit_2140
 #check @monetary_conservation_from_BMS
@@ -303,6 +317,8 @@ theorem daa_minkowski_homeostasis {R : Type} [CommRing R] (h : CausalHorizonPatc
 #check @hartle_hawking_wick_composition
 #check @jacobson_einstein_from_clausius
 #check @daa_minkowski_homeostasis
+#check @daa_scale_invariance
+#check @kms_adiabatic_bias_decomp
 #print axioms asymptotic_planck_limit_2140
 #print axioms kms_condition_proof
 #print axioms kms_critical_line_symmetry
