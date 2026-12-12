@@ -1,12 +1,12 @@
 {
-  "id": "8d78a3b23626ca7242467812d2de1e11e3169d40e046dcbe6399c9a28a3bc424",
+  "id": "445d5c748fe27ea6c28c46ef9561595452b006549db1fe56aaf978b4cc7f6804",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1796951163,
+  "created_at": 1797070644,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "365260d6a00a674aedbc8c2f124cef92ac2569d43371477f3594e5efb186e3cc"
+      "dfdc721545c5e92ed40d599f62d7fa22d2410cac1d064623d2578fa842b94874"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "1"
+      "2"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/NakamotoSpaceTime.pdf"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: NakamotoSpaceTime.pdf (rev 1)\n\n• SHA256: 365260d6a00a674aedbc8c2f124cef92ac2569d43371477f3594e5efb186e3cc\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/NakamotoSpaceTime.pdf\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/NakamotoSpaceTime.pdf.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "1e74c08946479a4ba56180e81414ad7bab6e4a0357b6614a4f2362392bb0aa67a7a83386436dde7b9b7a7c87b8aadd8f307588aadd4a08a241eb5ef784f6a597"
+  "content": "📄 Trinity Proof of Provenance: NakamotoSpaceTime.pdf (rev 2)\n\n• SHA256: dfdc721545c5e92ed40d599f62d7fa22d2410cac1d064623d2578fa842b94874\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/NakamotoSpaceTime.pdf\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/docs/NakamotoSpaceTime.pdf.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "cc585920ccaa00fbbd0c60fe5e0f9817719f3bfe15e5d6d30176ee140ff57f98cc4a4244aa3e7b42c4517a9a7ed280930929964f14495dfc8965baa7844a297a"
 }
