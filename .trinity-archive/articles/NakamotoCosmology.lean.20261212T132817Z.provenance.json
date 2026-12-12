@@ -1,0 +1,66 @@
+{
+  "id": "721b82c1ffc6825e5bb9858681a0fa20d5be2687c9e260885d34a35d3d0c8467",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797070292,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "78b9a23e59c24f7329de4f13b155010d50f2b6dda6a23ebaf7fce10fd3ad6cf7"
+    ],
+    [
+      "filename",
+      "NakamotoCosmology.lean"
+    ],
+    [
+      "path",
+      "articles/NakamotoCosmology.lean"
+    ],
+    [
+      "revision",
+      "4"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoCosmology.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoCosmology.lean.ots"
+    ],
+    [
+      "title",
+      "NakamotoCosmology.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for NakamotoCosmology.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoCosmology.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: NakamotoCosmology.lean (rev 4)\n\n• SHA256: 78b9a23e59c24f7329de4f13b155010d50f2b6dda6a23ebaf7fce10fd3ad6cf7\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoCosmology.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoCosmology.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "b7402ee919c4f5dcda7426d76d087a1638ab77adada01d28e947c193bfb043f958dac4aa2ec85506431176edfb7ce65c0883eac9dc819bdfb8bbeecac78322f7"
+}
