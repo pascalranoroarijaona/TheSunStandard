@@ -1,0 +1,66 @@
+{
+  "id": "82617ca941e79e07cb546dc10b8af870fb0124dfdaab9a155922ae8899d7653b",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797063693,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "477215d656b07c058bd9ec303fd81694af5a40a4cb8f7d91810fc5144a71f417"
+    ],
+    [
+      "filename",
+      "RiemannNakamotoOverlap.lean"
+    ],
+    [
+      "path",
+      "articles/RiemannNakamotoOverlap.lean"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/RiemannNakamotoOverlap.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/RiemannNakamotoOverlap.lean.ots"
+    ],
+    [
+      "title",
+      "RiemannNakamotoOverlap.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for RiemannNakamotoOverlap.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/RiemannNakamotoOverlap.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: RiemannNakamotoOverlap.lean (rev 1)\n\n• SHA256: 477215d656b07c058bd9ec303fd81694af5a40a4cb8f7d91810fc5144a71f417\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/RiemannNakamotoOverlap.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/RiemannNakamotoOverlap.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "ca02e870194b2d4a2e8bb90b6219ddaa4c12df60c5b0a142ba7905632106dac434f9b5f80742ad1e7e55474674a8f60b740912a82d6b8a753921f2d8d00e2b00"
+}
