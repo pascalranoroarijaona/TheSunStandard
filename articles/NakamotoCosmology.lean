@@ -307,18 +307,18 @@ theorem kms_adiabatic_bias_decomp {R : Type} [CommRing R]
   rw [CommRing.sub_def, CommRing.add_assoc, neg_add_lit, add_zero_lit]
 
 -- Audit final du noyau Lean 4 (affiche chaque signature et certifie 0 axiome externe)
-#check @asymptotic_planck_limit_2140
-#check @monetary_conservation_from_BMS
-#check @kms_condition_proof
-#check @decoherence_sum_invariant
-#check @kms_critical_line_symmetry
-#check @bost_connes_boltzmann_factorization
-#check @page_wootters_emergent_clock
-#check @hartle_hawking_wick_composition
-#check @jacobson_einstein_from_clausius
-#check @daa_minkowski_homeostasis
-#check @daa_scale_invariance
-#check @kms_adiabatic_bias_decomp
+#check asymptotic_planck_limit_2140
+#check monetary_conservation_from_BMS
+#check kms_condition_proof
+#check decoherence_sum_invariant
+#check kms_critical_line_symmetry
+#check bost_connes_boltzmann_factorization
+#check page_wootters_emergent_clock
+#check hartle_hawking_wick_composition
+#check jacobson_einstein_from_clausius
+#check daa_minkowski_homeostasis
+#check daa_scale_invariance
+#check kms_adiabatic_bias_decomp
 #print axioms asymptotic_planck_limit_2140
 #print axioms kms_condition_proof
 #print axioms kms_critical_line_symmetry
