@@ -70,6 +70,15 @@
 
         // Track 3: Applied Energy & Living Ecology
         {
+            track: 'ecology', file: 'HailMary.html', badge: 'MARS · 0.38g',
+            fr: 'Projet Hail Mary : Soucoupe Cristalline, SiC & Aquaponie Terre–Mars',
+            en: 'Project Hail Mary: Crystalline Saucer, SiC & Earth–Mars Aquaponics',
+            enclave_title_fr: "Ne jamais emporter une « masse morte » vers Mars : l'ordinateur chauffe l'eau, nourrit l'équipage et sert de bouclier",
+            enclave_title_en: 'Never Haul "Dead Mass" to Mars: Computers Warm the Water, Feed the Crew, and Shield the Hull',
+            enclave_fr: "Dans un vaisseau en route vers Mars pendant huit mois, chaque kilo compte double. Au lieu d'emporter d'un côté des radiateurs inertes, d'un autre des plaques de plomb contre les radiations et dans la soute des serveurs éteints, l'Arche cristalline fusionne tout : des puces en carbure de silicium immergées chauffent l'anneau d'aquaponie en rotation à 0,38 g (qui nourrit et oxygène les astronautes tout en arrêtant les protons solaires), tandis que des lasers cristallins et des mémoires sur quartz 5D synchronisent la chaîne martienne avec la Terre malgré les 22 minutes de décalage de la lumière.",
+            enclave_en: "Aboard a spacecraft cruising eight months to Mars, every kilogram must earn its keep twice. Instead of hauling dumb heaters, dead lead shielding, and powered-down servers separately, the Crystalline Ark merges all three: immersed silicon-carbide chips warm a 0.38 g spinning aquaponic ring (feeding and oxygenating the crew while absorbing solar protons), while solid-state crystal lasers and 5D quartz memory synchronize the Martian Spacechain with Earth across the 22-minute speed-of-light delay."
+        },
+        {
             track: 'ecology', file: 'ornoir_ornum.html', badge: 'L0–L5',
             fr: "De l'Or Noir à l'Or Numérique (2026–2044)",
             en: 'From Black Gold to Digital Gold (2026–2044)',

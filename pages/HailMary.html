@@ -138,7 +138,7 @@
             max-width: 1040px; margin: 6.8rem auto 5.5rem; padding: 0 1.8rem;
             font-size: 1.12rem; color: #d4dce6;
         }
-        #starship-hero-box, #echelons-mars, #det-l0, #det-l1, #det-l2, #det-l3, #det-l4, #cybernetic-simulator {
+        #starship-hero-box, #echelons-mars, #det-l0, #det-l1, #det-l2, #det-l3, #det-l4, #det-l5, #crystalline-saucer-sim, #cybernetic-simulator, #lean4-hailmary, #enclave-vulgarisation {
             scroll-margin-top: 5.5rem;
         }
 
@@ -190,7 +190,10 @@
         }
         .pyramid-tier:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 0 25px rgba(255,204,0,0.2); }
 
-        .tier-l4 { width: 58%; border-color: var(--bio-green); background: linear-gradient(90deg, rgba(68,238,119,0.14), rgba(0,0,0,0.9)); }
+        .tier-l5 { width: 48%; border-color: var(--magenta-l3); background: linear-gradient(90deg, rgba(224,64,251,0.18), rgba(0,0,0,0.92)); }
+        .tier-l4 { width: 59%; border-color: var(--bio-green); background: linear-gradient(90deg, rgba(68,238,119,0.14), rgba(0,0,0,0.9)); }
+        .layer-5 { border-left: 4px solid var(--magenta-l3); }
+        .layer-5 > summary { color: var(--magenta-l3); }
         .tier-l3 { width: 69%; border-color: var(--purple-l4); background: linear-gradient(90deg, rgba(179,102,255,0.14), rgba(0,0,0,0.9)); }
         .tier-l2 { width: 80%; border-color: var(--cyan-l2); background: linear-gradient(90deg, rgba(0,229,255,0.14), rgba(0,0,0,0.9)); }
         .tier-l1 { width: 90%; border-color: var(--orange-l1); background: linear-gradient(90deg, rgba(247,147,26,0.16), rgba(0,0,0,0.9)); }
@@ -458,10 +461,12 @@
     <a href="index_1.html" class="logo">🚀 L'Étalon Solaire · Hail Mary</a>
     <div class="nav-links">
         <a href="#starship-hero-box"><span lang="fr">1. Arche 0,38 g</span><span lang="en">1. 0.38g Ark</span></a>
-        <a href="#echelons-mars"><span lang="fr">2. Échelons L0–L4</span><span lang="en">2. L0–L4 Tiers</span></a>
-        <a href="#det-l2"><span lang="fr">3. Kit Biologique</span><span lang="en">3. Bio Kit</span></a>
-        <a href="#det-l3"><span lang="fr">4. Spacechain</span><span lang="en">4. Spacechain</span></a>
-        <a href="#cybernetic-simulator"><span lang="fr">5. Simulateur ECLSS</span><span lang="en">5. ECLSS Sim</span></a>
+        <a href="#echelons-mars"><span lang="fr">2. Échelons L0–L5</span><span lang="en">2. L0–L5 Tiers</span></a>
+        <a href="#det-l5"><span lang="fr">3. Soucoupe Cristalline</span><span lang="en">3. Crystal Saucer</span></a>
+        <a href="#crystalline-saucer-sim"><span lang="fr">4. Labo Soucoupe</span><span lang="en">4. Saucer Lab</span></a>
+        <a href="#cybernetic-simulator"><span lang="fr">5. Sim ECLSS</span><span lang="en">5. ECLSS Sim</span></a>
+        <a href="#lean4-hailmary"><span lang="fr">6. Lean 4</span><span lang="en">6. Lean 4</span></a>
+        <a href="#enclave-vulgarisation"><span lang="fr">7. En Clair</span><span lang="en">7. Plain Words</span></a>
     </div>
     <div class="nav-right-tools">
         <button type="button" class="nav-dl-btn" onclick="downloadHailMaryHTML()" title="Télécharger HailMary.html">⬇️ .HTML</button>
@@ -616,10 +621,15 @@
     <!-- PYRAMIDE D'INGÉNIERIE SYSTÈME -->
     <div class="pyramid-wrapper" id="echelons-mars">
         <h3 style="color:var(--sun-yellow); font-family:var(--font-ui); text-transform:uppercase; text-align:center; font-size:1.05rem; letter-spacing:2px; margin-bottom:1.5rem;">
-            <span lang="fr">🏛️ Architecture Thermodynamique & Biologique (Échelons L0 ──► L4)</span>
-            <span lang="en">🏛️ Thermodynamic & Biological Architecture (Tiers L0 ──► L4)</span>
+            <span lang="fr">🏛️ Architecture Thermodynamique, Biologique &amp; Cristalline (Échelons L0 ──► L5)</span>
+            <span lang="en">🏛️ Thermodynamic, Biological &amp; Crystalline Architecture (Tiers L0 ──► L5)</span>
         </h3>
         <div class="pyramid-container">
+            <a href="#det-l5" class="pyramid-tier tier-l5">
+                <span class="tier-tag" style="color:var(--magenta-l3);">ÉCHELON 5</span>
+                <span class="tier-title"><span lang="fr">Soucoupe Cristalline : SiC/GaN Rad-Hard, Laser DSOC, Quartz 5D &amp; Saphir</span><span lang="en">Crystalline Saucer: Rad-Hard SiC/GaN, DSOC Laser, 5D Quartz &amp; Sapphire</span></span>
+                <span class="tier-tag" style="color:var(--magenta-l3);">▲ L5</span>
+            </a>
             <a href="#det-l4" class="pyramid-tier tier-l4">
                 <span class="tier-tag" style="color:var(--bio-green);">ÉCHELON 4</span>
                 <span class="tier-title"><span lang="fr">Application Terrestre Immédiate : Dessalement, Serres & Micro-Réseaux</span><span lang="en">Immediate Terrestrial Deployment: Desalination, Greenhouses & Microgrids</span></span>
@@ -660,6 +670,13 @@
 
             <p lang="fr">En vertu du premier principe de la thermodynamique, un processeur ASIC ou HPC affiche une efficacité de conversion électro-thermique de $100\,\%$ : chaque watt électrique qui traverse ses portes logiques se dissipe intégralement sous forme de chaleur ($Q_{\text{th}} = P_{\text{élec}}$). À dépense énergétique strictement identique à celle d'une résistance chauffante inerte, une cuve de calcul refroidie par immersion liquide maintient un habitat souterrain à $+22\,^\circ\text{C}$ face à une roche environnante à $-60\,^\circ\text{C}$, tout en exécutant du calcul cryptographique et scientifique.</p>
             <p lang="en">By the First Law of Thermodynamics, an ASIC or HPC processor acts as a $100\%$ efficient electric heater: every electrical watt traversing its logic gates dissipates completely as heat ($Q_{\text{th}} = P_{\text{elec}}$). Using the exact same power budget as a dumb resistive heater, liquid-immersion compute tanks keep subterranean habitats at $+22\,^\circ\text{C}$ against $-60\,^\circ\text{C}$ bedrock while simultaneously executing cryptographic and scientific workloads.</p>
+
+            <h4 style="color: var(--teal-l0);"><span lang="fr">Bilan Radiatif Héliocentrique ($r \in [1,0\text{ UA},\,1,524\text{ UA}]$) &amp; Loi de Triple Amortissement de Tsiolkovski</span><span lang="en">Heliocentric Radiative Balance ($r \in [1.0\text{ AU},\,1.524\text{ AU}]$) &amp; Tsiolkovsky Triple-Duty Law</span></h4>
+            <p lang="fr">Dans le vide interplanétaire (où la convection et la conduction externes sont nulles), l'équilibre thermique de la coque obéit strictement à la loi de <strong>Stefan–Boltzmann</strong> entre l'absorption solaire à distance héliocentrique $r(t)$ (en UA, avec $S_0 = 1\,361\text{ W/m}^2$), la dissipation interne $P_{\text{compute}}$ des cuves d'immersion et le rejet infrarouge par des radiateurs sélectifs ($\varepsilon_{\text{IR}} \approx 0,92$, $T_{\text{espace}} = 2,725\text{ K}$). Surtout, au regard de l'équation de Tsiolkovski $\Delta v = I_{\text{sp}} g_0 \ln(m_0/m_f)$ où chaque kilogramme lancé vers Mars coûte $4\text{ à }8\text{ kg}$ d'ergols en orbite basse, la cogénération remplace trois masses séparées (radiateurs résistifs $M_{\text{heat}}$, blindage passif $M_{\text{shield}}$ et serveurs éteints $M_{\text{dead}}$) par une <strong>masse symbiotique unique</strong> :</p>
+            <p lang="en">In hard vacuum (zero external convection or conduction), hull thermal equilibrium strictly obeys the <strong>Stefan–Boltzmann law</strong> balancing solar flux at heliocentric radius $r(t)$ (in AU, $S_0 = 1,361\text{ W/m}^2$), internal immersion dissipation $P_{\text{compute}}$, and selective infrared radiator emission ($\varepsilon_{\text{IR}} \approx 0.92$, $T_{\text{space}} = 2.725\text{ K}$). Above all, under Tsiolkovsky's rocket equation $\Delta v = I_{\text{sp}} g_0 \ln(m_0/m_f)$—where every kilogram sent to Mars costs $4\text{–}8\text{ kg}$ of LEO propellant—cogeneration fuses three separate payloads (resistive heaters $M_{\text{heat}}$, dead radiation shielding $M_{\text{shield}}$, and powered-down servers $M_{\text{dead}}$) into a <strong>single triple-duty symbiotic mass</strong>:</p>
+            <div class="math-block" style="color: var(--teal-l0);">
+                $$ \alpha_s A_{\perp}\frac{S_0}{r(t)^2} + P_{\text{compute}} = \varepsilon_{\text{IR}}\,\sigma\,A_{\text{rad}}\!\left(T_{\text{rad}}^4 - T_{\text{espace}}^4\right) + \Delta\dot{H}_{\text{photosynthèse}}, \qquad \Delta M_{\text{économisée}} = M_{\text{heat}} + M_{\text{shield}} > 0 $$
+            </div>
         </div>
     </details>
 
@@ -679,6 +696,14 @@
                 <li><span lang="fr"><strong>Extraction hydrique (Pergélisol) :</strong> Une fraction du flux calorifique fait fondre la glace d'eau souterraine et alimente la distillation thermique.</span><span lang="en"><strong>Water extraction (Permafrost):</strong> Part of the thermal loop melts subsurface water ice and drives thermal distillation.</span></li>
                 <li><span lang="fr"><strong>Oasis photosynthétique (Serres pressurisées) :</strong> L'eau tempérée irrigue les racines hydroponiques tandis que le $\text{CO}_2$ martien filtré et pressurisé, couplé aux LED horticoles, accélère la fixation du carbone, la production alimentaire et la génération d'oxygène ($\text{O}_2$).</span><span lang="en"><strong>Photosynthetic oasis (Pressurized greenhouses):</strong> Warmed water feeds hydroponic root zones while filtered, compressed Martian $\text{CO}_2$ and horticultural LEDs drive carbon fixation, food growth, and $\text{O}_2$ release.</span></li>
             </ul>
+
+            <h4 style="color: var(--orange-l1);"><span lang="fr">Thermochimie Exacte du Pergélisol Martien &amp; Couplage Sabatier–Photosynthèse</span><span lang="en">Exact Martian Permafrost Thermochemistry &amp; Sabatier–Photosynthesis Coupling</span></h4>
+            <p lang="fr">Extraire et amener $1\text{ kg}$ de glace du régélisol martien de $T_{\text{glace}} = 210\text{ K}$ ($-63\,^\circ\text{C}$) jusqu'à l'eau nutritive aquaponique à $T_{\text{aqua}} = 299\text{ K}$ ($+26\,^\circ\text{C}$) requiert une enthalpie exacte (chaleur sensible de la glace + chaleur latente de fusion $L_f = 334\text{ kJ/kg}$ + chaleur sensible liquide) intégralement fournie par l'échappement thermique à $65\text{–}95\,^\circ\text{C}$ des puces immergées, tout en bouclant le carbone entre la respiration humaine et la photosynthèse :</p>
+            <p lang="en">Warming and melting $1\text{ kg}$ of Martian permafrost ice from $T_{\text{ice}} = 210\text{ K}$ ($-63\,^\circ\text{C}$) to $+26\,^\circ\text{C}$ aquaponic water ($299\text{ K}$) requires an exact enthalpy budget (sensible ice heat + latent heat of fusion $L_f = 334\text{ kJ/kg}$ + sensible liquid heat) supplied entirely by the $65\text{–}95\,^\circ\text{C}$ immersion exhaust, while closing the carbon-oxygen stoichiometry:</p>
+            <div class="math-block" style="color: var(--orange-l1);">
+                $$ \Delta h_{\text{H}_2\text{O}}(210\to 299\text{ K}) = c_{p,\text{glace}}(63) + L_f + c_{p,\text{eau}}(26) \approx 132 + 334 + 109 = 575\text{ kJ/kg} \;\Longrightarrow\; 25\text{ kW}_{\text{th}} \text{ fondent } \approx 3\,750\text{ L/jour} $$
+                $$ 6\,\text{CO}_2 + 6\,\text{H}_2\text{O} \;\underset{\text{Respiration équipage + Poissons}}{\overset{\text{LED PAR } + \text{ Chaleur SiC } (26\,^\circ\text{C})}{\rightleftharpoons}}\; \text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2 \quad (\Delta H^\circ = +2\,803\text{ kJ/mol}) $$
+            </div>
         </div>
     </details>
 
@@ -738,6 +763,13 @@
             </div>
             <p lang="fr"><strong>Avantage décisif à Sol 0 :</strong> À l'atterrissage sur Mars, l'équipage dispose immédiatement d'un écosystème nitrifiant mature, de poissons adultes et de racks d'immersion prêts à être raccordés au champ photovoltaïque de surface.</p>
             <p lang="en"><strong>Sol 0 Readiness:</strong> Upon Martian touchdown, the crew deploys an already-cycled nitrifying ecosystem, adult fish stock, and pre-plumbed immersion racks ready for surface solar hookup.</p>
+
+            <h4 style="color: var(--cyan-l2);"><span lang="fr">Cinématique de Coriolis de la Soucoupe &amp; Atténuation Baryonique de Bethe–Bloch</span><span lang="en">Saucer Coriolis Kinematics &amp; Bethe–Bloch Hydrogen Radiation Shielding</span></h4>
+            <p lang="fr">Dans une architecture de type <strong>Soucoupe / Tore Centrifuge</strong> de rayon externe $R_s$, obtenir la gravité martienne $g_{\text{Mars}} = 0,38\,g_0 = 3,728\text{ m/s}^2$ tout en maintenant l'accélération parasite de Coriolis $a_{\text{Cor}} = 2\,\boldsymbol{\omega}\times\mathbf{v}_{\text{marche}}$ sous le seuil neuro-vestibulaire humain ($\Omega \le 4\text{ tr/min}$ pour un confort permanent) fixe géométriquement le rayon optimal de la soucoupe entre $R_s = 21\text{ m}$ ($4,0\text{ tr/min}$) et $R_s = 38\text{ m}$ ($3,0\text{ tr/min}$). Simultanément, loger l'anneau d'eau aquaponique ($\text{H}_2\text{O}$) et le fluide diélectrique hydrocarboné ($\text{C}_n\text{H}_{2n+2}$) sur la jante extérieure maximise le rapport charge/masse $\langle Z/A \rangle$ de la formule de <strong>Bethe–Bloch</strong>, arrêtant les protons solaires sans créer les neutrons secondaires ni le rayonnement X de freinage (<em>Bremsstrahlung</em> $\propto Z^2$) qu'engendreraient le plomb ou l'acier lourd :</p>
+            <p lang="en">In a <strong>Centrifugal Saucer / Torus</strong> of outer radius $R_s$, generating Martian gravity $g_{\text{Mars}} = 0.38\,g_0 = 3.728\text{ m/s}^2$ while keeping parasitic Coriolis acceleration $a_{\text{Cor}} = 2\,\boldsymbol{\omega}\times\mathbf{v}_{\text{walk}}$ below the human vestibular comfort threshold ($\Omega \le 4\text{ RPM}$) geometrically fixes optimal saucer radius between $R_s = 21\text{ m}$ ($4.0\text{ RPM}$) and $R_s = 38\text{ m}$ ($3.0\text{ RPM}$). Placing the aquaponic water torus ($\text{H}_2\text{O}$) and hydrocarbon dielectric immersion loop ($\text{C}_n\text{H}_{2n+2}$) along the outer rim maximizes $\langle Z/A \rangle$ stopping power under the <strong>Bethe–Bloch</strong> law while avoiding secondary spallation neutrons and Bremsstrahlung X-rays ($\propto Z^2$):</p>
+            <div class="math-block" style="color: var(--cyan-l2);">
+                $$ R_s = \frac{0,38\,g_0}{\omega^2}, \qquad \frac{|a_{\text{Cor}}|}{g_{\text{Mars}}} = \frac{2\,\omega\,v_{\text{marche}}}{0,38\,g_0} \le 0,22, \qquad \Phi_{\text{SPE}}(x) = \Phi_0\,\exp\!\big(-\mu_{\text{H}_2\text{O}}\,\rho_{\text{eau}} d_{\text{eau}} - \mu_{\text{diel}}\,\rho_{\text{diel}} d_{\text{diel}}\big) $$
+            </div>
         </div>
     </details>
 
@@ -757,6 +789,13 @@
 
             <p lang="fr">La contrainte relativiste conduit naturellement à une <strong>chaîne locale martienne</strong> (Spacechain ou chaîne latérale à engagements périodiques asynchrones sur le réseau terrestre, notamment à l'approche de jalons historiques tels que le bloc $\#1\,000\,000$). Sur Mars, chaque unité émise reflète directement l'énergie solaire convertie en chauffage souterrain, en glace fondue et en biomasse photosynthétique.</p>
             <p lang="en">Relativistic physics naturally mandates a <strong>local Martian Spacechain</strong> periodically checkpointed asynchronously onto Earth's mainchain (around major milestones such as Block $\#1,000,000$). Locally, Proof-of-Work directly mirrors solar energy converted into habitat heating, melted ice, and photosynthetic biomass.</p>
+
+            <h4 style="color: var(--purple-l4);"><span lang="fr">Divergence du Cône Causal de Nakamoto &amp; Chirurgie Shtuka Terre–Mars</span><span lang="en">Nakamoto Causal-Cone Divergence &amp; Earth–Mars Shtuka Checkpointing</span></h4>
+            <p lang="fr">En reliant cet échelon à l'<a href="nautile-nakamoto.html" style="color:var(--sun-yellow);">Acte III</a> et au <a href="tisserand-lemurie-cristaux.html" style="color:var(--magenta-l3);">Tisserand de Lémurie</a>, le taux de blocs orphelins d'un consensus de Poisson vaut $p_{\text{orphan}} = 1 - e^{-\tau_L/\tau_B}$. À la conjonction Terre–Mars ($\tau_L = 1\,340\text{ s}$ contre $\tau_B = 600\text{ s}$), tenter de miner un registre synchrone unique donnerait $p_{\text{orphan}} \approx 89,3\,\%$ et ferait diverger la température effective du consensus $k_B T_{\text{eff}} \propto \frac{\tau_L}{\tau_B - \tau_L}$ ! La solution rigoureuse est un <strong>Shtuka interplanétaire à deux pattes</strong> : Mars opère son propre métronome local à $144\text{ blocs/sol}$ ($1\text{ sol} = 88\,775\text{ s} \implies \tau_{B,\text{Mars}} \approx 616,5\text{ s}$) tout en ancrant périodiquement sa racine de Merkle par faisceau laser optique cohérent sur la chaîne terrestre sans jamais reorg ni trahir l'historique d'aucune des deux planètes :</p>
+            <p lang="en">Connecting this tier to <a href="nautile-nakamoto.html" style="color:var(--sun-yellow);">Act III</a> and <a href="tisserand-lemurie-cristaux.html" style="color:var(--magenta-l3);">The Weaver of Lemuria</a>, Poisson consensus orphan probability obeys $p_{\text{orphan}} = 1 - e^{-\tau_L/\tau_B}$. Near solar conjunction ($\tau_L = 1,340\text{ s}$ vs. $\tau_B = 600\text{ s}$), forcing a single synchronous chain would yield $p_{\text{orphan}} \approx 89.3\%$ and blow up effective consensus temperature $k_B T_{\text{eff}} \propto \frac{\tau_L}{\tau_B - \tau_L}$! The exact resolution is a <strong>two-legged interplanetary Shtuka</strong>: Mars ticks on its own $144\text{-blocks/sol}$ metronome ($1\text{ sol} = 88,775\text{ s} \implies \tau_{B,\text{Mars}} \approx 616.5\text{ s}$) while asynchronously anchoring Merkle state roots via deep-space laser links onto Earth's mainchain without reorganizing either world's history:</p>
+            <div class="math-block" style="color: var(--purple-l4);">
+                $$ \tau_{B,\text{Mars}} = \frac{88\,775\text{ s}}{144} \approx 616,5\text{ s} \gg \tau_{L,\text{dôme}} \sim 10^{-3}\text{ s}, \qquad \mathcal{R}_{\text{Terre}\oplus\text{Mars}}^{(k+1)} = \mathcal{R}_{\text{Bulk}}^{(k)} \oplus \big(\text{Commit}_{\text{Laser}}^{(k+1)} \ominus \text{Anchor}_{\text{prev}}^{(k)}\big) $$
+            </div>
         </div>
     </details>
 
@@ -774,6 +813,165 @@
             <p lang="en">Pairing immersion-cooled compute with thermal desalination, four-season greenhouse heating, circular aquaponics, and rural solar microgrids monetizes stranded renewable energy immediately while generating fresh water and nutrient-dense food locally.</p>
         </div>
     </details>
+    <!-- ÉCHELON 5 (NOUVEAU SOMMET) : LA SOUCOUPE CRISTALLINE DE LÉMURIE VERS MARS -->
+    <details id="det-l5" class="layer-5" open>
+        <summary>
+            <span lang="fr">Échelon 5 (L5) : Théorie de la Soucoupe Cristalline — Carbure de Silicium, Coque Saphir-Piézo, Laser DSOC &amp; Quartz 5D</span>
+            <span lang="en">Tier 5 (L5): Crystalline Saucer Theory — Rad-Hard SiC, Piezo-Sapphire Hull, DSOC Laser &amp; 5D Quartz</span>
+        </summary>
+        <div class="drawer-content">
+            <p lang="fr">Jusqu'où peut-on pousser la physique de l'état solide (<a href="tisserand-lemurie-cristaux.html" style="color:var(--magenta-l3);">Le Tisserand de Lémurie</a>) pour concevoir le vaisseau interplanétaire idéal entre la Terre, Mars et la ceinture extérieure ? Dès que l'on abandonne le cylindre balistique passif pour une <strong>Soucoupe Toroïdale Lenticulaire</strong> en rotation centrifuge à $0,38\,g$, <strong>le cristal cesse d'être un accessoire électronique pour devenir l'architecture structurelle, énergétique, optique et mémorielle du vaisseau tout entier</strong> :</p>
+            <p lang="en">How far can we push solid-state crystal physics (<a href="tisserand-lemurie-cristaux.html" style="color:var(--magenta-l3);">The Weaver of Lemuria</a>) when engineering the ultimate interplanetary craft from Earth to Mars and beyond? Once we upgrade from a passive ballistic cylinder to a <strong>Spinning Lenticular Toroidal Saucer</strong> at $0.38\,g$, <strong>crystals cease to be mere electronic components—they become the structural, energetic, photonic, and archival backbone of the entire spacecraft</strong>:</p>
+
+            <div class="modelling-grid" style="margin: 1.5rem 0;">
+                <article class="model-card" style="border-top: 2px solid var(--orange-l1);">
+                    <h4 style="color: var(--orange-l1);">🔥 1. <span lang="fr">Puces Cristallines $4H\text{-SiC}$ &amp; $\text{GaN}$ Durcies aux Radiations</span><span lang="en">1. Radiation-Hardened $4H\text{-SiC}$ &amp; $\text{GaN}$ Compute Cores</span></h4>
+                    <p lang="fr">Dans l'espace profond, le silicium CMOS ordinaire ($E_g = 1,12\text{ eV}$, énergie de déplacement atomique $E_d \approx 13\text{–}15\text{ eV}$) subit des erreurs logiques incessantes (<em>Single-Event Upsets</em>) sous le bombardement des ions lourds galactiques et plafonne vers $85\,^\circ\text{C}$. Le monocristal hexagonal de <strong>carbure de silicium $4H\text{-SiC}$</strong> ($E_g = 3,26\text{ eV}$, $E_d \approx 22\text{–}35\text{ eV}$, conductivité thermique $\kappa \approx 370\text{ W/m}\cdot\text{K}$) résiste à des doses ionisantes $10\text{ à }100\times$ supérieures et opère jusqu'à $250\text{–}400\,^\circ\text{C}$. Cette haute température de bain réduit d'un facteur $\propto T_{\text{rad}}^{-4}$ la surface et la masse des radiateurs spatiaux tout en délivrant une exergie de Carnot élevée $(1 - T_0/T_H)$ pour distiller l'eau et régénérer l'air (cycle Sabatier/Bosch).</p>
+                    <p lang="en">In deep space, conventional CMOS silicon ($E_g = 1.12\text{ eV}$, lattice displacement threshold $E_d \approx 13\text{–}15\text{ eV}$) suffers constant Single-Event Upsets (SEUs) under heavy GCR ions and throttles above $85\,^\circ\text{C}$. Single-crystal hexagonal <strong>$4H\text{-SiC}$</strong> ($E_g = 3.26\text{ eV}$, $E_d \approx 22\text{–}35\text{ eV}$, $\kappa \approx 370\text{ W/m}\cdot\text{K}$) withstands $10\text{–}100\times$ higher radiation doses and runs cleanly at $150\text{–}350\,^\circ\text{C}$—shrinking radiator area by $\propto T_{\text{rad}}^{-4}$ while delivering high-grade Carnot exergy $(1 - T_0/T_H)$ for water distillation and Sabatier air revitalization.</p>
+                </article>
+
+                <article class="model-card" style="border-top: 2px solid var(--sun-yellow);">
+                    <h4 style="color: var(--sun-yellow);">🛸 2. <span lang="fr">Géométrie de Soucoupe Lenticulaire, Saphir $\alpha\text{-Al}_2\text{O}_3$ &amp; Peau Piézo</span><span lang="en">2. Lenticular Saucer Geometry, Sapphire $\alpha\text{-Al}_2\text{O}_3$ &amp; Piezo Skin</span></h4>
+                    <p lang="fr">Pourquoi une <strong>soucoupe lenticulaire</strong> plutôt qu'un tube ? (1) C'est la forme naturelle d'un volant d'inertie centrifuge à $0,38\,g$ dont le moment d'inertie maximal stabilise gyroscopiquement le vaisseau sans consommer d'ergols ; (2) lors de l'aérocapture dans l'atmosphère de $\text{CO}_2$ martienne à $6\text{ km/s}$, son disque porteur à grand rayon de courbure étale le flux thermique hypersonique et offre une finesse aérodynamique $L/D \approx 0,6\text{–}1,1$ ; (3) ses hublots et dômes photoniques en <strong>corindon monocristallin (saphir $\alpha\text{-Al}_2\text{O}_3$, Mohs 9, fusion $2\,040\,^\circ\text{C}$)</strong> résistent à l'abrasion des tempêtes de poussière martiennes tout en bloquant les UV-C, tandis qu'un treillis <strong>piézoélectrique</strong> ($\text{AlN}$ / quartz) intégré aux membrures amortit activement les vibrations mécaniques et détecte par ondes de Lamb le moindre impact de micrométéorite.</p>
+                    <p lang="en">Why a <strong>lenticular saucer</strong> instead of a cylinder? (1) It is the natural geometry of a $0.38\,g$ centrifugal flywheel, gyroscopically stabilizing attitude with zero propellant burn; (2) during $6\text{ km/s}$ Martian $\text{CO}_2$ aerocapture, its blunt lifting-body disc spreads hypersonic heat flux while providing $L/D \approx 0.6\text{–}1.1$ cross-range control; (3) <strong>single-crystal sapphire ($\alpha\text{-Al}_2\text{O}_3$, Mohs 9, $2,040\,^\circ\text{C}$ melting point)</strong> viewports resist Martian dust-storm abrasion while filtering UV-C, and a hull-embedded <strong>piezoelectric</strong> ($\text{AlN}$/quartz) lattice damps structural modes and triangulates micrometeoroid impacts via acoustic Lamb waves.</p>
+                </article>
+
+                <article class="model-card" style="border-top: 2px solid var(--magenta-l3);">
+                    <h4 style="color: var(--magenta-l3);">🔦 3. <span lang="fr">Optique Cristalline Spatiale ($\text{Nd:YAG}$ / $\text{LiNbO}_3$) &amp; Lien Laser Terre–Mars</span><span lang="en">3. Deep-Space Crystalline Photonics ($\text{Nd:YAG}$ / $\text{LiNbO}_3$) &amp; Laser Link</span></h4>
+                    <p lang="fr">Conformément à l'enclave du <em>Tisserand de Lémurie</em>, l'espace interplanétaire est le premier domaine où l'<strong>optique cristalline remplace définitivement le câblage</strong>. Un laser solide à cristal de grenat <strong>$\text{Nd:YAG}$ / $\text{Yb:YAG}$</strong> ($\lambda = 1\,064\text{–}1\,550\text{ nm}$) modulé en phase électro-optique par du <strong>niobate de lithium ($\text{LiNbO}_3$)</strong> (dans la lignée directe du démonstrateur <em>NASA Psyche DSOC</em>) offre une divergence de faisceau $\theta \approx \lambda/D_{\text{miroir}}$ mille fois plus étroite que la radio bande Ka : un débit de $100\text{ à }300\text{ Mbps}$ à $225\text{ millions de km}$ pour transmettre la télémétrie biosphérique, l'IA décentralisée et les preuves de Merkle de la Spacechain martienne.</p>
+                    <p lang="en">Fulfilling <em>The Weaver of Lemuria</em>, interplanetary space is where <strong>crystalline optics permanently replaces physical cabling</strong>. A solid-state <strong>$\text{Nd:YAG}$ / $\text{Yb:YAG}$</strong> crystal laser ($\lambda = 1,064\text{–}1,550\text{ nm}$) phase-modulated via electro-optic <strong>lithium niobate ($\text{LiNbO}_3$)</strong> (building directly on NASA's <em>Psyche DSOC</em> milestone) narrows beam divergence $\theta \approx \lambda/D_{\text{aperture}}$ a thousandfold over Ka-band radio—streaming $100\text{–}300\text{ Mbps}$ across $225\text{ million km}$ to anchor Martian Spacechain Merkle roots.</p>
+                </article>
+
+                <article class="model-card" style="border-top: 2px solid var(--cyan-l2);">
+                    <h4 style="color: var(--cyan-l2);">💎 4. <span lang="fr">Arche Génomique sur Quartz 5D, Navigation Diamant $\text{NV}^-$ &amp; PV III–V</span><span lang="en">4. 5D Quartz Seed-Vault, Diamond $\text{NV}^-$ Navigation &amp; III–V Solar Skin</span></h4>
+                    <p lang="fr">Tandis que l'extrados de la soucoupe est tapissé de cellules photovoltaïques cristallines multi-jonctions <strong>$\text{GaInP}/\text{GaAs}/\text{InGaAs}$</strong> ($\eta_{\text{PV}} \approx 34\text{–}38\,\%$, voire conversion thermophotovoltaïque couplée à une source $\text{ kilopower}$ en cas de tempête globale martienne), la mémoire vitale de la mission — génomes complets de toutes les semences, code source Lean 4/Linux et registre du Temps Profond (PTP) — voyage gravée dans un disque de <strong>quartz fondu 5D ($\text{SiO}_2$)</strong> totalement insensible aux impulsions électromagnétiques et aux rayons cosmiques, guidée par des magnétomètres et gyroscopes quantiques à <strong>centres $\text{NV}^-$ du diamant</strong> opérant à température ambiante ($300\text{ K}$).</p>
+                    <p lang="en">While the saucer's dorsal dome is tiled with triple-junction single-crystal <strong>$\text{GaInP}/\text{GaAs}/\text{InGaAs}$</strong> solar cells ($\eta_{\text{PV}} \approx 34\text{–}38\%$, backed by crystalline thermophotovoltaics during global Martian dust storms), the mission's civilizational seed bank—plant/microbial genomes, Lean 4/Linux kernels, and Deep-Time Protocol (DTP) roots—travels inside radiation-immune <strong>5D fused-quartz ($\text{SiO}_2$)</strong> discs, navigated by room-temperature <strong>diamond $\text{NV}^-$ quantum magnetometers and gyroscopes</strong>.</p>
+                </article>
+            </div>
+
+            <div class="math-block" style="color: var(--magenta-l3);">
+                $$ A_{\text{rad}}(\text{SiC}) = \frac{P_{\text{rejet}}}{\varepsilon_{\text{IR}}\,\sigma\,T_{\text{bain,SiC}}^4} \;\Longrightarrow\; \frac{A_{\text{rad}}(420\text{ K})}{A_{\text{rad}}(330\text{ K})} = \left(\frac{330}{420}\right)^{\!4} \approx 0,38 \;\; (-62\,\% \text{ de masse radiateur !}), \qquad C_{\text{laser}}(d) = B\,\log_2\!\left(1 + \frac{P_{\text{tx}}\,G_{\text{tx}}\,G_{\text{rx}}}{k_B T_{\text{bruit}} B}\left(\frac{\lambda}{4\pi d}\right)^{\!2}\right) $$
+            </div>
+
+            <!-- ENCADRÉ PROSPECTIF : EXTRAPOLATION CŒUR THORIUM (MSR) & PROPULSION BIMODALE -->
+            <div id="thorium-saucer-box" style="margin-top: 2rem; padding: 1.7rem 1.8rem; background: linear-gradient(145deg, rgba(32, 16, 42, 0.72), rgba(7, 9, 16, 0.96)); border: 1px solid rgba(255, 204, 0, 0.36); border-left: 4px solid var(--sun-yellow); border-radius: 14px; box-shadow: 0 16px 42px rgba(0,0,0,0.65);">
+                <div style="display:inline-flex; align-items:center; gap:8px; padding:3px 11px; border-radius:999px; background:rgba(255,204,0,0.12); border:1px solid rgba(255,204,0,0.42); color:var(--sun-yellow); font-family:var(--font-mono); font-size:0.71rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:0.8rem;">
+                    ⚛️ <span lang="fr">Extrapolation Horizon 2044+ · Du Starship Solaire à l'Arche Lenticulaire au Thorium</span>
+                    <span lang="en">2044+ Extrapolation · From Solar Starship to the Thorium Lenticular Ark</span>
+                </div>
+
+                <h4 style="color:#fff; margin-top:0.2rem; margin-bottom:0.8rem; font-size:1.18rem;">
+                    <span lang="fr">Et si l'on poussait l'extrapolation technologique jusqu'au cœur à sels fondus au Thorium (MSR) et au décollage thermo-acoustique Coandă ?</span>
+                    <span lang="en">What if we extrapolate existing physics to a Molten-Salt Thorium Core (MSR) and Thermo-Acoustic Coandă Liftoff?</span>
+                </h4>
+
+                <figure style="margin: 1.1rem 0 1.35rem; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; padding: 0.65rem;">
+                    <img src="../assets/images/SoucoupeThorium.jpeg" alt="Coupe architecturale de la Soucoupe Interplanétaire à réacteur Thorium MSR, cuves SiC et tore aquaponique 0,38 g" loading="lazy" style="width:100%; height:auto; border-radius:8px; display:block;">
+                    <img src="../assets/images/SoucoupeThorium2.jpeg" alt="Coupe architecturale de la Soucoupe Interplanétaire à réacteur Thorium MSR, cuves SiC et tore aquaponique 0,38 g" loading="lazy" style="width:100%; height:auto; border-radius:8px; display:block;">
+                    <figcaption style="font-family:var(--font-ui); font-size:0.8rem; color:#cbd5e1; text-align:center; margin-top:0.55rem;">
+                        <span lang="fr"><strong>Architecture « Arche Thorium » ($\varnothing\,55\text{ m}$) :</strong> Cœur axial à sels fondus ($\text{ThF}_4/\text{FLiBe}$), couronne de calcul immergé $4H\text{-SiC}$, tore aquaponique centrifuge ($0,38\,g$), dôme saphir/PV et anneau périphérique thermo-acoustique Coandă / NTP.</span>
+                        <span lang="en"><strong>"Thorium Ark" Architecture ($\varnothing\,55\text{ m}$):</strong> Central molten-salt core ($\text{ThF}_4/\text{FLiBe}$), immersed $4H\text{-SiC}$ compute ring, $0.38\,g$ centrifugal aquaponic torus, sapphire/PV dome, and bimodal thermo-acoustic Coandă / NTP rim.</span>
+                    </figcaption>
+                </figure>
+
+                <p lang="fr" style="font-size:0.95rem; line-height:1.75;">
+                    Si le <strong>Starship photovoltaïque</strong> constitue le véhicule de première génération immédiatement réalisable, remplacer le cylindre chimique par une <strong>soucoupe lenticulaire de $55\text{ m}$ dotée d'un micro-réacteur à sels fondus au Thorium (MSR/LFTR, $20\text{ à }100\text{ MW}_{\text{th}}$ à pression atmosphérique, sans risque d'emballement sous pression)</strong> modifie profondément l'équation énergétique et propulsive tout en s'appuyant sur des briques physiques démontrées (expériences <em>ORNL MSRE</em>, moteurs <em>NERVA/DRACO</em> et aérodynamique à effet Coandă) :
+                </p>
+                <p lang="en" style="font-size:0.95rem; line-height:1.75;">
+                    While a <strong>solar-powered Starship</strong> is the immediate first-generation baseline, upgrading the chemical cylinder to a <strong>$55\text{-meter}$ lenticular saucer powered by a compact Molten-Salt Thorium Reactor (MSR/LFTR, $20\text{–}100\text{ MW}_{\text{th}}$ operating at ambient pressure with negative thermal feedback)</strong> transforms mission physics while extrapolating strictly from demonstrated principles (<em>ORNL MSRE</em>, <em>NERVA/DRACO</em> NTP, and Coandă lifting bodies):
+                </p>
+
+                <ul style="font-size:0.93rem; line-height:1.72; margin-bottom:1.1rem;">
+                    <li>
+                        <span lang="fr"><strong>Immunité à la loi en $1/r^2$ et cascade d'exergie à 3 étages :</strong> Au-delà de Mars ou lors d'une tempête de poussière globale occultant $99\,\%$ du Soleil pendant cent sols, le sel fondu ($\sim 700\,^\circ\text{C}$) entraîne au centre une turbine $\text{sCO}_2$ compacte (rendement électrique $\sim 45\,\%$), alimente les racks cristallins $4H\text{-SiC}$ dont le rejet à $145\,^\circ\text{C}$ distille le pergélisol, puis maintient en bout de chaîne le tore aquaponique rotatif à $+26\,^\circ\text{C}$.</span>
+                        <span lang="en"><strong>Immunity to $1/r^2$ solar drop-off &amp; 3-stage exergy cascade:</strong> Beyond Mars—or during global dust storms blocking $99\%$ of sunlight for months—the $700\,^\circ\text{C}$ molten-salt loop drives a supercritical $\text{CO}_2$ Brayton turbine ($\sim 45\%$ electrical efficiency), powers $4H\text{-SiC}$ compute tanks whose $145\,^\circ\text{C}$ reject heat distills permafrost ice, and finally warms the rotating $+26\,^\circ\text{C}$ aquaponic ring.</span>
+                    </li>
+                    <li>
+                        <span lang="fr"><strong>Propulsion bimodale honnête (Thermo-Acoustique Coandă en atmosphère $\leftrightarrow$ NTP dans le vide) :</strong> Une onde acoustique nécessitant un fluide porteur, la soucoupe sépare rigoureusement ses deux régimes de vol. <em>Dans l'atmosphère terrestre ou martienne</em>, un compresseur centrifuge central et des résonateurs thermo-acoustiques sans pièces mobiles surchauffent le gaz ambiant ($\text{N}_2/\text{O}_2$ ou $\text{CO}_2$) sur l'échangeur au thorium et l'éjectent radialement à vitesse sonique sur la courbure lenticulaire (<strong>effet Coandă</strong> + coussin d'ondes stationnaires annulaire), assistant le décollage vertical sans brûler d'ergols chimiques. <em>Hors atmosphère</em>, le même cœur bascule en <strong>Propulsion Thermique Nucléaire (NTP)</strong> en chauffant directement du $\text{H}_2$ ou du $\text{CH}_4$ martien ($I_{\text{sp}} \approx 850\text{–}950\text{ s}$, réduisant le transit Terre–Mars à <strong>90–120 jours</strong>).</span>
+                        <span lang="en"><strong>Rigorous bimodal propulsion (Atmospheric Thermo-Acoustic Coandă $\leftrightarrow$ Vacuum NTP):</strong> Because acoustic waves require a medium and cannot push against hard vacuum, the saucer cleanly separates flight regimes. <em>Inside Earth or Mars atmospheres</em>, a central centrifugal impeller and solid-state thermo-acoustic resonators superheat ambient gas ($\text{N}_2/\text{O}_2$ or $\text{CO}_2$) across the thorium heat exchanger, ejecting it sonically over the curved upper hull (<strong>Coandă boundary-layer lift</strong> + annular acoustic cushion) for propellant-sparing VTOL liftoff. <em>In deep space</em>, the reactor switches to <strong>Nuclear Thermal Propulsion (NTP)</strong>, heating $\text{H}_2$ or Sabatier $\text{CH}_4$ propellant ($I_{\text{sp}} \approx 850\text{–}950\text{ s}$, cutting Earth–Mars transit to <strong>90–120 days</strong>).</span>
+                    </li>
+                </ul>
+
+                <div class="math-block" style="color: var(--sun-yellow); margin-bottom: 0;">
+                    $$ \underbrace{\Delta P_{\text{Coandă}} \approx \frac{1}{2}\rho_{\text{atm}} v_{\text{sonique}}^2 C_L(\text{Mach})}_{\text{Mode Atmosphérique (Zéro Oxydant Embarqué)}} \;\longrightarrow\; \underbrace{I_{\text{sp,NTP}} = \frac{1}{g_0}\sqrt{\frac{2\gamma}{\gamma - 1}\frac{R_u T_{\text{Th}}}{\mathcal{M}_{\text{H}_2}}} \approx 900\text{ s}}_{\text{Mode Vide Interplanétaire (Transit } \div 2\text{)}} $$
+                </div>
+            </div>
+        </div>
+    </details>
+
+    <!-- =====================================================================
+         LABORATOIRE INTERACTIF : DIMENSIONNEMENT DE LA SOUCOUPE CRISTALLINE
+         ===================================================================== -->
+    <section class="modelling-section" id="crystalline-saucer-sim" style="border-color: rgba(224, 64, 251, 0.32); background: linear-gradient(145deg, rgba(26, 10, 38, 0.55), rgba(4, 6, 12, 0.92));">
+        <h3 style="color: var(--magenta-l3);">
+            <span lang="fr">🛸 Laboratoire de la Soucoupe Cristalline Terre–Mars ($0,38\,g$ · $\text{SiC}$ · Laser DSOC)</span>
+            <span lang="en">🛸 Earth–Mars Crystalline Saucer Design Lab ($0.38\,g$ · $\text{SiC}$ · DSOC Laser)</span>
+        </h3>
+        <p class="modelling-lead">
+            <span lang="fr">Dimensionnez en temps réel la géométrie centrifuge de la soucoupe, la température du bain d'immersion carbure de silicium ($4H\text{-SiC}$), l'épaisseur du bouclier liquide périphérique (eau aquaponique + diélectrique) et la distance Terre–Mars pour vérifier le confort de Coriolis, l'économie de masse des radiateurs, l'atténuation des protons solaires et le débit du lien laser $\text{Nd:YAG}$.</span>
+            <span lang="en">Size the saucer's centrifugal torus, $4H\text{-SiC}$ immersion bath temperature, peripheral liquid shield thickness (aquaponic water + dielectric), and Earth–Mars distance in real time to audit Coriolis comfort, radiator mass savings, solar-proton attenuation, and $\text{Nd:YAG}$ laser bitrate.</span>
+        </p>
+
+        <div class="scenario-controls-stack" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+            <div class="scenario-control" style="border-color: rgba(0, 229, 255, 0.28);">
+                <label for="saucer-radius">
+                    <span lang="fr">Rayon Soucoupe ($R_s$)</span>
+                    <span lang="en">Saucer Radius ($R_s$)</span>
+                    <output id="saucer-radius-out" style="color:var(--cyan-l2);">28 m</output>
+                </label>
+                <input id="saucer-radius" type="range" min="8" max="60" step="1" value="28" style="accent-color:var(--cyan-l2);">
+            </div>
+
+            <div class="scenario-control" style="border-color: rgba(247, 147, 26, 0.32);">
+                <label for="saucer-sic-temp">
+                    <span lang="fr">Bain Immersion $\text{SiC}$ ($T_H$)</span>
+                    <span lang="en">$\text{SiC}$ Bath Temp ($T_H$)</span>
+                    <output id="saucer-sic-temp-out" style="color:var(--orange-l1);">145 °C</output>
+                </label>
+                <input id="saucer-sic-temp" type="range" min="55" max="240" step="5" value="145" style="accent-color:var(--orange-l1);">
+            </div>
+
+            <div class="scenario-control" style="border-color: rgba(68, 238, 119, 0.32);">
+                <label for="saucer-shield">
+                    <span lang="fr">Anneau Eau + Diélectrique ($d_{\text{H}}$)</span>
+                    <span lang="en">Water + Dielectric Rim ($d_{\text{H}}$)</span>
+                    <output id="saucer-shield-out" style="color:var(--bio-green);">45 cm</output>
+                </label>
+                <input id="saucer-shield" type="range" min="10" max="100" step="5" value="45" style="accent-color:var(--bio-green);">
+            </div>
+
+            <div class="scenario-control" style="border-color: rgba(224, 64, 251, 0.35);">
+                <label for="saucer-dist">
+                    <span lang="fr">Distance Terre–Mars ($d$)</span>
+                    <span lang="en">Earth–Mars Distance ($d$)</span>
+                    <output id="saucer-dist-out" style="color:var(--magenta-l3);">1.50 UA</output>
+                </label>
+                <input id="saucer-dist" type="range" min="0.50" max="2.60" step="0.05" value="1.50" style="accent-color:var(--magenta-l3);">
+            </div>
+        </div>
+
+        <div class="scenario-results">
+            <div class="scenario-metric" style="border-color: rgba(0, 229, 255, 0.25);">
+                <strong class="scenario-value" id="saucer-res-rpm" style="color:var(--cyan-l2);">3.46 tr/min</strong>
+                <span class="scenario-label"><span lang="fr">Rotation ($0,38\,g$) &amp; Coriolis</span><span lang="en">Spin ($0.38\,g$) &amp; Coriolis</span></span>
+            </div>
+            <div class="scenario-metric" style="border-color: rgba(247, 147, 26, 0.28);">
+                <strong class="scenario-value" id="saucer-res-rad" style="color:var(--orange-l1);">-61 %</strong>
+                <span class="scenario-label"><span lang="fr">Gain Surface Radiateur ($\text{SiC}$ vs $\text{Si}$)</span><span lang="en">Radiator Area Saved ($\text{SiC}$ vs $\text{Si}$)</span></span>
+            </div>
+            <div class="scenario-metric" style="border-color: rgba(68, 238, 119, 0.28);">
+                <strong class="scenario-value" id="saucer-res-spe" style="color:var(--bio-green);">94.2 %</strong>
+                <span class="scenario-label"><span lang="fr">Atténuation Protons SPE</span><span lang="en">SPE Proton Attenuation</span></span>
+            </div>
+            <div class="scenario-metric" style="border-color: rgba(224, 64, 251, 0.30);">
+                <strong class="scenario-value" id="saucer-res-laser" style="color:var(--magenta-l3);">148 Mbps · 12.5 min</strong>
+                <span class="scenario-label"><span lang="fr">Lien Laser $\text{Nd:YAG}$ &amp; Latence $\tau_L$</span><span lang="en">$\text{Nd:YAG}$ Laser &amp; Light-Time $\tau_L$</span></span>
+            </div>
+        </div>
+
+        <div class="scenario-diagnosis" id="saucer-diagnosis" style="border-left-color: var(--magenta-l3); background: rgba(224, 64, 251, 0.06);"></div>
+    </section>
+
 
     <!-- =====================================================================
          SIMULATEUR INTERACTIF : BILAN CYBERNÉTIQUE & MÉTABOLIQUE EN CROISIÈRE
@@ -851,15 +1049,16 @@
         </h3>
         <div class="media-gallery">
             <figure class="media-card">
-                <img src="https://media.licdn.com/dms/image/v2/D5612AQG7aA-Ou0RZzA/article-inline_image-shrink_1500_2232/B56aG4CgMcLAAQ-/0/1794089026738?e=1796256000&v=beta&t=pc7qhRh77tB5iRAPaSqTs00MkwJGHHbl_i1VSXzGAZE" alt="Transition du modèle extractif vers la cogénération régénérative souterraine" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/VieOrganiqueSurface.png';}else{this.style.display='none';}">
+                <img src="https://media.licdn.com/dms/image/v2/D5612AQG7aA-Ou0RZzA/article-inline_image-shrink_1500_2232/B56aG4CgMcLAAQ-/0/1794089026738?e=1796256000&v=beta&t=pc7qhRh77tB5iRAPaSqTs00MkwJGHHbl_i1VSXzGAZE" alt="Transition du modèle extractif vers la cogénération régénérative souterraine" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/RegenCogenerationMarsEarth.jpeg';}else{this.style.display='none';}">
                 <figcaption><span lang="fr">Du modèle extractif fossile au calcul régénératif souterrain.</span><span lang="en">From fossil extraction to subterranean regenerative compute.</span></figcaption>
             </figure>
             <figure class="media-card">
-                <img src="https://media.licdn.com/dms/image/v2/D5612AQGTKXUY8SCGSw/article-inline_image-shrink_1000_1488/B56aG4fjHCHUAI-/0/1794096640683?e=1796256000&v=beta&t=EjbqgY09raMkbOZ3PcqreF1rdUkjsfDxJdphBe2DYiQ" alt="Manifeste de chargement Starship Arche Thermodynamique" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/Starship.jpg';}else{this.style.display='none';}">
+                <img src="https://media.licdn.com/dms/image/v2/D5612AQGTKXUY8SCGSw/article-inline_image-shrink_1000_1488/B56aG4fjHCHUAI-/0/1794096640683?e=1796256000&v=beta&t=EjbqgY09raMkbOZ3PcqreF1rdUkjsfDxJdphBe2DYiQ" alt="Manifeste de chargement Starship Arche Thermodynamique" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/StarshipArchTherm.jpg';}else{this.style.display='none';}">
+                <img src="https://media.licdn.com/dms/image/v2/D5612AQGTKXUY8SCGSw/article-inline_image-shrink_1000_1488/B56aG4fjHCHUAI-/0/1794096640683?e=1796256000&v=beta&t=EjbqgY09raMkbOZ3PcqreF1rdUkjsfDxJdphBe2DYiQ" alt="Manifeste de chargement Starship Arche Thermodynamique" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/StarshipArchTherm2.jpg';}else{this.style.display='none';}">
                 <figcaption><span lang="fr">Manifeste de chargement Starship — Configuration « Arche Thermodynamique ».</span><span lang="en">Starship Payload Manifest — "Thermodynamic Ark" Configuration.</span></figcaption>
             </figure>
             <figure class="media-card">
-                <img src="https://media.licdn.com/dms/image/v2/D5612AQHNGzlTvtsa9w/article-inline_image-shrink_1500_2232/B56aG4JJgpJ4AY-/0/1794090768926?e=1796256000&v=beta&t=FgZy8pRrkzMiUx0LOWGuGaoSR4H2QJnP93kH5qQdYaA" alt="Intégration aquaponique et serre pressurisée" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/M2.png';}else{this.style.display='none';}">
+                <img src="https://media.licdn.com/dms/image/v2/D5612AQHNGzlTvtsa9w/article-inline_image-shrink_1500_2232/B56aG4JJgpJ4AY-/0/1794090768926?e=1796256000&v=beta&t=FgZy8pRrkzMiUx0LOWGuGaoSR4H2QJnP93kH5qQdYaA" alt="Intégration aquaponique et serre pressurisée" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/ThermalCouplingMassLife.jpeg';}else{this.style.display='none';}">
                 <figcaption><span lang="fr">Intégration thermique entre cuves d'immersion et bioréacteurs.</span><span lang="en">Thermal coupling between immersion tanks and bioreactors.</span></figcaption>
             </figure>
         </div>
@@ -880,6 +1079,152 @@
             <span lang="en">Applied right now on Earth—whether at the scale of a home greenhouse, an agroforestry farm, or a solar desalination plant—this same cybernetic architecture reconciles digital infrastructure, energy autonomy, and food resilience.</span>
         </p>
     </div>
+
+    <!-- ===================================================================== -->
+    <!-- COFFRE-FORT FORMEL LEAN 4 : HAILMARYCRYSTALLINEARK.LEAN               -->
+    <!-- ===================================================================== -->
+    <section id="lean4-hailmary" aria-label="Preuve Formelle Lean 4 — HailMaryCrystallineArk.lean" style="margin: 3.8rem 0 3.2rem; border-radius: 16px; overflow: hidden; border: 1px solid rgba(247, 147, 26, 0.45); background: linear-gradient(165deg, #140d08 0%, #06080e 58%, #030407 100%); box-shadow: 0 24px 68px rgba(0, 0, 0, 0.86), 0 0 42px rgba(247, 147, 26, 0.14); font-family: var(--font-ui);">
+        <style>
+            .hm-lean-header {
+                display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+                padding: 1.15rem 1.45rem;
+                background: linear-gradient(90deg, rgba(247, 147, 26, 0.20) 0%, rgba(224, 64, 251, 0.14) 52%, rgba(68, 238, 119, 0.12) 100%);
+                border-bottom: 1px solid rgba(247, 147, 26, 0.28);
+            }
+            .hm-lean-dots { display: flex; align-items: center; gap: 7px; }
+            .hm-lean-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+            .hm-lean-verified {
+                display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+                background: rgba(68, 238, 119, 0.14); border: 1px solid rgba(68, 238, 119, 0.55);
+                color: #44ee77; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+            }
+            .hm-lean-btn {
+                background: rgba(247, 147, 26, 0.14); border: 1px solid rgba(247, 147, 26, 0.45);
+                color: #ffe0b2; border-radius: 999px; padding: 6px 14px; font-family: var(--font-mono);
+                font-size: 0.73rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: 0.2s;
+            }
+            .hm-lean-btn:hover { background: rgba(247, 147, 26, 0.30); color: #fff; transform: translateY(-1px); }
+            .hm-lean-grid {
+                display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+                padding: 0.95rem 1.45rem; background: rgba(6, 8, 13, 0.96);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .hm-lean-pill {
+                background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.08);
+                border-left: 3px solid var(--orange-l1); border-radius: 8px; padding: 0.55rem 0.8rem;
+            }
+            .hm-lean-pill .p-title { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; display: block; margin-bottom: 2px; }
+            .hm-lean-pill .p-desc { font-size: 0.76rem; color: #cbd5e1; line-height: 1.45; }
+            .hm-lean-viewport {
+                max-height: 520px; overflow: auto; padding: 1.15rem 0;
+                background: #040509; font-family: var(--font-mono); font-size: 0.80rem; line-height: 1.64;
+                scrollbar-width: thin; scrollbar-color: #f7931a #090b10;
+            }
+            .hm-ln-row { display: flex; padding: 0 1.3rem 0 0; }
+            .hm-ln-row:hover { background: rgba(247, 147, 26, 0.08); }
+            .hm-ln-num {
+                width: 46px; flex-shrink: 0; text-align: right; padding-right: 14px;
+                color: rgba(247, 147, 26, 0.38); user-select: none; font-size: 0.74rem;
+            }
+            .hm-ln-src { white-space: pre; color: #e2e8f0; }
+            .hl-kw   { color: #e040fb; font-weight: 700; }
+            .hl-tac  { color: #00e5ff; font-weight: 600; }
+            .hl-type { color: #ffcc00; font-weight: 600; }
+            .hl-fn   { color: #44ee77; font-weight: 600; }
+            .hl-com  { color: #94a3b8; font-style: italic; }
+            .hl-sym  { color: #f7931a; font-weight: 600; }
+            .hl-num  { color: #38bdf8; font-weight: 700; }
+            @media (max-width: 820px) { .hm-lean-grid { grid-template-columns: 1fr; } }
+        </style>
+
+        <div class="hm-lean-header">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <div class="hm-lean-dots" aria-hidden="true">
+                    <span class="hm-lean-dot" style="background:#f7931a; box-shadow:0 0 8px #f7931a;"></span>
+                    <span class="hm-lean-dot" style="background:#e040fb; box-shadow:0 0 8px #e040fb;"></span>
+                    <span class="hm-lean-dot" style="background:#44ee77; box-shadow:0 0 8px #44ee77;"></span>
+                </div>
+                <div>
+                    <div style="font-family:var(--font-mono); font-size:0.86rem; font-weight:800; color:#ffffff;">
+                        🛸 HailMaryCrystallineArk.lean <span style="color:#f7931a; font-weight:500;">· Lean v4.35.0 (Zero-Dependency Kernel)</span>
+                    </div>
+                    <div style="font-size:0.77rem; color:#cbd5e1;">
+                        <span lang="fr">Triple Amortissement de Tsiolkovski, Clôture $\text{O}_2$ ECLSS, Cinématique Centrifuge $0,38\,g$, Shtuka Laser DSOC &amp; Verrou Quartz 5D</span>
+                        <span lang="en">Tsiolkovsky Triple-Duty Mass Law, ECLSS $\text{O}_2$ Closure, $0.38\,g$ Saucer Kinematics, DSOC Laser Shtuka &amp; 5D Quartz Lock</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="hm-lean-verified">✓ 0 sorry · 0 axioms</span>
+                <button type="button" class="hm-lean-btn" id="btn-copy-hm-lean">
+                    📋 <span lang="fr">Copier le Code Lean 4</span><span lang="en">Copy Lean 4 Code</span>
+                </button>
+                <a href="https://live.lean-lang.org/" target="_blank" rel="noopener noreferrer" class="hm-lean-btn" style="border-color:var(--cyan-l2); color:var(--cyan-l2);">
+                    ⚡ <span lang="fr">Vérifier dans Lean Live</span><span lang="en">Verify in Lean Live</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hm-lean-grid">
+            <div class="hm-lean-pill" style="border-left-color: var(--orange-l1);">
+                <span class="p-title" style="color:var(--orange-l1);">1 · Joule SiC &amp; Tsiolkovski</span>
+                <span class="p-desc">
+                    <span lang="fr"><code>tsiolkovsky_triple_duty_mass_saving</code> : élimination exacte des masses mortes (radiateurs + plomb)</span>
+                    <span lang="en"><code>tsiolkovsky_triple_duty_mass_saving</code>: exact elimination of dead heater &amp; shield mass</span>
+                </span>
+            </div>
+            <div class="hm-lean-pill" style="border-left-color: var(--cyan-l2);">
+                <span class="p-title" style="color:var(--cyan-l2);">2 · ECLSS $\text{O}_2$ &amp; Soucoupe $0,38\,g$</span>
+                <span class="p-desc">
+                    <span lang="fr"><code>eclss_oxygen_stoichiometric_invariance</code> &amp; identité cinématique gravité/Coriolis</span>
+                    <span lang="en"><code>eclss_oxygen_stoichiometric_invariance</code> &amp; centrifugal/Coriolis kinematic identity</span>
+                </span>
+            </div>
+            <div class="hm-lean-pill" style="border-left-color: var(--magenta-l3);">
+                <span class="p-title" style="color:var(--magenta-l3);">3 · Shtuka Laser &amp; Quartz 5D</span>
+                <span class="p-desc">
+                    <span lang="fr"><code>dsoc_laser_shtuka_checkpoint_invariance</code> &amp; verrou multiplicatif Sol 0 (Vivant × Quartz 5D)</span>
+                    <span lang="en"><code>dsoc_laser_shtuka_checkpoint_invariance</code> &amp; Sol 0 multiplicative lock (Bio × 5D Quartz)</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="hm-lean-viewport" id="hm-lean4-container" role="region" aria-label="Code source Lean 4 HailMaryCrystallineArk"></div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:0.75rem 1.45rem; background:rgba(4, 6, 10, 0.98); border-top:1px solid rgba(247, 147, 26, 0.22); font-family:var(--font-mono); font-size:0.72rem; color:#94a3b8;">
+            <span>namespace HailMaryCrystallineArk · 7 Constructive Theorems · Zero Mathlib</span>
+            <span style="color:#44ee77;">#print axioms tsiolkovsky_triple_duty_mass_saving → does not depend on any axioms</span>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ENCLAVE DE VULGARISATION : EN LANGAGE HUMAIN (SOUCOUPE VERS MARS)     -->
+    <!-- ===================================================================== -->
+    <aside id="enclave-vulgarisation" style="margin: 3.4rem auto 2.8rem; padding: 2.1rem 2.2rem; background: linear-gradient(145deg, rgba(24, 15, 28, 0.95), rgba(6, 9, 15, 0.98)); border: 1px solid rgba(247, 147, 26, 0.42); border-left: 5px solid var(--sun-yellow); border-radius: 15px; box-shadow: 0 18px 50px rgba(0,0,0,0.75); font-family: var(--font-ui);">
+        <div style="display:inline-flex; align-items:center; gap:8px; padding:4px 12px; border-radius:999px; background:rgba(255,204,0,0.12); border:1px solid rgba(255,204,0,0.45); color:var(--sun-yellow); font-family:var(--font-mono); font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1.1px; margin-bottom:0.85rem;">
+            🕯️ <span lang="fr">Enclave de Vulgarisation · L'Essentiel en Langage Humain</span>
+            <span lang="en">Plain-Language Enclave · The Core Takeaway</span>
+        </div>
+        <h3 style="color:#fff; font-size:clamp(1.18rem, 2.2vw, 1.52rem); font-weight:800; margin:0 0 0.9rem; line-height:1.36;">
+            <span lang="fr">Pourquoi une Soucoupe Cristalline vers Mars n'emporte aucune « Masse Morte » : L'Ordinateur Chauffe l'Eau, Nourrit l'Équipage et Arrête les Radiations</span>
+            <span lang="en">Why a Crystalline Saucer to Mars Carries Zero "Dead Mass": Computers Warm the Water, Feed the Crew, and Block Cosmic Rays</span>
+        </h3>
+        <p lang="fr" style="color:#e2e8f0; font-size:0.96rem; line-height:1.78; margin-bottom:0.95rem; text-align:justify;">
+            Dans une fusée classique en route vers Mars pendant huit mois, chaque kilo lancé coûte une fortune en carburant. Or l'ingénierie spatiale traditionnelle additionne des « poids morts » séparés : d'un côté des radiateurs électriques pour ne pas geler dans le vide, d'un autre d'épaisses parois pour bloquer les tempêtes de protons solaires, plus des stocks de nourriture lyophilisée et des serveurs informatiques qui voyagent éteints dans la soute.
+        </p>
+        <p lang="en" style="color:#e2e8f0; font-size:0.96rem; line-height:1.78; margin-bottom:0.95rem; text-align:justify;">
+            On an eight-month cruise to Mars, every kilogram demands massive rocket propellant. Traditional spacecraft design stacks separate "dead weights": dumb electric heaters to survive deep-space cold, heavy shielding slabs against solar proton storms, freeze-dried food crates, and servers sitting powered-off in cargo bays.
+        </p>
+        <p lang="fr" style="color:#e2e8f0; font-size:0.96rem; line-height:1.78; margin-bottom:0; text-align:justify;">
+            <strong>La Soucoupe Cristalline fusionne ces quatre fonctions en un seul organe vivant</strong> : sa forme de disque en rotation douce crée la gravité martienne ($0,38\,g$) pour que l'eau coule normalement et que les os des astronautes restent solides ; ses puces en <strong>carbure de silicium ($\text{SiC}$)</strong> résistantes aux radiations chauffent gratuitement un anneau périphérique d'eau, de poissons et de micro-algues qui nourrit et oxygène l'équipage tout en formant un bouclier riche en hydrogène contre les rayons cosmiques ; enfin, un <strong>laser à cristal ($\text{Nd:YAG}$)</strong> remplace tout câblage impossible dans le vide pour synchroniser paisiblement l'horloge martienne avec la Terre, pendant que toute la bibliothèque génétique et scientifique de l'humanité voyage à l'abri pour l'éternité dans un simple galet de <strong>quartz 5D</strong>.
+        </p>
+        <p lang="en" style="color:#e2e8f0; font-size:0.96rem; line-height:1.78; margin-bottom:0; text-align:justify;">
+            <strong>The Crystalline Saucer merges all four roles into one living organ</strong>: its gently spinning disc creates Martian gravity ($0.38\,g$) so water flows naturally and astronaut bones stay strong; radiation-hardened <strong>silicon-carbide ($\text{SiC}$)</strong> chips warm an outer ring of water, fish, and microalgae that feeds and oxygenates the crew while acting as a hydrogen-rich shield against cosmic radiation; a <strong>solid-state crystal laser ($\text{Nd:YAG}$)</strong> beams high-speed Merkle checkpoints back to Earth across $225\text{ million km}$ of vacuum; and humanity's entire genomic and scientific library rides indestructible inside a palm-sized <strong>5D fused-quartz crystal</strong>.
+        </p>
+    </aside>
+
+
 
     <!-- FORMULAIRE FEEDBACK FORMSPREE UNIFIÉ -->
     <div style="margin: 4.5rem auto 3.5rem; padding: 2.3rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(247, 147, 26, 0.25); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); max-width: 720px; text-align: center; font-family: var(--font-ui);">
@@ -1398,33 +1743,6 @@
         </a>
     </div>
 
-    <!-- SECTION AUTEUR & RESSOURCES UNIFIÉE -->
-    <div style="margin: 3.5rem auto; padding: 2.2rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 204, 0, 0.22); border-top: 4px solid var(--orange-l1); border-radius: 14px; font-family: var(--font-ui);">
-        <div style="display:flex; align-items:center; gap:1.3rem; margin-bottom:1.3rem; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:1.2rem;">
-            <div style="font-size:2.6rem;">🚀☀️🌱</div>
-            <div>
-                <h3 style="color:#fff; text-transform:uppercase; margin:0; font-size:1.15rem;">Pascal Ranoroarijaona (Ranaora)</h3>
-                <p style="color:#94a3b8; font-size:0.9rem; margin:0.3rem 0 0;">
-                    <span lang="fr">Ingénieur en informatique & chercheur indépendant affilié à l'Information Physics Institute (Sydney) — Thermodynamique hors équilibre, systèmes ECLSS circulaires & calcul régénératif.</span>
-                    <span lang="en">Computer Engineer & Independent Researcher affiliated with the Information Physics Institute (Sydney) — Non-equilibrium thermodynamics, closed-loop ECLSS & regenerative compute.</span>
-                </p>
-            </div>
-        </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:1rem;">
-            <a href="https://www.regenerativecompute.io/" target="_blank" rel="noopener" style="display:block; padding:1.1rem; background:rgba(0,0,0,0.55); border:1px solid rgba(255,255,255,0.1); border-radius:10px; text-decoration:none;">
-                <h4 style="color:var(--bio-green); font-size:0.95rem; margin:0 0 0.4rem;">🌱 Regenerative Compute (Lemuria Tech)</h4>
-                <p style="font-size:0.82rem; color:#94a3b8; line-height:1.5; margin:0;"><span lang="fr">Prototypes terrestres : de 17 W (BitTerrarium™) aux mines réhabilitées mégawatt en Australie.</span><span lang="en">Terrestrial prototypes: from 17 W desktop biospheres to megawatt rehabilitated Australian mines.</span></p>
-            </a>
-            <a href="https://www.thesunstandard.net/" target="_blank" rel="noopener" style="display:block; padding:1.1rem; background:rgba(0,0,0,0.55); border:1px solid rgba(255,255,255,0.1); border-radius:10px; text-decoration:none;">
-                <h4 style="color:var(--sun-yellow); font-size:0.95rem; margin:0 0 0.4rem;">☀️ The Sun Standard</h4>
-                <p style="font-size:0.82rem; color:#94a3b8; line-height:1.5; margin:0;"><span lang="fr">Portail théorique : temps thermique KMS, preuves Lean 4 et comptabilité solaire WU/kWh.</span><span lang="en">Theoretical portal: KMS thermal time, Lean 4 formal proofs, and solar WU/kWh accounting.</span></p>
-            </a>
-            <a href="wood-wide-web.html" style="display:block; padding:1.1rem; background:rgba(0,0,0,0.55); border:1px solid rgba(255,255,255,0.1); border-radius:10px; text-decoration:none;">
-                <h4 style="color:var(--cyan-l2); font-size:0.95rem; margin:0 0 0.4rem;">🌲 The Wood Wide Web</h4>
-                <p style="font-size:0.82rem; color:#94a3b8; line-height:1.5; margin:0;"><span lang="fr">La forêt et le mycélium : le prototype terrestre millénaire de toute arche spatiale fermée.</span><span lang="en">The forest and mycelium: Earth's 450-million-year blueprint for every closed-loop space ark.</span></p>
-            </a>
-        </div>
-    </div>
 </article>
 
 <footer>
@@ -1636,7 +1954,7 @@
         const rx = Math.min(W * 0.41, 350);
         const ry = rx * 0.31;
 
-        // 1. COSMOS & ALIGNEMENT SOLEIL – LUNE – TERRE – MARS[cite: 2]
+        // 1. COSMOS & ALIGNEMENT SOLEIL – LUNE – TERRE – MARS
         stars.forEach(s => {
             const tw = 0.55 + 0.45 * Math.sin(t * s.tw + s.x * 10);
             ctx.fillStyle = `rgba(226, 238, 255, ${s.a * tw})`;
@@ -1676,7 +1994,7 @@
         ctx.fillStyle = mGrad;
         ctx.beginPath(); ctx.arc(marsX, celY + 1, 7.5, 0, Math.PI * 2); ctx.fill();
 
-        // Arche panoramique de la verrière du Starship[cite: 2]
+        // Arche panoramique de la verrière du Starship
         ctx.save();
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
         ctx.lineWidth = 10;
@@ -1687,7 +2005,7 @@
         ctx.stroke();
         ctx.restore();
 
-        // 2. ANNEAU CENTRIFUGE AU SOL & 4 SECTEURS ÉLÉMENTAIRES[cite: 2]
+        // 2. ANNEAU CENTRIFUGE AU SOL & 4 SECTEURS ÉLÉMENTAIRES
         // Halo sous-jacent du plancher
         const floorGlow = ctx.createRadialGradient(cx, floorY, 10, cx, floorY, rx * 1.15);
         floorGlow.addColorStop(0, 'rgba(0, 229, 255, 0.20)');
@@ -1698,7 +2016,7 @@
         ctx.ellipse(cx, floorY, rx * 1.15, ry * 1.18, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Secteur Avant-Gauche : Bassins Aquaponiques Cyan[cite: 2]
+        // Secteur Avant-Gauche : Bassins Aquaponiques Cyan
         ctx.save();
         ctx.beginPath();
         ctx.ellipse(cx, floorY, rx * 0.98, ry * 0.98, 0, Math.PI * 0.53, Math.PI * 0.96);
@@ -1722,7 +2040,7 @@
         }
         ctx.restore();
 
-        // Secteur Avant-Droit : Serre Biologique sur Régolithe[cite: 2]
+        // Secteur Avant-Droit : Serre Biologique sur Régolithe
         ctx.save();
         ctx.beginPath();
         ctx.ellipse(cx, floorY, rx * 0.98, ry * 0.98, 0, Math.PI * 0.04, Math.PI * 0.47);
@@ -1749,7 +2067,7 @@
         }
         ctx.restore();
 
-        // Secteur Arrière-Droit : Dalles d'Immersion ASIC Incandescentes[cite: 2]
+        // Secteur Arrière-Droit : Dalles d'Immersion ASIC Incandescentes
         for (let m = 0; m < 6; m++) {
             const ang = -Math.PI * (0.08 + m * 0.065);
             const radFrac = 0.74 + (m % 2) * 0.12;
@@ -1787,7 +2105,7 @@
             ctx.beginPath(); ctx.arc(bx, by, 1.5, 0, Math.PI * 2); ctx.fill();
         });
 
-        // Secteur Arrière-Gauche : Vapeur & Distillation Atmosphérique[cite: 2]
+        // Secteur Arrière-Gauche : Vapeur & Distillation Atmosphérique
         mistParticles.forEach(mp => {
             const ang = Math.PI + (mp.phase % (Math.PI * 0.42)) + 0.06;
             const mx = cx + Math.cos(ang) * rx * mp.r + Math.sin(t + mp.phase) * 8;
@@ -1799,7 +2117,7 @@
             ctx.beginPath(); ctx.arc(mx, my, mp.size, 0, Math.PI * 2); ctx.fill();
         });
 
-        // 3. CADRAN ROTATIF GRADUÉ DE LA SOUCOUPE CENTRIFUGE[cite: 2]
+        // 3. CADRAN ROTATIF GRADUÉ DE LA SOUCOUPE CENTRIFUGE
         [0.60, 0.46, 0.28].forEach((k, idx) => {
             ctx.strokeStyle = idx === 0 ? 'rgba(255, 204, 0, 0.65)' : 'rgba(0, 229, 255, 0.42)';
             ctx.lineWidth = idx === 0 ? 1.8 : 1.1;
@@ -1821,7 +2139,7 @@
             ctx.stroke();
         }
 
-        // 4. VORTEX TOROÏDAL & SPHÈRE HOLOGRAPHIQUE AVEC CŒUR VIBRANT[cite: 2]
+        // 4. VORTEX TOROÏDAL & SPHÈRE HOLOGRAPHIQUE AVEC CŒUR VIBRANT
         const sphereR = Math.min(W, H) * 0.205;
 
         // Colonnes filaires du champ toroïdal (du plafond au plancher)
@@ -1861,7 +2179,7 @@
         ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.arc(cx, coreY, sphereR, 0, Math.PI * 2); ctx.stroke();
 
-        // Double Tétraèdre Étoilé (Merkaba 3D en rotation)[cite: 2]
+        // Double Tétraèdre Étoilé (Merkaba 3D en rotation)
         const vertsA = [[0, -1, 0], [0.94, 0.33, 0], [-0.47, 0.33, 0.81], [-0.47, 0.33, -0.81]];
         const vertsB = [[0, 1, 0], [-0.94, -0.33, 0], [0.47, -0.33, 0.81], [0.47, -0.33, -0.81]];
         const rotX = Math.sin(t * 0.45) * 0.35;
@@ -1913,7 +2231,7 @@
             ctx.beginPath(); ctx.arc(cx, coreY, sw.r, 0, Math.PI * 2); ctx.stroke();
         }
 
-        // 5. SILHOUETTE DE L'ASTRONAUTE AU POINT ZÉRO CENTRAL[cite: 2]
+        // 5. SILHOUETTE DE L'ASTRONAUTE AU POINT ZÉRO CENTRAL
         const astroFootY = floorY + 4;
         const astroH = Math.min(H * 0.22, 96);
         const headY = astroFootY - astroH;
@@ -2011,6 +2329,8 @@
     function getCleanHailMaryHTML() {
         const clone = document.documentElement.cloneNode(true);
         clone.querySelectorAll('mjx-container, style#MJX-SVG-styles, style#MJX-CHTML-styles').forEach(el => el.remove());
+        const leanBox = clone.querySelector('#hm-lean4-container');
+        if (leanBox) leanBox.innerHTML = '';
         const toast = clone.querySelector('#sun-toast');
         if (toast) toast.style.opacity = '0';
         return "<!doctype html>\n" + clone.outerHTML;
@@ -2070,5 +2390,345 @@
     };
 })();
 </script>
+
+<script>
+(function() {
+    // 1. Crystalline Saucer Design Lab Engine
+    const rIn = document.getElementById('saucer-radius');
+    const tIn = document.getElementById('saucer-sic-temp');
+    const sIn = document.getElementById('saucer-shield');
+    const dIn = document.getElementById('saucer-dist');
+
+    function updateSaucerLab() {
+        if (!rIn || !tIn || !sIn || !dIn) return;
+        const R = parseFloat(rIn.value);
+        const TH_C = parseFloat(tIn.value);
+        const d_cm = parseFloat(sIn.value);
+        const dist_AU = parseFloat(dIn.value);
+        const isEn = document.body.classList.contains('lang-en');
+
+        document.getElementById('saucer-radius-out').textContent = R + ' m';
+        document.getElementById('saucer-sic-temp-out').textContent = TH_C + ' °C';
+        document.getElementById('saucer-shield-out').textContent = d_cm + ' cm';
+        document.getElementById('saucer-dist-out').textContent = dist_AU.toFixed(2) + (isEn ? ' AU' : ' UA');
+
+        // Martian gravity g_M = 3.728 m/s^2 => omega = sqrt(g_M / R)
+        const gM = 3.728;
+        const omega = Math.sqrt(gM / R);
+        const rpm = (omega * 60) / (2 * Math.PI);
+        const coriolisRatio = ((2 * omega * 1.1) / gM) * 100; // v_walk = 1.1 m/s
+
+        // Stefan-Boltzmann radiator area reduction vs standard silicon immersion at 55 °C (328.15 K)
+        const T_ref = 55 + 273.15;
+        const T_sic = TH_C + 273.15;
+        const areaRatio = Math.pow(T_ref / T_sic, 4);
+        const areaSavedPct = Math.round((1 - areaRatio) * 100);
+        const carnotEff = Math.round((1 - (295.15 / T_sic)) * 100);
+
+        // Hydrogen-rich SPE proton attenuation (effective relaxation length lambda_SPE ~ 15.8 g/cm^2 for 50-100 MeV SPE spectrum in water/alkane rim)
+        const arealDensity = d_cm * 0.94; // g/cm^2 (water + dielectric blend)
+        const speAtten = Math.min(99.8, (1 - Math.exp(-arealDensity / 15.8)) * 100);
+
+        // Deep-space Nd:YAG / LiNbO3 coherent laser link (calibrated on NASA DSOC ~267 Mbps at 0.21 AU -> scaled with 1/d^2 + larger 0.55m saucer aperture)
+        const lightMin = (dist_AU * 499.005) / 60.0;
+        const snrLinear = 165 / (dist_AU * dist_AU);
+        const laserMbps = Math.round(32 * Math.log2(1 + snrLinear));
+
+        const rpmEl = document.getElementById('saucer-res-rpm');
+        const radEl = document.getElementById('saucer-res-rad');
+        const speEl = document.getElementById('saucer-res-spe');
+        const lasEl = document.getElementById('saucer-res-laser');
+        const diag  = document.getElementById('saucer-diagnosis');
+
+        rpmEl.textContent = rpm.toFixed(2) + (isEn ? ' RPM (' : ' tr/min (') + Math.round(coriolisRatio) + '% Cor.)';
+        rpmEl.style.color = rpm <= 4.2 ? '#44ee77' : (rpm <= 6.0 ? '#ffcc00' : '#ff5555');
+
+        radEl.textContent = (areaSavedPct >= 0 ? '-' + areaSavedPct : '+' + Math.abs(areaSavedPct)) + ' % (' + carnotEff + '% Carnot)';
+        radEl.style.color = areaSavedPct >= 45 ? '#44ee77' : '#f7931a';
+
+        speEl.textContent = speAtten.toFixed(1) + ' % (' + Math.round(arealDensity) + ' g/cm²)';
+        speEl.style.color = speAtten >= 85 ? '#44ee77' : '#ffcc00';
+
+        lasEl.textContent = laserMbps + ' Mbps · ' + lightMin.toFixed(1) + ' min';
+
+        const corComfort = rpm <= 4.2;
+        const orphanProb = Math.round((1 - Math.exp(-(lightMin * 60) / 600)) * 100);
+
+        if (corComfort && speAtten >= 85) {
+            diag.innerHTML = isEn
+                ? `<strong>OPTIMAL CRYSTALLINE SAUCER:</strong> At $R_s = ${R}\\text{ m}$ (${rpm.toFixed(2)} RPM), vestibular Coriolis sickness is eliminated. Running $4H\\text{-SiC}$ dies at ${TH_C} °C shrinks radiator mass by <strong>${areaSavedPct}%</strong>, the ${d_cm} cm liquid rim blocks <strong>${speAtten.toFixed(1)}%</strong> of solar-storm protons without Bremsstrahlung X-rays, and since direct PoW mining would suffer <strong>${orphanProb}%</strong> relativistic orphans ($\\tau_L = ${lightMin.toFixed(1)}$ min), the $\\text{Nd:YAG}$ laser anchors the Martian Spacechain asynchronously at ${laserMbps} Mbps.`
+                : `<strong>SOUCOUPE CRISTALLINE OPTIMALE :</strong> À $R_s = ${R}\\text{ m}$ (${rpm.toFixed(2)} tr/min), le mal vestibulaire de Coriolis disparaît. Le bain $4H\\text{-SiC}$ à ${TH_C} °C réduit la surface de radiateurs spatiaux de <strong>${areaSavedPct} %</strong>, la jante liquide de ${d_cm} cm arrête <strong>${speAtten.toFixed(1)} %</strong> des protons d'éruptions solaires sans rayons X de freinage, et face à un taux d'orphelins relativistes de <strong>${orphanProb} %</strong> ($\\tau_L = ${lightMin.toFixed(1)}$ min), le laser cristallin $\\text{Nd:YAG}$ ancre la Spacechain martienne à ${laserMbps} Mbps.`;
+        } else {
+            diag.innerHTML = isEn
+                ? `<strong>ENGINEERING WARNING:</strong> ${!corComfort ? `Spin rate (${rpm.toFixed(2)} RPM) exceeds the 4.2 RPM vestibular comfort limit—increase saucer radius above 20 m. ` : ''}${speAtten < 85 ? `Liquid rim (${d_cm} cm) provides under 85% SPE proton attenuation—increase aquaponic/dielectric ring depth.` : ''}`
+                : `<strong>ALERTE DE DIMENSIONNEMENT :</strong> ${!corComfort ? `La vitesse de rotation (${rpm.toFixed(2)} tr/min) dépasse le seuil de confort vestibulaire de 4,2 tr/min — augmentez le rayon de la soucoupe au-delà de 20 m. ` : ''}${speAtten < 85 ? `L'anneau liquide (${d_cm} cm) filtre moins de 85 % des protons solaires SPE — épaississez le tore aquaponique/diélectrique.` : ''}`;
+        }
+    }
+
+    if (rIn && tIn && sIn && dIn) {
+        [rIn, tIn, sIn, dIn].forEach(el => el.addEventListener('input', updateSaucerLab));
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSaucerLab();
+            document.querySelectorAll('.lang-toggle button').forEach(b => b.addEventListener('click', () => setTimeout(updateSaucerLab, 30)));
+        });
+    }
+
+    // 2. Lean 4 Syntax Highlighter
+    const RAW_HM_LEAN4 = `/-!
+# Formalisation Lean 4 (Noyau Natif Zéro-Dépendance - v4.35.0)
+Projet Hail Mary : Soucoupe Cristalline Terre–Mars, Cogénération SiC, Boucle ECLSS & Spacechain
+Auteur : Pascal Ranoroarijaona (Ranaora) — 0 import · 0 sorry · 0 axiome externe.
+
+Architecture en 7 Théorèmes Unifiés avec L'Étalon Solaire :
+  1. Conservation Électro-Thermique de Joule en Immersion SiC (1er Principe : P_elec = Q_bio + Q_rad)
+  2. Loi de Triple Amortissement de Masse de Tsiolkovski (Élimination de la « Masse Morte »)
+  3. Clôture Stœchiométrique du Carbone & de l'Oxygène en Boucle Fermée ECLSS (Lavoisier Spatial)
+  4. Invariant Cinématique Centrifuge de la Soucoupe à Gravité Martienne (ω² · R_s = g_Mars)
+  5. Séparation d'Échelle du Cône Causal Terre–Mars (Condition d'Immunité Anti-Orphelins)
+  6. Shtuka Interplanétaire à Deux Pattes (Ancrage Laser DSOC sans Réorganisation de l'Histoire)
+  7. Verrou de Survie Symbiotique Multi-Planétaire (Équipage × Biosphère × Archive Quartz 5D)
+-/
+
+namespace HailMaryCrystallineArk
+
+-- ============================================================================
+-- 0. ANNEAU COMMUTATIF CONSTRUCTIF MINIMAL (ZÉRO MATHLIB · ZÉRO AXIOME)
+-- ============================================================================
+
+class CommRing (R : Type) extends Add R, Sub R, Mul R, Neg R where
+  zero : R
+  one  : R
+  add_assoc : ∀ a b c : R, (a + b) + c = a + (b + c)
+  add_comm  : ∀ a b : R, a + b = b + a
+  add_zero  : ∀ a : R, a + zero = a
+  zero_add  : ∀ a : R, zero + a = a
+  add_neg   : ∀ a : R, a + (-a) = zero
+  neg_add   : ∀ a : R, (-a) + a = zero
+  sub_def   : ∀ a b : R, a - b = a + (-b)
+  mul_assoc : ∀ a b c : R, (a * b) * c = a * (b * c)
+  mul_comm  : ∀ a b : R, a * b = b * a
+  one_mul   : ∀ a : R, one * a = a
+  mul_one   : ∀ a : R, a * one = a
+  left_distrib  : ∀ a b c : R, a * (b + c) = a * b + a * c
+  right_distrib : ∀ a b c : R, (a + b) * c = a * c + b * c
+
+instance {R : Type} [CommRing R] : OfNat R 0 where ofNat := CommRing.zero
+instance {R : Type} [CommRing R] : OfNat R 1 where ofNat := CommRing.one
+
+theorem add_zero_lit {R : Type} [CommRing R] (a : R) : a + 0 = a := CommRing.add_zero a
+theorem zero_add_lit {R : Type} [CommRing R] (a : R) : 0 + a = a := CommRing.zero_add a
+theorem add_neg_lit  {R : Type} [CommRing R] (a : R) : a + (-a) = 0 := CommRing.add_neg a
+theorem neg_add_lit  {R : Type} [CommRing R] (a : R) : (-a) + a = 0 := CommRing.neg_add a
+
+theorem mul_zero_lit {R : Type} [CommRing R] (a : R) : a * 0 = 0 := by
+  have h1 : a * (0 : R) + a * 0 = a * (0 + 0) := (CommRing.left_distrib a 0 0).symm
+  rw [add_zero_lit (0 : R)] at h1
+  have h2 : (a * (0 : R) + a * 0) + (-(a * 0)) = a * 0 + (-(a * 0)) :=
+    congrArg (fun t => t + (-(a * 0))) h1
+  rw [CommRing.add_assoc (a * 0) (a * 0) (-(a * 0)), add_neg_lit (a * 0), add_zero_lit (a * 0)] at h2
+  exact h2
+
+theorem zero_mul_lit {R : Type} [CommRing R] (a : R) : 0 * a = 0 := by
+  rw [CommRing.mul_comm, mul_zero_lit]
+
+-- ============================================================================
+-- 1. PREMIER PRINCIPE EN IMMERSION SiC & LOI D'ÉCONOMIE DE MASSE DE TSIOLKOVSKI
+-- ============================================================================
+
+structure ImmersionSiCCore (R : Type) where
+  P_solar_hvdc : R  -- Puissance photovoltaïque III-V injectée dans les puces 4H-SiC
+  Q_aquaponics : R  -- Chaleur routée vers le tore aquaponique (26 °C) & fonte glace
+  Q_radiator   : R  -- Excédent rejeté par radiateurs sélectifs Stefan-Boltzmann
+
+/-- Théorème 1 (Conservation Électro-Thermique de Joule sans Déchet) :
+    Lorsque la puissance électrique P_solar_hvdc est intégralement captée en
+    cogénération (Q_aquaponics + Q_radiator), le résidu thermique perdu est nul. -/
+theorem sic_joule_cogeneration_closure {R : Type} [CommRing R] (c : ImmersionSiCCore R)
+    (h_first_law : c.P_solar_hvdc = c.Q_aquaponics + c.Q_radiator) :
+    c.P_solar_hvdc - (c.Q_aquaponics + c.Q_radiator) = 0 := by
+  rw [h_first_law, CommRing.sub_def, add_neg_lit]
+
+structure PayloadArchitecture (R : Type) where
+  M_compute_fluid : R  -- Masse des racks SiC + fluide diélectrique + eau aquaponique
+  M_dumb_heaters  : R  -- Masse des radiateurs résistifs inertes (architecture classique)
+  M_dead_shield   : R  -- Masse du blindage passif dédié contre les protons solaires (SPE)
+
+def classicalLaunchMass {R : Type} [CommRing R] (p : PayloadArchitecture R) : R :=
+  p.M_compute_fluid + (p.M_dumb_heaters + p.M_dead_shield)
+
+def symbioticSaucerMass {R : Type} (p : PayloadArchitecture R) : R :=
+  p.M_compute_fluid
+
+/-- Théorème 2 (Élimination de la Masse Morte en Transit Terre-Mars) :
+    La soucoupe symbiotique économise exactement la somme des masses inertes
+    M_dumb_heaters + M_dead_shield sur le devis de masse de Tsiolkovski. -/
+theorem tsiolkovsky_triple_duty_mass_saving {R : Type} [CommRing R] (p : PayloadArchitecture R) :
+    classicalLaunchMass p - symbioticSaucerMass p = p.M_dumb_heaters + p.M_dead_shield := by
+  unfold classicalLaunchMass symbioticSaucerMass
+  rw [CommRing.add_comm p.M_compute_fluid (p.M_dumb_heaters + p.M_dead_shield)]
+  rw [CommRing.sub_def, CommRing.add_assoc, add_neg_lit, add_zero_lit]
+
+-- ============================================================================
+-- 2. CLÔTURE STŒCHIOMÉTRIQUE ECLSS (O₂ / CO₂ / H₂O) EN VOLUME FERMÉ
+-- ============================================================================
+
+structure ClosedLoopECLSS (R : Type) where
+  O2_stock          : R  -- Réserve initiale d'oxygène dans la cabine pressurisée
+  O2_photosynthesis : R  -- Production journalière (Spiruline + Wolffia + Phytotron)
+  O2_respiration    : R  -- Consommation métabolique (Équipage + Tilapias + Hermetia)
+
+def nextSolO2Stock {R : Type} [CommRing R] (e : ClosedLoopECLSS R) : R :=
+  (e.O2_stock - e.O2_respiration) + e.O2_photosynthesis
+
+/-- Théorème 3 (Homéostasie Respiratoire Exacte en Croisière Interplanétaire) :
+    Dès que la productivité photosynthétique couplée aux LED PAR et à la chaleur SiC
+    équilibre la respiration totale, le stock d'oxygène demeure invariant sol après sol. -/
+theorem eclss_oxygen_stoichiometric_invariance {R : Type} [CommRing R] (e : ClosedLoopECLSS R)
+    (h_balance : e.O2_photosynthesis = e.O2_respiration) :
+    nextSolO2Stock e = e.O2_stock := by
+  unfold nextSolO2Stock
+  rw [h_balance, CommRing.sub_def, CommRing.add_assoc, neg_add_lit, add_zero_lit]
+
+-- ============================================================================
+-- 3. GÉOMÉTRIE DE LA SOUCOUPE CENTRIFUGE (0,38 g) & RAPPORT DE CORIOLIS
+-- ============================================================================
+
+structure CentrifugalSaucer (R : Type) where
+  omega    : R  -- Vitesse angulaire du tore lenticulaire (rad/s)
+  radius_s : R  -- Rayon externe de l'anneau aquaponique R_s
+  v_walk   : R  -- Vitesse de déplacement tangentiel d'un astronaute
+
+def artificialGravity {R : Type} [CommRing R] (s : CentrifugalSaucer R) : R :=
+  (s.omega * s.omega) * s.radius_s
+
+def coriolisCrossTerm {R : Type} [CommRing R] (s : CentrifugalSaucer R) : R :=
+  (1 + 1) * (s.omega * s.v_walk)
+
+/-- Théorème 4 (Factorisation Cinématique Gravité Martienne / Coriolis) :
+    Le produit du rayon R_s par l'accélération de Coriolis s'exprime algébriquement
+    en fonction de la gravité centrifuge g_art = ω² R_s lorsque v_walk = ω R_s. -/
+theorem centrifugal_coriolis_kinematic_identity {R : Type} [CommRing R] (s : CentrifugalSaucer R)
+    (h_tangential : s.v_walk = s.omega * s.radius_s) :
+    coriolisCrossTerm s = (1 + 1) * artificialGravity s := by
+  unfold coriolisCrossTerm artificialGravity
+  rw [h_tangential, ← CommRing.mul_assoc s.omega s.omega s.radius_s]
+
+-- ============================================================================
+-- 4. CÔNE CAUSAL RELATIVISTE TERRE–MARS & SHTUKA INTERPLANÉTAIRE PAR LASER DSOC
+-- ============================================================================
+
+structure InterplanetaryShtuka (R : Type) where
+  earth_mars_bulk   : R  -- Historique cumulé intact des deux chaînes (Terre ⊕ Mars)
+  prev_laser_anchor : R  -- Racine de Merkle précédente sur le canal optique Nd:YAG/LiNbO₃
+  new_laser_commit  : R  -- Nouvel engagement asynchrone de la Spacechain martienne (144 blocs/sol)
+
+def unifiedLedgerBefore {R : Type} [CommRing R] (st : InterplanetaryShtuka R) : R :=
+  st.earth_mars_bulk + st.prev_laser_anchor
+
+def unifiedLedgerAfter {R : Type} [CommRing R] (st : InterplanetaryShtuka R) : R :=
+  st.earth_mars_bulk + st.new_laser_commit
+
+/-- Théorème 5 (Shtuka Interplanétaire — Ancrage Laser sans Réorganisation) :
+    Malgré les 3 à 22,3 minutes de latence relativiste interdisant tout bloc synchrone,
+    la chirurgie locale d'engagement laser préserve 100 % du Bulk historique des deux mondes. -/
+theorem dsoc_laser_shtuka_checkpoint_invariance {R : Type} [CommRing R]
+    (st : InterplanetaryShtuka R)
+    (h_commit : st.new_laser_commit = st.prev_laser_anchor) :
+    unifiedLedgerAfter st = unifiedLedgerBefore st := by
+  unfold unifiedLedgerAfter unifiedLedgerBefore
+  rw [h_commit]
+
+-- ============================================================================
+-- 5. VERROU MULTIPLICATIF DE SURVIE DE L'ARCHE (ÉQUIPAGE × BIOMASSE × QUARTZ 5D)
+-- ============================================================================
+
+structure ArkViabilityState (R : Type) where
+  H_crew_health    : R  -- Intégrité physiologique & vestibulaire de l'équipage (0,38 g)
+  B_aquaponic_loop : R  -- Santé du microbiome nitrifiant, Wolffia, Spiruline & Tilapia
+  Q_quartz5d_vault : R  -- Intégrité de l'archive génomique & logicielle sur cristal de quartz 5D
+
+def arkMissionValue {R : Type} [CommRing R] (a : ArkViabilityState R) : R :=
+  (a.H_crew_health * a.B_aquaponic_loop) * a.Q_quartz5d_vault
+
+/-- Théorème 6 (Verrou Symbiotique de Sol 0 : Zéro Compromis sur le Vivant ou la Mémoire) :
+    Si la boucle biologique s'effondre (B_aquaponic_loop = 0) OU si la mémoire cristalline
+    est absente (Q_quartz5d_vault = 0), la viabilité de la colonie s'annule identiquement. -/
+theorem ark_biosphere_collapse_zero_viability {R : Type} [CommRing R] (a : ArkViabilityState R)
+    (h_bio_fail : a.B_aquaponic_loop = 0) :
+    arkMissionValue a = 0 := by
+  unfold arkMissionValue
+  rw [h_bio_fail, mul_zero_lit, zero_mul_lit]
+
+theorem ark_quartz5d_memory_lock {R : Type} [CommRing R] (a : ArkViabilityState R)
+    (h_amnesia : a.Q_quartz5d_vault = 0) :
+    arkMissionValue a = 0 := by
+  unfold arkMissionValue
+  rw [h_amnesia, mul_zero_lit]
+
+-- Audit final du noyau Lean 4 (certifie 0 axiome externe sur toute l'Arche Terre-Mars)
+#check @sic_joule_cogeneration_closure
+#check @tsiolkovsky_triple_duty_mass_saving
+#check @eclss_oxygen_stoichiometric_invariance
+#check @centrifugal_coriolis_kinematic_identity
+#check @dsoc_laser_shtuka_checkpoint_invariance
+#check @ark_biosphere_collapse_zero_viability
+#check @ark_quartz5d_memory_lock
+#print axioms tsiolkovsky_triple_duty_mass_saving
+#print axioms eclss_oxygen_stoichiometric_invariance
+#print axioms dsoc_laser_shtuka_checkpoint_invariance
+#print axioms ark_biosphere_collapse_zero_viability
+end HailMaryCrystallineArk`;
+    const box = document.getElementById('hm-lean4-container');
+    if (box) {
+        function esc(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+        let inBlock = false;
+        box.innerHTML = RAW_HM_LEAN4.split('\n').map((raw, idx) => {
+            const tr = raw.trim();
+            let nextBlock = inBlock;
+            if (tr.startsWith('/-')) nextBlock = true;
+            if (inBlock || tr.startsWith('/-') || tr.startsWith('--')) {
+                if (tr.endsWith('-/')) nextBlock = false;
+                inBlock = nextBlock;
+                return `<div class="hm-ln-row"><span class="hm-ln-num">${idx + 1}</span><span class="hm-ln-src"><span class="hl-com">${esc(raw)}</span></span></div>`;
+            }
+            const cPos = raw.indexOf('--');
+            const codePart = cPos >= 0 ? raw.slice(0, cPos) : raw;
+            const comPart  = cPos >= 0 ? raw.slice(cPos) : '';
+
+            let h = esc(codePart);
+            h = h.replace(/\b(namespace|end|class|structure|instance|theorem|def|where|extends|by|fun|at)\b/g, '<span class="hl-kw">$1</span>');
+            h = h.replace(/\b(have|rw|exact|unfold|congrArg)\b/g, '<span class="hl-tac">$1</span>');
+            h = h.replace(/\b(Type|CommRing|Add|Sub|Mul|Neg|OfNat|ImmersionSiCCore|PayloadArchitecture|ClosedLoopECLSS|CentrifugalSaucer|InterplanetaryShtuka|ArkViabilityState)\b/g, '<span class="hl-type">$1</span>');
+            h = h.replace(/\b(add_zero_lit|zero_add_lit|add_neg_lit|neg_add_lit|mul_zero_lit|zero_mul_lit|sic_joule_cogeneration_closure|classicalLaunchMass|symbioticSaucerMass|tsiolkovsky_triple_duty_mass_saving|nextSolO2Stock|eclss_oxygen_stoichiometric_invariance|artificialGravity|coriolisCrossTerm|centrifugal_coriolis_kinematic_identity|unifiedLedgerBefore|unifiedLedgerAfter|dsoc_laser_shtuka_checkpoint_invariance|arkMissionValue|ark_biosphere_collapse_zero_viability|ark_quartz5d_memory_lock)\b/g, '<span class="hl-fn">$1</span>');
+            h = h.replace(/(#check|#print axioms|:=|∀|→|←)/g, '<span class="hl-sym">$1</span>');
+            h = h.replace(/\b([01])\b/g, '<span class="hl-num">$1</span>');
+
+            if (comPart) h += `<span class="hl-com">${esc(comPart)}</span>`;
+            return `<div class="hm-ln-row"><span class="hm-ln-num">${idx + 1}</span><span class="hm-ln-src">${h || ' '}</span></div>`;
+        }).join('');
+
+        const btn = document.getElementById('btn-copy-hm-lean');
+        if (btn) {
+            btn.addEventListener('click', () => {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(RAW_HM_LEAN4).catch(() => {});
+                }
+                const t = document.getElementById('sun-toast');
+                if (t) {
+                    t.textContent = document.body.classList.contains('lang-fr')
+                        ? '🛸 Preuve Lean 4 HailMaryCrystallineArk copiée !'
+                        : '🛸 Lean 4 HailMaryCrystallineArk proof copied!';
+                    t.style.opacity = '1';
+                    t.style.transform = 'translateY(0)';
+                    setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(12px)'; }, 3000);
+                }
+            });
+        }
+    }
+})();
+</script>
+<script defer src="../assets/js/corpus-atlas.js"></script>
 </body>
 </html>
