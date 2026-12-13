@@ -1,0 +1,66 @@
+{
+  "id": "5c998e22f97119ea8a35251915726732b2b1c47448e5de0d8297a10f2777757a",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797125883,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "31c7ef588e285096add8f28c4632d574eb6077ec82a5ea5a3c8db56adaf9f35f"
+    ],
+    [
+      "filename",
+      "LemuriaCrystalShtuka.lean"
+    ],
+    [
+      "path",
+      "articles/LemuriaCrystalShtuka.lean"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/LemuriaCrystalShtuka.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/LemuriaCrystalShtuka.lean.ots"
+    ],
+    [
+      "title",
+      "LemuriaCrystalShtuka.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for LemuriaCrystalShtuka.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/LemuriaCrystalShtuka.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: LemuriaCrystalShtuka.lean (rev 1)\n\n• SHA256: 31c7ef588e285096add8f28c4632d574eb6077ec82a5ea5a3c8db56adaf9f35f\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/LemuriaCrystalShtuka.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/LemuriaCrystalShtuka.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "ea052f9e78a8511164750b3875871e1ca71f4c7f72c78b7e82efdaa62be4681b94ddd5afb6be7cfae69256eaf42ed55b11f67e565a1b468949071220dbd02781"
+}
