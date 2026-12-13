@@ -1,0 +1,66 @@
+{
+  "id": "58365571cbd5af0776b89be5bd90cac388c7557011400dcb140b0103bbc2ca1f",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1796952706,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "e881492027965adf7a312f1bf150ebec06a574d39273017b789d35eaff502a01"
+    ],
+    [
+      "filename",
+      "weboflife.html"
+    ],
+    [
+      "path",
+      "pages/weboflife.html"
+    ],
+    [
+      "revision",
+      "2"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/weboflife.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/weboflife.html.ots"
+    ],
+    [
+      "title",
+      "weboflife.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for weboflife.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/weboflife.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: weboflife.html (rev 2)\n\n• SHA256: e881492027965adf7a312f1bf150ebec06a574d39273017b789d35eaff502a01\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/weboflife.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/weboflife.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "72caf3c2d74c1add3bf4500b8517d2eb4e4e1a4a260beff1608943eabb7b1259b20cb56e9b09ceb20531c93fcb11db1b589090f9bf3bdf5c20be444c50973617"
+}
