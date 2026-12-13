@@ -6,17 +6,28 @@ Usage : python3 scripts/add_blog.py <fichier_html> <chemin_image>
 Exemple : python3 scripts/add_blog.py weboflife.html weboflife.jpg
 """
 
+# =============================================================================
+# HARD Windows SSL / Certifi Bypass (Must be at the absolute top)
+# =============================================================================
 import os
 import sys
 import ssl
 import certifi
 
+os.environ["SSL_CERT_FILE"] = certifi.where()
 _orig_create_default_context = ssl.create_default_context
+
 
 def _custom_create_default_context(purpose=ssl.Purpose.SERVER_AUTH, *, cafile=None, capath=None, cadata=None):
     if cafile is None:
         cafile = certifi.where()
-    return _orig_create_default_context(purpose=purpose, cafile=cafile, capath=capath, cadata=cadata)
+    context = _orig_create_default_context(purpose=purpose, cafile=cafile, capath=capath, cadata=cadata)
+    try:
+        context.load_verify_locations(cafile=certifi.where())
+    except Exception:
+        pass
+    return context
+
 
 ssl.create_default_context = _custom_create_default_context
 

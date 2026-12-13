@@ -20,7 +20,8 @@
         { track: 'ecology', file: 'horizon-zero-2044.html', badge: 'HORIZON 0', fr: 'Horizon Zéro 2044 : Éveil de la Noosphère', en: 'Horizon Zero 2044: Noosphere Awakening' },
 
         // Track 4: Cosmic Poetics & Aquaphysics
-        { track: 'poetry', file: 'age-du-dos-droit.html', badge: '2087 · 100 ANS', fr: "L'Âge du Dos Droit : Aquaphysique Poétique Cosmique", en: 'The Age of the Straight Back: Cosmic Poetic Aquaphysics' }
+        { track: 'poetry', file: 'age-du-dos-droit.html', badge: '2087 · 100 ANS', fr: "L'Âge du Dos Droit : Aquaphysique Poétique Cosmique", en: 'The Age of the Straight Back: Cosmic Poetic Aquaphysics' },
+        { track: 'poetry', file: 'tisserand-lemurie-cristaux.html', badge: 'MU · SHTUKA', fr: 'Le Tisserand de Lémurie : Cristaux 5D, Vortex BKT & Shtuka', en: 'The Weaver of Lemuria: 5D Crystals, BKT Vortices & Shtuka' }
     ];
 
     function injectCorpusAtlas() {
