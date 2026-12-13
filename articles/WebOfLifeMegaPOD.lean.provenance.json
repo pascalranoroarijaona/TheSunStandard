@@ -1,0 +1,66 @@
+{
+  "id": "a6d90037516669d83e1054315154e1bdc07ca82204a7af2b0d4d4c6cfe0c6d0f",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797130673,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "56b3e7bf1af0208cf0e58397fbb1f6d6a2ae194b6b17a5901d15282e147e8bfb"
+    ],
+    [
+      "filename",
+      "WebOfLifeMegaPOD.lean"
+    ],
+    [
+      "path",
+      "articles/WebOfLifeMegaPOD.lean"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/WebOfLifeMegaPOD.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/WebOfLifeMegaPOD.lean.ots"
+    ],
+    [
+      "title",
+      "WebOfLifeMegaPOD.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for WebOfLifeMegaPOD.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/WebOfLifeMegaPOD.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: WebOfLifeMegaPOD.lean (rev 1)\n\n• SHA256: 56b3e7bf1af0208cf0e58397fbb1f6d6a2ae194b6b17a5901d15282e147e8bfb\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/WebOfLifeMegaPOD.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/WebOfLifeMegaPOD.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "c74b3c2d69cb146bd7d272be4fed21420b9927f2c96aa29800ed8d7561c9007eb5dbc6499649c7c3d3dabacd7349dd5a6b302db65b69681db638e6086b64073e"
+}
