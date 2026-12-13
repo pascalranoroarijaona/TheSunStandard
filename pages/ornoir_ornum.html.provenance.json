@@ -1,12 +1,12 @@
 {
-  "id": "a8f490e411a6875f4b39714fc78669b77be796de4400209020d921fc476d0b81",
+  "id": "24c551a3ecc29144cb115072d42bc210d58830d7115fb3185274e4f5af4e833a",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1796952698,
+  "created_at": 1797153132,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "bb3c58fae81fafec28bf85a70dea32f294565c296c8a2c2a4444bcca0123f165"
+      "208247fb7bd5e1b53c85e5a6af602d087edb3330e24b9b85105536e8b258c83b"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "2"
+      "3"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ornoir_ornum.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: ornoir_ornum.html (rev 2)\n\n• SHA256: bb3c58fae81fafec28bf85a70dea32f294565c296c8a2c2a4444bcca0123f165\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ornoir_ornum.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ornoir_ornum.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "654ff471d58340011fd4cb9e05fe0d3792b779908c8def0982e5b4c29806ca26951d5819c3fe1ffb4cab02f8657e503eb32e067438a94a8760092350824c0563"
+  "content": "📄 Trinity Proof of Provenance: ornoir_ornum.html (rev 3)\n\n• SHA256: 208247fb7bd5e1b53c85e5a6af602d087edb3330e24b9b85105536e8b258c83b\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ornoir_ornum.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ornoir_ornum.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "1b45b91d1dbf4812ebba109a1d1b980f98495d026111de221049bd67fc132507bd2607029bbc768fba4609d0f13eeb6dbf6aa60e010f4a4ebd2085fc691ba3c5"
 }
