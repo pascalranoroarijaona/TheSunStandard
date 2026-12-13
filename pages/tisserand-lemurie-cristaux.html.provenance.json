@@ -1,12 +1,12 @@
 {
-  "id": "1e248bd08e5018a00bc3eecbfb06587589d0e1554a0f5eb639626475f33716ce",
+  "id": "baa0242caf3d9a24b67f19757506ea333ea0acfe911d631e902ab131ca5a6fed",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797130684,
+  "created_at": 1797136985,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "cfeacba450afe2eb979af43d1d0099e4ed736eb59d1e5f976fa35de899eea0c2"
+      "b053df65a1118b800e3bf519ecb8394be9d83e6cd5a3e91bd93e5c3582692044"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "2"
+      "3"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/tisserand-lemurie-cristaux.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: tisserand-lemurie-cristaux.html (rev 2)\n\n• SHA256: cfeacba450afe2eb979af43d1d0099e4ed736eb59d1e5f976fa35de899eea0c2\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/tisserand-lemurie-cristaux.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/tisserand-lemurie-cristaux.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "d1319986c27dc01de5469f9bfeebe70980b10ecd20a01371520268d91a712c861ad0600508b1a94cc84764ee264654fa9e3b7ae921e02f735bde269a3c9994ef"
+  "content": "📄 Trinity Proof of Provenance: tisserand-lemurie-cristaux.html (rev 3)\n\n• SHA256: b053df65a1118b800e3bf519ecb8394be9d83e6cd5a3e91bd93e5c3582692044\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/tisserand-lemurie-cristaux.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/tisserand-lemurie-cristaux.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "3e28e09a843f3454f23787827b8828709d4fd8fe01fe58e3e44a8353191014d87dcf66fd7c21a90b474a71d4779b59afa66a50496e305a5019453b4b7415e2fc"
 }
