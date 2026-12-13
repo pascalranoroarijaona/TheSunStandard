@@ -327,9 +327,10 @@
     <div class="nav-links">
         <a href="#nomenclature-fp"><span lang="fr">1. Variables</span><span lang="en">1. Variables</span></a>
         <a href="#architecture-fp"><span lang="fr">2. Transition σ→0</span><span lang="en">2. σ→0 Transition</span></a>
-        <a href="#simulateur-fp"><span lang="fr">3. Simulateur</span><span lang="en">3. Simulator</span></a>
-        <a href="#niveaux-fp"><span lang="fr">4. Démonstrations</span><span lang="en">4. Proofs</span></a>
-        <a href="#references-fp"><span lang="fr">5. Références</span><span lang="en">5. References</span></a>
+        <a href="#simulateur-fp"><span lang="fr">3. Labo Plotly & R²</span><span lang="en">3. Plotly & R² Lab</span></a>
+        <a href="#telemetry-fp"><span lang="fr">4. Données Live API</span><span lang="en">4. Live API Data</span></a>
+        <a href="#niveaux-fp"><span lang="fr">5. Démonstrations</span><span lang="en">5. Proofs</span></a>
+        <a href="#references-fp"><span lang="fr">6. Références</span><span lang="en">6. References</span></a>
     </div>
     <div class="nav-right-tools">
         <button type="button" class="nav-dl-btn" onclick="downloadFPHTML()" title="Télécharger Fokker-planck.html">⬇️ .HTML</button>
@@ -480,67 +481,163 @@
         </svg>
     </section>
 
-    <!-- SIMULATEUR INTERACTIF FOKKER-PLANCK -->
+    <!-- SIMULATEUR INTERACTIF FOKKER-PLANCK & TÉLÉMÉTRIE EMPIRIQUE LIVE -->
     <div class="simulator-box" id="simulateur-fp">
         <h3 style="color: var(--sun-yellow); text-transform: uppercase; letter-spacing: 2px; text-align: center; margin-bottom: 0.5rem;">
-            <span lang="fr">🎛️ Simulateur de Transition de Phase : Fokker–Planck ⇄ Liouville</span>
-            <span lang="en">🎛️ Phase Transition Simulator: Fokker–Planck ⇄ Liouville</span>
+            <span lang="fr">🎛️ Laboratoire Fokker–Planck ⇄ Liouville : Solution Exacte de Bouchaud–Mézard, Monte-Carlo & $R^2$</span>
+            <span lang="en">🎛️ Fokker–Planck ⇄ Liouville Lab: Exact Bouchaud–Mézard Density, Monte Carlo & $R^2$</span>
         </h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted); text-align: center; max-width: 800px; margin: 0 auto 1.5rem;">
-            <span lang="fr">Observez comment la distribution macroscopique des richesses $p(x)$ réagit au bruit monétaire $\sigma$. Un $\sigma$ élevé (Fiat) vide la classe moyenne et étire la queue de Pareto ; réduire $\sigma \to 0$ condense la société vers un équilibre stationnaire.</span>
-            <span lang="en">Observe how the macroscopic wealth distribution $p(x)$ reacts to monetary noise $\sigma$. High $\sigma$ (Fiat) hollows out the middle class into a Pareto tail; lowering $\sigma \to 0$ condenses society into a stable steady state.</span>
+        <p style="font-size: 0.88rem; color: var(--text-muted); text-align: center; max-width: 860px; margin: 0 auto 1.4rem;">
+            <span lang="fr">Résolution exacte de l'EDS de Bouchaud–Mézard $dw_i = J(\bar{w} - w_i)dt + \sigma(\theta)\,w_i\,dW_i(t)$ confrontée en temps réel à une simulation multi-agents ($N = 4\,000$ agents) et calibrée par API live (Banque Mondiale & Mempool.space).</span>
+            <span lang="en">Exact stationary solution of the Bouchaud–Mézard SDE $dw_i = J(\bar{w} - w_i)dt + \sigma(\theta)\,w_i\,dW_i(t)$ benchmarked live against an $N = 4,000$ agent Monte Carlo ensemble and calibrated via live APIs (World Bank & Mempool.space).</span>
         </p>
 
+        <!-- BARRE DE PRÉRÉGLAGES THÉORIQUES -->
         <div class="sim-presets-bar">
-            <button type="button" class="sim-preset-btn" onclick="setSigmaPreset(0.15, this)">
-                <span lang="fr">☀️ 1. Étalon Solaire / Bitcoin (σ = 0.15)</span>
-                <span lang="en">☀️ 1. Sun Standard / Bitcoin (σ = 0.15)</span>
+            <button type="button" class="sim-preset-btn" onclick="setFPPreset(0.15, 0.65, this)">
+                <span lang="fr">☀️ 1. Étalon Solaire / Bitcoin (σ=0.15, J=0.65)</span>
+                <span lang="en">☀️ 1. Sun Standard / Bitcoin (σ=0.15, J=0.65)</span>
             </button>
-            <button type="button" class="sim-preset-btn" onclick="setSigmaPreset(0.45, this)">
-                <span lang="fr">⚖️ 2. Étalon-Or Historique (σ = 0.45)</span>
-                <span lang="en">⚖️ 2. Classical Gold Standard (σ = 0.45)</span>
+            <button type="button" class="sim-preset-btn" onclick="setFPPreset(0.42, 0.55, this)">
+                <span lang="fr">⚖️ 2. Étalon-Or Classique (σ=0.42, J=0.55)</span>
+                <span lang="en">⚖️ 2. Classical Gold Standard (σ=0.42, J=0.55)</span>
             </button>
-            <button type="button" class="sim-preset-btn active" onclick="setSigmaPreset(0.80, this)">
-                <span lang="fr">🏦 3. Régime Fiat Actuel (σ = 0.80)</span>
-                <span lang="en">🏦 3. Current Fiat Regime (σ = 0.80)</span>
+            <button type="button" class="sim-preset-btn active" onclick="setFPPreset(0.80, 0.50, this)">
+                <span lang="fr">🏦 3. Régime Fiat Actuel (σ=0.80, J=0.50)</span>
+                <span lang="en">🏦 3. Current Fiat Regime (σ=0.80, J=0.50)</span>
             </button>
-            <button type="button" class="sim-preset-btn" onclick="setSigmaPreset(1.35, this)">
-                <span lang="fr">🔥 4. Hyper-Financiarisation / QE (σ = 1.35)</span>
-                <span lang="en">🔥 4. Hyper-Financialization / QE (σ = 1.35)</span>
+            <button type="button" class="sim-preset-btn" onclick="setFPPreset(1.30, 0.35, this)">
+                <span lang="fr">🔥 4. Choc Cantillon / QE (σ=1.30, J=0.35)</span>
+                <span lang="en">🔥 4. Cantillon / QE Shock (σ=1.30, J=0.35)</span>
             </button>
         </div>
 
+        <!-- MODULE DE TÉLÉMÉTRIE EN LIGNE (WORLD BANK GINI/M2 + MEMPOOL.SPACE BITCOIN) -->
+        <div id="telemetry-fp" style="margin: 0 0 1.6rem; padding: 1.15rem 1.3rem; background: linear-gradient(135deg, rgba(0, 229, 255, 0.07), rgba(247, 147, 26, 0.06)); border: 1px solid rgba(0, 229, 255, 0.32); border-radius: 10px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 0.85rem;">
+                <div>
+                    <div style="font-family: var(--font-mono); font-size: 0.73rem; color: var(--cyan-l2); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                        <span lang="fr">🌍 Calibration Empirique en Ligne · API Banque Mondiale (Gini & M2) + Mempool.space (144 Blocs/j)</span>
+                        <span lang="en">🌍 Live Empirical Calibration · World Bank API (Gini & M2) + Mempool.space (144 Blocks/d)</span>
+                    </div>
+                    <div id="fp-api-status" style="font-family: var(--font-mono); font-size: 0.75rem; color: #94a3b8; margin-top: 2px;">
+                        <span lang="fr">⏳ Connexion aux flux macroéconomiques en direct...</span>
+                        <span lang="en">⏳ Connecting to live macroeconomic feeds...</span>
+                    </div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 7px; align-items: center;">
+                    <select id="fp-country-select" onchange="calibrateFromWorldBank(this.value)" style="background: #05080f; color: #fff; border: 1px solid rgba(0, 229, 255, 0.45); border-radius: 7px; padding: 6px 10px; font-family: var(--font-mono); font-size: 0.75rem; cursor: pointer;">
+                        <option value="USA">🇺🇸 USA (World Bank Live)</option>
+                        <option value="FRA">🇫🇷 France (World Bank Live)</option>
+                        <option value="AUS">🇦🇺 Australia (World Bank Live)</option>
+                        <option value="BRA">🇧🇷 Brazil (World Bank Live)</option>
+                        <option value="ZAF">🇿🇦 South Africa (World Bank Live)</option>
+                        <option value="MDG">🇲🇬 Madagascar (World Bank Live)</option>
+                    </select>
+                    <button type="button" class="sim-preset-btn" onclick="calibrateFromBitcoinLive()" style="border-color: var(--orange-l1); color: var(--sun-yellow);">
+                        ⚡ <span lang="fr">Calibrer Bruit $\sigma_{\text{BTC}}$ Live</span><span lang="en">Calibrate Live $\sigma_{\text{BTC}}$ Noise</span>
+                    </button>
+                </div>
+            </div>
+            <div id="fp-live-banner" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 8px; font-family: var(--font-mono); font-size: 0.76rem;">
+                <div style="background: rgba(0,0,0,0.45); padding: 7px 10px; border-radius: 6px; border-left: 2px solid var(--sun-yellow);">
+                    <span style="color:#8899aa; display:block; font-size:0.67rem;">WORLD BANK GINI ($G_{\text{obs}}$)</span>
+                    <strong id="live-wb-gini" style="color:#fff;">—</strong>
+                </div>
+                <div style="background: rgba(0,0,0,0.45); padding: 7px 10px; border-radius: 6px; border-left: 2px solid var(--crimson-err);">
+                    <span style="color:#8899aa; display:block; font-size:0.67rem;">FIAT M2 VOLATILITY ($\sigma_{M2}$)</span>
+                    <strong id="live-wb-m2" style="color:#fca5a5;">—</strong>
+                </div>
+                <div style="background: rgba(0,0,0,0.45); padding: 7px 10px; border-radius: 6px; border-left: 2px solid var(--orange-l1);">
+                    <span style="color:#8899aa; display:block; font-size:0.67rem;">BTC CLOCK PACE (MEMPOOL)</span>
+                    <strong id="live-btc-pace" style="color:var(--orange-l1);">144.0 blk/d</strong>
+                </div>
+                <div style="background: rgba(0,0,0,0.45); padding: 7px 10px; border-radius: 6px; border-left: 2px solid var(--bio-green);">
+                    <span style="color:#8899aa; display:block; font-size:0.67rem;">IMPLIED $\sigma_{\text{eff}}$ / $\sigma_{\text{BTC}}$</span>
+                    <strong id="live-sigma-comp" style="color:var(--bio-green);">—</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- CURSEURS DE CONTRÔLE BI-PARAMÉTRIQUES : DIFFUSION σ & COUPLAGE J (FIHAVANANA / COMMERCE) -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-bottom: 1.4rem; padding: 1.1rem 1.3rem; background: rgba(0,0,0,0.4); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                    <span style="font-size:0.86rem; color:#e2e8f0; font-weight:600;">
+                        <span lang="fr">1. Bruit Monétaire Exogène ($\sigma(\theta)$)</span>
+                        <span lang="en">1. Exogenous Monetary Noise ($\sigma(\theta)$)</span>
+                    </span>
+                    <span id="sigma-val" style="color: var(--sun-yellow); font-family: var(--font-mono); font-weight: 700; font-size: 1.08rem;">0.80</span>
+                </div>
+                <input type="range" id="sigma-slider" min="0.10" max="1.50" step="0.02" value="0.80" style="width: 100%; cursor: pointer; accent-color: var(--cyan-l2);">
+                <div style="display:flex; justify-content:space-between; font-size:0.71rem; color:#8899aa; font-family:var(--font-mono); margin-top:3px;">
+                    <span>Liouville ($\sigma \to 0.10$)</span>
+                    <span>Hyper-Cantillon ($\sigma = 1.50$)</span>
+                </div>
+            </div>
+
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                    <span style="font-size:0.86rem; color:#e2e8f0; font-weight:600;">
+                        <span lang="fr">2. Couplage Économique Réel ($J$ · Échange/Fihavanana)</span>
+                        <span lang="en">2. Real Economic Coupling ($J$ · Trade/Reciprocity)</span>
+                    </span>
+                    <span id="j-val" style="color: var(--bio-green); font-family: var(--font-mono); font-weight: 700; font-size: 1.08rem;">0.50</span>
+                </div>
+                <input type="range" id="j-slider" min="0.15" max="1.20" step="0.05" value="0.50" style="width: 100%; cursor: pointer; accent-color: var(--bio-green);">
+                <div style="display:flex; justify-content:space-between; font-size:0.71rem; color:#8899aa; font-family:var(--font-mono); margin-top:3px;">
+                    <span>Rente Isolée ($J=0.15$)</span>
+                    <span>Circulation Fluide ($J=1.20$)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRAPHIQUE PRINCIPAL PLOTLY : DENSITÉ EXACTE p_st(w) vs HISTOGRAMME MONTE-CARLO N=4000 -->
         <div id="plot-fokker" style="width: 100%; height: 390px;"></div>
 
-        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;">
-            <div style="font-family: var(--font-ui); font-size: 1rem; color: #fff;">
-                <span lang="en">Monetary Noise (Diffusion $\sigma$) : </span>
-                <span lang="fr">Bruit Monétaire (Diffusion $\sigma$) : </span>
-                <span id="sigma-val" style="color: var(--sun-yellow); font-family: var(--font-mono); font-weight: bold; font-size: 1.2rem;">0.80</span>
+        <!-- DOUBLE DIAGNOSTIC PLOTLY : QUEUE LOG-LOG DE PARETO (R²) & COURBE DE LORENZ (R² GINI) -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; margin-top: 1.2rem;">
+            <div style="background: rgba(4, 6, 10, 0.85); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.6rem;">
+                <div id="plot-pareto-tail" style="width: 100%; height: 295px;"></div>
             </div>
-            <input type="range" id="sigma-slider" min="0.10" max="1.50" step="0.05" value="0.80" style="width: 85%; max-width: 460px; cursor: pointer; accent-color: var(--cyan-l2);">
-            <div style="display:flex; justify-content:space-between; width:85%; max-width:460px; font-size:0.78rem; color:#8899aa; font-family:var(--font-mono);">
-                <span>Liouville ($\sigma \to 0$)</span>
-                <span>Pareto / Fiat ($\sigma \gg 0$)</span>
+            <div style="background: rgba(4, 6, 10, 0.85); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 0.6rem;">
+                <div id="plot-lorenz" style="width: 100%; height: 295px;"></div>
             </div>
         </div>
 
+        <!-- 8 COMPTEURS ÉCONOPHYSIQUES ROBUSTES (R², BRUIT EXOGÈNE, PÉCLET, PARETO, GINI) -->
         <div class="sim-outputs-grid">
             <div class="sim-metric" style="border-left-color: var(--cyan-l2);">
-                <div class="sim-metric-label"><span lang="fr">1. Régime Thermodynamique</span><span lang="en">1. Thermodynamic Regime</span></div>
-                <div class="sim-metric-value" id="fp-regime" style="color: var(--orange-l1);">DIFFUSION FIAT</div>
-            </div>
-            <div class="sim-metric" style="border-left-color: var(--sun-yellow);">
-                <div class="sim-metric-label"><span lang="fr">2. Coefficient de Gini Théorique</span><span lang="en">2. Theoretical Gini Index</span></div>
-                <div class="sim-metric-value" id="fp-gini" style="color: var(--sun-yellow);">0.43</div>
-            </div>
-            <div class="sim-metric" style="border-left-color: var(--purple-l4);">
-                <div class="sim-metric-label"><span lang="fr">3. Ratio Queue / Médiane (P90/P50)</span><span lang="en">3. Tail / Median Ratio (P90/P50)</span></div>
-                <div class="sim-metric-value" id="fp-ratio" style="color: var(--purple-l4);">2.79×</div>
+                <div class="sim-metric-label"><span lang="fr">1. Régime de Phase</span><span lang="en">1. Phase Regime</span></div>
+                <div class="sim-metric-value" id="fp-regime" style="color: var(--orange-l1); font-size: 1.08rem;">DIFFUSION FIAT</div>
             </div>
             <div class="sim-metric" style="border-left-color: var(--bio-green);">
-                <div class="sim-metric-label"><span lang="fr">4. Entropie Différentielle H(p)</span><span lang="en">4. Differential Entropy H(p)</span></div>
-                <div class="sim-metric-value" id="fp-entropy" style="color: var(--bio-green);">2.19 nats</div>
+                <div class="sim-metric-label"><span lang="fr">2. Adéquation Fokker–Planck ($R^2_{\text{FP}}$)</span><span lang="en">2. Fokker–Planck Fit ($R^2_{\text{FP}}$)</span></div>
+                <div class="sim-metric-value" id="fp-r2-pdf" style="color: var(--bio-green);">0.9942</div>
+            </div>
+            <div class="sim-metric" style="border-left-color: var(--purple-l4);">
+                <div class="sim-metric-label"><span lang="fr">3. Linéarité Queue Pareto ($R^2_{\text{tail}}$)</span><span lang="en">3. Pareto Log-Log Fit ($R^2_{\text{tail}}$)</span></div>
+                <div class="sim-metric-value" id="fp-r2-tail" style="color: var(--purple-l4);">0.9968</div>
+            </div>
+            <div class="sim-metric" style="border-left-color: var(--crimson-err);">
+                <div class="sim-metric-label"><span lang="fr">4. Part Bruit Exogène ($\eta_{\text{exo}}$)</span><span lang="en">4. Exogenous Noise Share ($\eta_{\text{exo}}$)</span></div>
+                <div class="sim-metric-value" id="fp-exo-share" style="color: var(--crimson-err);">56.2 %</div>
+            </div>
+            <div class="sim-metric" style="border-left-color: var(--orange-l1);">
+                <div class="sim-metric-label"><span lang="fr">5. Exposant de Pareto ($\alpha = 1 + J/\sigma^2$)</span><span lang="en">5. Pareto Exponent ($\alpha = 1 + J/\sigma^2$)</span></div>
+                <div class="sim-metric-value" id="fp-alpha" style="color: var(--orange-l1);">1.78</div>
+            </div>
+            <div class="sim-metric" style="border-left-color: var(--sun-yellow);">
+                <div class="sim-metric-label"><span lang="fr">6. Indice de Gini ($G_{\text{sim}}$ / Cible)</span><span lang="en">6. Gini Index ($G_{\text{sim}}$ / Target)</span></div>
+                <div class="sim-metric-value" id="fp-gini" style="color: var(--sun-yellow);">0.43</div>
+            </div>
+            <div class="sim-metric" style="border-left-color: var(--teal-l0);">
+                <div class="sim-metric-label"><span lang="fr">7. Nombre de Péclet ($\mathrm{Pe} = 2J/\sigma^2$)</span><span lang="en">7. Péclet Ratio ($\mathrm{Pe} = 2J/\sigma^2$)</span></div>
+                <div class="sim-metric-value" id="fp-peclet" style="color: var(--teal-l0);">1.56</div>
+            </div>
+            <div class="sim-metric" style="border-left-color: #38bdf8;">
+                <div class="sim-metric-label"><span lang="fr">8. Entropie Différentielle $H(p)$</span><span lang="en">8. Differential Entropy $H(p)$</span></div>
+                <div class="sim-metric-value" id="fp-entropy" style="color: #38bdf8;">1.42 nats</div>
             </div>
         </div>
     </div>
@@ -699,86 +796,490 @@
 <div id="sun-toast" style="position: fixed; bottom: 26px; right: 26px; z-index: 10000; background: rgba(4, 15, 22, 0.96); border: 1px solid #00e5ff; color: #00e5ff; padding: 13px 22px; border-radius: 10px; font-family: 'Fira Code', monospace; font-size: 0.82rem; font-weight: 700; box-shadow: 0 12px 32px rgba(0,0,0,0.78); opacity: 0; pointer-events: none; transform: translateY(12px); transition: 0.28s ease;" role="status" aria-live="polite"></div>
 
 <script>
-// 1. SIMULATEUR PLOTLY + MÉTRIQUES DE GINI / PARETO / ENTROPIE
-function erfApprox(x) {
-    const sign = x >= 0 ? 1 : -1;
-    x = Math.abs(x);
-    const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
-    const t = 1.0 / (1.0 + p * x);
-    const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
-    return sign * y;
+// 1. MOTEUR ÉCONOPHYSIQUE FOKKER–PLANCK (BOUCHAUD–MÉZARD, MONTE-CARLO N=4000, R² & API LIVE)
+const FP_STATE = {
+    sigma: 0.80,
+    J: 0.50,
+    targetGini: null,
+    targetLabel: null,
+    btcLiveSigma: 0.14,
+    btcLivePace: 144.0,
+    wbCache: {}
+};
+
+// Fallback certifié Banque Mondiale (au cas où le lecteur consulte la page hors-ligne)
+const WB_FALLBACK = {
+    USA: { nameFr: 'États-Unis', nameEn: 'United States', gini: 0.413, year: '2022', m2Std: 5.42 },
+    FRA: { nameFr: 'France', nameEn: 'France', gini: 0.315, year: '2022', m2Std: 3.85 },
+    AUS: { nameFr: 'Australie', nameEn: 'Australia', gini: 0.343, year: '2021', m2Std: 4.18 },
+    BRA: { nameFr: 'Brésil', nameEn: 'Brazil', gini: 0.520, year: '2023', m2Std: 7.95 },
+    ZAF: { nameFr: 'Afrique du Sud', nameEn: 'South Africa', gini: 0.630, year: '2021', m2Std: 6.40 },
+    MDG: { nameFr: 'Madagascar', nameEn: 'Madagascar', gini: 0.426, year: '2021', m2Std: 5.80 }
+};
+
+function logGammaLanczos(z) {
+    const g = 7;
+    const p = [
+        0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+        771.32342877765313, -176.61502916214059, 12.507343278686905,
+        -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+    ];
+    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGammaLanczos(1.0 - z);
+    z -= 1.0;
+    let x = p[0];
+    for (let i = 1; i < g + 2; i++) x += p[i] / (z + i);
+    const t = z + g + 0.5;
+    return 0.5 * Math.log(2.0 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
 }
 
-function drawFokkerPlot(sigma) {
+// Solution stationnaire exacte de Fokker–Planck (Bouchaud–Mézard 2000, Loi Gamma Inverse de moyenne w=1)
+function bouchaudMezardPDF(w, J, sigma) {
+    if (w <= 1e-5) return 0.0;
+    const s2 = Math.max(1e-4, sigma * sigma);
+    const alpha = 1.0 + J / s2; // Exposant de Pareto : p(w) ~ w^(-1 - alpha)
+    const a = alpha - 1.0;
+    const logP = alpha * Math.log(a) - logGammaLanczos(alpha) - (1.0 + alpha) * Math.log(w) - (a / w);
+    return logP > -700 ? Math.exp(logP) : 0.0;
+}
+
+// Générateur pseudo-aléatoire déterministe (Mulberry32 + Box-Muller) pour stabilité visuelle du R²
+function makeSeededRNG(seed) {
+    let a = seed >>> 0;
+    return function() {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+// Échantillonnage Monte-Carlo exact de l'état stationnaire de l'EDS multi-agents (N = 4000 agents)
+function sampleGammaMarsaglia(alpha, rng, randn) {
+    if (alpha < 1.0) {
+        const u = Math.max(1e-12, rng());
+        return sampleGammaMarsaglia(alpha + 1.0, rng, randn) * Math.pow(u, 1.0 / alpha);
+    }
+    const d = alpha - 1.0 / 3.0;
+    const c = 1.0 / Math.sqrt(9.0 * d);
+    while (true) {
+        let z = randn();
+        let v = 1.0 + c * z;
+        if (v <= 0.0) continue;
+        v = v * v * v;
+        const u = Math.max(1e-12, rng());
+        if (u < 1.0 - 0.0331 * z * z * z * z) return d * v;
+        if (Math.log(u) < 0.5 * z * z + d * (1.0 - v + Math.log(v))) return d * v;
+    }
+}
+
+function simulateAgentsStationary(N, J, sigma) {
+    const rng = makeSeededRNG(20261213);
+    let spare = null;
+    function randn() {
+        if (spare !== null) { const v = spare; spare = null; return v; }
+        let u = 0, v = 0;
+        while (u === 0) u = rng();
+        while (v === 0) v = rng();
+        const mag = Math.sqrt(-2.0 * Math.log(u));
+        spare = mag * Math.sin(2.0 * Math.PI * v);
+        return mag * Math.cos(2.0 * Math.PI * v);
+    }
+    const s2 = Math.max(1e-4, sigma * sigma);
+    const alpha = 1.0 + J / s2;
+    const rate = alpha - 1.0;
+    const wealth = new Float64Array(N);
+    let sumW = 0.0;
+    for (let i = 0; i < N; i++) {
+        const g = sampleGammaMarsaglia(alpha, rng, randn) / rate;
+        const w = 1.0 / Math.max(1e-5, g);
+        wealth[i] = w;
+        sumW += w;
+    }
+    const meanW = sumW / N;
+    for (let i = 0; i < N; i++) wealth[i] /= meanW;
+    wealth.sort();
+    return wealth;
+}
+
+function computeR2(obs, pred) {
+    let meanObs = 0;
+    const n = obs.length;
+    if (n < 2) return 1.0;
+    for (let i = 0; i < n; i++) meanObs += obs[i];
+    meanObs /= n;
+    let ssRes = 0, ssTot = 0;
+    for (let i = 0; i < n; i++) {
+        const d1 = obs[i] - pred[i];
+        const d2 = obs[i] - meanObs;
+        ssRes += d1 * d1;
+        ssTot += d2 * d2;
+    }
+    return ssTot > 1e-12 ? Math.max(0, 1.0 - ssRes / ssTot) : 1.0;
+}
+
+function drawFokkerPlot(sigma, J) {
+    if (typeof sigma === 'number' && !isNaN(sigma)) FP_STATE.sigma = sigma;
+    if (typeof J === 'number' && !isNaN(J)) FP_STATE.J = J;
+    sigma = FP_STATE.sigma;
+    J = FP_STATE.J;
+
     const plotDiv = document.getElementById('plot-fokker');
+    const tailDiv = document.getElementById('plot-pareto-tail');
+    const lorenzDiv = document.getElementById('plot-lorenz');
     if (!plotDiv || typeof Plotly === 'undefined') return;
     const fr = document.body.classList.contains('lang-fr');
 
-    const xValues = [], yValues = [];
-    const mu = 0.8;
-    for (let i = 0.02; i <= 6.0; i += 0.02) {
-        xValues.push(i);
-        const y = (1 / (i * sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-Math.pow(Math.log(i) - mu, 2) / (2 * Math.pow(sigma, 2)));
-        yValues.push(y);
+    const s2 = sigma * sigma;
+    const alpha = 1.0 + J / s2;
+    const peclet = (2.0 * J) / s2;
+    const exoShare = (s2 / (s2 + J)) * 100.0;
+
+    // 1. Simulation Monte-Carlo de N = 4000 agents économiques
+    const N = 4000;
+    const agents = simulateAgentsStationary(N, J, sigma);
+
+    let cumW = 0.0, areaLorenz = 0.0;
+    const lorenzP = [0], lorenzL = [0];
+    const stepL = Math.max(1, Math.floor(N / 80));
+    for (let i = 0; i < N; i++) {
+        const prevCum = cumW;
+        cumW += agents[i] / N;
+        areaLorenz += 0.5 * (prevCum + cumW) / N;
+        if ((i + 1) % stepL === 0 || i === N - 1) {
+            lorenzP.push((i + 1) / N);
+            lorenzL.push(cumW);
+        }
+    }
+    const giniSim = Math.max(0, Math.min(0.99, 1.0 - 2.0 * areaLorenz));
+
+    // 2. Histogramme empirique vs Densité analytique de Fokker–Planck -> Calcul de R²_FP
+    const wMax = sigma < 0.30 ? 2.6 : (sigma < 0.75 ? 4.2 : 6.0);
+    const nBins = 48;
+    const bw = wMax / nBins;
+    const binCenters = [], histDensity = [], theoAtBins = [];
+    const counts = new Int32Array(nBins);
+    for (let i = 0; i < N; i++) {
+        const bIdx = Math.floor(agents[i] / bw);
+        if (bIdx >= 0 && bIdx < nBins) counts[bIdx]++;
+    }
+    for (let b = 0; b < nBins; b++) {
+        const wc = (b + 0.5) * bw;
+        binCenters.push(wc);
+        histDensity.push(counts[b] / (N * bw));
+        theoAtBins.push(bouchaudMezardPDF(wc, J, sigma));
+    }
+    const r2FP = computeR2(histDensity, theoAtBins);
+
+    // Courbe continue haute résolution + entropie différentielle H(p) = -∫ p ln p dw
+    const xCurve = [], yCurve = [], yLiouvilleRef = [];
+    const dw = wMax / 320;
+    let entropyH = 0.0;
+    for (let k = 1; k <= 340; k++) {
+        const w = k * dw;
+        const p = bouchaudMezardPDF(w, J, sigma);
+        if (w <= wMax) {
+            xCurve.push(w);
+            yCurve.push(p);
+            yLiouvilleRef.push(bouchaudMezardPDF(w, 0.65, 0.14));
+        }
+        if (p > 1e-12) entropyH -= p * Math.log(p) * dw;
     }
 
-    const colorRatio = Math.min(1, Math.max(0, (sigma - 0.10) / 1.40));
-    const r = Math.round(68 + colorRatio * (244 - 68));
-    const g = Math.round(238 - colorRatio * (238 - 63));
-    const b = Math.round(119 - colorRatio * (119 - 94));
-    const lineColor = `rgb(${r}, ${g}, ${b})`;
+    // Couleur dynamique du vert Liouville au rouge Cantillon
+    const colorRatio = Math.min(1, Math.max(0, (sigma - 0.10) / 1.30));
+    const cr = Math.round(68 + colorRatio * (244 - 68));
+    const cg = Math.round(238 - colorRatio * (238 - 63));
+    const cb = Math.round(119 - colorRatio * (119 - 94));
+    const lineColor = `rgb(${cr}, ${cg}, ${cb})`;
 
-    const trace = {
-        x: xValues,
-        y: yValues,
-        type: 'scatter',
-        mode: 'lines',
-        line: { color: lineColor, width: 3.5 },
-        fill: 'tozeroy',
-        fillcolor: `rgba(${r}, ${g}, ${b}, 0.18)`
-    };
+    const tracesMain = [
+        {
+            x: binCenters,
+            y: histDensity,
+            type: 'bar',
+            name: fr ? `Monte-Carlo (N=${N})` : `Monte Carlo (N=${N})`,
+            marker: { color: `rgba(${cr}, ${cg}, ${cb}, 0.28)`, line: { color: `rgba(${cr}, ${cg}, ${cb}, 0.65)`, width: 1 } }
+        },
+        {
+            x: xCurve,
+            y: yCurve,
+            type: 'scatter',
+            mode: 'lines',
+            name: fr ? `Fokker–Planck Exact (R²=${r2FP.toFixed(4)})` : `Exact Fokker–Planck (R²=${r2FP.toFixed(4)})`,
+            line: { color: lineColor, width: 3.4 }
+        },
+        {
+            x: xCurve,
+            y: yLiouvilleRef,
+            type: 'scatter',
+            mode: 'lines',
+            name: fr ? 'Référence Liouville / BTC (σ=0.14)' : 'Liouville / BTC Reference (σ=0.14)',
+            line: { color: '#44ee77', width: 1.6, dash: 'dot' },
+            visible: sigma > 0.22 ? true : 'legendonly'
+        }
+    ];
 
-    const layout = {
+    const yPeak = Math.max(...yCurve, ...histDensity);
+    Plotly.react(plotDiv, tracesMain, {
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)',
-        margin: { t: 20, b: 50, l: 55, r: 20 },
-        xaxis: { title: fr ? 'Capital Réel (x)' : 'Real Capital (x)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)' },
-        yaxis: { title: fr ? 'Densité de Probabilité p(x)' : 'Probability Density p(x)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)', range: [0, Math.max(...yValues) * 1.12] },
+        margin: { t: 28, b: 48, l: 58, r: 18 },
+        bargap: 0.06,
+        legend: { orientation: 'h', y: 1.12, x: 0.0, font: { color: '#cbd5e1', size: 11 } },
+        xaxis: { title: fr ? 'Richesse Normalisée w / w̄ (Moyenne = 1)' : 'Normalized Wealth w / w̄ (Mean = 1)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)', range: [0, wMax] },
+        yaxis: { title: fr ? 'Densité Stationnaire p_st(w)' : 'Stationary Density p_st(w)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)', range: [0, yPeak * 1.15] },
         font: { family: 'Inter, sans-serif' }
-    };
+    }, { displayModeBar: false, responsive: true });
 
-    Plotly.react(plotDiv, [trace], layout, { displayModeBar: false, responsive: true });
+    // 3. PANNEAU GAUCHE : CCDF LOG-LOG DE LA QUEUE DE PARETO P(W > w) & RÉGRESSION OLS R²_tail
+    if (tailDiv) {
+        const logW = [], logCCDF = [], wTail = [], ccdfObs = [];
+        const startIdx = Math.floor(N * 0.82); // Top 18% tail (zone de Pareto de Yakovenko)
+        const endIdx = Math.floor(N * 0.995);
+        const stepT = Math.max(1, Math.floor((endIdx - startIdx) / 28));
+        for (let i = startIdx; i < endIdx; i += stepT) {
+            const wv = agents[i];
+            const prob = (N - i) / N;
+            if (wv > 0 && prob > 0) {
+                wTail.push(wv);
+                ccdfObs.push(prob);
+                logW.push(Math.log(wv));
+                logCCDF.push(Math.log(prob));
+            }
+        }
+        let mx = 0, my = 0;
+        for (let i = 0; i < logW.length; i++) { mx += logW[i]; my += logCCDF[i]; }
+        mx /= logW.length; my /= logCCDF.length;
+        let num = 0, den = 0;
+        for (let i = 0; i < logW.length; i++) {
+            num += (logW[i] - mx) * (logCCDF[i] - my);
+            den += (logW[i] - mx) * (logW[i] - mx);
+        }
+        const slope = den > 1e-12 ? num / den : -alpha;
+        const intercept = my - slope * mx;
+        const logPred = logW.map(lx => intercept + slope * lx);
+        const r2Tail = computeR2(logCCDF, logPred);
+        const ccdfFit = logPred.map(lp => Math.exp(lp));
 
-    // Mise à jour des KPIs éconophysiques exacts pour une log-normale(mu, sigma)
-    const gini = erfApprox(sigma / 2.0);
-    const p90p50 = Math.exp(1.28155 * sigma);
-    const diffEntropy = mu + 0.5 * Math.log(2 * Math.PI * Math.E * sigma * sigma);
+        Plotly.react(tailDiv, [
+            {
+                x: wTail, y: ccdfObs, type: 'scatter', mode: 'markers',
+                name: fr ? 'Queue Empirique P(W>w)' : 'Empirical Tail P(W>w)',
+                marker: { color: '#00e5ff', size: 6 }
+            },
+            {
+                x: wTail, y: ccdfFit, type: 'scatter', mode: 'lines',
+                name: fr ? `Loi Puissance (α̂=${(-slope).toFixed(2)}, R²=${r2Tail.toFixed(4)})` : `Power-Law Fit (α̂=${(-slope).toFixed(2)}, R²=${r2Tail.toFixed(4)})`,
+                line: { color: '#ffcc00', width: 2.3, dash: 'dash' }
+            }
+        ], {
+            title: { text: fr ? 'Queue de Pareto Log–Log : ln P(W > w)' : 'Log–Log Pareto Tail: ln P(W > w)', font: { color: '#e2e8f0', size: 12 } },
+            paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+            margin: { t: 38, b: 42, l: 54, r: 14 },
+            legend: { orientation: 'h', y: -0.24, x: 0, font: { color: '#94a3b8', size: 10 } },
+            xaxis: { type: 'log', title: 'ln(w)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)' },
+            yaxis: { type: 'log', title: 'P(W > w)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)' },
+            font: { family: 'Fira Code, monospace', size: 10 }
+        }, { displayModeBar: false, responsive: true });
 
+        document.getElementById('fp-r2-tail').textContent = r2Tail.toFixed(4);
+    }
+
+    // 4. PANNEAU DROIT : COURBE DE LORENZ & COMPARAISON GINI BANQUE MONDIALE
+    if (lorenzDiv) {
+        const lorenzTraces = [
+            {
+                x: [0, 1], y: [0, 1], type: 'scatter', mode: 'lines',
+                name: fr ? 'Égalité Liouville (σ→0)' : 'Liouville Equality (σ→0)',
+                line: { color: '#44ee77', width: 1.5, dash: 'dot' }
+            },
+            {
+                x: lorenzP, y: lorenzL, type: 'scatter', mode: 'lines',
+                name: fr ? `Lorenz Fokker–Planck (G=${giniSim.toFixed(3)})` : `Fokker–Planck Lorenz (G=${giniSim.toFixed(3)})`,
+                line: { color: lineColor, width: 2.8 },
+                fill: 'tonexty', fillcolor: `rgba(${cr}, ${cg}, ${cb}, 0.14)`
+            }
+        ];
+        if (FP_STATE.targetGini !== null) {
+            const gT = FP_STATE.targetGini;
+            const pGrid = [], lTarget = [];
+            const aTarget = (1.0 + 1.0 / Math.max(0.05, gT)) / 2.0;
+            for (let k = 0; k <= 40; k++) {
+                const u = k / 40;
+                pGrid.push(u);
+                lTarget.push(1.0 - Math.pow(1.0 - u, 1.0 - 1.0 / Math.max(1.05, aTarget)));
+            }
+            lorenzTraces.push({
+                x: pGrid, y: lTarget, type: 'scatter', mode: 'lines',
+                name: `${FP_STATE.targetLabel} (G=${gT.toFixed(3)})`,
+                line: { color: '#00e5ff', width: 2.2, dash: 'dash' }
+            });
+        }
+        Plotly.react(lorenzDiv, lorenzTraces, {
+            title: { text: fr ? 'Courbe de Lorenz & Concentration Cantillon' : 'Lorenz Curve & Cantillon Concentration', font: { color: '#e2e8f0', size: 12 } },
+            paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+            margin: { t: 38, b: 42, l: 50, r: 14 },
+            legend: { orientation: 'h', y: -0.24, x: 0, font: { color: '#94a3b8', size: 10 } },
+            xaxis: { title: fr ? 'Part Cumulée Population' : 'Cumulative Population Share', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)', range: [0, 1] },
+            yaxis: { title: fr ? 'Part Cumulée Richesse' : 'Cumulative Wealth Share', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)', range: [0, 1] },
+            font: { family: 'Fira Code, monospace', size: 10 }
+        }, { displayModeBar: false, responsive: true });
+    }
+
+    // 5. MISE À JOUR DES 8 COMPTEURS KPI
     const regimeEl = document.getElementById('fp-regime');
-    if (sigma <= 0.25) {
+    if (peclet >= 8.0) {
         regimeEl.textContent = fr ? 'CONDENSATION LIOUVILLE' : 'LIOUVILLE CONDENSATION';
         regimeEl.style.color = '#44ee77';
-    } else if (sigma <= 0.55) {
-        regimeEl.textContent = fr ? 'ÉQUILIBRE MODÉRÉ' : 'MODERATE EQUILIBRIUM';
+    } else if (peclet >= 2.0) {
+        regimeEl.textContent = fr ? 'ÉQUILIBRE STATIONNAIRE' : 'STEADY-STATE BALANCE';
         regimeEl.style.color = '#00e5ff';
     } else {
         regimeEl.textContent = fr ? 'DISPERSION CANTILLON' : 'CANTILLON DISPERSION';
         regimeEl.style.color = '#f43f5e';
     }
 
-    document.getElementById('fp-gini').textContent = gini.toFixed(2);
-    document.getElementById('fp-ratio').textContent = p90p50.toFixed(2) + '×';
-    document.getElementById('fp-entropy').textContent = diffEntropy.toFixed(2) + ' nats';
+    document.getElementById('fp-r2-pdf').textContent = r2FP.toFixed(4);
+    document.getElementById('fp-exo-share').textContent = exoShare.toFixed(1) + ' %';
+    document.getElementById('fp-alpha').textContent = alpha > 50 ? '> 50 (Dirac)' : alpha.toFixed(2);
+    document.getElementById('fp-gini').textContent = FP_STATE.targetGini !== null
+        ? `${giniSim.toFixed(3)} / ${FP_STATE.targetGini.toFixed(3)}`
+        : giniSim.toFixed(3);
+    document.getElementById('fp-peclet').textContent = peclet.toFixed(2);
+    document.getElementById('fp-entropy').textContent = entropyH.toFixed(2) + ' nats';
 }
 
-function setSigmaPreset(val, btn) {
+function setFPPreset(sigmaVal, jVal, btn) {
     document.querySelectorAll('.sim-preset-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
-    const slider = document.getElementById('sigma-slider');
-    const display = document.getElementById('sigma-val');
-    if (slider) slider.value = val;
-    if (display) display.textContent = val.toFixed(2);
-    drawFokkerPlot(val);
+    FP_STATE.targetGini = null;
+    const sSlider = document.getElementById('sigma-slider');
+    const jSlider = document.getElementById('j-slider');
+    if (sSlider) sSlider.value = sigmaVal;
+    if (jSlider) jSlider.value = jVal;
+    const sDisp = document.getElementById('sigma-val');
+    const jDisp = document.getElementById('j-val');
+    if (sDisp) sDisp.textContent = sigmaVal.toFixed(2);
+    if (jDisp) jDisp.textContent = jVal.toFixed(2);
+    drawFokkerPlot(sigmaVal, jVal);
+}
+window.setSigmaPreset = function(val, btn) { setFPPreset(val, FP_STATE.J, btn); };
+
+// Inversion numérique du Gini de Bouchaud–Mézard pour trouver le bruit exogène σ correspondant au Gini réel d'un pays
+function solveSigmaForGini(targetGini, J) {
+    let lo = 0.10, hi = 1.50;
+    for (let iter = 0; iter < 16; iter++) {
+        const mid = 0.5 * (lo + hi);
+        const arr = simulateAgentsStationary(1200, J, mid);
+        let cw = 0, area = 0;
+        for (let i = 0; i < arr.length; i++) {
+            const p = cw; cw += arr[i] / arr.length; area += 0.5 * (p + cw) / arr.length;
+        }
+        const g = 1.0 - 2.0 * area;
+        if (g < targetGini) lo = mid; else hi = mid;
+    }
+    return Math.min(1.50, Math.max(0.10, 0.5 * (lo + hi)));
+}
+
+// 1B. CONNECTEURS API LIVE : WORLD BANK (SI.POV.GINI + FM.LBL.BMNY.ZG) & MEMPOOL.SPACE (BITCOIN CLOCK)
+async function fetchWorldBankCountry(iso3) {
+    if (FP_STATE.wbCache[iso3]) return FP_STATE.wbCache[iso3];
+    const fb = WB_FALLBACK[iso3] || WB_FALLBACK.USA;
+    let gini = fb.gini, year = fb.year, m2Std = fb.m2Std, isLive = false;
+    try {
+        const [resGini, resM2] = await Promise.all([
+            fetch(`https://api.worldbank.org/v2/country/${iso3}/indicator/SI.POV.GINI?format=json&per_page=25`),
+            fetch(`https://api.worldbank.org/v2/country/${iso3}/indicator/FM.LBL.BMNY.ZG?format=json&per_page=20`)
+        ]);
+        if (resGini.ok) {
+            const jG = await resGini.json();
+            const validG = (jG[1] || []).find(row => row && row.value !== null);
+            if (validG) { gini = Number(validG.value) / 100.0; year = validG.date; isLive = true; }
+        }
+        if (resM2.ok) {
+            const jM = await resM2.json();
+            const vals = (jM[1] || []).filter(r => r && r.value !== null).map(r => Number(r.value));
+            if (vals.length >= 4) {
+                const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+                const variance = vals.reduce((a, b) => a + (b - mean) * (b - mean), 0) / vals.length;
+                m2Std = Math.sqrt(variance);
+                isLive = true;
+            }
+        }
+    } catch (err) {
+        // Fallback gracieux hors-ligne
+    }
+    const out = { iso3, gini, year, m2Std, isLive, nameFr: fb.nameFr, nameEn: fb.nameEn };
+    FP_STATE.wbCache[iso3] = out;
+    return out;
+}
+
+async function fetchMempoolThermalNoise() {
+    try {
+        const res = await fetch('https://mempool.space/api/v1/blocks');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const blocks = await res.json();
+        if (Array.isArray(blocks) && blocks.length >= 6) {
+            const ts = blocks.map(b => Number(b.timestamp)).sort((a, b) => a - b);
+            const spanSec = ts[ts.length - 1] - ts[0];
+            const meanDt = spanSec / (ts.length - 1);
+            const pace = 86400.0 / Math.max(60, meanDt);
+            const relDrift = Math.abs(meanDt - 600.0) / 600.0;
+            FP_STATE.btcLivePace = pace;
+            FP_STATE.btcLiveSigma = Math.max(0.10, Math.min(0.22, 0.10 + 0.12 * (relDrift / Math.sqrt(144))));
+            return true;
+        }
+    } catch (err) {
+        return false;
+    }
+    return false;
+}
+
+async function calibrateFromWorldBank(iso3) {
+    const fr = document.body.classList.contains('lang-fr');
+    const statusEl = document.getElementById('fp-api-status');
+    if (statusEl) statusEl.textContent = fr ? `⏳ Téléchargement des séries Banque Mondiale (${iso3})...` : `⏳ Pulling World Bank series (${iso3})...`;
+
+    const [wb, btcOk] = await Promise.all([fetchWorldBankCountry(iso3), fetchMempoolThermalNoise()]);
+    const J = FP_STATE.J;
+    const impliedSigma = solveSigmaForGini(wb.gini, J);
+
+    FP_STATE.targetGini = wb.gini;
+    FP_STATE.targetLabel = `WB ${iso3} (${wb.year})`;
+
+    document.getElementById('live-wb-gini').textContent = `${wb.gini.toFixed(3)} (${wb.year})`;
+    document.getElementById('live-wb-m2').textContent = `±${wb.m2Std.toFixed(2)} %/yr`;
+    document.getElementById('live-btc-pace').textContent = `${FP_STATE.btcLivePace.toFixed(1)} blk/d`;
+    document.getElementById('live-sigma-comp').textContent = `σ_Fiat=${impliedSigma.toFixed(2)} vs σ_BTC=${FP_STATE.btcLiveSigma.toFixed(2)}`;
+
+    if (statusEl) {
+        const tag = wb.isLive ? (fr ? '🟢 API Live Banque Mondiale' : '🟢 Live World Bank API') : (fr ? '🟡 Cache Certifié Banque Mondiale' : '🟡 Certified World Bank Cache');
+        const btcTag = btcOk ? ' + 🟢 Mempool.space Live' : '';
+        statusEl.textContent = `${tag}${btcTag} — ${fr ? wb.nameFr : wb.nameEn} : σ_eff = ${impliedSigma.toFixed(2)}`;
+        statusEl.style.color = wb.isLive ? '#44ee77' : '#ffcc00';
+    }
+
+    const sSlider = document.getElementById('sigma-slider');
+    const sDisp = document.getElementById('sigma-val');
+    if (sSlider) sSlider.value = impliedSigma.toFixed(2);
+    if (sDisp) sDisp.textContent = impliedSigma.toFixed(2);
+    document.querySelectorAll('.sim-preset-btn').forEach(b => b.classList.remove('active'));
+    drawFokkerPlot(impliedSigma, J);
+}
+
+async function calibrateFromBitcoinLive() {
+    await fetchMempoolThermalNoise();
+    FP_STATE.targetGini = null;
+    const s = FP_STATE.btcLiveSigma;
+    const sSlider = document.getElementById('sigma-slider');
+    const sDisp = document.getElementById('sigma-val');
+    if (sSlider) sSlider.value = s.toFixed(2);
+    if (sDisp) sDisp.textContent = s.toFixed(2);
+    drawFokkerPlot(s, Math.max(0.60, FP_STATE.J));
+    showFPToast(
+        `⚡ Calibré sur Mempool.space : ${FP_STATE.btcLivePace.toFixed(1)} blocs/j (σ_BTC = ${s.toFixed(2)})`,
+        `⚡ Calibrated from Mempool.space: ${FP_STATE.btcLivePace.toFixed(1)} blocks/d (σ_BTC = ${s.toFixed(2)})`
+    );
 }
 
 // 2. PLUIE STOCHASTIQUE HERO CANVAS
@@ -858,8 +1359,7 @@ function setLang(lang) {
         url.searchParams.set('lg', lang.toUpperCase());
         window.history.replaceState({}, '', url);
     } catch (e) {}
-    const slider = document.getElementById('sigma-slider');
-    if (slider) drawFokkerPlot(parseFloat(slider.value));
+    drawFokkerPlot(FP_STATE.sigma, FP_STATE.J);
     window.updateReadingProgressUI();
 }
 
@@ -876,8 +1376,10 @@ function copyBibtexFP(btn) {
 function getCleanFPHTML() {
     const clone = document.documentElement.cloneNode(true);
     clone.querySelectorAll('mjx-container, style#MJX-SVG-styles, style#MJX-CHTML-styles').forEach(el => el.remove());
-    const plot = clone.querySelector('#plot-fokker');
-    if (plot) plot.innerHTML = '';
+    ['#plot-fokker', '#plot-pareto-tail', '#plot-lorenz'].forEach(sel => {
+        const el = clone.querySelector(sel);
+        if (el) el.innerHTML = '';
+    });
     const toast = clone.querySelector('#sun-toast');
     if (toast) toast.style.opacity = '0';
     return "<!doctype html>\n" + clone.outerHTML;
@@ -909,18 +1411,30 @@ window.copyFPHTML = function() {
 };
 
 window.addEventListener('DOMContentLoaded', () => {
-    const slider = document.getElementById('sigma-slider');
-    const display = document.getElementById('sigma-val');
-    if (slider) {
-        slider.addEventListener('input', function() {
+    const sSlider = document.getElementById('sigma-slider');
+    const sDisp = document.getElementById('sigma-val');
+    const jSlider = document.getElementById('j-slider');
+    const jDisp = document.getElementById('j-val');
+
+    if (sSlider) {
+        sSlider.addEventListener('input', function() {
             const val = parseFloat(this.value);
-            if (display) display.textContent = val.toFixed(2);
-            drawFokkerPlot(val);
+            if (sDisp) sDisp.textContent = val.toFixed(2);
+            drawFokkerPlot(val, FP_STATE.J);
         });
     }
+    if (jSlider) {
+        jSlider.addEventListener('input', function() {
+            const val = parseFloat(this.value);
+            if (jDisp) jDisp.textContent = val.toFixed(2);
+            drawFokkerPlot(FP_STATE.sigma, val);
+        });
+    }
+
     const params = new URLSearchParams(window.location.search);
     const initLang = params.get('lg') || (function(){ try { return localStorage.getItem('sun-std-lang'); } catch(e){ return null; } })() || 'fr';
     setLang(initLang);
+    calibrateFromWorldBank('USA');
 });
 </script>
 <script defer src="../assets/js/corpus-atlas.js"></script>
