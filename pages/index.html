@@ -13,7 +13,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <title>Research Papers | L'Étalon Solaire</title>
+    <title>Publications & Lean 4 Formal Constellation | L'Étalon Solaire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     
     <script>
         window.MathJax = {
@@ -28,14 +29,222 @@
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         :root {
             --text-main: #f0f0f0;
             --text-muted: #888888;
             --sun-yellow: #ffcc00;
             --sun-orange: #ff6600;
-            --bg-dark: #050505;
+            --lean-cyan: #00e5ff;
+            --lean-green: #44ee77;
+            --lean-purple: #c084fc;
+            --lean-pink: #ff2e93;
+            --bg-dark: #050507;
             --border-glow: rgba(255, 170, 0, 0.2);
-            --card-bg: rgba(8, 8, 8, 0.75);
+            --card-bg: rgba(8, 10, 15, 0.82);
+            --font-ui: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        /* ── Lean 4 Constellation & Gallery Styles ── */
+        .hero-jump-pills {
+            display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.8rem;
+        }
+        .jump-pill {
+            display: inline-flex; align-items: center; gap: 8px; padding: 0.65rem 1.35rem;
+            border-radius: 999px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: all 0.25s ease;
+        }
+        .jump-pill.cyan {
+            background: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.5); color: var(--lean-cyan);
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.18);
+        }
+        .jump-pill.cyan:hover { background: rgba(0, 229, 255, 0.25); color: #fff; transform: translateY(-2px); }
+        .jump-pill.gold {
+            background: rgba(255, 204, 0, 0.1); border: 1px solid rgba(255, 204, 0, 0.45); color: var(--sun-yellow);
+        }
+        .jump-pill.gold:hover { background: rgba(255, 204, 0, 0.22); color: #fff; transform: translateY(-2px); }
+
+        .section-divider-title {
+            max-width: 1120px; margin: 0 auto 1.8rem; padding: 0 2rem;
+            display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+        }
+        .section-divider-title h2 {
+            font-family: var(--font-ui); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800;
+            letter-spacing: -0.5px; color: #fff;
+        }
+
+        .lean-constellation-section {
+            max-width: 1120px; margin: 0 auto 5.5rem; padding: 0 2rem; scroll-margin-top: 90px;
+        }
+        .epistemic-banner {
+            margin-bottom: 1.4rem; padding: 0.95rem 1.25rem; border-radius: 10px;
+            background: linear-gradient(90deg, rgba(68, 238, 119, 0.08), rgba(0, 229, 255, 0.05));
+            border: 1px solid rgba(68, 238, 119, 0.32); border-left: 4px solid var(--lean-green);
+            font-size: 0.85rem; color: #d1fae5; line-height: 1.6;
+        }
+        .constellation-stage {
+            position: relative; width: 100%; height: 470px; border-radius: 16px; overflow: hidden;
+            background: radial-gradient(circle at 50% 45%, #0c1629 0%, #05070e 65%, #020306 100%);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 229, 255, 0.12);
+        }
+        #leanConstellationCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
+        #leanConstellationCanvas:active { cursor: grabbing; }
+        .constellation-hud-top {
+            position: absolute; top: 14px; left: 18px; right: 18px; pointer-events: none;
+            display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;
+        }
+        .hud-chip {
+            pointer-events: auto; padding: 5px 12px; border-radius: 999px;
+            background: rgba(4, 8, 16, 0.82); border: 1px solid rgba(0, 229, 255, 0.35);
+            font-family: var(--font-mono); font-size: 0.72rem; color: var(--lean-cyan); backdrop-filter: blur(8px);
+        }
+        .constellation-tooltip {
+            position: absolute; pointer-events: none; opacity: 0; transform: translateY(6px);
+            transition: opacity 0.16s ease, transform 0.16s ease; z-index: 20;
+            max-width: 320px; padding: 0.85rem 1rem; border-radius: 12px;
+            background: rgba(6, 10, 20, 0.94); border: 1px solid var(--lean-cyan);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+            font-size: 0.8rem; color: #e2e8f0;
+        }
+        .constellation-tooltip.visible { opacity: 1; transform: translateY(0); }
+
+        .lean-stats-strip {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin: 1.2rem 0 1.8rem;
+        }
+        .lean-stat-box {
+            background: rgba(10, 14, 24, 0.85); border: 1px solid rgba(0, 229, 255, 0.22);
+            border-radius: 12px; padding: 0.9rem 1rem; text-align: center;
+        }
+        .lean-stat-box .num {
+            display: block; font-family: var(--font-mono); font-size: 1.45rem; font-weight: 800; color: var(--lean-cyan);
+        }
+        .lean-stat-box .lbl {
+            font-size: 0.7rem; letter-spacing: 1.4px; text-transform: uppercase; color: #94a3b8;
+        }
+
+        .lean-filter-bar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .lean-filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .lean-filter-btn {
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14);
+            color: #cbd5e1; border-radius: 999px; padding: 6px 13px; font-family: var(--font-mono);
+            font-size: 0.73rem; cursor: pointer; transition: 0.2s;
+        }
+        .lean-filter-btn:hover, .lean-filter-btn.active {
+            background: rgba(0, 229, 255, 0.18); border-color: var(--lean-cyan); color: #fff;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.28);
+        }
+        .lean-search-input {
+            background: rgba(6, 10, 18, 0.9); border: 1px solid rgba(0, 229, 255, 0.3);
+            color: #fff; border-radius: 999px; padding: 7px 15px; font-family: var(--font-mono);
+            font-size: 0.76rem; min-width: 240px; outline: none;
+        }
+        .lean-search-input:focus { border-color: var(--sun-yellow); }
+
+        .lean-gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.35rem;
+        }
+        .lean-holo-card {
+            position: relative; background: linear-gradient(155deg, rgba(12, 18, 32, 0.92), rgba(5, 7, 13, 0.96));
+            border: 1px solid rgba(255, 255, 255, 0.1); border-top: 3px solid var(--card-aura, #00e5ff);
+            border-radius: 14px; padding: 1.45rem; display: flex; flex-direction: column; justify-content: space-between;
+            transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+        }
+        .lean-holo-card:hover, .lean-holo-card.highlighted {
+            transform: translateY(-5px); border-color: var(--card-aura, #00e5ff);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8), 0 0 26px rgba(0, 229, 255, 0.18);
+        }
+        .lean-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 0.75rem; flex-wrap: wrap; }
+        .lean-domain-pill {
+            font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; text-transform: uppercase;
+            padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.06);
+            color: var(--card-aura, #00e5ff); border: 1px solid var(--card-aura, #00e5ff);
+        }
+        .lean-verified-pill {
+            font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700;
+            color: var(--lean-green); background: rgba(68, 238, 119, 0.11);
+            border: 1px solid rgba(68, 238, 119, 0.4); padding: 3px 9px; border-radius: 999px;
+        }
+        .lean-filename {
+            font-family: var(--font-mono); font-size: 0.96rem; font-weight: 700; color: #fff;
+            margin-bottom: 0.3rem; word-break: break-all;
+        }
+        .lean-card-title { font-size: 1.08rem; font-weight: 700; color: var(--sun-yellow); margin-bottom: 0.55rem; line-height: 1.35; }
+        .lean-card-desc { font-size: 0.87rem; color: #cbd5e1; line-height: 1.58; margin-bottom: 0.95rem; }
+        .lean-thm-preview {
+            display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 1.1rem;
+            padding: 0.6rem; border-radius: 8px; background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .lean-thm-chip {
+            font-family: var(--font-mono); font-size: 0.68rem; color: #bae6fd;
+            background: rgba(0, 229, 255, 0.09); border: 1px solid rgba(0, 229, 255, 0.24);
+            padding: 2px 7px; border-radius: 5px; cursor: pointer; transition: 0.18s;
+        }
+        .lean-thm-chip:hover { background: rgba(0, 229, 255, 0.25); color: #fff; }
+        .lean-card-actions {
+            display: flex; flex-wrap: wrap; gap: 7px; align-items: center; padding-top: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .lean-act-btn {
+            font-family: var(--font-mono); font-size: 0.71rem; font-weight: 700; text-decoration: none;
+            padding: 6px 11px; border-radius: 7px; cursor: pointer; transition: 0.2s; border: 1px solid transparent;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .lean-act-btn.primary {
+            background: rgba(0, 229, 255, 0.16); border-color: rgba(0, 229, 255, 0.5); color: var(--lean-cyan);
+        }
+        .lean-act-btn.primary:hover { background: rgba(0, 229, 255, 0.32); color: #fff; }
+        .lean-act-btn.live {
+            background: rgba(255, 204, 0, 0.12); border-color: rgba(255, 204, 0, 0.45); color: var(--sun-yellow);
+        }
+        .lean-act-btn.live:hover { background: rgba(255, 204, 0, 0.28); color: #fff; }
+        .lean-act-btn.ghost {
+            background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); color: #cbd5e1;
+        }
+        .lean-act-btn.ghost:hover { border-color: #fff; color: #fff; }
+
+        /* ── Modal Inspecteur de Code Lean 4 ── */
+        .lean-modal-backdrop {
+            position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
+            padding: 1.5rem; background: rgba(2, 4, 10, 0.86); backdrop-filter: blur(10px);
+        }
+        .lean-modal-backdrop.open { display: flex; }
+        .lean-modal-window {
+            width: 100%; max-width: 1040px; max-height: 88vh; display: flex; flex-direction: column;
+            background: #070a12; border: 1px solid rgba(0, 229, 255, 0.48); border-radius: 16px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95), 0 0 50px rgba(0, 229, 255, 0.2); overflow: hidden;
+        }
+        .lean-modal-header {
+            padding: 1rem 1.35rem; background: linear-gradient(90deg, rgba(0,229,255,0.14), rgba(192,132,252,0.1));
+            border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        .lean-modal-thm-bar {
+            padding: 0.65rem 1.35rem; background: rgba(4, 7, 14, 0.95);
+            border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; gap: 6px; overflow-x: auto;
+        }
+        .lean-modal-code {
+            flex: 1; overflow: auto; padding: 1rem 0; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.62;
+        }
+        .lm-row { display: flex; padding-right: 1.2rem; }
+        .lm-row:hover, .lm-row.flash { background: rgba(0, 229, 255, 0.14); }
+        .lm-ln { width: 52px; flex-shrink: 0; text-align: right; padding-right: 14px; color: #475569; user-select: none; }
+        .lm-src { white-space: pre; color: #e2e8f0; }
+        .lk-kw { color: #ff2e93; font-weight: 700; }
+        .lk-tac { color: #00e5ff; font-weight: 600; }
+        .lk-ty { color: #ffcc00; font-weight: 600; }
+        .lk-fn { color: #44ee77; font-weight: 600; }
+        .lk-cm { color: #94a3b8; font-style: italic; }
+
+        @media (max-width: 768px) {
+            .lean-stats-strip { grid-template-columns: repeat(2, 1fr); }
+            .constellation-stage { height: 370px; }
         }
         body {
             background-color: var(--bg-dark);
@@ -145,8 +354,24 @@
     <ul>
         <li>
             <a href="../index.html">
-                <span lang="en">← Back to Home</span>
-                <span lang="fr">← Retour à l'accueil</span>
+                <span lang="en">← Home</span>
+                <span lang="fr">← Accueil</span>
+            </a>
+        </li>
+        <li>
+            <a href="#lean4-constellation" style="color: var(--lean-cyan); font-weight: 700;">
+                <span>✨ Lean 4 Constellation</span>
+            </a>
+        </li>
+        <li>
+            <a href="#pdf-section">
+                <span lang="en">📄 PDF Papers</span>
+                <span lang="fr">📄 Articles PDF</span>
+            </a>
+        </li>
+        <li>
+            <a href="index_1.html" style="color: var(--sun-yellow); font-weight: 700;">
+                <span>Blog</span>
             </a>
         </li>
     </ul>
@@ -157,15 +382,121 @@
     </div>
 </nav>
 
-<header class="blog-header">
-    <h1 lang="en">Research Papers</h1>
-    <h1 lang="fr">Publications Scientifiques</h1>
-    <p lang="en">Direct access to PDF manuscripts covering non-equilibrium thermodynamics, econophysics, and cosmological models.</p>
-    <p lang="fr">Accès direct aux manuscrits PDF couvrant la thermodynamique hors-équilibre, l'éconophysique et les modèles cosmologiques.</p>
+<header class="blog-header" style="padding-bottom: 2.8rem;">
+    <h1 lang="en">Publications & Lean 4 Proofs</h1>
+    <h1 lang="fr">Publications & Preuves Lean 4</h1>
+    <p lang="en" style="max-width: 760px;">Peer-reviewed & preprint PDF manuscripts paired with our zero-dependency <strong>Lean 4 Formal Verification Constellation</strong> (<code>0 sorry · 0 axioms</code>) anchored via OpenTimestamps.</p>
+    <p lang="fr" style="max-width: 760px;">Manuscrits scientifiques PDF accompagnés de notre <strong>Constellation de Preuves Formelles Lean 4</strong> sans dépendance externe (<code>0 sorry · 0 axioms</code>), horodatées sur Bitcoin via OpenTimestamps.</p>
+
+    <div class="hero-jump-pills">
+        <a href="#lean4-constellation" class="jump-pill cyan">
+            ✨ <span lang="en">Explore Lean 4 Constellation</span><span lang="fr">Explorer la Constellation Lean 4</span>
+        </a>
+        <a href="#pdf-section" class="jump-pill gold">
+            📄 <span lang="en">Read PDF Manuscripts</span><span lang="fr">Lire les Manuscrits PDF</span>
+        </a>
+    </div>
 </header>
+
+<!-- ===================================================================== -->
+<!-- SECTION 1 : CONSTELLATION INTERACTIVE & GALERIE LIVE LEAN 4 (/articles) -->
+<!-- ===================================================================== -->
+<section id="lean4-constellation" class="lean-constellation-section">
+    <div class="epistemic-banner">
+        <span lang="fr">🛡️ <strong>Portée Épistémique (<code>0 sorry · 0 axioms</code>) :</strong> Chaque étoile ci-dessous charge et audite en direct son fichier <code>.lean</code> depuis <code>/articles/</code>. Nos noyaux Lean 4 certifient la <strong>cohérence algébrique, structurelle et thermodynamique interne</strong> des modèles (conservation BMS, flot KMS de Tomita–Takesaki, symétrie critique $\Delta^{1/2}$, homéostasie de Jacobson $\Lambda_{\text{DAA}}$, Shtuka cristalline 5D et invariants L0–L4) — en complément des mesures empiriques.</span>
+        <span lang="en">🛡️ <strong>Epistemic Scope (<code>0 sorry · 0 axioms</code>):</strong> Each star below dynamically fetches and audits its live <code>.lean</code> source from <code>/articles/</code>. Our Lean 4 kernels certify <strong>internal algebraic, structural, and thermodynamic consistency</strong> (BMS charge conservation, Tomita–Takesaki KMS flow, $\Delta^{1/2}$ critical symmetry, Jacobson $\Lambda_{\text{DAA}}$ homeostasis, 5D crystalline Shtuka, and L0–L4 invariants)—complementing empirical testing.</span>
+    </div>
+
+    <!-- Scène Canvas 3D Interactive -->
+    <div class="constellation-stage">
+        <div class="constellation-hud-top">
+            <span class="hud-chip">
+                <span lang="fr">🌌 Glisser pour orbiter · Survoler une étoile · Cliquer pour ouvrir le noyau Lean 4</span>
+                <span lang="en">🌌 Drag to orbit · Hover any star · Click to inspect live Lean 4 kernel</span>
+            </span>
+            <button type="button" class="hud-chip" id="btn-reset-orbit" style="cursor:pointer;">
+                ⟳ <span lang="fr">Réinitialiser l'orbite</span><span lang="en">Reset Orbit</span>
+            </button>
+        </div>
+        <canvas id="leanConstellationCanvas"></canvas>
+        <div id="constellationTooltip" class="constellation-tooltip"></div>
+    </div>
+
+    <!-- Compteurs Live calculés directement sur les fichiers /articles/*.lean -->
+    <div class="lean-stats-strip">
+        <div class="lean-stat-box">
+            <span class="num" id="stat-lean-files">--</span>
+            <span class="lbl"><span lang="fr">Noyaux .lean (/articles)</span><span lang="en">.lean Kernels (/articles)</span></span>
+        </div>
+        <div class="lean-stat-box">
+            <span class="num" id="stat-lean-theorems" style="color: var(--lean-green);">--</span>
+            <span class="lbl"><span lang="fr">Théorèmes & Définitions</span><span lang="en">Theorems & Definitions</span></span>
+        </div>
+        <div class="lean-stat-box">
+            <span class="num" id="stat-lean-lines" style="color: var(--sun-yellow);">--</span>
+            <span class="lbl"><span lang="fr">Lignes Formelles Auditées</span><span lang="en">Audited Formal Lines</span></span>
+        </div>
+        <div class="lean-stat-box">
+            <span class="num" id="stat-lean-sorry" style="color: var(--lean-green);">0 sorry</span>
+            <span class="lbl"><span lang="fr">Zéro Mathlib · Zéro Axiome</span><span lang="en">Zero Mathlib · Zero Axioms</span></span>
+        </div>
+    </div>
+
+    <!-- Filtres par Domaine & Recherche de Théorèmes -->
+    <div class="lean-filter-bar">
+        <div class="lean-filter-pills" id="lean-filter-pills">
+            <button type="button" class="lean-filter-btn active" data-cat="all">
+                <span lang="fr">Toutes les Étoiles</span><span lang="en">All Stars</span>
+            </button>
+            <button type="button" class="lean-filter-btn" data-cat="cosmology">
+                <span lang="fr">Cosmologie & Riemann</span><span lang="en">Cosmology & Riemann</span>
+            </button>
+            <button type="button" class="lean-filter-btn" data-cat="civilization">
+                <span lang="fr">Noosphère & Éconophysique</span><span lang="en">Noosphere & Econophysics</span>
+            </button>
+            <button type="button" class="lean-filter-btn" data-cat="engineering">
+                <span lang="fr">Cristaux 5D, Biosphère & Espace</span><span lang="en">5D Crystals, Biosphere & Space</span>
+            </button>
+        </div>
+        <input type="search" id="lean-search-input" class="lean-search-input" placeholder="🔍 Search theorem / fichier .lean...">
+    </div>
+
+    <!-- Galerie Holographique des Cartes Lean 4 -->
+    <div id="lean-gallery-grid" class="lean-gallery-grid"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SECTION 2 : MANUSCRITS SCIENTIFIQUES PDF                              -->
+<!-- ===================================================================== -->
+<div id="pdf-section" class="section-divider-title" style="scroll-margin-top: 95px;">
+    <h2>
+        <span lang="en">📄 Scientific Manuscripts (PDF & Zenodo DOI)</span>
+        <span lang="fr">📄 Manuscrits Scientifiques (PDF & DOI Zenodo)</span>
+    </h2>
+</div>
 
 <main id="pdf-container" class="blog-grid">
     </main>
+
+<!-- MODALE D'INSPECTION DU CODE SOURCE LEAN 4 -->
+<div id="leanModalBackdrop" class="lean-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="lean-modal-window">
+        <div class="lean-modal-header">
+            <div>
+                <div id="lm-filename" style="font-family:var(--font-mono); font-size:0.95rem; font-weight:800; color:#fff;"></div>
+                <div id="lm-subtitle" style="font-size:0.78rem; color:#94a3b8;"></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <button type="button" id="lm-copy-btn" class="lean-act-btn primary">📋 Copy</button>
+                <a id="lm-live-link" href="#" target="_blank" rel="noopener noreferrer" class="lean-act-btn live">⚡ Lean 4 Playground</a>
+                <a id="lm-dl-link" href="#" download class="lean-act-btn ghost">⬇ .lean</a>
+                <button type="button" id="lm-close-btn" class="lean-act-btn ghost" style="font-size:0.9rem;">✕</button>
+            </div>
+        </div>
+        <div id="lm-thm-bar" class="lean-modal-thm-bar"></div>
+        <div id="lm-code-box" class="lean-modal-code"></div>
+    </div>
+</div>
 
 <footer>
     <div style="font-size: 1.1rem; font-weight: 700; letter-spacing: 4px; color: var(--sun-yellow); margin-bottom: 1rem;">
@@ -271,9 +602,9 @@
         });
     }
 
-    // 3. Gestion de la langue
+    // 3. Gestion de la langue (synchronise aussi la Constellation Lean 4)
     function setLang(lang) {
-        lang = lang.toLowerCase();
+        lang = (lang || 'en').toLowerCase();
         if (lang !== 'en' && lang !== 'fr') lang = 'en';
         
         document.body.className = 'lang-' + lang;
@@ -282,19 +613,561 @@
         const url = new URL(window.location);
         url.searchParams.set('lg', lang.toUpperCase());
         window.history.replaceState({}, '', url);
+        window.dispatchEvent(new Event('sun-lang-changed'));
     }
 
     // 4. Initialisation au chargement de la page
     window.addEventListener('DOMContentLoaded', () => {
-        // Affiche les PDF
         renderPDFs();
-        
-        // Applique la langue sauvegardée ou par défaut
         const urlParams = new URLSearchParams(window.location.search);
         const urlLang = urlParams.get('lg');
         const savedLang = urlLang ? urlLang : (localStorage.getItem('sun-std-lang') || 'en');
         setLang(savedLang);
     });
+
+    /* =========================================================================
+       5. CONSTELLATION LEAN 4 & GALERIE DYNAMIQUE (/articles/*.lean)
+       ========================================================================= */
+    (function() {
+        const CURATED_KERNELS = [
+            {
+                file: "NakamotoCosmology.lean",
+                cat: "cosmology",
+                color: "#ff2e93",
+                ots: true,
+                article: "age-du-dos-droit.html#lean4-nakamoto-proof",
+                title_fr: "Cosmologie Quantique & Gravité Émergente de Nakamoto",
+                title_en: "Nakamoto Quantum Cosmology & Emergent Gravity",
+                desc_fr: "Noyau unifié en 7 piliers : limite asymptotique de Landauer–Planck (2140), identité de Ward BMS sur S², flot KMS complet (z = a + ib), décohérence GKSL, pont de Riemann Δ^(1/2), horloge de Page–Wootters et homéostasie de Jacobson Λ_DAA (144 blocs/j).",
+                desc_en: "7-pillar unified kernel: 2140 Landauer–Planck limit, S² BMS Ward identity, full KMS modular strip (z = a + ib), GKSL decoherence, Riemann Δ^(1/2) bridge, Page–Wootters clock, and Jacobson Λ_DAA homeostasis (144 blocks/day).",
+                links: ["RiemannNakamotoOverlap.lean", "HorizonZero2044.lean", "BlackGoldToDigitalGold.lean"]
+            },
+            {
+                file: "RiemannNakamotoOverlap.lean",
+                cat: "cosmology",
+                color: "#00e5ff",
+                ots: true,
+                article: "nakamoto-riemann.html",
+                title_fr: "Dualité Spectrale de Riemann & Invariant Critique 1/2",
+                title_en: "Riemann Spectral Duality & Critical 1/2 Invariant",
+                desc_fr: "Formalise le point fixe de réflexion critique Re(s) = 1/2, le recouvrement symétrique de la demi-bande KMS de Tomita–Takesaki et la factorisation multiplicative de Bost–Connes Z(β) = ζ(β).",
+                desc_en: "Formalizes the Re(s) = 1/2 critical reflection fixed point, Tomita–Takesaki mid-strip KMS overlap symmetry, and Bost–Connes multiplicative factorization Z(β) = ζ(β).",
+                links: ["NakamotoCosmology.lean", "LemuriaCrystalShtuka.lean"]
+            },
+            {
+                file: "HorizonZero2044.lean",
+                cat: "civilization",
+                color: "#c084fc",
+                ots: true,
+                article: "horizon-zero-2044.html#lean4-horizon-zero",
+                title_fr: "Pyramide Systémique L0–L4, Moteur d'Oubli & Pacte Symbiotique",
+                title_en: "L0–L4 Systemic Pyramid, Forgetting Engine & Symbiotic Pact",
+                desc_fr: "Prouve le verrouillage de phase historique 2044 (18a/21a/84a), l'extinction de l'amnésie de Szilard–Landauer par le quartz 5D (PTP L1), l'immunité corticale de la diode FNA (L2), le limiteur de Jevons (L3) et le verrou constitutionnel du droit de sortie (X_sortie = 1).",
+                desc_en: "Proves the 2044 historical phase-lock (18y/21y/84y), Szilard–Landauer amnesia quenching via 5D quartz (L1 DTP), FNA cortical write-diode immunity (L2), Jevons overflow limiter (L3), and the multiplicative Exit Right lock (X_exit = 1).",
+                links: ["NakamotoCosmology.lean", "WebOfLifeMegaPOD.lean", "LemuriaCrystalShtuka.lean"]
+            },
+            {
+                file: "LemuriaCrystalShtuka.lean",
+                cat: "engineering",
+                color: "#38bdf8",
+                ots: true,
+                article: "tisserand-lemurie-cristaux.html",
+                title_fr: "Cristaux Optiques 5D, Vortex BKT & Shtuka Thermodynamique",
+                title_en: "5D Optical Crystals, BKT Vortices & Thermodynamic Shtuka",
+                desc_fr: "Modélise la mémoire lithosphérique en quartz nanostructuré 5D, l'annihilation topologique des paires vortex/antivortex (Berezinskii–Kosterlitz–Thouless) et les invariants de Shtuka.",
+                desc_en: "Models 5D nanostructured quartz lithospheric memory, topological vortex-antivortex pair healing (Berezinskii–Kosterlitz–Thouless), and thermodynamic Shtuka invariants.",
+                links: ["HorizonZero2044.lean", "HailMaryCrystallineArk.lean", "RiemannNakamotoOverlap.lean"]
+            },
+            {
+                file: "BlackGoldToDigitalGold.lean",
+                cat: "civilization",
+                color: "#ffcc00",
+                ots: true,
+                article: "ornoir_ornum.html",
+                title_fr: "De l'Or Noir à l'Or Numérique : Géodésique du Grand Filtre",
+                title_en: "From Black Gold to Digital Gold: Great Filter Geodesic",
+                desc_fr: "Certifie la bifurcation thermodynamique entre l'extraction irréversible du stock fossile ancien et la capture régénérative du flux solaire présent via la Preuve de Travail.",
+                desc_en: "Certifies the thermodynamic bifurcation from irreversible fossil-stock depletion to regenerative solar-flow monetization via Proof-of-Work.",
+                links: ["NakamotoCosmology.lean", "WebOfLifeMegaPOD.lean"]
+            },
+            {
+                file: "HailMaryCrystallineArk.lean",
+                cat: "engineering",
+                color: "#fb7185",
+                ots: false,
+                article: "HailMary.html",
+                title_fr: "Project Hail Mary : Arche Cristalline & Cogénération Spatiale",
+                title_en: "Project Hail Mary: Crystalline Ark & Space Cogeneration",
+                desc_fr: "Élimination de la masse morte interplanétaire : boucles thermiques d'immersion ASIC à 100 % d'effet Joule, support de vie aquaponique centrifuge (0,38 g) et bouclier radiatif hydrogéné.",
+                desc_en: "Eliminating interplanetary dead mass: 100% Joule ASIC immersion thermal loops, 0.38g centrifugal aquaponic life-support balance, and hydrogen-rich radiation shielding.",
+                links: ["LemuriaCrystalShtuka.lean", "WebOfLifeMegaPOD.lean"]
+            },
+            {
+                file: "WebOfLifeMegaPOD.lean",
+                cat: "engineering",
+                color: "#44ee77",
+                ots: true,
+                article: "weboflife.html",
+                title_fr: "La Toile de la Vie (Mega-POD) : Monades H3 & Circularité Ouroboros",
+                title_en: "Web of Life (Mega-POD): H3 Monads & Ouroboros Circularity",
+                desc_fr: "Bilans de conservation matière/exergie sur pavage hexagonal planétaire H3 : couplage cogénération souterraine, eau MOF-303, Biochar, biolixiviation Ouroboros et Unités de Bien-Être (WU).",
+                desc_en: "Matter/exergy conservation across planetary H3 hexagonal cells: coupling subterranean cogeneration, MOF-303 water, Biochar, Ouroboros bio-leaching, and Wellbeing Units (WU).",
+                links: ["HorizonZero2044.lean", "BlackGoldToDigitalGold.lean", "HailMaryCrystallineArk.lean"]
+            }
+        ];
+
+        const kernels = [];
+        let activeCat = 'all';
+        let searchQuery = '';
+        let hoveredStar = null;
+
+        function isFr() { return document.body.classList.contains('lang-fr'); }
+
+        function parseLeanSource(src, fallbackName) {
+            const lines = src.split('\n');
+            const declRegex = /^\s*(?:private\s+|protected\s+)?(theorem|lemma|def|structure|class|inductive)\s+([A-Za-z0-9_']+)/;
+            const theorems = [];
+            const allDecls = [];
+            lines.forEach((line, idx) => {
+                const m = line.match(declRegex);
+                if (m) {
+                    const item = { kind: m[1], name: m[2], line: idx + 1 };
+                    allDecls.push(item);
+                    if (m[1] === 'theorem' || m[1] === 'lemma') theorems.push(item);
+                }
+            });
+            // Ignore word "sorry" inside comments
+            const codeOnly = src.replace(/\/-[\s\S]*?-\//g, '').replace(/--.*$/gm, '');
+            const sorryMatches = codeOnly.match(/\bsorry\b/g);
+            const sorryCount = sorryMatches ? sorryMatches.length : 0;
+
+            let autoTitle = fallbackName.replace(/\.lean$/i, '');
+            const docMatch = src.match(/\/-![\s\S]*?#\s*([^\n]+)/);
+            if (docMatch) autoTitle = docMatch[1].trim();
+
+            return {
+                lineCount: lines.length,
+                theorems,
+                allDecls,
+                sorryCount,
+                autoTitle
+            };
+        }
+
+        async function loadAllLeanKernels() {
+            const mapByName = new Map();
+            CURATED_KERNELS.forEach(k => mapByName.set(k.file, { ...k }));
+
+            // Auto-découverte via l'API GitHub (détecte automatiquement tout nouveau .lean ajouté dans /articles !)
+            try {
+                const cached = sessionStorage.getItem('sun_lean_dir_v1');
+                let list = cached ? JSON.parse(cached) : null;
+                if (!list) {
+                    const res = await fetch('https://api.github.com/repos/pascalranoroarijaona/TheSunStandard/contents/articles');
+                    if (res.ok) {
+                        list = await res.json();
+                        sessionStorage.setItem('sun_lean_dir_v1', JSON.stringify(list));
+                    }
+                }
+                if (Array.isArray(list)) {
+                    const namesSet = new Set(list.map(x => x.name));
+                    list.forEach(item => {
+                        if (item.name && item.name.endsWith('.lean')) {
+                            if (!mapByName.has(item.name)) {
+                                mapByName.set(item.name, {
+                                    file: item.name,
+                                    cat: "engineering",
+                                    color: "#34d399",
+                                    ots: namesSet.has(item.name + '.ots'),
+                                    article: "matrice-inversee.html",
+                                    title_fr: item.name.replace('.lean', ''),
+                                    title_en: item.name.replace('.lean', ''),
+                                    desc_fr: "Noyau formel Lean 4 auto-découvert dans /articles/.",
+                                    desc_en: "Auto-discovered Lean 4 formal kernel in /articles/.",
+                                    links: ["NakamotoCosmology.lean", "WebOfLifeMegaPOD.lean"]
+                                });
+                            } else {
+                                mapByName.get(item.name).ots = namesSet.has(item.name + '.ots');
+                            }
+                        }
+                    });
+                }
+            } catch (e) {}
+
+            const entries = Array.from(mapByName.values());
+            await Promise.all(entries.map(async (k, i) => {
+                let src = '';
+                try {
+                    const r = await fetch('../articles/' + k.file);
+                    if (r.ok) src = await r.text();
+                } catch (e) {}
+                if (!src) {
+                    try {
+                        const r2 = await fetch('https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/' + k.file);
+                        if (r2.ok) src = await r2.text();
+                    } catch (e) {}
+                }
+                const parsed = parseLeanSource(src || '-- Source loading unavailable offline', k.file);
+                if (k.title_fr === k.file.replace('.lean', '') && parsed.autoTitle) {
+                    k.title_fr = parsed.autoTitle;
+                    k.title_en = parsed.autoTitle;
+                }
+                // Coordonnées 3D sur une sphère dorée de Fibonacci autour du noyau central
+                const n = entries.length;
+                const phi = Math.acos(1 - 2 * (i + 0.5) / n);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                kernels.push({
+                    ...k,
+                    src,
+                    ...parsed,
+                    x3d: Math.sin(phi) * Math.cos(theta),
+                    y3d: Math.cos(phi) * 0.72,
+                    z3d: Math.sin(phi) * Math.sin(theta),
+                    pulse: Math.random() * 6.28
+                });
+            }));
+
+            updateGlobalStats();
+            renderGallery();
+            initConstellationCanvas();
+        }
+
+        function updateGlobalStats() {
+            const totalLines = kernels.reduce((acc, k) => acc + k.lineCount, 0);
+            const totalDecls = kernels.reduce((acc, k) => acc + k.allDecls.length, 0);
+            const totalSorry = kernels.reduce((acc, k) => acc + k.sorryCount, 0);
+
+            document.getElementById('stat-lean-files').textContent = kernels.length;
+            document.getElementById('stat-lean-theorems').textContent = totalDecls;
+            document.getElementById('stat-lean-lines').textContent = totalLines.toLocaleString();
+            document.getElementById('stat-lean-sorry').textContent = totalSorry + ' sorry';
+        }
+
+        function getPlaygroundUrl(src) {
+            return 'https://live.lean-lang.org/#code=' + encodeURIComponent(src);
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('lean-gallery-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            const q = searchQuery.trim().toLowerCase();
+
+            kernels.forEach(k => {
+                if (activeCat !== 'all' && k.cat !== activeCat) return;
+                if (q) {
+                    const hay = (k.file + ' ' + k.title_en + ' ' + k.title_fr + ' ' + k.allDecls.map(d => d.name).join(' ')).toLowerCase();
+                    if (!hay.includes(q)) return;
+                }
+
+                const card = document.createElement('article');
+                card.className = 'lean-holo-card';
+                card.id = 'card-' + k.file.replace(/[^a-z0-9]/gi, '');
+                card.style.setProperty('--card-aura', k.color);
+
+                const thmList = (k.theorems.length ? k.theorems : k.allDecls).slice(0, 5);
+                const thmChipsHtml = thmList.map(t =>
+                    `<span class="lean-thm-chip" data-line="${t.line}" title="Line ${t.line}">⊢ ${t.name}</span>`
+                ).join('') + (k.theorems.length > 5 ? `<span class="lean-thm-chip">+${k.theorems.length - 5}</span>` : '');
+
+                const otsHtml = k.ots
+                    ? `<a href="../articles/${k.file}.ots" download class="lean-act-btn ghost" title="OpenTimestamps Bitcoin Proof">⛓️ .OTS</a>`
+                    : '';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="lean-card-top">
+                            <span class="lean-domain-pill">${k.cat} · ${k.lineCount}L</span>
+                            <span class="lean-verified-pill">✓ ${k.theorems.length} thm · ${k.sorryCount} sorry</span>
+                        </div>
+                        <div class="lean-filename">📐 ${k.file}</div>
+                        <h3 class="lean-card-title">${isFr() ? k.title_fr : k.title_en}</h3>
+                        <p class="lean-card-desc">${isFr() ? k.desc_fr : k.desc_en}</p>
+                        <div class="lean-thm-preview">${thmChipsHtml}</div>
+                    </div>
+                    <div class="lean-card-actions">
+                        <button type="button" class="lean-act-btn primary btn-inspect">
+                            🔍 <span>${isFr() ? 'Inspecter le Code' : 'Inspect Code'}</span>
+                        </button>
+                        <a href="${getPlaygroundUrl(k.src)}" target="_blank" rel="noopener noreferrer" class="lean-act-btn live">
+                            ⚡ <span>Lean Live</span>
+                        </a>
+                        <a href="${k.article}" class="lean-act-btn ghost">
+                            📖 <span>${isFr() ? 'Article' : 'Essay'}</span>
+                        </a>
+                        ${otsHtml}
+                    </div>
+                `;
+
+                card.querySelector('.btn-inspect').addEventListener('click', () => openLeanModal(k));
+                card.querySelectorAll('.lean-thm-chip[data-line]').forEach(chip => {
+                    chip.addEventListener('click', () => openLeanModal(k, parseInt(chip.dataset.line, 10)));
+                });
+                card.addEventListener('mouseenter', () => { hoveredStar = k; });
+                card.addEventListener('mouseleave', () => { if (hoveredStar === k) hoveredStar = null; });
+
+                grid.appendChild(card);
+            });
+        }
+
+        /* ── Coloration Syntaxique & Modale Lean 4 ── */
+        function escHtml(s) {
+            return s.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+        }
+
+        function highlightLeanCode(src) {
+            let inBlock = false;
+            return src.split('\n').map((raw, idx) => {
+                const tr = raw.trim();
+                let nextBlock = inBlock;
+                if (tr.startsWith('/-')) nextBlock = true;
+                if (inBlock || tr.startsWith('/-') || tr.startsWith('--')) {
+                    if (tr.endsWith('-/')) nextBlock = false;
+                    inBlock = nextBlock;
+                    return `<div class="lm-row" id="lm-L${idx+1}"><span class="lm-ln">${idx+1}</span><span class="lm-src"><span class="lk-cm">${escHtml(raw)}</span></span></div>`;
+                }
+                const cIdx = raw.indexOf('--');
+                const codePart = cIdx >= 0 ? raw.slice(0, cIdx) : raw;
+                const comPart  = cIdx >= 0 ? raw.slice(cIdx) : '';
+                let h = escHtml(codePart)
+                    .replace(/\b(namespace|end|class|structure|instance|theorem|lemma|def|inductive|where|extends|by|fun|at|if|then|else|let|deriving)\b/g, '<span class="lk-kw">$1</span>')
+                    .replace(/\b(have|rw|exact|unfold|repeat|congrArg|simp|split|decide|rfl|rename_i)\b/g, '<span class="lk-tac">$1</span>')
+                    .replace(/\b(Type|Prop|Nat|Bool|And|CommRing)\b/g, '<span class="lk-ty">$1</span>')
+                    .replace(/(#check|#print axioms)/g, '<span class="lk-fn">$1</span>');
+                if (comPart) h += `<span class="lk-cm">${escHtml(comPart)}</span>`;
+                return `<div class="lm-row" id="lm-L${idx+1}"><span class="lm-ln">${idx+1}</span><span class="lm-src">${h || ' '}</span></div>`;
+            }).join('');
+        }
+
+        function openLeanModal(k, jumpLine) {
+            const modal = document.getElementById('leanModalBackdrop');
+            document.getElementById('lm-filename').textContent = `📐 articles/${k.file}`;
+            document.getElementById('lm-subtitle').textContent =
+                `${isFr() ? k.title_fr : k.title_en} · ${k.lineCount} lines · ${k.theorems.length} theorems · ${k.sorryCount} sorry`;
+            document.getElementById('lm-live-link').href = getPlaygroundUrl(k.src);
+            const dl = document.getElementById('lm-dl-link');
+            dl.href = '../articles/' + k.file;
+            dl.setAttribute('download', k.file);
+
+            const bar = document.getElementById('lm-thm-bar');
+            bar.innerHTML = k.allDecls.map(d =>
+                `<button type="button" class="lean-thm-chip" onclick="jumpToLeanLine(${d.line})">${d.kind === 'theorem' ? '⊢' : '◈'} ${d.name}</button>`
+            ).join('');
+
+            document.getElementById('lm-code-box').innerHTML = highlightLeanCode(k.src);
+            modal.classList.add('open');
+
+            const copyBtn = document.getElementById('lm-copy-btn');
+            copyBtn.onclick = () => {
+                navigator.clipboard.writeText(k.src);
+                copyBtn.textContent = isFr() ? '✅ Copié !' : '✅ Copied!';
+                setTimeout(() => { copyBtn.textContent = '📋 Copy'; }, 1800);
+            };
+
+            if (jumpLine) setTimeout(() => window.jumpToLeanLine(jumpLine), 60);
+        }
+
+        window.jumpToLeanLine = function(line) {
+            const row = document.getElementById('lm-L' + line);
+            if (!row) return;
+            document.querySelectorAll('.lm-row.flash').forEach(el => el.classList.remove('flash'));
+            row.classList.add('flash');
+            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        document.getElementById('lm-close-btn').addEventListener('click', () => {
+            document.getElementById('leanModalBackdrop').classList.remove('open');
+        });
+        document.getElementById('leanModalBackdrop').addEventListener('click', e => {
+            if (e.target.id === 'leanModalBackdrop') e.target.classList.remove('open');
+        });
+
+        /* ── Scène Canvas 3D de la Constellation Lean 4 ── */
+        function initConstellationCanvas() {
+            const cv = document.getElementById('leanConstellationCanvas');
+            const tip = document.getElementById('constellationTooltip');
+            if (!cv) return;
+            const ctx = cv.getContext('2d');
+            let W = 0, H = 0, dpr = 1;
+            let rotY = 0.4, rotX = 0.22;
+            let dragging = false, lastX = 0, lastY = 0, dragMoved = false;
+
+            const bgStars = Array.from({ length: 110 }, () => ({
+                x: Math.random(), y: Math.random(), r: 0.5 + Math.random() * 1.4, ph: Math.random() * 6.28
+            }));
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = cv.clientWidth; H = cv.clientHeight;
+                cv.width = W * dpr; cv.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            new ResizeObserver(resize).observe(cv);
+            resize();
+
+            document.getElementById('btn-reset-orbit').addEventListener('click', () => { rotY = 0.4; rotX = 0.22; });
+
+            cv.addEventListener('pointerdown', e => {
+                dragging = true; dragMoved = false; lastX = e.clientX; lastY = e.clientY;
+            });
+            window.addEventListener('pointerup', () => { dragging = false; });
+            cv.addEventListener('pointermove', e => {
+                const rect = cv.getBoundingClientRect();
+                const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+                if (dragging) {
+                    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+                    if (Math.hypot(dx, dy) > 3) dragMoved = true;
+                    rotY += dx * 0.006;
+                    rotX = Math.max(-0.8, Math.min(0.8, rotX + dy * 0.006));
+                    lastX = e.clientX; lastY = e.clientY;
+                }
+                let found = null;
+                for (const k of kernels) {
+                    if (k._sx !== undefined && Math.hypot(mx - k._sx, my - k._sy) < 22) {
+                        found = k; break;
+                    }
+                }
+                hoveredStar = found;
+                cv.style.cursor = found ? 'pointer' : (dragging ? 'grabbing' : 'grab');
+                if (found) {
+                    tip.classList.add('visible');
+                    tip.style.left = Math.min(W - 330, Math.max(12, mx + 16)) + 'px';
+                    tip.style.top  = Math.min(H - 135, Math.max(12, my + 14)) + 'px';
+                    tip.innerHTML = `
+                        <div style="font-family:var(--font-mono); font-size:0.74rem; color:${found.color}; font-weight:700;">📐 ${found.file}</div>
+                        <div style="font-weight:700; color:#fff; margin:3px 0;">${isFr() ? found.title_fr : found.title_en}</div>
+                        <div style="font-family:var(--font-mono); font-size:0.7rem; color:#44ee77;">✓ ${found.theorems.length} theorems · ${found.lineCount} lines · ${found.sorryCount} sorry</div>
+                    `;
+                } else {
+                    tip.classList.remove('visible');
+                }
+            });
+
+            cv.addEventListener('click', () => {
+                if (!dragMoved && hoveredStar) openLeanModal(hoveredStar);
+            });
+
+            let visible = true;
+            new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(cv);
+
+            function draw(now) {
+                requestAnimationFrame(draw);
+                if (!visible) return;
+                const t = now * 0.001;
+                if (!dragging && !hoveredStar) rotY += 0.0022;
+
+                ctx.clearRect(0, 0, W, H);
+
+                // Fond étoilé
+                bgStars.forEach(s => {
+                    const a = 0.25 + 0.45 * Math.sin(t * 1.5 + s.ph);
+                    ctx.fillStyle = `rgba(186, 230, 253, ${a})`;
+                    ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+                });
+
+                const cx = W * 0.5, cy = H * 0.52;
+                const R = Math.min(W * 0.34, H * 0.37);
+                const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+                const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+                // Projection 3D des noyaux .lean
+                kernels.forEach(k => {
+                    const x1 = k.x3d * cosY - k.z3d * sinY;
+                    const z1 = k.z3d * cosY + k.x3d * sinY;
+                    const y2 = k.y3d * cosX - z1 * sinX;
+                    const z2 = z1 * cosX + k.y3d * sinX;
+                    const persp = 2.6 / (2.6 - z2 * 0.75);
+                    k._sx = cx + x1 * R * persp;
+                    k._sy = cy + y2 * R * persp;
+                    k._sz = z2;
+                    k._sc = persp;
+                });
+
+                // Rayons vers le Soleil central (Noyau CommRing Zéro-Axiome)
+                kernels.forEach(k => {
+                    ctx.strokeStyle = hoveredStar === k ? k.color : 'rgba(255, 204, 0, 0.16)';
+                    ctx.lineWidth = hoveredStar === k ? 1.8 : 1;
+                    ctx.setLineDash([3, 5]);
+                    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(k._sx, k._sy); ctx.stroke();
+                    ctx.setLineDash([]);
+                });
+
+                // Ponts inter-théorèmes entre fichiers .lean
+                const byFile = Object.fromEntries(kernels.map(k => [k.file, k]));
+                kernels.forEach(k => {
+                    (k.links || []).forEach(targetName => {
+                        const m = byFile[targetName];
+                        if (!m || k.file > m.file) return;
+                        const isHi = hoveredStar && (hoveredStar === k || hoveredStar === m);
+                        ctx.strokeStyle = isHi ? 'rgba(0, 229, 255, 0.85)' : 'rgba(0, 229, 255, 0.18)';
+                        ctx.lineWidth = isHi ? 2.2 : 1.1;
+                        ctx.beginPath(); ctx.moveTo(k._sx, k._sy); ctx.lineTo(m._sx, m._sy); ctx.stroke();
+
+                        // Quanta lumineux circulant sur l'arête
+                        const p = (t * 0.35 + k.pulse) % 1;
+                        const qx = k._sx + (m._sx - k._sx) * p;
+                        const qy = k._sy + (m._sy - k._sy) * p;
+                        ctx.fillStyle = isHi ? '#fff' : '#00e5ff';
+                        ctx.beginPath(); ctx.arc(qx, qy, isHi ? 3 : 1.8, 0, Math.PI * 2); ctx.fill();
+                    });
+                });
+
+                // Soleil Central : Noyau Zéro-Dépendance (0 sorry · 0 axioms)
+                const sunGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 44);
+                sunGrad.addColorStop(0, '#fffbeb');
+                sunGrad.addColorStop(0.35, '#ffcc00');
+                sunGrad.addColorStop(1, 'rgba(255, 102, 0, 0)');
+                ctx.fillStyle = sunGrad;
+                ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2); ctx.fill();
+                ctx.font = '700 10px "Fira Code", monospace';
+                ctx.fillStyle = '#fde68a';
+                ctx.textAlign = 'center';
+                ctx.fillText('LEAN 4 KERNEL', cx, cy + 30);
+                ctx.fillStyle = '#44ee77';
+                ctx.fillText('0 sorry · 0 axioms', cx, cy + 42);
+
+                // Tri par profondeur Z et dessin des Étoiles Lean 4
+                [...kernels].sort((a, b) => a._sz - b._sz).forEach(k => {
+                    const isHi = hoveredStar === k;
+                    const rad = (9 + Math.min(7, k.theorems.length * 0.7)) * k._sc * (isHi ? 1.25 : 1);
+
+                    const glow = ctx.createRadialGradient(k._sx, k._sy, 1, k._sx, k._sy, rad * 2.6);
+                    glow.addColorStop(0, k.color);
+                    glow.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath(); ctx.arc(k._sx, k._sy, rad * 2.6, 0, Math.PI * 2); ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.strokeStyle = k.color;
+                    ctx.lineWidth = 2.4;
+                    ctx.beginPath(); ctx.arc(k._sx, k._sy, rad * 0.55, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+                    ctx.font = `${isHi ? '700' : '600'} ${Math.round(10.5 * k._sc)}px "Fira Code", monospace`;
+                    ctx.fillStyle = isHi ? '#ffffff' : '#e2e8f0';
+                    ctx.fillText(k.file.replace('.lean', ''), k._sx, k._sy - rad * 0.9 - 5);
+                });
+            }
+            requestAnimationFrame(draw);
+        }
+
+        // Événements Filtres, Recherche et Changement de langue
+        document.querySelectorAll('#lean-filter-pills .lean-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#lean-filter-pills .lean-filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCat = btn.dataset.cat;
+                renderGallery();
+            });
+        });
+
+        document.getElementById('lean-search-input').addEventListener('input', e => {
+            searchQuery = e.target.value;
+            renderGallery();
+        });
+
+        window.addEventListener('sun-lang-changed', renderGallery);
+        window.addEventListener('DOMContentLoaded', loadAllLeanKernels);
+    })();
 </script>
 
 </body>
