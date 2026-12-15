@@ -1448,7 +1448,7 @@
     <nav aria-label="Navigation principale" role="navigation">
       <a href="index_1.html" class="logo" aria-label="Accueil du blog">☀ L'Étalon Solaire · Acte III</a>
       <div class="nav-links">
-        <a href="#sec1"><span lang="fr">1. Action h_N</span><span lang="en">1. Action h_N</span></a>
+        <a href="#sec1"><span lang="fr">1. Action k_{\text{Nak}}</span><span lang="en">1. Action k_{\text{Nak}}</span></a>
         <a href="#sec3"><span lang="fr">2. Température T_eff</span><span lang="en">2. Temp. T_eff</span></a>
         <a href="#sec7"><span lang="fr">3. Nautile 3D</span><span lang="en">3. 3D Nautilus</span></a>
         <a href="#sec8"><span lang="fr">4. Jauge DAA</span><span lang="en">4. DAA Gauge</span></a>
@@ -2700,9 +2700,9 @@
               <td>Joules (seJ)</td>
             </tr>
             <tr>
-              <td>$h_N(t) \equiv k_{\mathrm{Nak}}$</td>
-              <td lang="en">Nakamoto action per hash ($\hbar_N = h_N / 2\pi$)</td>
-              <td lang="fr">Action de Nakamoto par hash ($\hbar_N = h_N / 2\pi$)</td>
+              <td>$k_{\text{Nak}}(t) \equiv k_{\mathrm{Nak}}$</td>
+              <td lang="en">Nakamoto action per hash ($\hbar_{\text{Nak}} = k_{\text{Nak}} / 2\pi$)</td>
+              <td lang="fr">Action de Nakamoto par hash ($\hbar_{\text{Nak}} = k_{\text{Nak}} / 2\pi$)</td>
               <td>Joules $\cdot$ s</td>
             </tr>
         
@@ -2850,7 +2850,7 @@
         merely a static ledger, but an active, energy-consuming entity fighting
         against the decay of information. To ground its macroscopic state in a
         fundamental physical substrate, we isolate the
-        <strong>Nakamoto Action</strong> $h_N$ ($\mathrm{J \cdot s}$), defined
+        <strong>Nakamoto Action</strong> $k_{\text{Nak}}$ ($\mathrm{J \cdot s}$), defined
         kinematically at the
         <span class="tooltip"
           >ASIC<span class="tooltiptext"
@@ -2878,7 +2878,7 @@
         entité active et consommatrice d'énergie qui lutte contre la dégradation
         de l'information. Pour ancrer son état macroscopique dans un substrat
         physique fondamental, nous isolons l'<strong>Action de Nakamoto</strong>
-        $h_N$ ($\mathrm{J \cdot s}$), définie cinématiquement au niveau matériel
+        $k_{\text{Nak}}$ ($\mathrm{J \cdot s}$), définie cinématiquement au niveau matériel
         des puces
         <span class="tooltip"
           >ASIC<span class="tooltiptext"
@@ -2890,11 +2890,11 @@
         :
       </p>
 <div class="math-block">
-        $$ h_N(t) = e_{\mathrm{hash}}(t) \cdot \tau_{\mathrm{hash}} $$
+        $$ k_{\text{Nak}}(t) = e_{\mathrm{hash}}(t) \cdot \tau_{\mathrm{hash}} $$
       </div>
 
       <p lang="en">
-        Unlike Planck's universal constant $h$, the Nakamoto Action $h_N(t)$ is
+        Unlike Planck's universal constant $h$, the Nakamoto Action $k_{\text{Nak}}(t)$ is
         a non-stationary quantity. It is defined as the product of $e_{\mathrm{hash}}(t)$, the average energy required to compute a single SHA-256 hash, and $\tau_{\mathrm{hash}}$, the average time taken by the network's hardware to execute this computation. This dissipative technological parameter dynamically revises downward with improvements in semiconductor efficiency (ASICs), asymptoting toward
         <span class="tooltip"
           >Landauer's limit<span class="tooltiptext"
@@ -2919,7 +2919,7 @@
 
       <p lang="fr">
         Contrairement à la constante universelle de Planck $h$, l'Action de
-        Nakamoto $h_N(t)$ est une grandeur non-stationnaire. Elle est définie par le produit de $e_{\mathrm{hash}}(t)$, l'énergie moyenne requise pour calculer un seul hachage SHA-256, et de $\tau_{\mathrm{hash}}$, le temps moyen d'exécution de ce calcul par le matériel du réseau. Ce paramètre technologique dissipatif évolue à la baisse grâce à l'amélioration de l'efficacité énergétique des puces (ASICs), s'approchant asymptotiquement de la
+        Nakamoto $k_{\text{Nak}}(t)$ est une grandeur non-stationnaire. Elle est définie par le produit de $e_{\mathrm{hash}}(t)$, l'énergie moyenne requise pour calculer un seul hachage SHA-256, et de $\tau_{\mathrm{hash}}$, le temps moyen d'exécution de ce calcul par le matériel du réseau. Ce paramètre technologique dissipatif évolue à la baisse grâce à l'amélioration de l'efficacité énergétique des puces (ASICs), s'approchant asymptotiquement de la
         <span class="tooltip">limite de Landauer<span class="tooltiptext"
             ><strong>Limite de Landauer</strong><span
               style="
@@ -2943,7 +2943,7 @@
 
       <div class="math-block">
         $$ \epsilon_0 \equiv e_{\mathrm{hash}}(t) =
-        \frac{h_N(t)}{\tau_{\mathrm{hash}}} $$
+        \frac{k_{\text{Nak}}(t)}{\tau_{\mathrm{hash}}} $$
       </div>
 
       <div
@@ -5954,10 +5954,10 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
 </p>
 
 <p lang="en">
-  This relationship between the statistical state of the system and its endogenous perception of time is derived analytically in Level 4 below, establishing the exact dimensional bridge ($t = \hbar_N \beta_{\mathrm{eff}} s$) between modular flow, complex KMS states, and effective consensus temperature.
+  This relationship between the statistical state of the system and its endogenous perception of time is derived analytically in Level 4 below, establishing the exact dimensional bridge ($t = \hbar_{\text{Nak}} \beta_{\mathrm{eff}} s$) between modular flow, complex KMS states, and effective consensus temperature.
 </p>
 <p lang="fr">
-  Cette relation entre l'état statistique du système et sa perception endogène du temps est démontrée analytiquement au Niveau 4 ci-dessous, établissant le pont dimensionnel exact ($t = \hbar_N \beta_{\mathrm{eff}} s$) entre flux modulaire, états KMS complexes et température effective du consensus.
+  Cette relation entre l'état statistique du système et sa perception endogène du temps est démontrée analytiquement au Niveau 4 ci-dessous, établissant le pont dimensionnel exact ($t = \hbar_{\text{Nak}} \beta_{\mathrm{eff}} s$) entre flux modulaire, états KMS complexes et température effective du consensus.
 </p>
 
 <div class="proof-box" style="border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.02); padding: 2rem; border-radius: 12px; margin-top: 2.5rem; margin-bottom: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
@@ -6109,8 +6109,8 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
         $$ \Delta_\omega = e^{-\beta H} \otimes e^{\beta H} \quad \Rightarrow \quad \Delta_\omega = \rho \otimes \rho^{-1} $$
       </div>
 
-      <h4 lang="en" style="color: #c864ff; margin-top: 1.5rem;">2. Dimensional Derivation of $t = \hbar_N \beta_{\mathrm{eff}} \, s$ & Complex Time</h4>
-      <h4 lang="fr" style="color: #c864ff; margin-top: 1.5rem;">2. Dérivation Dimensionnelle de $t = \hbar_N \beta_{\mathrm{eff}} \, s$ & Temps Complexe</h4>
+      <h4 lang="en" style="color: #c864ff; margin-top: 1.5rem;">2. Dimensional Derivation of $t = \hbar_{\text{Nak}} \beta_{\mathrm{eff}} \, s$ & Complex Time</h4>
+      <h4 lang="fr" style="color: #c864ff; margin-top: 1.5rem;">2. Dérivation Dimensionnelle de $t = \hbar_{\text{Nak}} \beta_{\mathrm{eff}} \, s$ & Temps Complexe</h4>
       <p lang="en">
         The modular automorphism group $\sigma_s^\omega$ (where $s \in \mathbb{R}$ is dimensionless) acts on any observable $A \in \mathfrak{M}$ via the modular operator:
       </p>
@@ -6123,14 +6123,14 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
       </div>
 
       <p lang="en">
-        Restoring the reduced Nakamoto action $\hbar_N \equiv \frac{h_N}{2\pi}$ ($\mathrm{J\cdot s}$) in the physical Heisenberg evolution operator $\alpha_t(A) = e^{i t H / \hbar_N} A e^{-i t H / \hbar_N}$ (with $H = \mathcal{H}_{\mathrm{diss}} = -\Sigma$), equating the dimensionless phase generators $t / \hbar_N = s \cdot \beta_{\mathrm{eff}}$ yields the dimensionally exact <strong>Thermal Time Law</strong> (satisfying the Kubo–Martin–Schwinger analyticity strip $z = t + i \hbar_N \beta_{\mathrm{eff}}$ explored in the <em>Mu Dial</em> and <em>Bost–Connes</em> frameworks):
+        Restoring the reduced Nakamoto action $\hbar_{\text{Nak}} \equiv \frac{k_{\text{Nak}}}{2\pi}$ ($\mathrm{J\cdot s}$) in the physical Heisenberg evolution operator $\alpha_t(A) = e^{i t H / \hbar_{\text{Nak}}} A e^{-i t H / \hbar_{\text{Nak}}}$ (with $H = \mathcal{H}_{\mathrm{diss}} = -\Sigma$), equating the dimensionless phase generators $t / \hbar_{\text{Nak}} = s \cdot \beta_{\mathrm{eff}}$ yields the dimensionally exact <strong>Thermal Time Law</strong> (satisfying the Kubo–Martin–Schwinger analyticity strip $z = t + i \hbar_{\text{Nak}} \beta_{\mathrm{eff}}$ explored in the <em>Mu Dial</em> and <em>Bost–Connes</em> frameworks):
       </p>
       <p lang="fr">
-        En rétablissant l'action de Nakamoto réduite $\hbar_N \equiv \frac{h_N}{2\pi}$ ($\mathrm{J\cdot s}$) dans l'opérateur d'évolution physique de Heisenberg $\alpha_t(A) = e^{i t H / \hbar_N} A e^{-i t H / \hbar_N}$ (avec $H = \mathcal{H}_{\mathrm{diss}} = -\Sigma$), l'identification des phases adimensionnelles $t / \hbar_N = s \cdot \beta_{\mathrm{eff}}$ livre la <strong>Loi du Temps Thermique</strong> dimensionnellement exacte (vérifiant la bande d'analyticité KMS du temps complexe $z = t + i \hbar_N \beta_{\mathrm{eff}}$ développée dans le <em>Cadran Mu</em> et le système de <em>Bost–Connes</em>) :
+        En rétablissant l'action de Nakamoto réduite $\hbar_{\text{Nak}} \equiv \frac{k_{\text{Nak}}}{2\pi}$ ($\mathrm{J\cdot s}$) dans l'opérateur d'évolution physique de Heisenberg $\alpha_t(A) = e^{i t H / \hbar_{\text{Nak}}} A e^{-i t H / \hbar_{\text{Nak}}}$ (avec $H = \mathcal{H}_{\mathrm{diss}} = -\Sigma$), l'identification des phases adimensionnelles $t / \hbar_{\text{Nak}} = s \cdot \beta_{\mathrm{eff}}$ livre la <strong>Loi du Temps Thermique</strong> dimensionnellement exacte (vérifiant la bande d'analyticité KMS du temps complexe $z = t + i \hbar_{\text{Nak}} \beta_{\mathrm{eff}}$ développée dans le <em>Cadran Mu</em> et le système de <em>Bost–Connes</em>) :
       </p>
 
       <div class="math-block" style="text-align: center; color: #c864ff; margin: 1.5rem 0; font-size: 1.3em; border: 1px solid rgba(136, 255, 170, 0.4); padding: 0.8rem; background: rgba(0,0,0,0.3); border-radius: 6px;">
-        $$ t = \hbar_N \, \beta_{\mathrm{eff}} \, s = \frac{h_N(t)}{2\pi k_B T_{\mathrm{eff}}} \, s \qquad [\mathrm{s}] $$
+        $$ t = \hbar_{\text{Nak}} \, \beta_{\mathrm{eff}} \, s = \frac{k_{\text{Nak}}(t)}{2\pi k_B T_{\mathrm{eff}}} \, s \qquad [\mathrm{s}] $$
       </div>
 
       <p lang="en" style="font-style: italic; color: #b0b0b0;">
@@ -6234,13 +6234,13 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
       <h4 lang="fr" style="color: #ff4444; margin-top: 1.5rem; font-size: 1.1rem;">3. Coût d'Action et Divergence de Congestion M/M/1</h4>
       <h4 lang="en" style="color: #ff4444; margin-top: 1.5rem; font-size: 1.1rem;">3. Action Cost and M/M/1 Queueing Divergence</h4>
       <p lang="fr">
-        Tandis que la cinématique du cône causal obéit au facteur de Lorentz quadratique $\Gamma_{\mathrm{sync}}$, la congestion stochastique de file d'attente M/M/1 gouvernant $T_{\mathrm{eff}}$ introduit le multiplicateur $\Gamma_{\mathrm{queue}} = \left(1 - \frac{\tau_L}{\tau_B}\right)^{-1}$. Chaque hachage SHA-256 mobilisant l'action technologique $h_N(t)$, le quantum d'action effectif requis pour synchroniser l'état global s'écrit :
+        Tandis que la cinématique du cône causal obéit au facteur de Lorentz quadratique $\Gamma_{\mathrm{sync}}$, la congestion stochastique de file d'attente M/M/1 gouvernant $T_{\mathrm{eff}}$ introduit le multiplicateur $\Gamma_{\mathrm{queue}} = \left(1 - \frac{\tau_L}{\tau_B}\right)^{-1}$. Chaque hachage SHA-256 mobilisant l'action technologique $k_{\text{Nak}}(t)$, le quantum d'action effectif requis pour synchroniser l'état global s'écrit :
       </p>
       <p lang="en">
-        While causal-cone kinematics obey the quadratic Lorentz factor $\Gamma_{\mathrm{sync}}$, M/M/1 stochastic queueing congestion governing $T_{\mathrm{eff}}$ introduces the multiplier $\Gamma_{\mathrm{queue}} = \left(1 - \frac{\tau_L}{\tau_B}\right)^{-1}$. Since each SHA-256 hash expends the technological action $h_N(t)$, the effective synchronization action scales as:
+        While causal-cone kinematics obey the quadratic Lorentz factor $\Gamma_{\mathrm{sync}}$, M/M/1 stochastic queueing congestion governing $T_{\mathrm{eff}}$ introduces the multiplier $\Gamma_{\mathrm{queue}} = \left(1 - \frac{\tau_L}{\tau_B}\right)^{-1}$. Since each SHA-256 hash expends the technological action $k_{\text{Nak}}(t)$, the effective synchronization action scales as:
       </p>
       <div class="math-block" style="text-align: center; color: #ff4444; margin: 1rem 0; font-size: 1.1em;">
-        $$ \Delta \mathcal{A}_{\mathrm{sync}}(t) = h_N(t) \cdot \left( 1 - \frac{\tau_L}{\tau_B} \right)^{-1} \xrightarrow{t \to 2140} h \cdot \Gamma_{\mathrm{queue}} $$
+        $$ \Delta \mathcal{A}_{\mathrm{sync}}(t) = k_{\text{Nak}}(t) \cdot \left( 1 - \frac{\tau_L}{\tau_B} \right)^{-1} \xrightarrow{t \to 2140} h \cdot \Gamma_{\mathrm{queue}} $$
       </div>
       <p lang="fr">
         Si $\tau_L \to \tau_B$, le coût d'action pour maintenir la causalité diverge vers l'infini, déclenchant une fusion de phase vers le gaz de forks.
@@ -6784,19 +6784,19 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
       </h4>
 
       <p lang="en" style="margin-bottom: 0.5rem">
-        To formalize the energetic cost of this topological transition, we bypass intermediary software metrics and ground the protocol directly in the bedrock of physical law: <strong>Planck's constant ($h$)</strong>. Every single cryptographic hash requires a macroscopic technological action $h_N = E_{hash} \cdot \tau_{hash}$. However, the universe dictates an absolute minimum quantum of action for processing a binary physical state, represented by $h$.
+        To formalize the energetic cost of this topological transition, we bypass intermediary software metrics and ground the protocol directly in the bedrock of physical law: <strong>Planck's constant ($h$)</strong>. Every single cryptographic hash requires a macroscopic technological action $k_{\text{Nak}} = E_{hash} \cdot \tau_{hash}$. However, the universe dictates an absolute minimum quantum of action for processing a binary physical state, represented by $h$.
       </p>
 
       <p lang="fr" style="margin-bottom: 0.5rem">
-        Pour formaliser le coût énergétique de cette transition topologique, nous contournons les métriques logicielles intermédiaires pour ancrer le protocole directement dans le socle des lois physiques : <strong>la constante de Planck ($h$)</strong>. Chaque hachage cryptographique exige une action technologique macroscopique $h_N = E_{hash} \cdot \tau_{hash}$. Cependant, l'univers impose un quantum d'action minimum absolu pour le traitement d'un état physique binaire, représenté par $h$.
+        Pour formaliser le coût énergétique de cette transition topologique, nous contournons les métriques logicielles intermédiaires pour ancrer le protocole directement dans le socle des lois physiques : <strong>la constante de Planck ($h$)</strong>. Chaque hachage cryptographique exige une action technologique macroscopique $k_{\text{Nak}} = E_{hash} \cdot \tau_{hash}$. Cependant, l'univers impose un quantum d'action minimum absolu pour le traitement d'un état physique binaire, représenté par $h$.
       </p>
 
       <p lang="en" style="margin-bottom: 0.5rem">
-        Driven by the metabolic starvation of Halving events and the thermodynamic friction of the Difficulty Adjustment, the network behaves as a relentless evolutionary attractor. It mathematically forces the technological hardware action to converge toward the universal limit: $\lim_{t \to \infty} h_N \rightarrow h$. The effective synchronization-action cost \( \Delta \mathcal{A}_{\mathrm{sync}} \) required to force a global state collapse scales proportionately with this fundamental limit:
+        Driven by the metabolic starvation of Halving events and the thermodynamic friction of the Difficulty Adjustment, the network behaves as a relentless evolutionary attractor. It mathematically forces the technological hardware action to converge toward the universal limit: $\lim_{t \to \infty} k_{\text{Nak}} \rightarrow h$. The effective synchronization-action cost \( \Delta \mathcal{A}_{\mathrm{sync}} \) required to force a global state collapse scales proportionately with this fundamental limit:
       </p>
 
       <p lang="fr" style="margin-bottom: 0.5rem">
-        Propulsé par la famine métabolique des Halvings et la friction thermodynamique de la Difficulté, le réseau se comporte comme un attracteur évolutif impitoyable. Il force mathématiquement l'action technologique matérielle à converger vers la limite universelle : $\lim_{t \to \infty} h_N \rightarrow h$. Le coût effectif d'action-synchronisation \( \Delta \mathcal{A}_{\mathrm{sync}} \) requis pour forcer l'effondrement de l'état global s'échelonne proportionnellement à cette limite fondamentale :
+        Propulsé par la famine métabolique des Halvings et la friction thermodynamique de la Difficulté, le réseau se comporte comme un attracteur évolutif impitoyable. Il force mathématiquement l'action technologique matérielle à converger vers la limite universelle : $\lim_{t \to \infty} k_{\text{Nak}} \rightarrow h$. Le coût effectif d'action-synchronisation \( \Delta \mathcal{A}_{\mathrm{sync}} \) requis pour forcer l'effondrement de l'état global s'échelonne proportionnellement à cette limite fondamentale :
       </p>
 
       <p style="text-align: center; margin: 1rem 0; color: #eabfff">
@@ -6819,7 +6819,7 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
           padding-top: 1rem;
         "
       >
-        <strong>Conclusion:</strong> The block time $\tau_B$ behaves as a macroscopic synchronization horizon, shielded by the universal limit of Planck's constant ($h$). As the propagation delay threatens this horizon, the thermodynamic cost to enforce consensus diverges, locking the timeline into a mathematically impenetrable state of agreement and relentlessly driving the technological action ($h_N$) toward the fundamental quantum of the universe.
+        <strong>Conclusion:</strong> The block time $\tau_B$ behaves as a macroscopic synchronization horizon, shielded by the universal limit of Planck's constant ($h$). As the propagation delay threatens this horizon, the thermodynamic cost to enforce consensus diverges, locking the timeline into a mathematically impenetrable state of agreement and relentlessly driving the technological action ($k_{\text{Nak}}$) toward the fundamental quantum of the universe.
       </p>
 
       <p
@@ -6830,7 +6830,7 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
           padding-top: 1rem;
         "
       >
-        <strong>Conclusion :</strong> Le temps de bloc $\tau_B$ agit comme un horizon de synchronisation macroscopique, blindé par la limite universelle de la constante de Planck ($h$). Lorsque le délai de propagation menace cet horizon, le coût thermodynamique nécessaire pour imposer le consensus diverge, verrouillant la chronologie dans un état d'accord absolu et forçant inexorablement l'action technologique ($h_N$) à converger vers le quantum fondamental de l'univers.
+        <strong>Conclusion :</strong> Le temps de bloc $\tau_B$ agit comme un horizon de synchronisation macroscopique, blindé par la limite universelle de la constante de Planck ($h$). Lorsque le délai de propagation menace cet horizon, le coût thermodynamique nécessaire pour imposer le consensus diverge, verrouillant la chronologie dans un état d'accord absolu et forçant inexorablement l'action technologique ($k_{\text{Nak}}$) à converger vers le quantum fondamental de l'univers.
       </p>
 
       <p
@@ -6895,7 +6895,7 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
     color: #c864ff;
   "
 >
-  $$ i \frac{h_N}{2\pi} \frac{\partial}{\partial \theta} |\Psi(\theta)\rangle = \hat{\mathcal{H}}_{\mathrm{eff}} |\Psi(\theta)\rangle $$
+  $$ i \frac{k_{\text{Nak}}}{2\pi} \frac{\partial}{\partial \theta} |\Psi(\theta)\rangle = \hat{\mathcal{H}}_{\mathrm{eff}} |\Psi(\theta)\rangle $$
 </div>
 
 <p lang="en" style="margin-bottom: 0.5rem">
@@ -6910,7 +6910,7 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
     <strong>Topological Time ($\theta$):</strong> In quantum mechanics, time $t$ dictates the evolution of the wave. Here, it is the topological block height $\theta$ that drives the phase evolution.
   </li>
   <li style="margin-bottom: 0.8rem;">
-    <strong>The Nakamoto Action ($h_N$):</strong> Replacing Planck's constant ($\hbar$), we use the macroscopic Nakamoto Action. It acts as the fundamental quantum of uncertainty in the network. A smaller $h_N$ (more efficient ASICs) means less quantum noise, pushing the system closer to classical determinism.
+    <strong>The Nakamoto Action ($k_{\text{Nak}}$):</strong> Replacing Planck's constant ($\hbar$), we use the macroscopic Nakamoto Action. It acts as the fundamental quantum of uncertainty in the network. A smaller $k_{\text{Nak}}$ (more efficient ASICs) means less quantum noise, pushing the system closer to classical determinism.
   </li>
   <li style="margin-bottom: 0.8rem;">
     <strong>The Hamiltonian Operator ($\hat{\mathcal{H}}_{\mathrm{eff}}$):</strong> This is the generator of topological time translation. It encodes the thermodynamic depth (the required energy dissipation) of the transition between blocks. It rigorously scrutinizes all competing histories in the Mempool (the superposition) and assigns them an energetic "weight." The more a transition demands exergy dissipation into the terrestrial environment, the higher the probability that this operator "validates" that reality.
@@ -7941,10 +7941,10 @@ document.addEventListener("DOMContentLoaded", () => {
   </h4>
 
   <p lang="en" style="margin-bottom: 0.5rem; color: #d4d4d4;">
-    Ultimately, the parameters of this equation are not static. As the network's hardware efficiency is relentlessly driven toward fundamental physical boundaries by the Halving's metabolic autophagy, the macroscopic variables are forced to scale down. In the ultimate thermodynamic limit of computation, the microscopic tick $\tau_{\mathrm{hash}}$ asymptotically approaches the <strong>Planck time</strong> ($t_p$), and the Nakamoto Action $h_N$ converges toward the true <strong>Planck constant</strong> ($h$). 
+    Ultimately, the parameters of this equation are not static. As the network's hardware efficiency is relentlessly driven toward fundamental physical boundaries by the Halving's metabolic autophagy, the macroscopic variables are forced to scale down. In the ultimate thermodynamic limit of computation, the microscopic tick $\tau_{\mathrm{hash}}$ asymptotically approaches the <strong>Planck time</strong> ($t_p$), and the Nakamoto Action $k_{\text{Nak}}$ converges toward the true <strong>Planck constant</strong> ($h$). 
   </p>
   <p lang="fr" style="margin-bottom: 0.5rem; color: #d4d4d4;">
-    En définitive, les paramètres de cette équation ne sont pas statiques. Alors que l'efficacité matérielle du réseau est implacablement poussée vers ses limites physiques fondamentales par l'autophagie métabolique du Halving, les variables macroscopiques sont forcées de décroître. Dans l'ultime limite thermodynamique du calcul, le tic microscopique $\tau_{\mathrm{hash}}$ s'approche asymptotiquement du <strong>temps de Planck</strong> ($t_p$), et l'Action de Nakamoto $h_N$ converge vers la véritable <strong>constante de Planck</strong> ($h$).
+    En définitive, les paramètres de cette équation ne sont pas statiques. Alors que l'efficacité matérielle du réseau est implacablement poussée vers ses limites physiques fondamentales par l'autophagie métabolique du Halving, les variables macroscopiques sont forcées de décroître. Dans l'ultime limite thermodynamique du calcul, le tic microscopique $\tau_{\mathrm{hash}}$ s'approche asymptotiquement du <strong>temps de Planck</strong> ($t_p$), et l'Action de Nakamoto $k_{\text{Nak}}$ converge vers la véritable <strong>constante de Planck</strong> ($h$).
   </p>
 
   <p lang="en" style="margin-bottom: 0; font-style: italic; color: #eabfff;">
@@ -13293,10 +13293,10 @@ document.addEventListener("DOMContentLoaded", () => {
         <h5 lang="en" style="color: #00ffcc; margin-bottom: 0.5rem; font-size: 0.95rem;">⏱️ The 2140 Convergence</h5>
         <h5 lang="fr" style="color: #00ffcc; margin-bottom: 0.5rem; font-size: 0.95rem;">⏱️ La Convergence de 2140</h5>
         <p lang="en" style="margin-bottom: 0.5rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.65;">
-          In 2009, the physical action of a single CPU hash ($h_N = e_{\mathrm{hash}} \cdot \tau_{\mathrm{hash}}$) was roughly $10^{-11}\text{ J}\cdot\text{s}$. By 2026, $3\text{ nm}$ ASICs ($e_{\mathrm{hash}} \approx 1.5\times 10^{-11}\text{ J}$ at $15\text{ J/TH}$, gate delay $\tau_{\mathrm{hash}} \approx 6.7\text{ ps}$) compressed this to $\sim 10^{-22}\text{ J}\cdot\text{s}$—crossing $11$ orders of magnitude in $17$ years. Since Planck's quantum of action sits at $h = 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$ ($\log_{10} h \approx -33.18$), <strong>$11.2$ orders of magnitude remain</strong>. Modeling the physical friction near Landauer's erasure bound ($E_L = k_B T \ln 2 \approx 2.87 \times 10^{-21}\text{ J}$ at $300\text{ K}$, requiring adiabatic/reversible computing beyond CMOS) via $\log_{10} h_N(t) = \log_{10} h + 11.18\,e^{-\lambda(t-2026)}$ ($\lambda \approx 0.073\text{ yr}^{-1}$), the curve enters its quantum asymptote ($<0.01\text{ decade}$ from $h$) right around <strong>2140</strong>—coinciding with the protocol's 33rd and final halving.
+          In 2009, the physical action of a single CPU hash ($k_{\text{Nak}} = e_{\mathrm{hash}} \cdot \tau_{\mathrm{hash}}$) was roughly $10^{-11}\text{ J}\cdot\text{s}$. By 2026, $3\text{ nm}$ ASICs ($e_{\mathrm{hash}} \approx 1.5\times 10^{-11}\text{ J}$ at $15\text{ J/TH}$, gate delay $\tau_{\mathrm{hash}} \approx 6.7\text{ ps}$) compressed this to $\sim 10^{-22}\text{ J}\cdot\text{s}$—crossing $11$ orders of magnitude in $17$ years. Since Planck's quantum of action sits at $h = 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$ ($\log_{10} h \approx -33.18$), <strong>$11.2$ orders of magnitude remain</strong>. Modeling the physical friction near Landauer's erasure bound ($E_L = k_B T \ln 2 \approx 2.87 \times 10^{-21}\text{ J}$ at $300\text{ K}$, requiring adiabatic/reversible computing beyond CMOS) via $\log_{10} k_{\text{Nak}}(t) = \log_{10} h + 11.18\,e^{-\lambda(t-2026)}$ ($\lambda \approx 0.073\text{ yr}^{-1}$), the curve enters its quantum asymptote ($<0.01\text{ decade}$ from $h$) right around <strong>2140</strong>—coinciding with the protocol's 33rd and final halving.
         </p>
         <p lang="fr" style="margin-bottom: 0.5rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.65;">
-          En 2009, l'action élémentaire d'un hachage CPU ($h_N = e_{\mathrm{hash}} \cdot \tau_{\mathrm{hash}}$) avoisinait $10^{-11}\text{ J}\cdot\text{s}$. En 2026, les puces ASIC $3\text{ nm}$ ($e_{\mathrm{hash}} \approx 1,5\times 10^{-11}\text{ J}$ à $15\text{ J/TH}$, temps de commutation $\tau_{\mathrm{hash}} \approx 6,7\text{ ps}$) l'ont comprimée vers $\sim 10^{-22}\text{ J}\cdot\text{s}$, franchissant $11$ ordres de grandeur en $17$ ans. La constante de Planck valant $h = 6,626 \times 10^{-34}\text{ J}\cdot\text{s}$ ($\log_{10} h \approx -33,18$), il reste exactement <strong>$11,2$ ordres de grandeur</strong> à parcourir. En modélisant la friction physique au voisinage du mur d'effacement de Landauer ($E_L = k_B T \ln 2 \approx 2,87 \times 10^{-21}\text{ J}$ à $300\text{ K}$, imposant le passage au calcul adiabatique réversible) selon $\log_{10} h_N(t) = \log_{10} h + 11,18\,e^{-\lambda(t-2026)}$ ($\lambda \approx 0,073\text{ an}^{-1}$), l'asymptote quantique est atteinte à $99,98\,\%$ autour de <strong>2140</strong> — date mathématiquement programmée du 33<sup>e</sup> et ultime Halving.
+          En 2009, l'action élémentaire d'un hachage CPU ($k_{\text{Nak}} = e_{\mathrm{hash}} \cdot \tau_{\mathrm{hash}}$) avoisinait $10^{-11}\text{ J}\cdot\text{s}$. En 2026, les puces ASIC $3\text{ nm}$ ($e_{\mathrm{hash}} \approx 1,5\times 10^{-11}\text{ J}$ à $15\text{ J/TH}$, temps de commutation $\tau_{\mathrm{hash}} \approx 6,7\text{ ps}$) l'ont comprimée vers $\sim 10^{-22}\text{ J}\cdot\text{s}$, franchissant $11$ ordres de grandeur en $17$ ans. La constante de Planck valant $h = 6,626 \times 10^{-34}\text{ J}\cdot\text{s}$ ($\log_{10} h \approx -33,18$), il reste exactement <strong>$11,2$ ordres de grandeur</strong> à parcourir. En modélisant la friction physique au voisinage du mur d'effacement de Landauer ($E_L = k_B T \ln 2 \approx 2,87 \times 10^{-21}\text{ J}$ à $300\text{ K}$, imposant le passage au calcul adiabatique réversible) selon $\log_{10} k_{\text{Nak}}(t) = \log_{10} h + 11,18\,e^{-\lambda(t-2026)}$ ($\lambda \approx 0,073\text{ an}^{-1}$), l'asymptote quantique est atteinte à $99,98\,\%$ autour de <strong>2140</strong> — date mathématiquement programmée du 33<sup>e</sup> et ultime Halving.
         </p>
         <!-- SECTION ÉQUATION DE CONVERGENCE -->
         <div style="margin: 2rem 0; padding: 2rem; background: rgba(10, 10, 10, 0.8); border: 1px solid rgba(0, 255, 204, 0.3); border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #e0e0e0;">
@@ -13309,7 +13309,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <!-- L'ÉQUATION (Format Large) -->
             <div style="padding: 1.5rem 0; text-align: center; overflow-x: auto;">
                 <div style="font-size: 1.4rem; color: #fff; background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 8px; display: inline-block; border: 1px inset rgba(255,255,255,0.1);">
-                    $$h_N(t) = 10^{\left[ \log_{10}(h) + \left( \log_{10}(h_{2009}) - \log_{10}(h) \right) \cdot e^{-\lambda(t - 2009)^\alpha} \right]}$$
+                    $$k_{\text{Nak}}(t) = 10^{\left[ \log_{10}(h) + \left( \log_{10}(h_{2009}) - \log_{10}(h) \right) \cdot e^{-\lambda(t - 2009)^\alpha} \right]}$$
                 </div>
             </div>
 
@@ -13318,7 +13318,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 
                 <!-- Colonne Française -->
                 <div lang="fr" style="border-right: 1px solid rgba(255,255,255,0.1); padding-right: 15px;">
-                    <p><strong style="color: #00ffcc;">$h_N(t)$ :</strong> L'Action du réseau au temps $t$ (Joules-secondes par hachage).</p>
+                    <p><strong style="color: #00ffcc;">$k_{\text{Nak}}(t)$ :</strong> L'Action du réseau au temps $t$ (Joules-secondes par hachage).</p>
                     <p><strong style="color: #00ffcc;">$h$ :</strong> Constante de Planck ($\approx 6.62 \times 10^{-34} \text{ J}\cdot\text{s}$), limite absolue de l'univers.</p>
                     <p><strong style="color: #00ffcc;">$h_{2009}$ :</strong> Action initiale au bloc Genesis ($\approx 10^{-11} \text{ J}\cdot\text{s}$).</p>
                     <p><strong style="color: #00ffcc;">$\alpha$ :</strong> Coefficient de friction physique ($\approx 0.75$), simulant la résistance thermodynamique à l'approche de la limite de Landauer.</p>
@@ -13326,7 +13326,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <!-- English Column -->
                 <div lang="en" style="padding-left: 5px;">
-                    <p><strong style="color: #00ffcc;">$h_N(t)$ :</strong> Network Action at time $t$ (Joules-seconds per hash).</p>
+                    <p><strong style="color: #00ffcc;">$k_{\text{Nak}}(t)$ :</strong> Network Action at time $t$ (Joules-seconds per hash).</p>
                     <p><strong style="color: #00ffcc;">$h$ :</strong> Planck Constant ($\approx 6.62 \times 10^{-34} \text{ J}\cdot\text{s}$), the universe's final resolution.</p>
                     <p><strong style="color: #00ffcc;">$h_{2009}$ :</strong> Genesis block action ($\approx 10^{-11} \text{ J}\cdot\text{s}$).</p>
                     <p><strong style="color: #00ffcc;">$\alpha$ :</strong> Physical friction coefficient ($\approx 0.75$), modeling thermodynamic resistance near the Landauer limit.</p>
@@ -13347,7 +13347,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div id="planck-convergence-plot" style="width: 100%; height: 450px;"></div>
             
             <p style="font-size: 0.85rem; color: #888; font-style: italic; text-align: center; margin-top: 1rem;">
-                Modélisation de l'Action de Nakamoto ($h_N$) en Joules-secondes. <br>
+                Modélisation de l'Action de Nakamoto ($k_{\text{Nak}}$) en Joules-secondes. <br>
                 L'asymptote finale rencontre la constante de Planck ($h$) lors du dernier halving (2140).
             </p>
         </div>
@@ -16686,7 +16686,7 @@ consensus.nPowTargetTimespan = <span class="number">14</span> * <span class="num
       <p lang="en">
         Ultimately, Bitcoin behaves as a <strong>Toy Universe</strong>—a closed,
         synthetic physical system with its own laws of nature. In this cosmos,
-        the <strong>Nakamoto Action ($h_N$)</strong> serves as the equivalent of
+        the <strong>Nakamoto Action ($k_{\text{Nak}}$)</strong> serves as the equivalent of
         the Planck constant: the minimal quantum of energy required to propagate
         data and forge a new state of consensus. Like our own cosmos, this block
         universe is in continuous expansion, growing its Emergy shell to protect
@@ -16697,7 +16697,7 @@ consensus.nPowTargetTimespan = <span class="number">14</span> * <span class="num
         <strong>Toy Universe</strong> (univers-jouet) — un modèle physique 
         agissant selon ses propres lois déterministes (à l'instar d'un automate 
         cellulaire complexe) —. Dans ce cosmos,
-        l'<strong>Action de Nakamoto ($h_N$)</strong> sert d'équivalent à la
+        l'<strong>Action de Nakamoto ($k_{\text{Nak}}$)</strong> sert d'équivalent à la
         constante de Planck : le quantum minimal d'énergie requis pour propager
         les données et forger un nouvel état de consensus. Comme notre propre
         cosmos, cet univers-bloc est en expansion continue, faisant croître sa
