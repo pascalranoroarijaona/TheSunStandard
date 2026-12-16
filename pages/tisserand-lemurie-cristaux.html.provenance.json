@@ -1,12 +1,12 @@
 {
-  "id": "4e783b55d56106a046d80b69bcc26016bcadff0474fd9f4edd1505c3ad103c58",
+  "id": "314ef17efa47d2ec8d0264881791457b84151b802d10e615f9d13030c4438d2a",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797210216,
+  "created_at": 1797382466,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "349022fd2b71fe9dc8f7215662e38cca83543fe53cad9af466ed6c9bf4915b3a"
+      "efede77f08e44220a5de4b3a959d4355bd2b6b565368fb2211c9af76fda149a9"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "5"
+      "6"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/tisserand-lemurie-cristaux.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: tisserand-lemurie-cristaux.html (rev 5)\n\n• SHA256: 349022fd2b71fe9dc8f7215662e38cca83543fe53cad9af466ed6c9bf4915b3a\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/tisserand-lemurie-cristaux.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/tisserand-lemurie-cristaux.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "66f3c73dc30f1ae0d464ef429e8b2d661876a5ea608880ef7caa121706ef133f705bcb226c5f45e030baeeaa0510e8a82042cf09608669015abd14ee1d1c845e"
+  "content": "📄 Trinity Proof of Provenance: tisserand-lemurie-cristaux.html (rev 6)\n\n• SHA256: efede77f08e44220a5de4b3a959d4355bd2b6b565368fb2211c9af76fda149a9\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/tisserand-lemurie-cristaux.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/tisserand-lemurie-cristaux.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "c009b9fbbd4587091078a9eec54a98fc51985e11712ffe7d8e5bde9e98d3bf5f908fc866d2732c031ff944e53f0af8403bc085848c14dcb22d63a26cebd3d209"
 }
