@@ -1,0 +1,66 @@
+{
+  "id": "a0e7494cdb53d7651730388a57a2df8f20d7ed66b4d75d3e6ade4c76c0e05315",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797122642,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "7c541dafa9b53cde93584527cfec061cc838aa91a65bd524ec7c057263388e01"
+    ],
+    [
+      "filename",
+      "fokker-planck.html"
+    ],
+    [
+      "path",
+      "pages/fokker-planck.html"
+    ],
+    [
+      "revision",
+      "2"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/fokker-planck.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/fokker-planck.html.ots"
+    ],
+    [
+      "title",
+      "fokker-planck.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for fokker-planck.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/fokker-planck.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: fokker-planck.html (rev 2)\n\n• SHA256: 7c541dafa9b53cde93584527cfec061cc838aa91a65bd524ec7c057263388e01\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/fokker-planck.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/fokker-planck.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "c1cddb3be29928064498d93e3fa7fdee7bfb538783d74496d6e204caee6ef5959d6b484c47fb38a135e6b284b6beecd05ac81d6a4ca0ff2b817bd3d04e5e4837"
+}

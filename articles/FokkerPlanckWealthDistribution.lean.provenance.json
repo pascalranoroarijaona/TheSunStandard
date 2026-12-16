@@ -1,0 +1,66 @@
+{
+  "id": "e313633c56309de7042ef21cec4c6e494ad4c4267fb9662cecd701704ae1631a",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797459585,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "cd3f38073d989278e574dafa8d14b2837ef91ee18cc1c5f5eddb8cfa6b6efdea"
+    ],
+    [
+      "filename",
+      "FokkerPlanckWealthDistribution.lean"
+    ],
+    [
+      "path",
+      "articles/FokkerPlanckWealthDistribution.lean"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/FokkerPlanckWealthDistribution.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/FokkerPlanckWealthDistribution.lean.ots"
+    ],
+    [
+      "title",
+      "FokkerPlanckWealthDistribution.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for FokkerPlanckWealthDistribution.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/FokkerPlanckWealthDistribution.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: FokkerPlanckWealthDistribution.lean (rev 1)\n\n• SHA256: cd3f38073d989278e574dafa8d14b2837ef91ee18cc1c5f5eddb8cfa6b6efdea\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/FokkerPlanckWealthDistribution.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/FokkerPlanckWealthDistribution.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "bba3ada99110b500222d8760326c0fcb8a488bf93cc5ef6ff14ad8c97e4bd2fa170a695c2472eac1205c47888f87858b0a07d3bb960b6e8e796b84a2073b9974"
+}
