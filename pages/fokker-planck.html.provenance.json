@@ -1,12 +1,12 @@
 {
-  "id": "674e248e8c3cae9d33bf8bb330598336142074a66300b8d703be27825a13978a",
+  "id": "0b0e15556ed142b096ad5a3ec2cb487faf744d11185ee0e220ee075e6693ae30",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797459598,
+  "created_at": 1797460634,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "37bc87193c4b869a98a286f838b481837fdad28297815185bc5b74930c3ceae7"
+      "dd0f0d7dfbe0a0f67692c36a2335dabdf5c5056b2224f447ede61598193145b2"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "3"
+      "4"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/fokker-planck.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: fokker-planck.html (rev 3)\n\n• SHA256: 37bc87193c4b869a98a286f838b481837fdad28297815185bc5b74930c3ceae7\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/fokker-planck.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/fokker-planck.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "42a01d5d51399eb65455d3247279b43c70ad37206737bbf90cbf25a4db9c24b4dcd2caa40a46dfbee9501faa7f16e552096257bc5617ea14174b2cdfa8fd5aba"
+  "content": "📄 Trinity Proof of Provenance: fokker-planck.html (rev 4)\n\n• SHA256: dd0f0d7dfbe0a0f67692c36a2335dabdf5c5056b2224f447ede61598193145b2\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/fokker-planck.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/fokker-planck.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "ae621b2c513964326799a31530ec8f185e50089534476f3908aec208c585da37fe2e50b6638e2c0a5571645ac7d2e47d5c25adde239c74b145c1a3588c3bf73a"
 }
