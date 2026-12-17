@@ -1,12 +1,12 @@
 {
-  "id": "61dfed303fcdbdd30ba34cd72a09194e683e9f8a5bcc732e7201a6b82fb99ccf",
+  "id": "5632b98d110a18c861b5ec4c0599525a25d3ca25c3b4ce9d38348a077d1d0f31",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797484420,
+  "created_at": 1797484695,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "0d7d1d88107e2aee55ab186fef2a7719689ea8f0e48a9538f469d82e468cdc59"
+      "8916c8dcd0af6c527bd4817f75f791ff95c60414221cd88c9deeadea8b5caf89"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "46"
+      "47"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/age-du-dos-droit.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: age-du-dos-droit.html (rev 46)\n\n• SHA256: 0d7d1d88107e2aee55ab186fef2a7719689ea8f0e48a9538f469d82e468cdc59\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/age-du-dos-droit.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/age-du-dos-droit.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "d7131573638d660746811efb508133cd7084e3ff7e73c15be48be779f9087cb8c264191d316147872359dba0e4f147ae388bee3a08086dc1ec1083c97c089e59"
+  "content": "📄 Trinity Proof of Provenance: age-du-dos-droit.html (rev 47)\n\n• SHA256: 8916c8dcd0af6c527bd4817f75f791ff95c60414221cd88c9deeadea8b5caf89\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/age-du-dos-droit.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/age-du-dos-droit.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "db39338a5177c552479cb734522c667a609273ddb1c76293af4507f144ffe05a58aef9217096db276680b9a17ef0878bb5404c8adc79f94006029f6c9b6629b3"
 }
