@@ -1,12 +1,12 @@
 {
-  "id": "3603038654a30b1f31cc0b4ae3fe3e4cff7cb728af8d4b768cd8ee3e44cf52aa",
+  "id": "07cc76efbe2c9e09c75302596af155c8b51873fcb6750f6269d1448a31bb9e6d",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1796952660,
+  "created_at": 1797471054,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "55900dd638a0f00e9ca9ae8ad408eb14ac509bc543da01ae0ac7bde66dc89a40"
+      "b08c1d1f9b2dbc78adb40e8a0b47e67cc9d1cb3e4779b34260cb3028a4fe46b9"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "2"
+      "3"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 2)\n\n• SHA256: 55900dd638a0f00e9ca9ae8ad408eb14ac509bc543da01ae0ac7bde66dc89a40\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "c4463466ad9fb2faa0b3b0abeca39edbbee7e5963d82c72bcd30a7ba227cd638887340827c67e5d7d1bd0f15f9f30f6631106bb52acd541b0c381e8941b36879"
+  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 3)\n\n• SHA256: b08c1d1f9b2dbc78adb40e8a0b47e67cc9d1cb3e4779b34260cb3028a4fe46b9\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "baa181afc532a1c5ab4e18ab9d7e5e6ae967f9255ff08de450765a692da60492bcecdbeab099ff765c2d0ffbba103d5ec62de0036ade4d25e7f38d8eb200ea23"
 }
