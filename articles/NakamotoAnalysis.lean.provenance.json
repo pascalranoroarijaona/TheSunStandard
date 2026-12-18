@@ -1,0 +1,66 @@
+{
+  "id": "d5a95de4e8ad29b53c251482d127c4e7a13e4ae2e009e6bd62a25fc5d58fa573",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797572195,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "a58b7a7cacaf372ab0ea7b75ed4e5f382a073c27ada96ad624d576b7091ef43a"
+    ],
+    [
+      "filename",
+      "NakamotoAnalysis.lean"
+    ],
+    [
+      "path",
+      "articles/NakamotoAnalysis.lean"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoAnalysis.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoAnalysis.lean.ots"
+    ],
+    [
+      "title",
+      "NakamotoAnalysis.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for NakamotoAnalysis.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoAnalysis.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: NakamotoAnalysis.lean (rev 1)\n\n• SHA256: a58b7a7cacaf372ab0ea7b75ed4e5f382a073c27ada96ad624d576b7091ef43a\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoAnalysis.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoAnalysis.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "b306f05fd3bcd9e8d3b0bf1d8c2561bdf70421bbe919449864d694fa94ea6226e521f87b4783cb98af0006826af092f94df85710e25a51371c754b99a003b050"
+}
