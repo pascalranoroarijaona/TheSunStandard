@@ -1,12 +1,12 @@
 {
-  "id": "77680a5309b5d8bd8f6e2c193bfc27033727a7dd4dd4a392e045c09f58e20bf7",
+  "id": "86f503d7b21d962caee45d5494d523e631299efc199a3d917a7131aa588b1eac",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797656562,
+  "created_at": 1797657835,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "03b3217e82ed975735def786f59850e7a59e76fb61ca02bc60e25598012cd7b3"
+      "72f0c43ad37de4875400a04ea0873eed31a4556da0306a8b9ff17c99bd591460"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "2"
+      "3"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: HailMaryCrystallineArk.lean (rev 2)\n\n• SHA256: 03b3217e82ed975735def786f59850e7a59e76fb61ca02bc60e25598012cd7b3\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "e5ff6f428e241101ffaa1ba79e08c4db2fadc49aba30f261ccab05a310daf407062462d5ac5dfe6ed17b64df696f3e9b5891db55b54607b0b8f100a08006bdb9"
+  "content": "📄 Trinity Proof of Provenance: HailMaryCrystallineArk.lean (rev 3)\n\n• SHA256: 72f0c43ad37de4875400a04ea0873eed31a4556da0306a8b9ff17c99bd591460\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "fb4d3a6d510524c99d2762e1202260ca1beeb0af43998ee58e4460ae75c046070bbb02dcb5229409bb49a094f7262f2dacb1aa7835501637945272d1f6652018"
 }

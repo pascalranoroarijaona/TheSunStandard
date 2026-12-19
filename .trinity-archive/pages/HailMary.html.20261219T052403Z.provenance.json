@@ -1,0 +1,66 @@
+{
+  "id": "d1af80bdbd674406829c8406a2f625a92afbc733be12a4cc3f8444787870e6ef",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797656580,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "4edfeb3a9b47f73e7920e402c32dafb50a7b25cb4375089124f53475e35bd798"
+    ],
+    [
+      "filename",
+      "HailMary.html"
+    ],
+    [
+      "path",
+      "pages/HailMary.html"
+    ],
+    [
+      "revision",
+      "5"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HailMary.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HailMary.html.ots"
+    ],
+    [
+      "title",
+      "HailMary.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for HailMary.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HailMary.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: HailMary.html (rev 5)\n\n• SHA256: 4edfeb3a9b47f73e7920e402c32dafb50a7b25cb4375089124f53475e35bd798\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HailMary.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HailMary.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "e779f63e0a7ed5b44117b2c0456aec5002e4a4262b80339548abd57f92ae26fec6fa1773b9592762b90ef01b04d3c0b83e7f4a983bb7bfa7e99d44db42e44374"
+}

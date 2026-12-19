@@ -1,0 +1,66 @@
+{
+  "id": "77680a5309b5d8bd8f6e2c193bfc27033727a7dd4dd4a392e045c09f58e20bf7",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797656562,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "03b3217e82ed975735def786f59850e7a59e76fb61ca02bc60e25598012cd7b3"
+    ],
+    [
+      "filename",
+      "HailMaryCrystallineArk.lean"
+    ],
+    [
+      "path",
+      "articles/HailMaryCrystallineArk.lean"
+    ],
+    [
+      "revision",
+      "2"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean.ots"
+    ],
+    [
+      "title",
+      "HailMaryCrystallineArk.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for HailMaryCrystallineArk.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: HailMaryCrystallineArk.lean (rev 2)\n\n• SHA256: 03b3217e82ed975735def786f59850e7a59e76fb61ca02bc60e25598012cd7b3\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "e5ff6f428e241101ffaa1ba79e08c4db2fadc49aba30f261ccab05a310daf407062462d5ac5dfe6ed17b64df696f3e9b5891db55b54607b0b8f100a08006bdb9"
+}
