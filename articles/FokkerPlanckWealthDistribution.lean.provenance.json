@@ -1,12 +1,12 @@
 {
-  "id": "e313633c56309de7042ef21cec4c6e494ad4c4267fb9662cecd701704ae1631a",
+  "id": "fffa418fb10856b88d2363c4d2b048de53500113c4ce7aa999bf3a9f31b53134",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797459585,
+  "created_at": 1797656554,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "cd3f38073d989278e574dafa8d14b2837ef91ee18cc1c5f5eddb8cfa6b6efdea"
+      "e9cb19229c32144f5e6e9e293364dbd5c7a4bebe52ce83f4ab06778f7ab05f5e"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "1"
+      "2"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/FokkerPlanckWealthDistribution.lean"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: FokkerPlanckWealthDistribution.lean (rev 1)\n\n• SHA256: cd3f38073d989278e574dafa8d14b2837ef91ee18cc1c5f5eddb8cfa6b6efdea\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/FokkerPlanckWealthDistribution.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/FokkerPlanckWealthDistribution.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "bba3ada99110b500222d8760326c0fcb8a488bf93cc5ef6ff14ad8c97e4bd2fa170a695c2472eac1205c47888f87858b0a07d3bb960b6e8e796b84a2073b9974"
+  "content": "📄 Trinity Proof of Provenance: FokkerPlanckWealthDistribution.lean (rev 2)\n\n• SHA256: e9cb19229c32144f5e6e9e293364dbd5c7a4bebe52ce83f4ab06778f7ab05f5e\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/FokkerPlanckWealthDistribution.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/FokkerPlanckWealthDistribution.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "36eb1d855add356a7363898f22688bbd8ded638839a6214f7f42f8656431aeedc190ff91a66186aec3c804b2b78230fa6ee8185bc20348ff35fe339f200dac6e"
 }
