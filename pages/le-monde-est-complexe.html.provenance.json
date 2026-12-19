@@ -1,12 +1,12 @@
 {
-  "id": "9a25790995220492528c48d659061c4dcbdab407e77a5b7595523451b39d5b09",
+  "id": "e708adcb9248fa9a7cbc8e138ed90cfd42cb9f98d35cac5b995c7f2bc59a10cb",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1796952668,
+  "created_at": 1797649648,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "a94890bd3d6216e0d7f5f9884a082d912017291a2fdd66c236e03c205a6bb869"
+      "8311d28aa5614929f3558d97e7aaaf0a8a0db1f6d6d0d2ac612440b617e4648d"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "2"
+      "3"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: le-monde-est-complexe.html (rev 2)\n\n• SHA256: a94890bd3d6216e0d7f5f9884a082d912017291a2fdd66c236e03c205a6bb869\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "ce8343ac189b27d6dce7f8785aa4afa8ddbd21dcfefe9ec8ab8d5a8e4a46637ef9cf7a0cae1c19fc37c946ec6b5135c36a7e8a40a0710866139ff3e39114c74a"
+  "content": "📄 Trinity Proof of Provenance: le-monde-est-complexe.html (rev 3)\n\n• SHA256: 8311d28aa5614929f3558d97e7aaaf0a8a0db1f6d6d0d2ac612440b617e4648d\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "7cd700ca4bcd5756552fedbcfbaccde942b384baeb1e2d361db19e02fb8b64127c85c2790a4ccd20be272942f5cdaeeb195f7dbb73d0448fb8d8303d7cd75165"
 }
