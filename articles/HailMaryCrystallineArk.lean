@@ -1,16 +1,21 @@
 /-!
 # Formalisation Lean 4 (Noyau Natif Zéro-Dépendance - v4.35.0)
-Projet Hail Mary : Soucoupe Cristalline Terre–Mars, Cogénération SiC, Boucle ECLSS & Spacechain
+Projet Hail Mary : Soucoupe Cristalline Terre–Mars, Cogénération SiC, Boucle ECLSS,
+Spacechain & Arche au Thorium (Échelons L0–L6)
 Auteur : Pascal Ranoroarijaona (Ranaora) — 0 import · 0 sorry · 0 axiome externe.
 
-Architecture en 7 Théorèmes Unifiés avec L'Étalon Solaire :
-  1. Conservation Électro-Thermique de Joule en Immersion SiC (1er Principe : P_elec = Q_bio + Q_rad)
-  2. Loi de Triple Amortissement de Masse de Tsiolkovski (Élimination de la « Masse Morte »)
-  3. Clôture Stœchiométrique du Carbone & de l'Oxygène en Boucle Fermée ECLSS (Lavoisier Spatial)
-  4. Invariant Cinématique Centrifuge de la Soucoupe à Gravité Martienne (ω² · R_s = g_Mars)
-  5. Séparation d'Échelle du Cône Causal Terre–Mars (Condition d'Immunité Anti-Orphelins)
-  6. Shtuka Interplanétaire à Deux Pattes (Ancrage Laser DSOC sans Réorganisation de l'Histoire)
-  7. Verrou de Survie Symbiotique Multi-Planétaire (Équipage × Biosphère × Archive Quartz 5D)
+Architecture en 11 Théorèmes Unifiés avec L'Étalon Solaire :
+  1.  Conservation Électro-Thermique de Joule en Immersion SiC (1er Principe : P_elec = Q_bio + Q_rad)
+  2.  Loi de Triple Amortissement de Masse de Tsiolkovski (Élimination de la « Masse Morte »)
+  3.  Clôture Stœchiométrique du Carbone & de l'Oxygène en Boucle Fermée ECLSS (Lavoisier Spatial)
+  4.  Identité Cinématique Centrifuge / Coriolis à la Jante (v_rim = ω · R_s ⇒ 2·ω·v_rim = 2·g_art)
+  5.  Shtuka Interplanétaire à Deux Pattes (Ancrage Laser DSOC sans Réorganisation de l'Histoire)
+  6.  Verrou Symbiotique de Sol 0 — Effondrement Biosphérique (B = 0 ⇒ Viabilité = 0)
+  7.  Verrou de Mémoire Cristalline Quartz 5D (Q_5D = 0 ⇒ Viabilité = 0)
+  8.  Auto-Stabilisation Passive du Cœur MSR FLiBe (Coefficient Thermique Négatif α_T < 0)
+  9.  Clôture Exergétique Exacte à 4 Étages du Cœur Thorium (MSR → Brayton sCO₂ → NEP + SiC/ECLSS + Rad)
+  10. Équilibre de Sustentation Atmosphérique VTOL Coandă (Zéro-Ergol Embarqué)
+  11. Conservation Stricte de la Quantité de Mouvement en Vide Spatial NEP/BNTP (3e Loi de Newton)
 -/
 
 namespace HailMaryCrystallineArk
@@ -83,7 +88,7 @@ def classicalLaunchMass {R : Type} [CommRing R] (p : PayloadArchitecture R) : R 
 def symbioticSaucerMass {R : Type} (p : PayloadArchitecture R) : R :=
   p.M_compute_fluid
 
-/-- Théorème 2 (Élimination de la Masse Morte en Transit Terre-Mars) :
+/-- Théorème 2 (Élimination de la Masse Morte en Transit Terre–Mars) :
     La soucoupe symbiotique économise exactement la somme des masses inertes
     M_dumb_heaters + M_dead_shield sur le devis de masse de Tsiolkovski. -/
 theorem tsiolkovsky_triple_duty_mass_saving {R : Type} [CommRing R] (p : PayloadArchitecture R) :
@@ -119,23 +124,27 @@ theorem eclss_oxygen_stoichiometric_invariance {R : Type} [CommRing R] (e : Clos
 
 structure CentrifugalSaucer (R : Type) where
   omega    : R  -- Vitesse angulaire du tore lenticulaire (rad/s)
-  radius_s : R  -- Rayon externe de l'anneau aquaponique R_s
-  v_walk   : R  -- Vitesse de déplacement tangentiel d'un astronaute
+  radius_s : R  -- Rayon externe de l'anneau aquaponique R_s (m)
+  v_rim    : R  -- Vitesse tangentielle de référence à la jante (v_rim = ω · R_s ≈ 10,1 m/s
+                -- à R_s = 27,5 m et 3,51 tr/min ; distincte de la vitesse de marche ≈ 1,1 m/s)
 
 def artificialGravity {R : Type} [CommRing R] (s : CentrifugalSaucer R) : R :=
   (s.omega * s.omega) * s.radius_s
 
 def coriolisCrossTerm {R : Type} [CommRing R] (s : CentrifugalSaucer R) : R :=
-  (1 + 1) * (s.omega * s.v_walk)
+  (1 + 1) * (s.omega * s.v_rim)
 
-/-- Théorème 4 (Factorisation Cinématique Gravité Martienne / Coriolis) :
-    Le produit du rayon R_s par l'accélération de Coriolis s'exprime algébriquement
-    en fonction de la gravité centrifuge g_art = ω² R_s lorsque v_walk = ω R_s. -/
+/-- Théorème 4 (Identité Cinématique Gravité Centrifuge / Coriolis à la Jante) :
+    Lorsque la vitesse tangentielle de référence égale la vitesse linéaire de rotation
+    de la jante (v_rim = ω · R_s), le terme croisé de Coriolis 2·ω·v_rim égale exactement
+    2·g_art = 2·ω²·R_s.
+    Note physique : pour un marcheur humain à v_marche ≈ 1,1 m/s (≪ v_rim ≈ 10,1 m/s),
+    le ratio effectif |a_Cor| / g_Mars = 2·(v_marche / v_rim) vaut ≈ 0,217 (≤ 0,22). -/
 theorem centrifugal_coriolis_kinematic_identity {R : Type} [CommRing R] (s : CentrifugalSaucer R)
-    (h_tangential : s.v_walk = s.omega * s.radius_s) :
+    (h_rim_speed : s.v_rim = s.omega * s.radius_s) :
     coriolisCrossTerm s = (1 + 1) * artificialGravity s := by
   unfold coriolisCrossTerm artificialGravity
-  rw [h_tangential, ← CommRing.mul_assoc s.omega s.omega s.radius_s]
+  rw [h_rim_speed, ← CommRing.mul_assoc s.omega s.omega s.radius_s]
 
 -- ============================================================================
 -- 4. CÔNE CAUSAL RELATIVISTE TERRE–MARS & SHTUKA INTERPLANÉTAIRE PAR LASER DSOC
@@ -174,15 +183,19 @@ structure ArkViabilityState (R : Type) where
 def arkMissionValue {R : Type} [CommRing R] (a : ArkViabilityState R) : R :=
   (a.H_crew_health * a.B_aquaponic_loop) * a.Q_quartz5d_vault
 
-/-- Théorème 6 (Verrou Symbiotique de Sol 0 : Zéro Compromis sur le Vivant ou la Mémoire) :
-    Si la boucle biologique s'effondre (B_aquaponic_loop = 0) OU si la mémoire cristalline
-    est absente (Q_quartz5d_vault = 0), la viabilité de la colonie s'annule identiquement. -/
+/-- Théorème 6 (Verrou Symbiotique de Sol 0 — Effondrement Biosphérique) :
+    Si la boucle biologique s'effondre (B_aquaponic_loop = 0), la viabilité globale
+    de la colonie s'annule identiquement, quelle que soit la santé du matériel ou de l'archive. -/
 theorem ark_biosphere_collapse_zero_viability {R : Type} [CommRing R] (a : ArkViabilityState R)
     (h_bio_fail : a.B_aquaponic_loop = 0) :
     arkMissionValue a = 0 := by
   unfold arkMissionValue
   rw [h_bio_fail, mul_zero_lit, zero_mul_lit]
 
+/-- Théorème 7 (Verrou de Mémoire Cristalline Quartz 5D) :
+    Si l'archive génomique et logicielle sur quartz fondu 5D est absente ou détruite
+    (Q_quartz5d_vault = 0), la viabilité civilisationnelle multi-planétaire s'annule
+    identiquement malgré la survie physique immédiate de l'équipage et de la biomasse. -/
 theorem ark_quartz5d_memory_lock {R : Type} [CommRing R] (a : ArkViabilityState R)
     (h_amnesia : a.Q_quartz5d_vault = 0) :
     arkMissionValue a = 0 := by
@@ -255,8 +268,17 @@ theorem vacuum_nep_momentum_conservation {R : Type} [CommRing R]
 #check @thorium_four_stage_exergy_cascade
 #check @coanda_vtol_hover_equilibrium
 #check @vacuum_nep_momentum_conservation
+
+#print axioms sic_joule_cogeneration_closure
 #print axioms tsiolkovsky_triple_duty_mass_saving
+#print axioms eclss_oxygen_stoichiometric_invariance
+#print axioms centrifugal_coriolis_kinematic_identity
+#print axioms dsoc_laser_shtuka_checkpoint_invariance
+#print axioms ark_biosphere_collapse_zero_viability
+#print axioms ark_quartz5d_memory_lock
 #print axioms thorium_msr_negative_feedback_stability
 #print axioms thorium_four_stage_exergy_cascade
+#print axioms coanda_vtol_hover_equilibrium
 #print axioms vacuum_nep_momentum_conservation
+
 end HailMaryCrystallineArk
