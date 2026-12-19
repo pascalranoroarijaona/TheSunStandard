@@ -3089,10 +3089,15 @@
             }
             const transitDays = Math.max(18, Math.round(transitSec / 86400));
 
-            // 3. Thorium-232 Fissioned Mass : E_f = 8.2e13 J/kg
-            const totalThermalJoules = (P_MWth * 1e6) * transitSec;
+            // 3. Thorium-232 Fissioned Mass : full power during burns, 3.5 MWth housekeeping during ballistic coast
+            const coastSecActual = typeof coastSec === 'number' ? coastSec : 0;
+            const activeSecActual = Math.max(0, transitSec - coastSecActual);
+            const totalThermalJoules = (P_MWth * 1e6) * activeSecActual + (Math.min(P_MWth, 3.5) * 1e6) * coastSecActual;
             const thKg = totalThermalJoules / 8.2e13;
             const thDisplay = thKg < 1.0 ? Math.round(thKg * 1000) + ' g Th' : thKg.toFixed(2) + ' kg Th';
+            const transitLabel = transitDays >= 730
+                ? `${(transitDays / 365.25).toFixed(1)} ${isEn ? 'yr' : 'ans'} (${transitDays} ${isEn ? 'd' : 'j'})`
+                : `${transitDays} ${isEn ? 'days' : 'jours'}`;
 
             // 4. GCR Dose Reduction & Rim Hoop Stress at 0.38g (R_s = 27.5 m -> omega = 0.368 rad/s -> sigma_theta = 0.25 MPa)
             const doseCutPct = Math.max(0, Math.min(94, Math.round((1.0 - (transitDays / hohmannDays)) * 100)));
