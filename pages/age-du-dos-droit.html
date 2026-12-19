@@ -917,8 +917,8 @@
 
     </section>
   
-    <p lang="fr">C'est un peu comme la Triforce de Zelda dans <em>Ocarina of Time</em> sur Nintendo 64 : l'équilibre entre Courage, Sagesse et Puissance. 
-    <p lang="en">It’s a bit like the Triforce from <em>Zelda: Ocarina of Time</em> on the Nintendo 64: balancing Courage, Wisdom, and Power. 
+    <p lang="fr">C'est un peu comme la Triforce de Zelda dans <em>Ocarina of Time</em> sur Nintendo 64 : l'équilibre entre Courage, Sagesse et Puissance.</p>
+    <p lang="en">It’s a bit like the Triforce from <em>Zelda: Ocarina of Time</em> on the Nintendo 64: balancing Courage, Wisdom, and Power.</p> 
 
     <!-- SECTION 5 : CHRONIQUES D'UN HOBBIT FRANCO-MALGACHE, PLAN 113 ANS & FIHAVANANA -->
     <h2 class="section-heading" id="hobbit-113">
@@ -2205,6 +2205,10 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Algebra.BigOperators.Field
+
+-- Note dimensionnelle : `xiTech = E_actual / (k_B T ln 2)` mesure le ratio énergétique de Landauer
+-- par bit effacé (~5.05 × 10⁵ à 37 °C pour 15 J/TH), distinct du ratio d'action quantique
+-- de Margolus–Levitin `Xi_action = k_Nak / h_planck` utilisé dans NakamotoCosmology.lean.
 
 /-!
 # NakamotoAnalysis.lean — Modèle concret (Mathlib) & Borne de Landauer

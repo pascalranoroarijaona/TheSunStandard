@@ -5,6 +5,10 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Algebra.BigOperators.Field
 
+-- Note dimensionnelle : `xiTech = E_actual / (k_B T ln 2)` mesure le ratio énergétique de Landauer
+-- par bit effacé (~5.05 × 10⁵ à 37 °C pour 15 J/TH), distinct du ratio d'action quantique
+-- de Margolus–Levitin `Xi_action = k_Nak / h_planck` utilisé dans NakamotoCosmology.lean.
+
 /-!
 # NakamotoAnalysis.lean — Modèle concret (Mathlib) & Borne de Landauer
 Complète le noyau zéro-dépendance `NakamotoCosmology.lean`.

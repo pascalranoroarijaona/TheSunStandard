@@ -19,7 +19,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Condensation des Richesses & Transition de Phase : L'Équation de Fokker–Planck" />
     <meta property="og:description" content="Comment la suppression du bruit monétaire (σ → 0) transforme la dispersion entropique de Pareto en un état stationnaire homéostatique." />
-    <meta property="og:url" content="https://www.thesunstandard.net/pages/Fokker-planck.html" />
+    <meta property="og:url" content="https://www.thesunstandard.net/pages/fokker-planck.html" />
     <meta property="og:image" content="https://www.thesunstandard.net/assets/images/logo-sunstandard.jpg" />
 
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -791,27 +791,89 @@
 
             <pre id="lean4-fp-code" style="background: #04060a; border: 1px solid rgba(179, 102, 255, 0.28); border-radius: 8px; padding: 1.1rem 1.3rem; color: #cbd5e1; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55; overflow-x: auto; margin: 0;">namespace FokkerPlanckWealthDistribution
 
+/-- Régime discret exact de Bouchaud–Mézard (J : couplage réel, v : variance monétaire σ²) -/
 structure ExactRegime where
   J : Nat
   v : Nat
   hJ : 0 &lt; J
   hv : 0 &lt; v
 
+/-- Relation de Pareto exacte (multiplication croisée sans division) :
+    α = 1 + J / v  ⟺  (α - 1) * v = J -/
+def paretoInvariant (r : ExactRegime) (alphaMinusOne : Nat) : Prop :=
+  alphaMinusOne * r.v = r.J
+
+/-- Nombre de Péclet exact : Pe = 2J / v  ⟺  Pe * v = 2J -/
+def pecletInvariant (r : ExactRegime) (pe : Nat) : Prop :=
+  pe * r.v = 2 * r.J
+
+/-- Seuil de condensation de Liouville (Pe ≥ 8) : 2J ≥ 8v ⟺ J ≥ 4v -/
+def isLiouvilleCondensed (r : ExactRegime) : Prop :=
+  4 * r.v ≤ r.J
+
+/-- Seuil de dispersion de Cantillon (Pe &lt; 2) : 2J &lt; 2v ⟺ J &lt; v -/
+def isCantillonDispersed (r : ExactRegime) : Prop :=
+  r.J &lt; r.v
+
+/-- 1. Monotonie de l'épaississement de la queue de Pareto sous choc monétaire (Effet Cantillon) -/
 theorem cantillon_tail_thickening (J v₁ v₂ : Nat) (hJ : 0 &lt; J) (hv : v₁ &lt; v₂) :
     J * v₁ &lt; J * v₂ :=
   Nat.mul_lt_mul_of_pos_left hv hJ
 
+/-- 2. À couplage J fixé, si la variance monétaire baisse (v₁ &lt; v₂),
+    l'exposant de Pareto α = 1 + J/v augmente strictement. -/
+theorem deflationary_tail_steepening (r₁ r₂ : ExactRegime) (a₁ a₂ : Nat)
+    (hJeq : r₁.J = r₂.J)
+    (hv : r₁.v &lt; r₂.v)
+    (h₁ : paretoInvariant r₁ a₁)
+    (h₂ : paretoInvariant r₂ a₂) :
+    a₂ &lt; a₁ := by
+  unfold paretoInvariant at h₁ h₂
+  have heq : a₁ * r₁.v = a₂ * r₂.v := by
+    rw [h₁, h₂, hJeq]
+  cases Nat.lt_or_ge a₂ a₁ with
+  | inl hlt =&gt; exact hlt
+  | inr hle =&gt;
+    have ha1_pos : 0 &lt; a₁ := by
+      cases a₁ with
+      | zero =&gt;
+        simp at h₁
+        exact absurd h₁.symm (Nat.ne_of_gt r₁.hJ)
+      | succ n =&gt; exact Nat.succ_pos n
+    have h1 : a₁ * r₁.v &lt; a₁ * r₂.v := Nat.mul_lt_mul_of_pos_left hv ha1_pos
+    have h2 : a₁ * r₂.v ≤ a₂ * r₂.v := Nat.mul_le_mul_right r₂.v hle
+    have hlt : a₁ * r₁.v &lt; a₂ * r₂.v := Nat.lt_of_lt_of_le h1 h2
+    rw [heq] at hlt
+    exact absurd hlt (Nat.lt_irrefl _)
+
+/-- 3. Annulation identique du terme diffusif σ²x² à la limite déterministe (σ → 0) -/
 theorem liouville_limit_zero_diffusion (x : Int) :
     (0 : Int) * (x * x) = 0 := by
   simp
 
+/-- 4. Conservation exacte de la masse de probabilité (équation de continuité de Liouville) -/
 theorem liouville_mass_conservation (fluxIn fluxOut : Int) (hClosed : fluxIn = fluxOut) :
     fluxIn - fluxOut = 0 := by
   omega
 
+/-- 5. Absence totale de rente Cantillon asymétrique lorsque σ = 0 -/
 theorem no_cantillon_windfall (x₁ x₂ : Int) :
     (0 : Int) * (x₁ * x₁) = (0 : Int) * (x₂ * x₂) := by
   simp
+
+/-- 6. Part de bruit exogène nulle à la limite déterministe : v / (v + J) = 0 pour v = 0 -/
+theorem zero_exogenous_noise_share (J : Nat) (_hJ : 0 &lt; J) :
+    (0 : Nat) / (0 + J) = 0 := by
+  simp
+
+/-- 7. Disjonction stricte des phases : un régime ne peut pas être simultanément
+    condensé (Liouville) et dispersé (Cantillon). -/
+theorem phases_mutually_exclusive (r : ExactRegime) :
+    ¬ (isLiouvilleCondensed r ∧ isCantillonDispersed r) := by
+  intro ⟨hL, hC⟩
+  unfold isLiouvilleCondensed at hL
+  unfold isCantillonDispersed at hC
+  omega
 
 end FokkerPlanckWealthDistribution</pre>
         </div>
@@ -1777,20 +1839,24 @@ function drawFokkerPlot(sigma, J) {
     }
     const r2FP = computeR2(histDensity, theoAtBins);
 
-    // Courbe continue haute résolution + entropie différentielle H(p) = -∫ p ln p dw
+    // Fonction Digamma ψ(z) = d/dz ln Γ(z) (développement asymptotique exact d'Euler–Maclaurin)
+    function digamma(z) {
+        let acc = 0.0;
+        while (z < 8.0) { acc -= 1.0 / z; z += 1.0; }
+        const inv = 1.0 / z, inv2 = inv * inv;
+        return acc + Math.log(z) - 0.5 * inv - inv2 * (1.0/12.0 - inv2 * (1.0/120.0 - inv2 / 252.0));
+    }
+
+    // Courbe continue haute résolution + Entropie différentielle analytique exacte sans troncature de queue
     const xCurve = [], yCurve = [], yLiouvilleRef = [];
     const dw = wMax / 320;
-    let entropyH = 0.0;
-    for (let k = 1; k <= 340; k++) {
+    for (let k = 1; k <= 320; k++) {
         const w = k * dw;
-        const p = bouchaudMezardPDF(w, J, sigma);
-        if (w <= wMax) {
-            xCurve.push(w);
-            yCurve.push(p);
-            yLiouvilleRef.push(bouchaudMezardPDF(w, 0.65, 0.14));
-        }
-        if (p > 1e-12) entropyH -= p * Math.log(p) * dw;
+        xCurve.push(w);
+        yCurve.push(bouchaudMezardPDF(w, J, sigma));
+        yLiouvilleRef.push(bouchaudMezardPDF(w, 0.65, 0.14));
     }
+    const entropyH = alpha + Math.log(Math.max(1e-9, alpha - 1.0)) + logGammaLanczos(alpha) - (1.0 + alpha) * digamma(alpha);
 
     // Couleur dynamique du vert Liouville au rouge Cantillon
     const colorRatio = Math.min(1, Math.max(0, (sigma - 0.10) / 1.30));

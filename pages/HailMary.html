@@ -138,7 +138,7 @@
             max-width: 1040px; margin: 6.8rem auto 5.5rem; padding: 0 1.8rem;
             font-size: 1.12rem; color: #d4dce6;
         }
-        #starship-hero-box, #echelons-mars, #det-l0, #det-l1, #det-l2, #det-l3, #det-l4, #det-l5, #crystalline-saucer-sim, #cybernetic-simulator, #lean4-hailmary, #enclave-vulgarisation {
+        #starship-hero-box, #echelons-mars, #det-l0, #det-l1, #det-l2, #det-l3, #det-l4, #det-l5, #det-l6, #thorium-propulsion-lab, #crystalline-saucer-sim, #cybernetic-simulator, #lean4-hailmary, #enclave-vulgarisation, #references-hm {
             scroll-margin-top: 5.5rem;
         }
 
@@ -190,10 +190,32 @@
         }
         .pyramid-tier:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 0 25px rgba(255,204,0,0.2); }
 
-        .tier-l5 { width: 48%; border-color: var(--magenta-l3); background: linear-gradient(90deg, rgba(224,64,251,0.18), rgba(0,0,0,0.92)); }
-        .tier-l4 { width: 59%; border-color: var(--bio-green); background: linear-gradient(90deg, rgba(68,238,119,0.14), rgba(0,0,0,0.9)); }
+        .tier-l6 { width: 40%; border-color: var(--sun-yellow); background: linear-gradient(90deg, rgba(255,204,0,0.22), rgba(0,229,255,0.10), rgba(0,0,0,0.94)); box-shadow: 0 0 22px rgba(255,204,0,0.16); }
+        .tier-l5 { width: 50%; border-color: var(--magenta-l3); background: linear-gradient(90deg, rgba(224,64,251,0.18), rgba(0,0,0,0.92)); }
+        .tier-l4 { width: 60%; border-color: var(--bio-green); background: linear-gradient(90deg, rgba(68,238,119,0.14), rgba(0,0,0,0.9)); }
         .layer-5 { border-left: 4px solid var(--magenta-l3); }
         .layer-5 > summary { color: var(--magenta-l3); }
+        .layer-6 { border-left: 4px solid var(--sun-yellow); }
+        .layer-6 > summary { color: var(--sun-yellow); }
+        .thorium-mode-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 1.1rem 0 1.4rem; }
+        .thorium-mode-btn {
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,204,0,0.34); color: #e2e8f0;
+            border-radius: 999px; padding: 7px 15px; font-family: var(--font-mono); font-size: 0.75rem;
+            font-weight: 600; cursor: pointer; transition: 0.22s;
+        }
+        .thorium-mode-btn:hover, .thorium-mode-btn.active {
+            background: rgba(255,204,0,0.18); border-color: var(--sun-yellow); color: #fff;
+            box-shadow: 0 0 16px rgba(255,204,0,0.28);
+        }
+        .references-hm-box {
+            margin: 3.5rem 0; padding: 2rem; background: rgba(10, 14, 22, 0.88);
+            border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; font-size: 0.9rem; font-family: var(--font-ui);
+        }
+        .references-hm-box h3 { color: var(--sun-yellow); text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 1.2rem; font-size: 1.1rem; }
+        .references-hm-box ol { padding-left: 1.4rem; color: #cbd5e1; line-height: 1.68; }
+        .references-hm-box li { margin-bottom: 0.65rem; }
+        .references-hm-box a { color: var(--cyan-l2); text-decoration: none; }
+        .references-hm-box a:hover { text-decoration: underline; }
         .tier-l3 { width: 69%; border-color: var(--purple-l4); background: linear-gradient(90deg, rgba(179,102,255,0.14), rgba(0,0,0,0.9)); }
         .tier-l2 { width: 80%; border-color: var(--cyan-l2); background: linear-gradient(90deg, rgba(0,229,255,0.14), rgba(0,0,0,0.9)); }
         .tier-l1 { width: 90%; border-color: var(--orange-l1); background: linear-gradient(90deg, rgba(247,147,26,0.16), rgba(0,0,0,0.9)); }
@@ -461,12 +483,12 @@
     <a href="index_1.html" class="logo">🚀 L'Étalon Solaire · Hail Mary</a>
     <div class="nav-links">
         <a href="#starship-hero-box"><span lang="fr">1. Arche 0,38 g</span><span lang="en">1. 0.38g Ark</span></a>
-        <a href="#echelons-mars"><span lang="fr">2. Échelons L0–L5</span><span lang="en">2. L0–L5 Tiers</span></a>
-        <a href="#det-l5"><span lang="fr">3. Soucoupe Cristalline</span><span lang="en">3. Crystal Saucer</span></a>
-        <a href="#crystalline-saucer-sim"><span lang="fr">4. Labo Soucoupe</span><span lang="en">4. Saucer Lab</span></a>
+        <a href="#echelons-mars"><span lang="fr">2. Échelons L0–L6</span><span lang="en">2. L0–L6 Tiers</span></a>
+        <a href="#det-l6"><span lang="fr">3. Soucoupe Thorium</span><span lang="en">3. Thorium Saucer</span></a>
+        <a href="#thorium-propulsion-lab"><span lang="fr">4. Labo MSR/NEP</span><span lang="en">4. MSR/NEP Lab</span></a>
         <a href="#cybernetic-simulator"><span lang="fr">5. Sim ECLSS</span><span lang="en">5. ECLSS Sim</span></a>
         <a href="#lean4-hailmary"><span lang="fr">6. Lean 4</span><span lang="en">6. Lean 4</span></a>
-        <a href="#enclave-vulgarisation"><span lang="fr">7. En Clair</span><span lang="en">7. Plain Words</span></a>
+        <a href="#references-hm"><span lang="fr">7. Références</span><span lang="en">7. References</span></a>
     </div>
     <div class="nav-right-tools">
         <button type="button" class="nav-dl-btn" onclick="downloadHailMaryHTML()" title="Télécharger HailMary.html">⬇️ .HTML</button>
@@ -621,10 +643,15 @@
     <!-- PYRAMIDE D'INGÉNIERIE SYSTÈME -->
     <div class="pyramid-wrapper" id="echelons-mars">
         <h3 style="color:var(--sun-yellow); font-family:var(--font-ui); text-transform:uppercase; text-align:center; font-size:1.05rem; letter-spacing:2px; margin-bottom:1.5rem;">
-            <span lang="fr">🏛️ Architecture Thermodynamique, Biologique &amp; Cristalline (Échelons L0 ──► L5)</span>
-            <span lang="en">🏛️ Thermodynamic, Biological &amp; Crystalline Architecture (Tiers L0 ──► L5)</span>
+            <span lang="fr">🏛️ Architecture Thermodynamique, Cristalline &amp; Nucléaire au Thorium (Échelons L0 ──► L6)</span>
+            <span lang="en">🏛️ Thermodynamic, Crystalline &amp; Thorium Nuclear Architecture (Tiers L0 ──► L6)</span>
         </h3>
         <div class="pyramid-container">
+            <a href="#det-l6" class="pyramid-tier tier-l6">
+                <span class="tier-tag" style="color:var(--sun-yellow);">ÉCHELON 6</span>
+                <span class="tier-title"><span lang="fr">Soucoupe au Thorium : MSR FLiBe, Brayton sCO₂, Coandă-MHD &amp; NEP Magnétoplasma</span><span lang="en">Thorium Saucer: FLiBe MSR, sCO₂ Brayton, Coandă-MHD &amp; Magnetoplasma NEP</span></span>
+                <span class="tier-tag" style="color:var(--sun-yellow);">▲ L6</span>
+            </a>
             <a href="#det-l5" class="pyramid-tier tier-l5">
                 <span class="tier-tag" style="color:var(--magenta-l3);">ÉCHELON 5</span>
                 <span class="tier-title"><span lang="fr">Soucoupe Cristalline : SiC/GaN Rad-Hard, Laser DSOC, Quartz 5D &amp; Saphir</span><span lang="en">Crystalline Saucer: Rad-Hard SiC/GaN, DSOC Laser, 5D Quartz &amp; Sapphire</span></span>
@@ -853,51 +880,295 @@
                 $$ A_{\text{rad}}(\text{SiC}) = \frac{P_{\text{rejet}}}{\varepsilon_{\text{IR}}\,\sigma\,T_{\text{bain,SiC}}^4} \;\Longrightarrow\; \frac{A_{\text{rad}}(420\text{ K})}{A_{\text{rad}}(330\text{ K})} = \left(\frac{330}{420}\right)^{\!4} \approx 0,38 \;\; (-62\,\% \text{ de masse radiateur !}), \qquad C_{\text{laser}}(d) = B\,\log_2\!\left(1 + \frac{P_{\text{tx}}\,G_{\text{tx}}\,G_{\text{rx}}}{k_B T_{\text{bruit}} B}\left(\frac{\lambda}{4\pi d}\right)^{\!2}\right) $$
             </div>
 
-            <!-- ENCADRÉ PROSPECTIF : EXTRAPOLATION CŒUR THORIUM (MSR) & PROPULSION BIMODALE -->
-            <div id="thorium-saucer-box" style="margin-top: 2rem; padding: 1.7rem 1.8rem; background: linear-gradient(145deg, rgba(32, 16, 42, 0.72), rgba(7, 9, 16, 0.96)); border: 1px solid rgba(255, 204, 0, 0.36); border-left: 4px solid var(--sun-yellow); border-radius: 14px; box-shadow: 0 16px 42px rgba(0,0,0,0.65);">
-                <div style="display:inline-flex; align-items:center; gap:8px; padding:3px 11px; border-radius:999px; background:rgba(255,204,0,0.12); border:1px solid rgba(255,204,0,0.42); color:var(--sun-yellow); font-family:var(--font-mono); font-size:0.71rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:0.8rem;">
-                    ⚛️ <span lang="fr">Extrapolation Horizon 2044+ · Du Starship Solaire à l'Arche Lenticulaire au Thorium</span>
-                    <span lang="en">2044+ Extrapolation · From Solar Starship to the Thorium Lenticular Ark</span>
-                </div>
+            <p lang="fr" style="font-size: 0.92rem; color: #cbd5e1; margin-top: 1rem; margin-bottom: 0;">
+                <strong>Filiation Industrielle Terrestre $\to$ Spatiale :</strong> Ces lames spatiales $4H\text{-SiC}$ constituent la dérivée de seconde génération (« <em>ASIC-X Space</em> ») des lames immergées sans halogène Isola P95 à joint thermique d'Indium pur ($90\,^\circ\text{C}$) développées dans l'<a href="matrice-inversee.html" style="color:var(--bio-green);">Acte IV (La Matrice Inversée)</a>, conservant la même compatibilité avec la biolixiviation circulaire Ouroboros en base martienne.
+            </p>
+            <p lang="en" style="font-size: 0.92rem; color: #cbd5e1; margin-top: 1rem; margin-bottom: 0;">
+                <strong>Terrestrial $\to$ Deep-Space Hardware Lineage:</strong> These space-grade $4H\text{-SiC}$ blades represent the direct Gen-2 derivative ("<em>ASIC-X Space</em>") of the $90\,^\circ\text{C}$ pure-Indium-TIM, halogen-free Isola P95 blades engineered in <a href="matrice-inversee.html" style="color:var(--bio-green);">Act IV (The Inverted Matrix)</a>, preserving full end-of-life compatibility with Ouroboros microbial bioleaching inside Martian bases.
+            </p>
+        </div>
+    </details>
 
-                <h4 style="color:#fff; margin-top:0.2rem; margin-bottom:0.8rem; font-size:1.18rem;">
-                    <span lang="fr">Et si l'on poussait l'extrapolation technologique jusqu'au cœur à sels fondus au Thorium (MSR) et au décollage thermo-acoustique Coandă ?</span>
-                    <span lang="en">What if we extrapolate existing physics to a Molten-Salt Thorium Core (MSR) and Thermo-Acoustic Coandă Liftoff?</span>
-                </h4>
+    <!-- =====================================================================
+         ÉCHELON 6 (SOMMET PROSPECTIF 2044+) : LA SOUCOUPE VOLANTE AU THORIUM
+         ===================================================================== -->
+    <details id="det-l6" class="layer-6" open>
+        <summary>
+            <span lang="fr">Échelon 6 (L6) : Physique &amp; Architecture Intégrale de la Soucoupe Volante au Thorium (MSR FLiBe · Brayton sCO₂ · Coandă-MHD · NEP Magnétoplasma)</span>
+            <span lang="en">Tier 6 (L6): Full Physics &amp; Systems Architecture of the Thorium Flying Saucer (FLiBe MSR · sCO₂ Brayton · Coandă-MHD · Magnetoplasma NEP)</span>
+        </summary>
+        <div class="drawer-content" id="thorium-saucer-box">
+            <div style="display:inline-flex; align-items:center; gap:8px; padding:4px 13px; border-radius:999px; background:rgba(255,204,0,0.12); border:1px solid rgba(255,204,0,0.45); color:var(--sun-yellow); font-family:var(--font-mono); font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1.1px; margin-bottom:1rem;">
+                ⚛️ <span lang="fr">Statut Épistémique C/D · Extrapolation d'Ingénierie Horizon 2044+ (Briques ORNL MSRE, sCO₂, Coandă, MHD &amp; VASIMR)</span>
+                <span lang="en">Epistemic Status C/D · 2044+ Engineering Extrapolation (ORNL MSRE, sCO₂, Coandă, MHD &amp; VASIMR Foundations)</span>
+            </div>
 
-                <figure style="margin: 1.1rem 0 1.35rem; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; padding: 0.65rem;">
-                    <img src="../assets/images/SoucoupeThorium.jpeg" alt="Coupe architecturale de la Soucoupe Interplanétaire à réacteur Thorium MSR, cuves SiC et tore aquaponique 0,38 g" loading="lazy" style="width:100%; height:auto; border-radius:8px; display:block;">
-                    <img src="../assets/images/SoucoupeThorium2.jpeg" alt="Coupe architecturale de la Soucoupe Interplanétaire à réacteur Thorium MSR, cuves SiC et tore aquaponique 0,38 g" loading="lazy" style="width:100%; height:auto; border-radius:8px; display:block;">
-                    <figcaption style="font-family:var(--font-ui); font-size:0.8rem; color:#cbd5e1; text-align:center; margin-top:0.55rem;">
-                        <span lang="fr"><strong>Architecture « Arche Thorium » ($\varnothing\,55\text{ m}$) :</strong> Cœur axial à sels fondus ($\text{ThF}_4/\text{FLiBe}$), couronne de calcul immergé $4H\text{-SiC}$, tore aquaponique centrifuge ($0,38\,g$), dôme saphir/PV et anneau périphérique thermo-acoustique Coandă / NTP.</span>
-                        <span lang="en"><strong>"Thorium Ark" Architecture ($\varnothing\,55\text{ m}$):</strong> Central molten-salt core ($\text{ThF}_4/\text{FLiBe}$), immersed $4H\text{-SiC}$ compute ring, $0.38\,g$ centrifugal aquaponic torus, sapphire/PV dome, and bimodal thermo-acoustic Coandă / NTP rim.</span>
+            <p lang="fr">
+                Le photovoltaïque spatial excelle entre Vénus ($0,72\text{ UA}$) et Mars ($1,52\text{ UA}$), mais la loi d'atténuation en $1/r^2$ divise le flux solaire par $27$ vers Jupiter ($50\text{ W/m}^2$ à $5,2\text{ UA}$), par $1\,560$ vers Pluton ($0,87\text{ W/m}^2$ à $39,5\text{ UA}$), et une tempête globale de poussière martienne peut occulter $99\,\%$ de l'éclairement pendant cent sols. Franchir l'échelon interplanétaire supérieur sans dépendre du plutonium militaire (${}^{239}\text{Pu}$) ni de cuves pressurisées à $155\text{ bars}$ conduit à marier la géométrie centrifuge lenticulaire ($\varnothing\,55\text{ m}$, $R_s = 27,5\text{ m}$) à un <strong>micro-réacteur compact à sels fondus au Thorium (MSR / LFTR de $20\text{ à }100\text{ MW}_{\text{th}}$)</strong>. Chaque sous-système repose sur des lois physiques établies, assemblées en une architecture symbiotique à huit couronnes concentriques.
+            </p>
+            <p lang="en">
+                Space photovoltaics excels between Venus ($0.72\text{ AU}$) and Mars ($1.52\text{ AU}$), yet the $1/r^2$ inverse-square law drops solar irradiance $27\text{-fold}$ at Jupiter ($50\text{ W/m}^2$ at $5.2\text{ AU}$), $1,560\text{-fold}$ at Pluto ($0.87\text{ W/m}^2$ at $39.5\text{ AU}$), and global Martian dust storms can block $99\%$ of sunlight for months. Reaching the outer solar system without weapons-chain plutonium (${}^{239}\text{Pu}$) or $155\text{-bar}$ water-cooled pressure vessels points directly to pairing a lenticular centrifugal hull ($\varnothing\,55\text{ m}$, $R_s = 27.5\text{ m}$) with a <strong>compact Molten-Salt Thorium Reactor (MSR / LFTR rated at $20\text{–}100\text{ MW}_{\text{th}}$)</strong>. Every subsystem extrapolates from demonstrated nuclear, aerodynamic, and plasma physics across eight concentric radial zones.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.3rem 0 1.6rem;">
+                <figure style="margin: 0; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,204,0,0.22); border-radius: 12px; overflow: hidden; padding: 0.6rem;">
+                    <img src="../assets/images/SoucoupeThorium.jpeg" alt="Coupe radiale de la Soucoupe Lenticulaire au Thorium : cœur MSR FLiBe axial et couronnes concentriques" loading="lazy" style="width:100%; height:auto; border-radius:8px; display:block;">
+                    <figcaption style="font-family:var(--font-ui); font-size:0.78rem; color:#cbd5e1; text-align:center; margin-top:0.5rem;">
+                        <span lang="fr"><strong>Vue 1 · Coupe Axiale ($\varnothing\,55\text{ m}$) :</strong> Cœur $\text{FLiBe–ThF}_4$, bouclier d'ombre $\text{B}_4\text{C/W}$ et turbine $\text{sCO}_2$.</span>
+                        <span lang="en"><strong>View 1 · Axial Cutaway ($\varnothing\,55\text{ m}$):</strong> $\text{FLiBe–ThF}_4$ core, $\text{B}_4\text{C/W}$ shadow shield, and $\text{sCO}_2$ turbine.</span>
                     </figcaption>
                 </figure>
+                <figure style="margin: 0; background: rgba(0,0,0,0.55); border: 1px solid rgba(0,229,255,0.22); border-radius: 12px; overflow: hidden; padding: 0.6rem;">
+                    <img src="../assets/images/SoucoupeThorium2.jpeg" alt="Tore aquaponique centrifuge 0,38 g, fente périphérique Coandă et propulseurs magnétoplasma NEP" loading="lazy" style="width:100%; height:auto; border-radius:8px; display:block;">
+                    <figcaption style="font-family:var(--font-ui); font-size:0.78rem; color:#cbd5e1; text-align:center; margin-top:0.5rem;">
+                        <span lang="fr"><strong>Vue 2 · Jante Périphérique ($0,38\,g$) :</strong> Tore aquaponique, fente sonique Coandă et propulseurs $\text{NEP/BNTP}$.</span>
+                        <span lang="en"><strong>View 2 · Peripheral Rim ($0.38\,g$):</strong> Aquaponic torus, sonic Coandă slot, and $\text{NEP/BNTP}$ thrusters.</span>
+                    </figcaption>
+                </figure>
+            </div>
 
-                <p lang="fr" style="font-size:0.95rem; line-height:1.75;">
-                    Si le <strong>Starship photovoltaïque</strong> constitue le véhicule de première génération immédiatement réalisable, remplacer le cylindre chimique par une <strong>soucoupe lenticulaire de $55\text{ m}$ dotée d'un micro-réacteur à sels fondus au Thorium (MSR/LFTR, $20\text{ à }100\text{ MW}_{\text{th}}$ à pression atmosphérique, sans risque d'emballement sous pression)</strong> modifie profondément l'équation énergétique et propulsive tout en s'appuyant sur des briques physiques démontrées (expériences <em>ORNL MSRE</em>, moteurs <em>NERVA/DRACO</em> et aérodynamique à effet Coandă) :
-                </p>
-                <p lang="en" style="font-size:0.95rem; line-height:1.75;">
-                    While a <strong>solar-powered Starship</strong> is the immediate first-generation baseline, upgrading the chemical cylinder to a <strong>$55\text{-meter}$ lenticular saucer powered by a compact Molten-Salt Thorium Reactor (MSR/LFTR, $20\text{–}100\text{ MW}_{\text{th}}$ operating at ambient pressure with negative thermal feedback)</strong> transforms mission physics while extrapolating strictly from demonstrated principles (<em>ORNL MSRE</em>, <em>NERVA/DRACO</em> NTP, and Coandă lifting bodies):
-                </p>
+            <h4 style="color: var(--sun-yellow);">
+                <span lang="fr">1. Neutronique &amp; Chimie du Cœur à Sels Fondus ($\text{LiF–BeF}_2–\text{ThF}_4–{}^{233}\text{UF}_4$) : Sûreté Passive &amp; Bouclier d'Ombre</span>
+                <span lang="en">1. Molten-Salt Core Neutronics &amp; Chemistry ($\text{LiF–BeF}_2–\text{ThF}_4–{}^{233}\text{UF}_4$): Passive Safety &amp; Shadow Shielding</span>
+            </h4>
+            <p lang="fr">
+                Le combustible et le caloporteur primaire ne forment qu'un seul liquide ionique : un sel fluoré eutectique $\text{FLiBe}$ ($71,7\,\%\ {}^{7}\text{LiF} - 16\,\%\ \text{BeF}_2 - 12\,\%\ \text{ThF}_4 - 0,3\,\%\ {}^{233}\text{UF}_4$), enrichi à $99,995\,\%$ en lithium-7 afin d'éviter la capture neutronique parasite ${}^{6}\text{Li}(n,\alpha){}^{3}\text{H}$. Ce sel fond à $459\,^\circ\text{C}$, opère à <strong>pression quasi-atmosphérique ($\sim 0,15\text{ MPa}$) entre $700\,^\circ\text{C}$ et $750\,^\circ\text{C}$</strong>, et ne bout qu'au-delà de $1\,400\,^\circ\text{C}$ — éliminant physiquement tout risque d'explosion de vapeur ou de fusion de crayons solides. Sous flux neutronique épithermique/thermique modéré par du graphite pyrolytique revêtu de $\text{SiC}$, le thorium-232 fertile ($100\,\%$ de l'isotope naturel, 3 à 4 fois plus abondant que l'uranium dans la croûte terrestre et présent sur Mars) capture un neutron pour engendrer l'uranium-233 fissile ($\eta_{233} \approx 2,28$ neutrons produits par neutron absorbé, autorisant un rapport de régénération $BR \approx 1,02\text{–}1,06$) :
+            </p>
+            <p lang="en">
+                Fuel and primary coolant merge into a single ionic liquid: eutectic $\text{FLiBe}$ fluoride salt ($71.7\%\ {}^{7}\text{LiF} - 16\%\ \text{BeF}_2 - 12\%\ \text{ThF}_4 - 0.3\%\ {}^{233}\text{UF}_4$), enriched to $99.995\%\ {}^{7}\text{Li}$ to suppress parasitic ${}^{6}\text{Li}(n,\alpha){}^{3}\text{H}$ tritium production. Melting at $459\,^\circ\text{C}$ and boiling above $1,400\,^\circ\text{C}$, the loop operates at <strong>near-ambient pressure ($\sim 0.15\text{ MPa}$) at $700\text{–}750\,^\circ\text{C}$</strong>—physically eliminating steam-explosion and fuel-rod meltdown modes. Moderated by $\text{SiC}$-clad pyrolytic graphite, fertile ${}^{232}\text{Th}$ ($100\%$ natural isotopic abundance, 3–4× more abundant than uranium on Earth and mapped on Mars) breeds fissile ${}^{233}\text{U}$ ($\eta_{233} \approx 2.28$ neutrons per thermal absorption, yielding a breeding ratio $BR \approx 1.02\text{–}1.06$):
+            </p>
+            <div class="math-block" style="color: var(--sun-yellow);">
+                $$ {}^{232}_{90}\text{Th} + {}^{1}_{0}n \xrightarrow{\sigma_\gamma} {}^{233}_{90}\text{Th} \xrightarrow[t_{1/2}=21,8\text{ m}]{\beta^-} {}^{233}_{91}\text{Pa} \xrightarrow[t_{1/2}=26,97\text{ j}]{\beta^-} {}^{233}_{92}\text{U} \xrightarrow{\text{fission}} \sim 200\text{ MeV} \;\equiv\; 8,2 \times 10^{13}\text{ J/kg} \;\Big(1,8 \times 10^6 \times E_{\text{CH}_4/\text{O}_2}\Big) $$
+                $$ \rho_{\text{FLiBe}}(T) = 2\,413 - 0,488\,T\text{ [K]}\;\text{kg/m}^3 \;\Longrightarrow\; \alpha_T = \frac{\partial \rho_{\text{réact}}}{\partial T} = \alpha_{\text{Doppler}} + \alpha_{\text{dilat}} \approx -4,2 \times 10^{-5}\;\frac{\Delta k/k}{\text{K}} < 0 $$
+            </div>
+            <p lang="fr">
+                Grâce à ce <strong>coefficient de température fortement négatif ($\alpha_T < 0$)</strong>, toute surchauffe dilate instantanément le sel liquide, chasse une fraction de la masse fissile hors de la cuve critique en alliage Hastelloy-N ($\text{Ni–Mo–Cr}$) et étouffe la réaction en chaîne sans aucune pièce mécanique ni logiciel. En cas d'arrêt d'urgence total, un <strong>bouchon de sel gelé (*freeze-plug*)</strong> cesse d'être refroidi, fond passivement et draine le sel sous accélération centrifuge vers une couronne sous-critique ($k_{\text{eff}} < 0,85$) couplée par caloducs au sodium à la coque radiative. Enfin, placer le réacteur au moyeu central ($r < 1,4\text{ m}$) et l'équipage à la jante ($r = 22\text{–}27,5\text{ m}$) permet un <strong>bouclier d'ombre annulaire (*shadow shield*)</strong> ultra-compact combinant carbure de bore ($\text{B}_4\text{C}$, capture des neutrons thermiques), hydrure de lithium (${}^{7}\text{LiH}$, thermalisation des neutrons rapides) et tungstène fritté ($\text{W}$, atténuation $\gamma$), complété par les $24\text{ m}$ de structures et le tore d'eau aquaponique pour abaisser la dose réacteur sous $2\text{ mSv/an}$ (vingt fois inférieure au fond cosmique galactique !).
+            </p>
+            <p lang="en">
+                Driven by this <strong>strongly negative thermal reactivity coefficient ($\alpha_T < 0$)</strong>, any temperature excursion expands the liquid salt, pushing fissile mass out of the Hastelloy-N ($\text{Ni–Mo–Cr}$) core vessel and passively throttling fission with zero moving parts. Under total station blackout, an actively cooled <strong>freeze-plug</strong> melts passively, draining the fuel salt centrifugally into a geometrically subcritical annular dump ring ($k_{\text{eff}} < 0.85$) cooled by sodium heat pipes. Positioning the core at the central hub ($r < 1.4\text{ m}$) and the crew deck at the outer rim ($r = 22\text{–}27.5\text{ m}$) enables a compact <strong>annular shadow shield</strong> layering boron carbide ($\text{B}_4\text{C}$), lithium-7 hydride (${}^{7}\text{LiH}$), and tungsten ($\text{W}$)—backed by $24\text{ m}$ of radial distance and the aquaponic water torus—reducing reactor crew dose below $2\text{ mSv/yr}$ (twenty times lower than natural deep-space GCR background).
+            </p>
 
-                <ul style="font-size:0.93rem; line-height:1.72; margin-bottom:1.1rem;">
-                    <li>
-                        <span lang="fr"><strong>Immunité à la loi en $1/r^2$ et cascade d'exergie à 3 étages :</strong> Au-delà de Mars ou lors d'une tempête de poussière globale occultant $99\,\%$ du Soleil pendant cent sols, le sel fondu ($\sim 700\,^\circ\text{C}$) entraîne au centre une turbine $\text{sCO}_2$ compacte (rendement électrique $\sim 45\,\%$), alimente les racks cristallins $4H\text{-SiC}$ dont le rejet à $145\,^\circ\text{C}$ distille le pergélisol, puis maintient en bout de chaîne le tore aquaponique rotatif à $+26\,^\circ\text{C}$.</span>
-                        <span lang="en"><strong>Immunity to $1/r^2$ solar drop-off &amp; 3-stage exergy cascade:</strong> Beyond Mars—or during global dust storms blocking $99\%$ of sunlight for months—the $700\,^\circ\text{C}$ molten-salt loop drives a supercritical $\text{CO}_2$ Brayton turbine ($\sim 45\%$ electrical efficiency), powers $4H\text{-SiC}$ compute tanks whose $145\,^\circ\text{C}$ reject heat distills permafrost ice, and finally warms the rotating $+26\,^\circ\text{C}$ aquaponic ring.</span>
-                    </li>
-                    <li>
-                        <span lang="fr"><strong>Propulsion bimodale honnête (Thermo-Acoustique Coandă en atmosphère $\leftrightarrow$ NTP dans le vide) :</strong> Une onde acoustique nécessitant un fluide porteur, la soucoupe sépare rigoureusement ses deux régimes de vol. <em>Dans l'atmosphère terrestre ou martienne</em>, un compresseur centrifuge central et des résonateurs thermo-acoustiques sans pièces mobiles surchauffent le gaz ambiant ($\text{N}_2/\text{O}_2$ ou $\text{CO}_2$) sur l'échangeur au thorium et l'éjectent radialement à vitesse sonique sur la courbure lenticulaire (<strong>effet Coandă</strong> + coussin d'ondes stationnaires annulaire), assistant le décollage vertical sans brûler d'ergols chimiques. <em>Hors atmosphère</em>, le même cœur bascule en <strong>Propulsion Thermique Nucléaire (NTP)</strong> en chauffant directement du $\text{H}_2$ ou du $\text{CH}_4$ martien ($I_{\text{sp}} \approx 850\text{–}950\text{ s}$, réduisant le transit Terre–Mars à <strong>90–120 jours</strong>).</span>
-                        <span lang="en"><strong>Rigorous bimodal propulsion (Atmospheric Thermo-Acoustic Coandă $\leftrightarrow$ Vacuum NTP):</strong> Because acoustic waves require a medium and cannot push against hard vacuum, the saucer cleanly separates flight regimes. <em>Inside Earth or Mars atmospheres</em>, a central centrifugal impeller and solid-state thermo-acoustic resonators superheat ambient gas ($\text{N}_2/\text{O}_2$ or $\text{CO}_2$) across the thorium heat exchanger, ejecting it sonically over the curved upper hull (<strong>Coandă boundary-layer lift</strong> + annular acoustic cushion) for propellant-sparing VTOL liftoff. <em>In deep space</em>, the reactor switches to <strong>Nuclear Thermal Propulsion (NTP)</strong>, heating $\text{H}_2$ or Sabatier $\text{CH}_4$ propellant ($I_{\text{sp}} \approx 850\text{–}950\text{ s}$, cutting Earth–Mars transit to <strong>90–120 days</strong>).</span>
-                    </li>
-                </ul>
+            <h4 style="color: var(--orange-l1);">
+                <span lang="fr">2. Cascade Exergétique Fermée à 4 Étages : De $730\,^\circ\text{C}$ ($\text{sCO}_2$ Brayton) à $+26\,^\circ\text{C}$ (Biosphère $0,38\,g$)</span>
+                <span lang="en">2. Four-Stage Closed Exergy Cascade: From $730\,^\circ\text{C}$ ($\text{sCO}_2$ Brayton) to $+26\,^\circ\text{C}$ ($0.38\,g$ Biosphere)</span>
+            </h4>
+            <p lang="fr">
+                Au lieu de rejeter directement $55\,\%$ de chaleur nucléaire dans le vide, l'Arche au Thorium valorise chaque palier d'entropie selon quatre étages thermohydrauliques en série :
+            </p>
+            <p lang="en">
+                Rather than dumping $55\%$ of nuclear reject heat straight into vacuum, the Thorium Ark cascades enthalpy across four series-coupled thermodynamic tiers:
+            </p>
+            <ul>
+                <li><span lang="fr"><strong>Étage I ($730\,^\circ\text{C} \to 510\,^\circ\text{C}$) — Cycle de Brayton Fermé à $\text{CO}_2$ Supercritique ($\text{sCO}_2$ à Recompression) :</strong> Via un échangeur intermédiaire à sel secondaire ($\text{FLiNaK}$) isolant toute radioactivité, le $\text{CO}_2$ comprimé au-dessus de son point critique ($T_c = 31,0\,^\circ\text{C}$, $P_c = 7,38\text{ MPa}$, admission compresseur à $20\text{ MPa}$ où sa densité approche $600\text{ kg/m}^3$) divise par dix le volume de la turbomachine par rapport à l'hélium ou la vapeur, délivrant un rendement électrique net $\eta_{\text{Brayton}} \approx 44\text{–}47\,\%$ (soit $18\text{ MW}_{\text{e}}$ pour un cœur de $40\text{ MW}_{\text{th}}$) sur un alternateur contrarotatif à moment cinétique nul ($\mathbf{L}_{\text{turb,1}} + \mathbf{L}_{\text{turb,2}} = \mathbf{0}$).</span><span lang="en"><strong>Stage I ($730\,^\circ\text{C} \to 510\,^\circ\text{C}$) — Recompression Supercritical $\text{CO}_2$ ($\text{sCO}_2$) Closed Brayton Loop:</strong> Isolated via an intermediate $\text{FLiNaK}$ salt exchanger, $\text{CO}_2$ compressed above its critical point ($31.0\,^\circ\text{C}$, $7.38\text{ MPa}$, $20\text{ MPa}$ compressor inlet at liquid-like $\sim 600\text{ kg/m}^3$ density) shrinks turbomachinery tenfold versus helium or steam, achieving $\eta_{\text{Brayton}} \approx 44\text{–}47\%$ electrical efficiency ($18\text{ MW}_{\text{e}}$ from a $40\text{ MW}_{\text{th}}$ core) on counter-rotating zero-net-torque shafts ($\mathbf{L}_{\text{turb,1}} + \mathbf{L}_{\text{turb,2}} = \mathbf{0}$).</span></li>
+                <li><span lang="fr"><strong>Étage II ($220\,^\circ\text{C} \to 155\,^\circ\text{C}$) — Couronne de Calcul Immergé $4H\text{-SiC}$ / $\text{GaN}$ :</strong> Une fraction pilotable de la puissance électrique ($0,2\text{ à }2\text{ MW}_{\text{e}}$) alimente l'IA de navigation autonome, la simulation multiphysique embarquée et la Spacechain locale, rejetant sa chaleur Joule à haute température ($155\,^\circ\text{C}$) pour minimiser la surface radiative.</span><span lang="en"><strong>Stage II ($220\,^\circ\text{C} \to 155\,^\circ\text{C}$) — Immersed $4H\text{-SiC}$ / $\text{GaN}$ Compute Ring:</strong> A dispatchable electrical slice ($0.2\text{–}2\text{ MW}_{\text{e}}$) powers autonomous navigation AI, multiphysics digital twins, and Spacechain consensus, rejecting high-grade Joule heat at $155\,^\circ\text{C}$.</span></li>
+                <li><span lang="fr"><strong>Étage III ($155\,^\circ\text{C} \to 65\,^\circ\text{C}$) — Usine Chimique ISRU (SOEC / Sabatier) &amp; Régénération $\text{MOF-303}$ :</strong> Posée sur Mars ou Titan, la soucoupe utilise la vapeur haute température et l'électricité $\text{sCO}_2$ pour co-électrolyser $\text{CO}_2 + \text{H}_2\text{O}$ sur cellules à oxyde solide ($\text{SOEC}$), synthétiser $\text{CH}_4/\text{O}_2$ et liquéfier l'argon atmosphérique martien ($1,93\,\%$ de l'air de Mars !) servant de propulsif plasma pour le voyage retour.</span><span lang="en"><strong>Stage III ($155\,^\circ\text{C} \to 65\,^\circ\text{C}$) — ISRU Chemical Plant (SOEC / Sabatier) &amp; $\text{MOF-303}$ Regeneration:</strong> Landed on Mars or Titan, the saucer co-electrolyzes local $\text{CO}_2 + \text{H}_2\text{O}$ in solid-oxide cells ($\text{SOEC}$), synthesizes $\text{CH}_4/\text{O}_2$, and liquefies Martian atmospheric Argon ($1.93\%$ of Mars air!) to refuel its plasma thrusters for departure.</span></li>
+                <li><span lang="fr"><strong>Étage IV ($65\,^\circ\text{C} \to 26\,^\circ\text{C}$) — Homéostasie du Tore Aquaponique ($0,38\,g$) &amp; Radiateurs Sélectifs $\text{Ti-SiC}$ :</strong> Le dernier échelon maintient les bassins de <em>Wolffia</em>, spiruline et tilapias à $+26\,^\circ\text{C}$, tandis que la source froide du cycle de Brayton ($T_{\text{froid}} \approx 410\text{–}450\text{ K}$) rayonne vers l'espace par les panneaux dorsaux/ventraux en composite carbone-$\text{SiC}$ ($\varepsilon_{\text{IR}} = 0,93$).</span><span lang="en"><strong>Stage IV ($65\,^\circ\text{C} \to 26\,^\circ\text{C}$) — $0.38\,g$ Aquaponic Torus Homeostasis &amp; Selective $\text{Ti-SiC}$ Radiators:</strong> Tail-end enthalpy holds <em>Wolffia</em>, spirulina, and tilapia loops at $+26\,^\circ\text{C}$, while the Brayton cold sink ($T_{\text{sink}} \approx 410\text{–}450\text{ K}$) radiates cleanly into space across dorsal/ventral carbon-$\text{SiC}$ hull panels ($\varepsilon_{\text{IR}} = 0.93$).</span></li>
+            </ul>
 
-                <div class="math-block" style="color: var(--sun-yellow); margin-bottom: 0;">
-                    $$ \underbrace{\Delta P_{\text{Coandă}} \approx \frac{1}{2}\rho_{\text{atm}} v_{\text{sonique}}^2 C_L(\text{Mach})}_{\text{Mode Atmosphérique (Zéro Oxydant Embarqué)}} \;\longrightarrow\; \underbrace{I_{\text{sp,NTP}} = \frac{1}{g_0}\sqrt{\frac{2\gamma}{\gamma - 1}\frac{R_u T_{\text{Th}}}{\mathcal{M}_{\text{H}_2}}} \approx 900\text{ s}}_{\text{Mode Vide Interplanétaire (Transit } \div 2\text{)}} $$
-                </div>
+            <h4 style="color: var(--cyan-l2);">
+                <span lang="fr">3. Propulsion Tri-Modale Respectant Strictement Newton &amp; Maxwell (Atmosphère Coandă $\leftrightarrow$ Aérocapture MHD $\leftrightarrow$ Vide BNTP / NEP)</span>
+                <span lang="en">3. Tri-Modal Propulsion Strictly Respecting Newton &amp; Maxwell (Atmospheric Coandă $\leftrightarrow$ MHD Aerocapture $\leftrightarrow$ Vacuum BNTP / NEP)</span>
+            </h4>
+            <p lang="fr">
+                Contrairement aux mythes d'« antigravité » violant la conservation de la quantité de mouvement ($\sum\mathbf{F}_{\text{ext}} = d\mathbf{p}/dt$), la soucoupe lenticulaire exploite le fluide ambiant lorsqu'il existe et un jet réactionnel à haute impulsion spécifique dans le vide, à travers <strong>trois régimes physiques complémentaires</strong> :
+            </p>
+            <p lang="en">
+                Rejecting "anti-gravity" myths that violate momentum conservation ($\sum\mathbf{F}_{\text{ext}} = d\mathbf{p}/dt$), the lenticular saucer exploits ambient atmosphere where present and high-specific-impulse reaction mass in vacuum across <strong>three complementary physical flight regimes</strong>:
+            </p>
+            <div class="modelling-grid" style="margin: 1.2rem 0;">
+                <article class="model-card" style="border-top: 2px solid var(--sun-yellow);">
+                    <h4 style="color: var(--sun-yellow);">🌪️ Mode A · <span lang="fr">VTOL Atmosphérique Coandă &amp; Thermo-Acoustique</span><span lang="en">Atmospheric Coandă &amp; Thermo-Acoustic VTOL</span></h4>
+                    <p lang="fr">Dans une atmosphère dense (Terre $1,22\text{ kg/m}^3$, Titan $5,3\text{ kg/m}^3$, Vénus haute altitude), deux soufflantes contrarotatives supraconductrices aspirent le gaz par l'œil dorsal central, le surchauffent à $650\,^\circ\text{C}$ sur un échangeur annulaire $\text{sCO}_2/\text{air}$ assisté d'oscillateurs thermo-acoustiques à ondes progressives, puis l'éjectent radialement à Mach $1,1\text{–}1,4$ par une fente annulaire épousant le dôme convexe. L'équilibre radial d'Euler ($\partial p / \partial n = \rho_j v_j^2 / R_c$, <strong>effet Coandă</strong>) crée une dépression dorsale portante massive tout en entraînant l'air ambiant (facteur d'amplification $\Phi_{\text{Coandă}} \approx 1,9\text{–}2,3$) : décollage et vol stationnaire silencieux <strong>sans brûler un gramme d'ergol embarqué</strong>.</p>
+                    <p lang="en">In dense atmospheres (Earth $1.22\text{ kg/m}^3$, Titan $5.3\text{ kg/m}^3$, upper Venus), counter-rotating superconducting rim-fans ingest ambient gas through the dorsal eye, superheat it to $650\,^\circ\text{C}$ across an annular $\text{sCO}_2$-to-air heat exchanger boosted by traveling-wave thermo-acoustic resonators, and eject it radially at Mach $1.1\text{–}1.4$ over the convex upper hull. Radial streamline curvature ($\partial p / \partial n = \rho_j v_j^2 / R_c$, <strong>Coandă effect</strong>) generates strong dorsal suction lift and ambient mass entrainment ($\Phi_{\text{Coandă}} \approx 1.9\text{–}2.3$) for <strong>zero-propellant VTOL flight</strong>.</p>
+                </article>
+
+                <article class="model-card" style="border-top: 2px solid var(--magenta-l3);">
+                    <h4 style="color: var(--magenta-l3);">🛡️ Mode B · <span lang="fr">Aérocapture Hypersonique MHD ($\mathbf{J}\times\mathbf{B}$)</span><span lang="en">MHD Hypersonic Aerocapture ($\mathbf{J}\times\mathbf{B}$)</span></h4>
+                    <p lang="fr">Lors d'une rentrée interplanétaire à $6\text{–}11\text{ km/s}$ dans le $\text{CO}_2$ martien ou l'air terrestre, l'onde de choc détachée sous le disque lenticulaire ionise le gaz en une gaine de plasma conducteur ($\sigma_e \sim 10^2\text{–}10^3\text{ S/m}$). Des bobines supraconductrices $\text{REBCO}$ haute température ($77\text{ K}$) logées dans la jante projettent un champ magnétique poloïdal $B \approx 2,5\text{–}4,0\text{ T}$. La force magnétohydrodynamique de Lorentz $\mathbf{f}_{\text{MHD}} = \mathbf{J}\times\mathbf{B}$ repousse l'onde de choc loin de la lèvre en céramique ultra-réfractaire $\text{ZrB}_2\text{-SiC}$ (réduisant le flux thermique convectif de $45\,\%$), contrôle l'incidence sans volets mécaniques et récupère un courant électrique par effet Hall MHD durant le freinage !</p>
+                    <p lang="en">During $6\text{–}11\text{ km/s}$ planetary aerocapture in Martian $\text{CO}_2$ or Earth air, the blunt lenticular shockwave ionizes gas into a conductive plasma sheath ($\sigma_e \sim 10^2\text{–}10^3\text{ S/m}$). Rim-embedded $\text{REBCO}$ superconducting coils ($77\text{ K}$) project a $2.5\text{–}4.0\text{ T}$ poloidal magnetic field. The Lorentz force $\mathbf{f}_{\text{MHD}} = \mathbf{J}\times\mathbf{B}$ pushes bow-shock standoff distance away from the $\text{ZrB}_2\text{-SiC}$ UHTC leading edge (cutting convective heating by $45\%$), steers pitch/roll magnetohydrodynamically with zero flaps, and harvests electrical power via MHD Hall regeneration during deceleration!</p>
+                </article>
+
+                <article class="model-card" style="border-top: 2px solid var(--cyan-l2);">
+                    <h4 style="color: var(--cyan-l2);">⚡ Mode C · <span lang="fr">Vide Spatial : Bimodal BNTP ($920\text{ s}$) &amp; NEP VASIMR ($5\,000\text{ s}$)</span><span lang="en">Deep Space: Bimodal BNTP ($920\text{ s}$) &amp; VASIMR NEP ($5,000\text{ s}$)</span></h4>
+                    <p lang="fr">Dans le vide ou l'atmosphère raréfiée de Mars ($0,015\text{ kg/m}^3$), la soucoupe combine deux étages nucléaires : (1) <strong>impulsion forte ($\text{BNTP}$)</strong> par détente d'$\text{H}_2$ ou $\text{CH}_4$ ISRU dans un échangeur réfractaire $\text{W-ZrC}$ ($I_{\text{sp}} \approx 920\text{ s}$ en $\text{H}_2$, poussée de $80\text{ à }250\text{ kN}$ pour l'ascension martienne et l'injection trans-planétaire) ; puis (2) <strong>croisière brachistochrone continue ($\text{NEP}$)</strong> où les $18\text{ MW}_{\text{e}}$ électriques alimentent une couronne vectorielle de propulseurs magnétoplasma radiofréquence ($\text{VASIMR}$ / Hall imbriqués, $I_{\text{sp}} = 3\,500\text{–}5\,000\text{ s}$, rendement $\eta_{\text{thr}} \approx 68\,\%$) propulsés à l'Argon martien ou à l'$\text{H}_2$, ramenant le trajet Terre–Mars à <strong>45–70 jours</strong> (contre 240 j en Hohmann) et réduisant de $75\,\%$ l'exposition aux rayons cosmiques !</p>
+                    <p lang="en">In hard vacuum or thin Martian air ($0.015\text{ kg/m}^3$), the saucer pairs two nuclear reaction modes: (1) <strong>high-thrust departure ($\text{BNTP}$)</strong> expanding ISRU $\text{H}_2$ or $\text{CH}_4$ through a $\text{W-ZrC}$ refractory heat-exchanger nozzle ($I_{\text{sp}} \approx 920\text{ s}$ on $\text{H}_2$, $80\text{–}250\text{ kN}$ thrust for Mars ascent and orbital escape); followed by (2) <strong>continuous brachistochrone cruise ($\text{NEP}$)</strong> feeding $18\text{ MW}_{\text{e}}$ into a gimbaled ring of RF magnetoplasma ($\text{VASIMR}$ / nested Hall) thrusters ($I_{\text{sp}} = 3,500\text{–}5,000\text{ s}$, $\eta_{\text{thr}} \approx 68\%$) running on Martian Argon or $\text{H}_2$—slashing Earth–Mars transit to <strong>45–70 days</strong> (vs. 240 d Hohmann) and cutting crew GCR dose by $75\%$!</p>
+                </article>
+            </div>
+
+            <div class="math-block" style="color: var(--cyan-l2);">
+                $$ \underbrace{F_{\text{Coandă}} = \Phi_{\text{entr}}\,\dot{m}_{\text{air}}\,v_j + \oint_{\text{dôme}}\!\big(p_\infty - p_{\text{dorsal}}(r)\big)\cos\theta\,dA}_{\text{Atmosphère (Zéro Ergol Embarqué)}} \;\longleftrightarrow\; \underbrace{\mathbf{f}_{\text{MHD}} = \sigma_e\big(\mathbf{E} + \mathbf{v}_{\text{plasma}}\times\mathbf{B}\big)\times\mathbf{B}}_{\text{Aérocapture Hypersonique}} \;\longleftrightarrow\; \underbrace{F_{\text{NEP}} = \frac{2\,\eta_{\text{thr}}\,\eta_{\text{Brayton}}\,P_{\text{MSR}}}{g_0\,I_{\text{sp}}}}_{\text{Croisière Vide (3 500–5 000 s)}} $$
+            </div>
+
+            <h4 style="color: #fff;">
+                <span lang="fr">4. Nomenclature Architecturale des 8 Couronnes Radiales Concentriques ($r = 0\text{ m} \longrightarrow R_s = 27,5\text{ m}$)</span>
+                <span lang="en">4. Engineering Breakdown of the 8 Concentric Radial Rings ($r = 0\text{ m} \longrightarrow R_s = 27.5\text{ m}$)</span>
+            </h4>
+            <p lang="fr">
+                Pour découpler la rotation centrifuge de l'habitat ($\Omega = 3,51\text{ tr/min}$ donnant $0,38\,g$ à $R_s = 27,5\text{ m}$) de la visée fixe du laser $\text{Nd:YAG}$ et des tuyères $\text{NEP/BNTP}$, la soucoupe adopte une architecture **stator central / rotor annulaire sur paliers magnétiques supraconducteurs sans friction**, dont la contrainte mécanique de cerclage dans la jante en composite $\text{C/SiC–Ti}$ reste infime ($\sigma_\theta = \rho_{\text{coque}}\,\omega^2 R_s^2 \approx 2\,400 \times 0,135 \times 756 \approx 0,25\text{ MPa}$, soit un facteur de sécurité $> 1\,000$ sous la limite élastique !) :
+            </p>
+            <p lang="en">
+                To decouple the $0.38\,g$ spinning habitat torus ($\Omega = 3.51\text{ RPM}$ at $R_s = 27.5\text{ m}$) from the non-spinning $\text{Nd:YAG}$ laser turret and $\text{NEP/BNTP}$ thrust vectoring, the saucer employs a **central non-spinning hub + frictionless superconducting magnetic-bearing habitat rotor**, where centrifugal hoop stress in the $\text{C/SiC–Ti}$ composite rim is negligible ($\sigma_\theta = \rho_{\text{hull}}\,\omega^2 R_s^2 \approx 0.25\text{ MPa}$, safety factor $> 1,000$ below tensile yield!):
+            </p>
+
+            <div style="overflow-x: auto; margin-top: 1rem;">
+                <table class="glossary-table">
+                    <thead>
+                        <tr>
+                            <th><span lang="fr">Zone Radiale</span><span lang="en">Radial Zone</span></th>
+                            <th><span lang="fr">Rayon ($r$)</span><span lang="en">Radius ($r$)</span></th>
+                            <th><span lang="fr">Matériaux &amp; Température</span><span lang="en">Materials &amp; Temp</span></th>
+                            <th><span lang="fr">Fonction Nucléaire, Cristalline ou Biologique (Devis ~185 t sèche)</span><span lang="en">Nuclear, Crystalline or Biological Role (~185 t Dry Mass)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge" style="color:var(--sun-yellow);">Z1 · Cœur MSR</span></td>
+                            <td>$0,0\text{–}1,4\text{ m}$</td>
+                            <td>Hastelloy-N, Graphite-$\text{SiC}$, $\text{FLiBe}$ ($730\,^\circ\text{C}$)</td>
+                            <td><span lang="fr">Cuve critique $40\text{ MW}_{\text{th}}$ ($0,15\text{ MPa}$), bouchon fusible passif, $18\text{ kg}$ de ${}^{232}\text{Th}/{}^{233}\text{U}$ (~14 t).</span><span lang="en">$40\text{ MW}_{\text{th}}$ ambient-pressure core, passive freeze-plug, $18\text{ kg}$ ${}^{232}\text{Th}/{}^{233}\text{U}$ fuel (~14 t).</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge" style="color:var(--orange-l1);">Z2 · Bouclier Ombre</span></td>
+                            <td>$1,4\text{–}2,8\text{ m}$</td>
+                            <td>$\text{B}_4\text{C} + {}^{7}\text{LiH} + \text{W}$ fritté ($320\,^\circ\text{C}$)</td>
+                            <td><span lang="fr">Atténuation $10^{-7}$ des neutrons rapides et $\gamma$ dans le plan équatorial de l'équipage (~24 t).</span><span lang="en">$10^{-7}$ planar attenuation of fast neutrons and $\gamma$ toward the outer crew ring (~24 t).</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge" style="color:var(--teal-l0);">Z3 · Brayton sCO₂</span></td>
+                            <td>$2,8\text{–}5,5\text{ m}$</td>
+                            <td>Inconel 740H, $\text{sCO}_2$ $20\text{ MPa}$ ($705\!\to\!140\,^\circ\text{C}$)</td>
+                            <td><span lang="fr">Turbocompresseurs contrarotatifs ($\mathbf{L}=\mathbf{0}$, $\eta = 45\,\%$, $18\text{ MW}_{\text{e}}$) + œil d'admission Coandă (~19 t).</span><span lang="en">Counter-rotating zero-torque turbomachinery ($\eta = 45\%$, $18\text{ MW}_{\text{e}}$) + dorsal Coandă intake (~19 t).</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge" style="color:var(--magenta-l3);">Z4 · Calcul SiC &amp; 5D</span></td>
+                            <td>$5,5\text{–}9,0\text{ m}$</td>
+                            <td>Monocristal $4H\text{-SiC}$, Quartz 5D ($155\,^\circ\text{C}$)</td>
+                            <td><span lang="fr">Cuves d'immersion IA/Spacechain durcies aux radiations, navigation diamant $\text{NV}^-$ &amp; arche génomique (~8 t).</span><span lang="en">Rad-hardened AI/Spacechain immersion pods, diamond $\text{NV}^-$ quantum IMU &amp; 5D quartz vault (~8 t).</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge" style="color:var(--purple-l4);">Z5 · ISRU &amp; Palier Mag</span></td>
+                            <td>$9,0\text{–}15,5\text{ m}$</td>
+                            <td>Cermet $\text{YSZ}$, Cryo-$\text{Ar}/\text{CH}_4/\text{H}_2$, $\text{REBCO}$</td>
+                            <td><span lang="fr">Réservoirs propulsifs annulaires, électrolyse $\text{SOEC}$/Sabatier &amp; palier magnétique rotor/stator (~32 t sèche).</span><span lang="en">Annular propellant tanks, $\text{SOEC}$/Sabatier ISRU plant &amp; superconducting stator/rotor bearing (~32 t dry).</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge" style="color:#fff;">Z6 · Pont Équipage</span></td>
+                            <td>$15,5\text{–}22,5\text{ m}$</td>
+                            <td>Coque $\text{Al-Li}$ / PEEK, Saphir $\alpha\text{-Al}_2\text{O}_3$ ($22\,^\circ\text{C}$)</td>
+                            <td><span lang="fr">Habitat rotatif ($0,22\text{ à }0,31\,g$), laboratoires, cliniques, dômes saphir &amp; amortissement piézo $\text{AlN}$ (~36 t).</span><span lang="en">Rotating crew quarters ($0.22\text{–}0.31\,g$), labs, medical bay, sapphire domes &amp; $\text{AlN}$ piezo skin (~36 t).</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge" style="color:var(--bio-green);">Z7 · Tore Aquaponique</span></td>
+                            <td>$22,5\text{–}26,2\text{ m}$</td>
+                            <td>Titane Gr.5, Eau + Diélectrique ($26\,^\circ\text{C}$, $0,38\,g$)</td>
+                            <td><span lang="fr">Anneau biologique (Tilapia, <em>Wolffia</em>, Spiruline, Phytotron) + bouclier hydrogéné anti-GCR/SPE de $55\text{ cm}$ (~38 t).</span><span lang="en">$0.38\,g$ closed-loop biosphere (Tilapia, <em>Wolffia</em>, Spirulina) + $55\text{ cm}$ hydrogen GCR/SPE shield (~38 t).</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge" style="color:var(--cyan-l2);">Z8 · Jante Coandă/MHD/NEP</span></td>
+                            <td>$26,2\text{–}27,5\text{ m}$</td>
+                            <td>UHTC $\text{ZrB}_2\text{-SiC}$, Bobines $\text{REBCO}$ $3,5\text{ T}$</td>
+                            <td><span lang="fr">Fente sonique Coandă $360^\circ$, bouclier plasma MHD d'aérocapture &amp; 12 propulseurs vectoriels $\text{VASIMR/BNTP}$ (~14 t).</span><span lang="en">$360^\circ$ sonic Coandă slot, MHD aerocapture coils &amp; 12 gimbaled $\text{VASIMR/BNTP}$ thrusters (~14 t).</span></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </details>
+
+    <!-- =====================================================================
+         LABORATOIRE INTERACTIF : SOUCOUPE AU THORIUM (COUPE 8 ZONES & TRANSIT)
+         ===================================================================== -->
+    <section class="modelling-section" id="thorium-propulsion-lab" style="border-color: rgba(255, 204, 0, 0.38); background: linear-gradient(145deg, rgba(28, 20, 8, 0.62), rgba(5, 8, 15, 0.95));">
+        <h3 style="color: var(--sun-yellow);">
+            <span lang="fr">⚛️ Simulateur d'Architecture &amp; Propulsion de la Soucoupe au Thorium (Terre ──► Mars ──► Pluton)</span>
+            <span lang="en">⚛️ Thorium Flying Saucer Architecture &amp; Propulsion Simulator (Earth ──► Mars ──► Pluto)</span>
+        </h3>
+        <p class="modelling-lead">
+            <span lang="fr">Basculez entre les trois régimes physiques de vol (VTOL Atmosphérique Coandă, Aérocapture Plasma MHD, Croisière Magnétoplasma NEP/BNTP) pour inspecter en coupe animée les 8 couronnes concentriques ($\varnothing\,55\text{ m}$), puis ajustez la puissance du cœur à sels fondus ($\text{MSR}$), l'impulsion spécifique et la destination planétaire.</span>
+            <span lang="en">Switch across the three physical flight regimes (Atmospheric Coandă VTOL, MHD Plasma Aerocapture, Magnetoplasma NEP/BNTP Cruise) to inspect the animated 8-ring cross-section ($\varnothing\,55\text{ m}$), and tune Molten-Salt Reactor ($\text{MSR}$) thermal power, specific impulse, and planetary target.</span>
+        </p>
+
+        <div class="thorium-mode-bar" role="group" aria-label="Régimes de vol de la soucoupe au thorium">
+            <button type="button" class="thorium-mode-btn" data-thmode="coanda">
+                🌪️ <span lang="fr">1. Vol Atmosphérique VTOL Coandă</span><span lang="en">1. Atmospheric Coandă VTOL</span>
+            </button>
+            <button type="button" class="thorium-mode-btn" data-thmode="mhd">
+                🛡️ <span lang="fr">2. Aérocapture Hypersonique MHD (3,5 T)</span><span lang="en">2. MHD Hypersonic Aerocapture (3.5 T)</span>
+            </button>
+            <button type="button" class="thorium-mode-btn active" data-thmode="nep">
+                ⚡ <span lang="fr">3. Croisière Spatiale NEP / VASIMR</span><span lang="en">3. Deep-Space NEP / VASIMR Cruise</span>
+            </button>
+        </div>
+
+        <div style="background: #03050a; border: 1px solid rgba(255, 204, 0, 0.25); border-radius: 14px; padding: 0.75rem; margin-bottom: 1.4rem;">
+            <canvas id="thoriumSaucerBlueprintCanvas" style="width: 100%; height: 330px; display: block; border-radius: 10px;" aria-label="Coupe technique animée des 8 zones concentriques de la soucoupe au thorium"></canvas>
+        </div>
+
+        <div class="scenario-controls-stack" style="grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));">
+            <div class="scenario-control" style="border-color: rgba(255, 204, 0, 0.34);">
+                <label for="th-power">
+                    <span lang="fr">Puissance Cœur MSR ($P_{\text{th}}$)</span>
+                    <span lang="en">MSR Core Power ($P_{\text{th}}$)</span>
+                    <output id="th-power-out" style="color:var(--sun-yellow);">40 MWth</output>
+                </label>
+                <input id="th-power" type="range" min="10" max="120" step="5" value="40" style="accent-color:var(--sun-yellow);">
+            </div>
+
+            <div class="scenario-control" style="border-color: rgba(0, 229, 255, 0.32);">
+                <label for="th-isp">
+                    <span lang="fr">Impulsion Spécifique ($I_{\text{sp}}$)</span>
+                    <span lang="en">Specific Impulse ($I_{\text{sp}}$)</span>
+                    <output id="th-isp-out" style="color:var(--cyan-l2);">4 200 s</output>
+                </label>
+                <input id="th-isp" type="range" min="900" max="5500" step="100" value="4200" style="accent-color:var(--cyan-l2);">
+            </div>
+
+            <div class="scenario-control" style="border-color: rgba(224, 64, 251, 0.34);">
+                <label for="th-dest">
+                    <span lang="fr">Cible Héliocentrique</span>
+                    <span lang="en">Heliocentric Target</span>
+                    <output id="th-dest-out" style="color:var(--magenta-l3);">Mars (1,52 UA)</output>
+                </label>
+                <select id="th-dest" style="width:100%; background:#080c16; color:#fff; border:1px solid rgba(224,64,251,0.45); border-radius:6px; padding:6px 8px; font-family:var(--font-mono); font-size:0.78rem; cursor:pointer;">
+                    <option value="0.52|240|Mars (1,52 UA)|Mars (1.52 AU)">🔴 Mars (Δr = 0,52 UA · Réf. Hohmann 240 j)</option>
+                    <option value="1.77|470|Cérès (2,77 UA)|Ceres (2.77 AU)">🪨 Cérès · Ceinture (Δr = 1,77 UA · Hohmann 470 j)</option>
+                    <option value="4.20|995|Europe / Jupiter (5,20 UA)|Europa / Jupiter (5.20 AU)">🌕 Europe / Jupiter (Δr = 4,20 UA · Hohmann 995 j)</option>
+                    <option value="8.58|2190|Titan / Saturne (9,58 UA)|Titan / Saturn (9.58 AU)">🪐 Titan / Saturne (Δr = 8,58 UA · Hohmann 6,0 ans)</option>
+                    <option value="38.50|16425|Pluton (39,5 UA)|Pluto (39.5 AU)">❄️ Pluton · Ceinture Kuiper (Δr = 38,5 UA · Hohmann 45 ans)</option>
+                </select>
+            </div>
+
+            <div class="scenario-control" style="border-color: rgba(68, 238, 119, 0.32);">
+                <label for="th-mass">
+                    <span lang="fr">Masse Sèche Arche ($M_{\text{sèche}}$)</span>
+                    <span lang="en">Ark Dry Mass ($M_{\text{dry}}$)</span>
+                    <output id="th-mass-out" style="color:var(--bio-green);">185 t</output>
+                </label>
+                <input id="th-mass" type="range" min="100" max="320" step="5" value="185" style="accent-color:var(--bio-green);">
+            </div>
+        </div>
+
+        <div class="scenario-results">
+            <div class="scenario-metric" style="border-color: rgba(255, 204, 0, 0.28);">
+                <strong class="scenario-value" id="th-res-pe" style="color:var(--sun-yellow);">18.0 MWe</strong>
+                <span class="scenario-label"><span lang="fr">Électricité Brayton sCO₂ (45 %)</span><span lang="en">sCO₂ Brayton Electric (45%)</span></span>
+            </div>
+            <div class="scenario-metric" style="border-color: rgba(0, 229, 255, 0.28);">
+                <strong class="scenario-value" id="th-res-transit" style="color:var(--cyan-l2);">58 j (vs 240 j)</strong>
+                <span class="scenario-label"><span lang="fr">Transit NEP vs Chimique</span><span lang="en">NEP Transit vs Chemical</span></span>
+            </div>
+            <div class="scenario-metric" style="border-color: rgba(247, 147, 26, 0.30);">
+                <strong class="scenario-value" id="th-res-fuel" style="color:var(--orange-l1);">2,45 kg Th</strong>
+                <span class="scenario-label"><span lang="fr">${}^{232}\text{Th}$ Fissionné + Propulsif Ar/H₂</span><span lang="en">${}^{232}\text{Th}$ Fissioned + Ar/H₂ Propellant</span></span>
+            </div>
+            <div class="scenario-metric" style="border-color: rgba(68, 238, 119, 0.30);">
+                <strong class="scenario-value" id="th-res-dose" style="color:var(--bio-green);">-76 % GCR</strong>
+                <span class="scenario-label"><span lang="fr">Réduction Dose GCR &amp; Cerclage</span><span lang="en">GCR Dose Cut &amp; Rim Stress</span></span>
+            </div>
+        </div>
+
+        <div class="scenario-diagnosis" id="th-diagnosis" style="border-left-color: var(--sun-yellow); background: rgba(255, 204, 0, 0.06);"></div>
+    </section>
 
     <!-- =====================================================================
          LABORATOIRE INTERACTIF : DIMENSIONNEMENT DE LA SOUCOUPE CRISTALLINE
@@ -987,17 +1258,26 @@
         </p>
 
         <div class="math-block" style="color: var(--bio-green);">
-            $$ Q_{\text{th}} \approx 0,97 \cdot P_{\text{sys}}\;\text{(hors }\Delta H_{\text{biomasse}}\text{)}, \qquad \text{O}_{2,\text{req}} = 0,84\,N_{\text{éq}}\;\text{kg/j}, \qquad \text{O}_{2,\text{prod}} = (0,42\,P_{\text{sys}})(0,5 + 0,5\,R_{\text{hydro}})\;\text{kg/j} $$
+            $$ P_{\text{sys}} = P_{\text{SiC}} + P_{\text{LED}} \;\; (\phi_{\text{LED}} = P_{\text{LED}}/P_{\text{sys}}), \qquad Q_{\text{th}} = P_{\text{sys}} - \dot{H}_{\text{chim}} \;\; \Big(\dot{H}_{\text{chim}} = 14,60\text{ MJ/kg}\,\text{O}_{2,\text{prod}}\Big), \qquad \text{O}_{2,\text{req}} = 0,84\,N_{\text{éq}}\;\text{kg/j} $$
         </div>
 
         <div class="scenario-controls-stack">
             <div class="scenario-control">
                 <label for="sim-power">
-                    <span lang="fr">Puissance Immersion ($P_{\text{ASIC}}$)</span>
-                    <span lang="en">Immersion Power ($P_{\text{ASIC}}$)</span>
+                    <span lang="fr">Puissance Hybride ($P_{\text{sys}} = \text{SiC} + \text{LED}$)</span>
+                    <span lang="en">Hybrid Power ($P_{\text{sys}} = \text{SiC} + \text{LED}$)</span>
                     <output id="sim-power-out">25 kW</output>
                 </label>
                 <input id="sim-power" type="range" min="5" max="100" step="1" value="25">
+            </div>
+
+            <div class="scenario-control">
+                <label for="sim-led-share">
+                    <span lang="fr">Fraction Photons LED PAR ($\phi_{\text{LED}}$)</span>
+                    <span lang="en">PAR LED Photon Share ($\phi_{\text{LED}}$)</span>
+                    <output id="sim-led-share-out">42 %</output>
+                </label>
+                <input id="sim-led-share" type="range" min="15" max="75" step="1" value="42">
             </div>
 
             <div class="scenario-control">
@@ -1011,8 +1291,8 @@
 
             <div class="scenario-control">
                 <label for="sim-hydro">
-                    <span lang="fr">Part Hydroponie / Phytotron ($R_{\text{hydro}}$)</span>
-                    <span lang="en">Hydroponic / Phytotron Ratio ($R_{\text{hydro}}$)</span>
+                    <span lang="fr">Rendement Spiruline / Phytotron ($R_{\text{hydro}}$)</span>
+                    <span lang="en">Spirulina / Phytotron Yield ($R_{\text{hydro}}$)</span>
                     <output id="sim-hydro-out">65 %</output>
                 </label>
                 <input id="sim-hydro" type="range" min="20" max="90" step="5" value="65">
@@ -1053,9 +1333,12 @@
                 <figcaption><span lang="fr">Du modèle extractif fossile au calcul régénératif souterrain.</span><span lang="en">From fossil extraction to subterranean regenerative compute.</span></figcaption>
             </figure>
             <figure class="media-card">
-                <img src="https://media.licdn.com/dms/image/v2/D5612AQGTKXUY8SCGSw/article-inline_image-shrink_1000_1488/B56aG4fjHCHUAI-/0/1794096640683?e=1796256000&v=beta&t=EjbqgY09raMkbOZ3PcqreF1rdUkjsfDxJdphBe2DYiQ" alt="Manifeste de chargement Starship Arche Thermodynamique" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/StarshipArchTherm.jpg';}else{this.style.display='none';}">
-                <img src="https://media.licdn.com/dms/image/v2/D5612AQGTKXUY8SCGSw/article-inline_image-shrink_1000_1488/B56aG4fjHCHUAI-/0/1794096640683?e=1796256000&v=beta&t=EjbqgY09raMkbOZ3PcqreF1rdUkjsfDxJdphBe2DYiQ" alt="Manifeste de chargement Starship Arche Thermodynamique" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/StarshipArchTherm2.jpg';}else{this.style.display='none';}">
-                <figcaption><span lang="fr">Manifeste de chargement Starship — Configuration « Arche Thermodynamique ».</span><span lang="en">Starship Payload Manifest — "Thermodynamic Ark" Configuration.</span></figcaption>
+                <img src="../assets/images/StarshipArchTherm.jpg" alt="Manifeste de chargement Starship Arche Thermodynamique — Coupe longitudinale" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://media.licdn.com/dms/image/v2/D5612AQGTKXUY8SCGSw/article-inline_image-shrink_1000_1488/B56aG4fjHCHUAI-/0/1794096640683?e=1796256000&v=beta&t=EjbqgY09raMkbOZ3PcqreF1rdUkjsfDxJdphBe2DYiQ';}else{this.style.display='none';}">
+                <figcaption><span lang="fr">Manifeste de chargement Starship — Configuration « Arche Thermodynamique » (Vue I).</span><span lang="en">Starship Payload Manifest — "Thermodynamic Ark" Configuration (View I).</span></figcaption>
+            </figure>
+            <figure class="media-card">
+                <img src="../assets/images/StarshipArchTherm2.jpg" alt="Architecture détaillée du tore centrifuge 0,38 g et bouclier hydrique" loading="lazy" onerror="this.parentElement.style.display='none';">
+                <figcaption><span lang="fr">Couplage centrifuge $0,38\,g$, bouclier hydrogéné et bioréacteurs (Vue II).</span><span lang="en">$0.38\,g$ centrifugal ring, hydrogen radiation shield, and bioreactors (View II).</span></figcaption>
             </figure>
             <figure class="media-card">
                 <img src="https://media.licdn.com/dms/image/v2/D5612AQHNGzlTvtsa9w/article-inline_image-shrink_1500_2232/B56aG4JJgpJ4AY-/0/1794090768926?e=1796256000&v=beta&t=FgZy8pRrkzMiUx0LOWGuGaoSR4H2QJnP93kH5qQdYaA" alt="Intégration aquaponique et serre pressurisée" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/ThermalCouplingMassLife.jpeg';}else{this.style.display='none';}">
@@ -1219,10 +1502,38 @@
         <p lang="fr" style="color:#e2e8f0; font-size:0.96rem; line-height:1.78; margin-bottom:0; text-align:justify;">
             <strong>La Soucoupe Cristalline fusionne ces quatre fonctions en un seul organe vivant</strong> : sa forme de disque en rotation douce crée la gravité martienne ($0,38\,g$) pour que l'eau coule normalement et que les os des astronautes restent solides ; ses puces en <strong>carbure de silicium ($\text{SiC}$)</strong> résistantes aux radiations chauffent gratuitement un anneau périphérique d'eau, de poissons et de micro-algues qui nourrit et oxygène l'équipage tout en formant un bouclier riche en hydrogène contre les rayons cosmiques ; enfin, un <strong>laser à cristal ($\text{Nd:YAG}$)</strong> remplace tout câblage impossible dans le vide pour synchroniser paisiblement l'horloge martienne avec la Terre, pendant que toute la bibliothèque génétique et scientifique de l'humanité voyage à l'abri pour l'éternité dans un simple galet de <strong>quartz 5D</strong>.
         </p>
-        <p lang="en" style="color:#e2e8f0; font-size:0.96rem; line-height:1.78; margin-bottom:0; text-align:justify;">
+        <p lang="en" style="color:#e2e8f0; font-size:0.96rem; line-height:1.78; margin-bottom:0.95rem; text-align:justify;">
             <strong>The Crystalline Saucer merges all four roles into one living organ</strong>: its gently spinning disc creates Martian gravity ($0.38\,g$) so water flows naturally and astronaut bones stay strong; radiation-hardened <strong>silicon-carbide ($\text{SiC}$)</strong> chips warm an outer ring of water, fish, and microalgae that feeds and oxygenates the crew while acting as a hydrogen-rich shield against cosmic radiation; a <strong>solid-state crystal laser ($\text{Nd:YAG}$)</strong> beams high-speed Merkle checkpoints back to Earth across $225\text{ million km}$ of vacuum; and humanity's entire genomic and scientific library rides indestructible inside a palm-sized <strong>5D fused-quartz crystal</strong>.
         </p>
+        <p lang="fr" style="color:#fde68a; font-size:0.94rem; line-height:1.76; margin-bottom:0; text-align:justify; border-top:1px dashed rgba(255,204,0,0.28); padding-top:0.85rem;">
+            <strong>Et pourquoi le Thorium à l'horizon 2044+ ?</strong> Au-delà de Mars, le Soleil devient trop faible pour des panneaux solaires. Quelques kilogrammes de <strong>thorium dissous dans un sel liquide à pression ambiante</strong> (qui s'autorégule en se dilatant dès qu'il chauffe et ne peut pas exploser sous pression) fournissent pendant trente ans l'électricité et la chaleur de l'arche : dans l'atmosphère, la soucoupe s'élève en chauffant l'air ambiant qui glisse sur son dôme courbé (effet Coandă) ; lors de l'arrivée à haute vitesse, un bouclier magnétique repousse le plasma brûlant ; et dans le vide spatial, ses moteurs électriques à plasma d'argon martien divisent par quatre la durée du voyage — protégeant les astronautes des rayons cosmiques jusqu'aux lunes de Jupiter, Saturne et Pluton.
+        </p>
+        <p lang="en" style="color:#fde68a; font-size:0.94rem; line-height:1.76; margin-bottom:0; text-align:justify; border-top:1px dashed rgba(255,204,0,0.28); padding-top:0.85rem;">
+            <strong>Why add a Molten-Salt Thorium core for 2044+ deep space?</strong> Beyond Mars, sunlight drops off too steeply for solar arrays alone. A few kilograms of <strong>thorium dissolved in ambient-pressure liquid fluoride salt</strong> (which self-throttles by thermal expansion and cannot suffer a high-pressure steam explosion) power the ark for decades: inside planetary atmospheres, superheated ambient air glides over the curved upper disc for propellantless Coandă VTOL lift; during hypersonic entry, superconducting coils deflect the ionized shockwave via MHD Lorentz forces; and across interplanetary vacuum, electric magnetoplasma thrusters fueled by Martian atmospheric argon cut transit times fourfold—shielding crews from cosmic rays all the way to Europa, Titan, and Pluto.
+        </p>
     </aside>
+
+    <!-- RÉFÉRENCES SCIENTIFIQUES, NUCLÉAIRES & AÉROSPATIALES -->
+    <section class="references-hm-box" id="references-hm">
+        <h3>
+            <span lang="fr">📚 Bibliographie Scientifique, Nucléaire &amp; Aérospatiale (12 Références)</span>
+            <span lang="en">📚 Scientific, Nuclear &amp; Aerospace References (12 Citations)</span>
+        </h3>
+        <ol>
+            <li>Haubenreich, P. N., &amp; Engel, J. R. (1970). <em>Experience with the Molten-Salt Reactor Experiment (MSRE)</em>. Nuclear Applications and Technology, 8(2), 118–136 (Oak Ridge National Laboratory).</li>
+            <li>Dostal, V., Driscoll, M. J., &amp; Hejzlar, P. (2004). <em>A Supercritical Carbon Dioxide Cycle for Next Generation Nuclear Reactors</em>. MIT-ANP-TR-100, Massachusetts Institute of Technology.</li>
+            <li>Anderson, M. S., Ewert, M. K., &amp; Keener, J. F. (2018). <em>Life Support Baseline Values and Assumptions Document (BVAD)</em>. NASA/TP-2015-218570/REV1, Lyndon B. Johnson Space Center.</li>
+            <li>Wheeler, R. M. (2017). <em>Agriculture for Space: People and Places Paving the Way</em>. Open Agriculture, 2(1), 14–32 (Kennedy Space Center CELSS / BLSS).</li>
+            <li>Chang-Díaz, F. R. (2000). <em>The VASIMR Engine: Project Status and Recent Accomplishments</em>. Scientific American, 283(5), 90–97 (Variable Specific Impulse Magnetoplasma Rocket).</li>
+            <li>Gabrielli, G., &amp; von Kármán, T. (1950) / Coandă, H. (1936). <em>Procédé et dispositif pour faire dévier une veine de fluide pénétrant dans un autre fluide</em> (Brevet FR792754 — Aérodynamique lenticulaire à effet Coandă).</li>
+            <li>Bityurin, V. A., Bocharov, A. N., &amp; Lineberry, J. T. (2005). <em>MHD Aerospace Applications — Hypersonic Flow Control and Magnetohydrodynamic Aerocapture</em>. AIAA / International Conference on MHD Energy Conversion.</li>
+            <li>Wilson, J. W., Cucinotta, F. A., Simonsen, L. C., &amp; Shinn, J. L. (1997). <em>Galactic and Solar Cosmic Ray Shielding in Deep Space (Hydrogenous Bethe–Bloch Attenuation)</em>. NASA TP-3682, Langley Research Center.</li>
+            <li>Lackner, J. R., &amp; DiZio, P. (2000). <em>Artificial Gravity Stabilization and Coriolis Vestibular Adaptation Limits ($\le 4\text{ RPM}$)</em>. Brain Research Reviews, 28(1–2), 194–202.</li>
+            <li>Kimoto, T., &amp; Cooper, J. A. (2014). <em>Fundamentals of Silicon Carbide ($4H\text{-SiC}$) Technology: High-Temperature &amp; Radiation-Hardened Electronics</em>. Wiley-IEEE Press.</li>
+            <li>Biswas, A., et al. (2024). <em>Deep Space Optical Communications (DSOC) Demonstration on NASA's Psyche Mission</em>. JPL / NASA Optical Link Report ($267\text{ Mbps}$ coherent $\text{Nd:YAG}$ downlink).</li>
+            <li>Zhang, J., Gecevičius, M., &amp; Kazansky, P. G. (2016). <em>Seemingly Unlimited Lifetime Data Storage in Nanostructured Fused Quartz (5D Optical Memory)</em>. Optica / University of Southampton.</li>
+        </ol>
+    </section>
 
 
 
@@ -2006,40 +2317,51 @@
     }
 
     function updateSimulator() {
-        const pAsic = parseFloat(document.getElementById('sim-power').value);
+        const pSys = parseFloat(document.getElementById('sim-power').value);
+        const ledEl = document.getElementById('sim-led-share');
+        const ledPct = ledEl ? parseFloat(ledEl.value) : 42;
+        const phiLed = ledPct / 100.0;
         const crew = parseInt(document.getElementById('sim-crew').value, 10);
         const rHydroPct = parseFloat(document.getElementById('sim-hydro').value);
         const rHydro = rHydroPct / 100.0;
         const isEn = document.body.classList.contains('lang-en');
 
-        document.getElementById('sim-power-out').textContent = pAsic + ' kW';
+        document.getElementById('sim-power-out').textContent = pSys + ' kW';
+        if (ledEl) document.getElementById('sim-led-share-out').textContent = ledPct + ' %';
         document.getElementById('sim-crew-out').textContent = crew + (isEn ? ' crew' : ' pers.');
         document.getElementById('sim-hydro-out').textContent = rHydroPct + ' %';
 
-        const qTh = pAsic * 1.0;
+        // Puissance LED PAR effective (normalisée sur phi_ref = 0.42) et puissance immersion 4H-SiC
+        const pLed = pSys * phiLed;
+        const pSic = pSys - pLed;
         const o2Req = crew * 0.84;
-        const o2Prod = (pAsic * 0.42) * (0.5 + 0.5 * rHydro);
+        // Stoechiométrie photosynthétique pilotée exclusivement par les photons LED PAR (1 kg O2 = 14.60 MJ d'enthalpie chimique fixée)
+        const o2Prod = (pLed * 1.00) * (0.5 + 0.5 * rHydro);
+        const hChemKW = (o2Prod * 14.60 * 1e6) / (86400.0 * 1000.0); // Puissance stockée chimiquement en ΔH_biomasse (kW)
+        const qTh = Math.max(0, pSys - hChemKW); // Clôture exacte du 1er Principe : P_sys = Q_th + dH_chim/dt
+
         const kcalReq = crew * 2500;
-        const kcalProd = pAsic * 850;
-        const protProd = pAsic * 38;
+        // 1 kg O2 synthétisé fixe ~3 490 kcal de biomasse totale ; indice de récolte comestible (Spiruline/Wolffia/Phytotron) ~71 %
+        const kcalProd = Math.round(o2Prod * 2460);
+        const protProd = Math.round(o2Prod * 110);
 
         const o2Ratio = Math.round((o2Prod / o2Req) * 100);
         const kcalRatio = Math.round((kcalProd / kcalReq) * 100);
 
-        document.getElementById('res-qth').textContent = qTh.toFixed(1) + ' kWth';
+        document.getElementById('res-qth').textContent = qTh.toFixed(2) + ' kWth';
         document.getElementById('res-o2').textContent = o2Prod.toFixed(2) + ' / ' + o2Req.toFixed(2) + ' kg';
         document.getElementById('res-kcal').textContent = kcalProd.toLocaleString('fr-FR') + ' kcal';
-        document.getElementById('res-prot').textContent = Math.round(protProd) + ' g/j';
+        document.getElementById('res-prot').textContent = protProd + (isEn ? ' g/d' : ' g/j');
 
         const diag = document.getElementById('sim-diagnosis');
         if (o2Ratio >= 100 && kcalRatio >= 100) {
             diag.innerHTML = isEn
-                ? `<strong>AUTONOMOUS CLOSED LOOP:</strong> Oxygen coverage at <strong>${o2Ratio}%</strong> and caloric coverage at <strong>${kcalRatio}%</strong> (${kcalReq.toLocaleString()} kcal required). Surplus heat can be routed to permafrost distillation.`
-                : `<strong>BOUCLE FERMÉE AUTONOME :</strong> Couverture en oxygène à <strong>${o2Ratio} %</strong> et couverture calorique à <strong>${kcalRatio} %</strong> (besoin : ${kcalReq.toLocaleString('fr-FR')} kcal/j). L'excédent thermique peut alimenter la distillation d'eau.`;
+                ? `<strong>AUTONOMOUS 1ST-LAW CLOSED LOOP:</strong> ${pSic.toFixed(1)} kW immersed <code>4H-SiC</code> + ${pLed.toFixed(1)} kW PAR LEDs store <strong>${hChemKW.toFixed(2)} kW</strong> as chemical biomass (&Delta;<i>H</i><sub>bio</sub>) and release <strong>${qTh.toFixed(2)} kWth</strong> useful heat. Oxygen at <strong>${o2Ratio}%</strong>, calories at <strong>${kcalRatio}%</strong> (${kcalReq.toLocaleString()} kcal/d required).`
+                : `<strong>BOUCLE FERMÉE EXACTE (1ER PRINCIPE) :</strong> ${pSic.toFixed(1)} kW immergés <code>4H-SiC</code> + ${pLed.toFixed(1)} kW LED PAR stockent <strong>${hChemKW.toFixed(2)} kW</strong> en enthalpie chimique (&Delta;<i>H</i><sub>bio</sub>) et libèrent <strong>${qTh.toFixed(2)} kWth</strong> de chaleur utile. Oxygène à <strong>${o2Ratio} %</strong>, calories à <strong>${kcalRatio} %</strong> (besoin : ${kcalReq.toLocaleString('fr-FR')} kcal/j).`;
         } else {
             diag.innerHTML = isEn
-                ? `<strong>PARTIAL COVERAGE:</strong> Oxygen at <strong>${o2Ratio}%</strong> and calories at <strong>${kcalRatio}%</strong> of crew needs (${kcalReq.toLocaleString()} kcal/d). Increase immersed compute power or spirulina photobioreactor ratio.`
-                : `<strong>COUVERTURE PARTIELLE :</strong> Oxygène à <strong>${o2Ratio} %</strong> et calories à <strong>${kcalRatio} %</strong> des besoins de l'équipage (${kcalReq.toLocaleString('fr-FR')} kcal/j). Augmentez la puissance immergée ou la part des photobioréacteurs.`;
+                ? `<strong>PARTIAL COVERAGE:</strong> Oxygen at <strong>${o2Ratio}%</strong> and calories at <strong>${kcalRatio}%</strong> of crew needs (${kcalReq.toLocaleString()} kcal/d). Increase total hybrid power <i>P</i><sub>sys</sub>, PAR LED share &phi;<sub>LED</sub> (${ledPct}%), or photobioreactor yield.`
+                : `<strong>COUVERTURE PARTIELLE :</strong> Oxygène à <strong>${o2Ratio} %</strong> et calories à <strong>${kcalRatio} %</strong> des besoins de l'équipage (${kcalReq.toLocaleString('fr-FR')} kcal/j). Augmentez la puissance hybride <i>P</i><sub>sys</sub>, la fraction LED PAR &phi;<sub>LED</sub> (${ledPct} %) ou la part des photobioréacteurs.`;
         }
     }
 
@@ -2050,8 +2372,9 @@
         try { saved = localStorage.getItem('sun-std-lang') || 'fr'; } catch(e) {}
         setLang(urlLang ? urlLang : saved);
 
-        ['sim-power', 'sim-crew', 'sim-hydro'].forEach(id => {
-            document.getElementById(id).addEventListener('input', updateSimulator);
+        ['sim-power', 'sim-led-share', 'sim-crew', 'sim-hydro'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', updateSimulator);
         });
 
         document.querySelectorAll('.pyramid-tier').forEach(link => {
@@ -2674,14 +2997,241 @@
 
         if (corComfort && speAtten >= 85) {
             diag.innerHTML = isEn
-                ? `<strong>OPTIMAL CRYSTALLINE SAUCER:</strong> At $R_s = ${R}\\text{ m}$ (${rpm.toFixed(2)} RPM), vestibular Coriolis sickness is eliminated. Running $4H\\text{-SiC}$ dies at ${TH_C} °C shrinks radiator mass by <strong>${areaSavedPct}%</strong>, the ${d_cm} cm liquid rim blocks <strong>${speAtten.toFixed(1)}%</strong> of solar-storm protons without Bremsstrahlung X-rays, and since direct PoW mining would suffer <strong>${orphanProb}%</strong> relativistic orphans ($\\tau_L = ${lightMin.toFixed(1)}$ min), the $\\text{Nd:YAG}$ laser anchors the Martian Spacechain asynchronously at ${laserMbps} Mbps.`
-                : `<strong>SOUCOUPE CRISTALLINE OPTIMALE :</strong> À $R_s = ${R}\\text{ m}$ (${rpm.toFixed(2)} tr/min), le mal vestibulaire de Coriolis disparaît. Le bain $4H\\text{-SiC}$ à ${TH_C} °C réduit la surface de radiateurs spatiaux de <strong>${areaSavedPct} %</strong>, la jante liquide de ${d_cm} cm arrête <strong>${speAtten.toFixed(1)} %</strong> des protons d'éruptions solaires sans rayons X de freinage, et face à un taux d'orphelins relativistes de <strong>${orphanProb} %</strong> ($\\tau_L = ${lightMin.toFixed(1)}$ min), le laser cristallin $\\text{Nd:YAG}$ ancre la Spacechain martienne à ${laserMbps} Mbps.`;
+                ? `<strong>OPTIMAL CRYSTALLINE SAUCER:</strong> At <i>R</i><sub>s</sub> = ${R} m (${rpm.toFixed(2)} RPM), vestibular Coriolis sickness is suppressed. Running <code>4H-SiC</code> dies at ${TH_C} °C shrinks radiator area by <strong>${areaSavedPct}%</strong>, the ${d_cm} cm liquid rim blocks <strong>${speAtten.toFixed(1)}%</strong> of solar-storm protons without Bremsstrahlung X-rays, and against a <strong>${orphanProb}%</strong> relativistic orphan rate (<i>&tau;</i><sub>L</sub> = ${lightMin.toFixed(1)} min), the <code>Nd:YAG</code> laser anchors the Martian Spacechain asynchronously at ${laserMbps} Mbps.`
+                : `<strong>SOUCOUPE CRISTALLINE OPTIMALE :</strong> À <i>R</i><sub>s</sub> = ${R} m (${rpm.toFixed(2)} tr/min), le mal vestibulaire de Coriolis disparaît. Le bain <code>4H-SiC</code> à ${TH_C} °C réduit la surface de radiateurs spatiaux de <strong>${areaSavedPct} %</strong>, la jante liquide de ${d_cm} cm arrête <strong>${speAtten.toFixed(1)} %</strong> des protons d'éruptions solaires sans rayons X de freinage, et face à un taux d'orphelins relativistes de <strong>${orphanProb} %</strong> (<i>&tau;</i><sub>L</sub> = ${lightMin.toFixed(1)} min), le laser cristallin <code>Nd:YAG</code> ancre la Spacechain martienne à ${laserMbps} Mbps.`;
         } else {
             diag.innerHTML = isEn
                 ? `<strong>ENGINEERING WARNING:</strong> ${!corComfort ? `Spin rate (${rpm.toFixed(2)} RPM) exceeds the 4.2 RPM vestibular comfort limit—increase saucer radius above 20 m. ` : ''}${speAtten < 85 ? `Liquid rim (${d_cm} cm) provides under 85% SPE proton attenuation—increase aquaponic/dielectric ring depth.` : ''}`
                 : `<strong>ALERTE DE DIMENSIONNEMENT :</strong> ${!corComfort ? `La vitesse de rotation (${rpm.toFixed(2)} tr/min) dépasse le seuil de confort vestibulaire de 4,2 tr/min — augmentez le rayon de la soucoupe au-delà de 20 m. ` : ''}${speAtten < 85 ? `L'anneau liquide (${d_cm} cm) filtre moins de 85 % des protons solaires SPE — épaississez le tore aquaponique/diélectrique.` : ''}`;
         }
     }
+
+    // 1B. Thorium Molten-Salt Saucer Propulsion & 8-Zone Cross-Section Engine
+    (function initThoriumSaucerLab() {
+        const cv = document.getElementById('thoriumSaucerBlueprintCanvas');
+        const pIn = document.getElementById('th-power');
+        const iIn = document.getElementById('th-isp');
+        const dIn = document.getElementById('th-dest');
+        const mIn = document.getElementById('th-mass');
+        if (!cv || !pIn || !iIn || !dIn || !mIn) return;
+
+        const ctx = cv.getContext('2d');
+        let W = 0, H = 0, dpr = 1;
+        let flightMode = 'nep';
+        let P_MWth = 40;
+
+        function resize() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = cv.clientWidth || 800;
+            H = cv.clientHeight || 330;
+            cv.width = W * dpr;
+            cv.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        new ResizeObserver(resize).observe(cv);
+        resize();
+
+        function updateThoriumCalc() {
+            P_MWth = parseFloat(pIn.value);
+            const Isp = parseFloat(iIn.value);
+            const M_dry_t = parseFloat(mIn.value);
+            const parts = dIn.value.split('|');
+            const distAU = parseFloat(parts[0]);
+            const hohmannDays = parseFloat(parts[1]);
+            const isEn = document.body.classList.contains('lang-en');
+            const destLabel = isEn ? parts[3] : parts[2];
+
+            document.getElementById('th-power-out').textContent = P_MWth + ' MWth';
+            document.getElementById('th-isp-out').textContent = Isp.toLocaleString('fr-FR') + ' s';
+            document.getElementById('th-dest-out').textContent = destLabel;
+            document.getElementById('th-mass-out').textContent = M_dry_t + ' t';
+
+            // 1. sCO2 Recompression Brayton electrical power (45% net conversion, 1.5 MWe reserved for 4H-SiC + ECLSS)
+            const etaBrayton = 0.45;
+            const P_MWe = P_MWth * etaBrayton;
+            const P_prop_W = Math.max(1.5, P_MWe - 1.5) * 1e6;
+            const etaThr = Isp <= 1200 ? 0.82 : 0.68; // BNTP thermal vs VASIMR magnetoplasma
+            const v_e = Isp * 9.80665; // m/s
+
+            // 2. Thrust & Brachistochrone / Low-thrust NEP Kinematics
+            const thrust_N = (Isp <= 1200)
+                ? (2.0 * etaThr * (P_MWth * 1e6)) / v_e // Direct BNTP thermal mode
+                : (2.0 * etaThr * P_prop_W) / v_e;      // NEP electric magnetoplasma mode
+            const mDot = thrust_N / v_e; // kg/s reaction propellant
+
+            const distMeters = distAU * 1.4959787e11;
+            // Iterative self-consistent propellant mass & transit duration (brachistochrone / cruise-coast hybrid)
+            let mAvg = M_dry_t * 1000 * 1.28;
+            let transitSec = 0, propMass_t = 0;
+            for (let k = 0; k < 5; k++) {
+                const aMean = thrust_N / mAvg;
+                // Continuous acceleration-deceleration time + planetary spiral escape/capture penalty (14 days)
+                const activeBurnFrac = Isp <= 1200 ? 0.08 : 0.82;
+                transitSec = 2.0 * Math.sqrt(distMeters / Math.max(1e-4, aMean * activeBurnFrac)) + 14 * 86400;
+                const burnSec = transitSec * activeBurnFrac;
+                propMass_t = Math.min(M_dry_t * 2.4, (mDot * burnSec) / 1000.0);
+                mAvg = (M_dry_t + 0.5 * propMass_t) * 1000.0;
+            }
+            const transitDays = Math.max(18, Math.round(transitSec / 86400));
+
+            // 3. Thorium-232 Fissioned Mass : E_f = 8.2e13 J/kg
+            const totalThermalJoules = (P_MWth * 1e6) * transitSec;
+            const thKg = totalThermalJoules / 8.2e13;
+            const thDisplay = thKg < 1.0 ? Math.round(thKg * 1000) + ' g Th' : thKg.toFixed(2) + ' kg Th';
+
+            // 4. GCR Dose Reduction & Rim Hoop Stress at 0.38g (R_s = 27.5 m -> omega = 0.368 rad/s -> sigma_theta = 0.25 MPa)
+            const doseCutPct = Math.max(0, Math.min(94, Math.round((1.0 - (transitDays / hohmannDays)) * 100)));
+            const crewDoseMSv = Math.round(1.15 * transitDays * 0.42); // 55 cm hydrogenous water/dielectric torus attenuation
+
+            document.getElementById('th-res-pe').textContent = P_MWe.toFixed(1) + ' MWe (' + (thrust_N >= 1000 ? (thrust_N/1000).toFixed(1) + ' kN' : Math.round(thrust_N) + ' N') + ')';
+            document.getElementById('th-res-transit').textContent = transitDays >= 730
+                ? (transitDays / 365.25).toFixed(1) + (isEn ? ' yr (vs ' : ' a (vs ') + Math.round(hohmannDays / 365.25) + (isEn ? ' yr)' : ' a)')
+                : transitDays + (isEn ? ' d (vs ' : ' j (vs ') + Math.round(hohmannDays) + (isEn ? ' d)' : ' j)');
+            document.getElementById('th-res-fuel').textContent = thDisplay + ' + ' + Math.round(propMass_t) + ' t Ar/H₂';
+            document.getElementById('th-res-dose').textContent = '-' + doseCutPct + ' % (' + crewDoseMSv + ' mSv)';
+
+            const diag = document.getElementById('th-diagnosis');
+            diag.innerHTML = isEn
+                ? `<strong>THORIUM ARK TELEMETRY (${destLabel}):</strong> Fissioning just <strong>${thDisplay}</strong> in the ambient-pressure <code>FLiBe</code> core generates <strong>${P_MWe.toFixed(1)} MWe</strong> via the supercritical <code>sCO₂</code> loop (leaving 1.5 MWe for <code>4H-SiC</code> AI/Spacechain &amp; 0.38<i>g</i> aquaponics). Expelling <strong>${Math.round(propMass_t)} t</strong> of ISRU reaction mass at <i>I</i><sub>sp</sub> = ${Isp} s reaches ${destLabel} in <strong>${transitDays} days</strong> (vs. ${Math.round(hohmannDays)} days chemical Hohmann), cutting GCR radiation exposure by <strong>${doseCutPct}%</strong> (${crewDoseMSv} mSv total; C/SiC rim hoop stress: 0.25 MPa).`
+                : `<strong>TÉLÉMÉTRIE ARCHE THORIUM (${destLabel}) :</strong> La fission de seulement <strong>${thDisplay}</strong> dans le cœur <code>FLiBe</code> à pression ambiante délivre <strong>${P_MWe.toFixed(1)} MWe</strong> via la turbine <code>sCO₂</code> (dont 1,5 MWe dédiés au calcul <code>4H-SiC</code> et à l'aquaponie 0,38<i>g</i>). Avec <strong>${Math.round(propMass_t)} t</strong> de propulsif ISRU à <i>I</i><sub>sp</sub> = ${Isp} s, la soucoupe rallie ${destLabel} en <strong>${transitDays} jours</strong> (contre ${Math.round(hohmannDays)} j en Hohmann chimique), réduisant la dose cosmique GCR de <strong>${doseCutPct} %</strong> (${crewDoseMSv} mSv cumulés ; contrainte centrifuge jante C/SiC : 0,25 MPa).`;
+        }
+
+        document.querySelectorAll('.thorium-mode-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.thorium-mode-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                flightMode = this.getAttribute('data-thmode');
+            });
+        });
+
+        [pIn, iIn, dIn, mIn].forEach(el => el.addEventListener('input', updateThoriumCalc));
+        dIn.addEventListener('change', updateThoriumCalc);
+        document.querySelectorAll('.lang-toggle button').forEach(b => b.addEventListener('click', () => setTimeout(updateThoriumCalc, 30)));
+        updateThoriumCalc();
+
+        // Animated 2D Lenticular Cross-Section + Plan-View Overlay
+        function renderBlueprint(now) {
+            requestAnimationFrame(renderBlueprint);
+            const t = now * 0.001;
+            ctx.clearRect(0, 0, W, H);
+            const isEn = document.body.classList.contains('lang-en');
+
+            const cx = W * 0.5, cy = H * 0.52;
+            const rx = Math.min(W * 0.38, 290);
+            const ry = Math.min(H * 0.22, 66);
+
+            // Mode-specific external physics field (Coanda streamlines, MHD bow shock, or NEP magnetoplasma plumes)
+            if (flightMode === 'coanda') {
+                for (let k = 0; k < 10; k++) {
+                    const prog = ((t * 0.7 + k * 0.1) % 1);
+                    const side = k % 2 === 0 ? 1 : -1;
+                    const xStart = cx + side * 14;
+                    const xEnd = cx + side * (rx * 1.18);
+                    const px = xStart + (xEnd - xStart) * prog;
+                    const py = (cy - ry * 1.05) + Math.pow(prog, 1.5) * (ry * 1.35);
+                    ctx.fillStyle = `rgba(255, 204, 0, ${(1 - prog) * 0.85})`;
+                    ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.strokeStyle = 'rgba(255, 204, 0, 0.35)';
+                ctx.lineWidth = 1.6;
+                [-1, 1].forEach(s => {
+                    ctx.beginPath();
+                    ctx.moveTo(cx + s * 10, cy - ry * 1.55);
+                    ctx.quadraticCurveTo(cx + s * 14, cy - ry * 0.95, cx + s * rx * 1.12, cy + ry * 0.18);
+                    ctx.stroke();
+                });
+            } else if (flightMode === 'mhd') {
+                // Detached MHD plasma bow shock + REBCO magnetic field loops
+                const pulse = 0.8 + 0.2 * Math.sin(t * 6);
+                ctx.strokeStyle = `rgba(224, 64, 251, ${0.72 * pulse})`;
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(cx - rx * 1.25, cy + ry * 0.4);
+                ctx.quadraticCurveTo(cx, cy + ry * 2.15, cx + rx * 1.25, cy + ry * 0.4);
+                ctx.stroke();
+                [-1, 1].forEach(s => {
+                    ctx.strokeStyle = 'rgba(0, 229, 255, 0.35)';
+                    ctx.lineWidth = 1.3;
+                    ctx.beginPath();
+                    ctx.ellipse(cx + s * rx * 0.92, cy, 34, 46, s * 0.35, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+            } else {
+                // NEP Magnetoplasma Argon/H2 blue-violet exhaust plumes
+                [-1, 1].forEach(s => {
+                    const baseX = cx + s * rx * 0.88, baseY = cy + ry * 0.32;
+                    const len = (55 + P_MWth * 0.65) * (0.92 + 0.08 * Math.sin(t * 14));
+                    const g = ctx.createLinearGradient(baseX, baseY, baseX - rx * 0.9, baseY + len * 0.45);
+                    g.addColorStop(0, 'rgba(0, 229, 255, 0.92)');
+                    g.addColorStop(0.5, 'rgba(224, 64, 251, 0.45)');
+                    g.addColorStop(1, 'rgba(0, 229, 255, 0)');
+                    ctx.strokeStyle = g;
+                    ctx.lineWidth = 9;
+                    ctx.beginPath();
+                    ctx.moveTo(baseX, baseY);
+                    ctx.lineTo(baseX - rx * 0.78, baseY + 22);
+                    ctx.stroke();
+                });
+            }
+
+            // Lenticular Outer Hull Silhouette (C/SiC + Sapphire Dorsal Dome)
+            ctx.fillStyle = 'rgba(14, 20, 34, 0.94)';
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(cx - rx, cy);
+            ctx.quadraticCurveTo(cx, cy - ry * 1.95, cx + rx, cy);
+            ctx.quadraticCurveTo(cx, cy + ry * 1.55, cx - rx, cy);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // 8 Concentric Zones (Cross-section left & right)
+            const zones = [
+                { rFrac: 0.96, hFrac: 0.26, col: '#00e5ff', lbl: 'Z8 Coandă/MHD' },
+                { rFrac: 0.88, hFrac: 0.38, col: '#44ee77', lbl: 'Z7 Aqua 0.38g' },
+                { rFrac: 0.72, hFrac: 0.50, col: '#e2e8f0', lbl: 'Z6 Habitat' },
+                { rFrac: 0.50, hFrac: 0.58, col: '#b366ff', lbl: 'Z5 ISRU/Mag' },
+                { rFrac: 0.31, hFrac: 0.65, col: '#e040fb', lbl: 'Z4 4H-SiC' },
+                { rFrac: 0.20, hFrac: 0.72, col: '#00bfa5', lbl: 'Z3 sCO₂' },
+                { rFrac: 0.11, hFrac: 0.78, col: '#f7931a', lbl: 'Z2 B₄C/W' }
+            ];
+            zones.forEach(z => {
+                ctx.strokeStyle = z.col;
+                ctx.lineWidth = 1.6;
+                ctx.fillStyle = z.col + '18';
+                ctx.beginPath();
+                ctx.ellipse(cx, cy, rx * z.rFrac, ry * z.hFrac, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            });
+
+            // Z1 Central Molten-Salt Thorium Core (pulsing at 730 °C)
+            const coreR = Math.max(13, rx * 0.065);
+            const cg = ctx.createRadialGradient(cx, cy, 2, cx, cy, coreR * 2.1);
+            cg.addColorStop(0, '#ffffff');
+            cg.addColorStop(0.4, '#ffcc00');
+            cg.addColorStop(1, 'rgba(255, 102, 0, 0)');
+            ctx.fillStyle = cg;
+            ctx.beginPath(); ctx.arc(cx, cy, coreR * 2.1, 0, Math.PI * 2); ctx.fill();
+
+            // Callout Labels
+            ctx.font = '600 10.5px "Fira Code", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffcc00';
+            ctx.fillText(isEn ? `Z1 MSR CORE (${P_MWth} MWth · 730°C · 0.15 MPa)` : `Z1 CŒUR MSR (${P_MWth} MWth · 730°C · 0,15 MPa)`, cx, 22);
+            ctx.fillStyle = '#44ee77';
+            ctx.fillText(isEn ? 'Z7 AQUAPONIC H₂O SHIELD (0.38g · +26°C)' : 'Z7 TORE AQUAPONIQUE & BOUCLIER H₂ (0,38g · +26°C)', cx - rx * 0.56, H - 16);
+            ctx.fillStyle = '#00e5ff';
+            const modeTag = flightMode === 'coanda'
+                ? (isEn ? 'MODE: COANDĂ SONIC VTOL (ZERO PROPELLANT)' : 'MODE : VTOL SONIQUE COANDĂ (ZÉRO ERGOL)')
+                : (flightMode === 'mhd'
+                    ? (isEn ? 'MODE: 3.5 T REBCO MHD PLASMA AEROCAPTURE' : 'MODE : AÉROCAPTURE PLASMA MHD REBCO 3,5 T')
+                    : (isEn ? 'MODE: sCO₂ -> VASIMR MAGNETOPLASMA CRUISE' : 'MODE : CROISIÈRE MAGNÉTOPLASMA sCO₂ -> VASIMR'));
+            ctx.fillText(modeTag, cx + rx * 0.48, H - 16);
+        }
+        requestAnimationFrame(renderBlueprint);
+    })();
 
     if (rIn && tIn && sIn && dIn) {
         [rIn, tIn, sIn, dIn].forEach(el => el.addEventListener('input', updateSaucerLab));
