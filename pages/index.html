@@ -7,13 +7,19 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-LFDV8LWZSL');
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <title>Publications & Lean 4 Formal Constellation | L'Étalon Solaire</title>
+    <link rel="canonical" href="https://www.thesunstandard.net/pages/index.html" />
+    <meta name="description" content="Manuscrits scientifiques PDF et Constellation de Preuves Formelles Lean 4 (0 sorry) horodatés sur Bitcoin via OpenTimestamps et signés sur Nostr." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Publications & Lean 4 Formal Constellation | The Sun Standard" />
+    <meta property="og:description" content="Explore live Lean 4 formal verification kernels and biophysical monetary manuscripts anchored on Bitcoin & Nostr." />
+    <meta property="og:url" content="https://www.thesunstandard.net/pages/index.html" />
+    <meta property="og:image" content="https://www.thesunstandard.net/assets/images/logo-sunstandard.jpg" />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     
     <script>
@@ -25,7 +31,7 @@
             svg: { fontCache: 'global' }
         };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -46,7 +52,6 @@
             --font-mono: 'Fira Code', monospace;
         }
 
-        /* ── Lean 4 Constellation & Gallery Styles ── */
         .hero-jump-pills {
             display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.8rem;
         }
@@ -209,7 +214,6 @@
         }
         .lean-act-btn.ghost:hover { border-color: #fff; color: #fff; }
 
-        /* ── Modal Inspecteur de Code Lean 4 ── */
         .lean-modal-backdrop {
             position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
             padding: 1.5rem; background: rgba(2, 4, 10, 0.86); backdrop-filter: blur(10px);
@@ -253,11 +257,9 @@
             line-height: 1.7;
         }
 
-        /* ── i18n Language Toggle Logic ── */
         body.lang-en [lang="fr"] { display: none !important; }
         body.lang-fr [lang="en"] { display: none !important; }
         
-        /* Navigation */
         nav {
             position: fixed; top: 0; left: 0; right: 0; z-index: 100;
             display: flex; align-items: center; justify-content: space-between;
@@ -269,7 +271,6 @@
         nav ul li a { text-decoration: none; color: var(--text-muted); font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; }
         nav ul li a:hover { color: var(--sun-yellow); }
 
-        /* Language Toggle Buttons */
         .lang-toggle {
             display: flex; gap: 10px; align-items: center;
             border-left: 1px solid rgba(255,255,255,0.1); padding-left: 1.5rem;
@@ -284,12 +285,10 @@
             filter: drop-shadow(0 0 8px rgba(255,200,0,0.4));
         }
 
-        /* Header */
         .blog-header { text-align: center; padding: 10rem 2rem 4rem; }
         .blog-header h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -1px; color: #fff; margin-bottom: 1rem; text-shadow: 0 0 30px rgba(255,170,0,0.4); }
         .blog-header p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
 
-        /* Grid des PDF */
         .blog-grid {
             max-width: 1000px; margin: 0 auto 8rem; padding: 0 2rem;
             display: grid; grid-template-columns: 1fr; gap: 2rem;
@@ -304,36 +303,22 @@
             border-color: rgba(255,170,0,0.6); transform: translateY(-5px);
             box-shadow: 0 15px 30px rgba(255, 100, 0, 0.1);
         }
-        .article-card .pdf-icon {
-            font-size: 2.5rem; color: var(--sun-orange); margin-bottom: 1rem;
-        }
+        .article-card .pdf-icon { font-size: 2.5rem; color: var(--sun-orange); margin-bottom: 1rem; }
         .article-date { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; display: block; }
         .article-card h2 { font-size: 1.6rem; color: #fff; margin-bottom: 0.8rem; line-height: 1.3; }
         .article-card p { color: #aaa; font-size: 1rem; line-height: 1.6; }
         .read-more { margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 8px; color: var(--sun-yellow); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: bold; }
         .read-more svg { width: 16px; height: 16px; fill: currentColor; }
 
-        /* Footer */
         footer {
             text-align: center; padding: 4rem 2rem 2rem; border-top: 1px solid var(--border-glow);
             color: var(--text-muted); font-size: 0.82rem; line-height: 2;
         }
-        /* Tags (Catégories) en haut des cartes */
-        .article-tags {
-            margin-bottom: 1.2rem;
-            width: 100%;
-        }
+        .article-tags { margin-bottom: 1.2rem; width: 100%; }
         .tag-badge {
-            display: inline-block;
-            background: rgba(255, 170, 0, 0.1);
-            color: var(--sun-yellow);
-            border: 1px solid rgba(255, 170, 0, 0.3);
-            padding: 4px 12px;
-            border-radius: 20px; /* Bords arrondis pour faire une "pilule" */
-            font-size: 0.65rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-weight: bold;
+            display: inline-block; background: rgba(255, 170, 0, 0.1); color: var(--sun-yellow);
+            border: 1px solid rgba(255, 170, 0, 0.3); padding: 4px 12px; border-radius: 20px;
+            font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; font-weight: bold;
             box-shadow: 0 0 10px rgba(255, 170, 0, 0.05);
         }
 
@@ -385,8 +370,8 @@
 <header class="blog-header" style="padding-bottom: 2.8rem;">
     <h1 lang="en">Publications & Lean 4 Proofs</h1>
     <h1 lang="fr">Publications & Preuves Lean 4</h1>
-    <p lang="en" style="max-width: 760px;">Peer-reviewed & preprint PDF manuscripts paired with our zero-dependency <strong>Lean 4 Formal Verification Constellation</strong> (<code>0 sorry · 0 axioms</code>) anchored via OpenTimestamps.</p>
-    <p lang="fr" style="max-width: 760px;">Manuscrits scientifiques PDF accompagnés de notre <strong>Constellation de Preuves Formelles Lean 4</strong> sans dépendance externe (<code>0 sorry · 0 axioms</code>), horodatées sur Bitcoin via OpenTimestamps.</p>
+    <p lang="en" style="max-width: 760px;">Peer-reviewed & preprint PDF manuscripts paired with our zero-dependency <strong>Lean 4 Formal Verification Constellation</strong> (<code>0 sorry · 0 axioms</code>) anchored via OpenTimestamps & Nostr.</p>
+    <p lang="fr" style="max-width: 760px;">Manuscrits scientifiques PDF accompagnés de notre <strong>Constellation de Preuves Formelles Lean 4</strong> sans dépendance externe (<code>0 sorry · 0 axioms</code>), horodatées sur Bitcoin via OpenTimestamps et signées sur Nostr.</p>
 
     <div class="hero-jump-pills">
         <a href="#lean4-constellation" class="jump-pill cyan">
@@ -403,8 +388,8 @@
 <!-- ===================================================================== -->
 <section id="lean4-constellation" class="lean-constellation-section">
     <div class="epistemic-banner">
-        <span lang="fr">🛡️ <strong>Portée Épistémique (<code>0 sorry · 0 axioms</code>) :</strong> Chaque étoile ci-dessous charge et audite en direct son fichier <code>.lean</code> depuis <code>/articles/</code>. Nos noyaux Lean 4 certifient la <strong>cohérence algébrique, structurelle et thermodynamique interne</strong> des modèles (conservation BMS, flot KMS de Tomita–Takesaki, symétrie critique $\Delta^{1/2}$, homéostasie de Jacobson $\Lambda_{\text{DAA}}$, Shtuka cristalline 5D et invariants L0–L4) — en complément des mesures empiriques.</span>
-        <span lang="en">🛡️ <strong>Epistemic Scope (<code>0 sorry · 0 axioms</code>):</strong> Each star below dynamically fetches and audits its live <code>.lean</code> source from <code>/articles/</code>. Our Lean 4 kernels certify <strong>internal algebraic, structural, and thermodynamic consistency</strong> (BMS charge conservation, Tomita–Takesaki KMS flow, $\Delta^{1/2}$ critical symmetry, Jacobson $\Lambda_{\text{DAA}}$ homeostasis, 5D crystalline Shtuka, and L0–L4 invariants)—complementing empirical testing.</span>
+        <span lang="fr">🛡️ <strong>Portée Épistémique (<code>0 sorry · 0 axioms</code>) :</strong> Chaque étoile ci-dessous charge et audite en direct son fichier <code>.lean</code> depuis <code>/articles/</code> (synchronisé automatiquement via <code>assets/data/lean_registry.json</code>). Nos noyaux Lean 4 certifient la <strong>cohérence algébrique, structurelle et thermodynamique interne</strong> des modèles (conservation BMS, flot KMS de Tomita–Takesaki, symétrie critique $\Delta^{1/2}$, homéostasie de Jacobson $\Lambda_{\text{DAA}}$, Shtuka cristalline 5D et invariants L0–L4) — en complément des mesures empiriques.</span>
+        <span lang="en">🛡️ <strong>Epistemic Scope (<code>0 sorry · 0 axioms</code>):</strong> Each star below dynamically fetches and audits its live <code>.lean</code> source from <code>/articles/</code> (synced automatically via <code>assets/data/lean_registry.json</code>). Our Lean 4 kernels certify <strong>internal algebraic, structural, and thermodynamic consistency</strong> (BMS charge conservation, Tomita–Takesaki KMS flow, $\Delta^{1/2}$ critical symmetry, Jacobson $\Lambda_{\text{DAA}}$ homeostasis, 5D crystalline Shtuka, and L0–L4 invariants)—complementing empirical testing.</span>
     </div>
 
     <!-- Scène Canvas 3D Interactive -->
@@ -438,7 +423,7 @@
         </div>
         <div class="lean-stat-box">
             <span class="num" id="stat-lean-sorry" style="color: var(--lean-green);">0 sorry</span>
-            <span class="lbl"><span lang="fr">Zéro Mathlib · Zéro Axiome</span><span lang="en">Zero Mathlib · Zero Axioms</span></span>
+            <span class="lbl"><span lang="fr">Zéro Mathlib · Axiomes Audités</span><span lang="en">Zero Mathlib · Audited Axioms</span></span>
         </div>
     </div>
 
@@ -475,8 +460,7 @@
     </h2>
 </div>
 
-<main id="pdf-container" class="blog-grid">
-    </main>
+<main id="pdf-container" class="blog-grid"></main>
 
 <!-- MODALE D'INSPECTION DU CODE SOURCE LEAN 4 -->
 <div id="leanModalBackdrop" class="lean-modal-backdrop" role="dialog" aria-modal="true">
@@ -490,6 +474,8 @@
                 <button type="button" id="lm-copy-btn" class="lean-act-btn primary">📋 Copy</button>
                 <a id="lm-live-link" href="#" target="_blank" rel="noopener noreferrer" class="lean-act-btn live">⚡ Lean 4 Playground</a>
                 <a id="lm-dl-link" href="#" download class="lean-act-btn ghost">⬇ .lean</a>
+                <a id="lm-ots-link" href="#" download class="lean-act-btn ghost" style="display:none;">⛓️ .ots</a>
+                <a id="lm-prov-link" href="#" target="_blank" rel="noopener" class="lean-act-btn ghost" style="display:none;">👁️ Nostr</a>
                 <button type="button" id="lm-close-btn" class="lean-act-btn ghost" style="font-size:0.9rem;">✕</button>
             </div>
         </div>
@@ -510,8 +496,8 @@
 </footer>
 
 <script>
-    // 1. Liste des PDF à afficher
-    const pdfFiles = [
+    // 1. Catalogue PDF de base (enrichi automatiquement par ../assets/data/pdf_registry.json)
+    const BASE_PDF_FILES = [
         {
             filename: "../docs/NakamotoSpaceTime.pdf",
             title_en: "Celestial Holography, Thermal Time, and the Quantum Cosmology of the Nakamoto Consensus",
@@ -523,11 +509,11 @@
             tags_fr: "Cosmologie · Relativité Générale · Gravité Quantique · Holographie Céleste"
         },
         {
-            filename: "https://doi.org/10.5281/zenodo.22135013", // Remplacez par le lien PDF final ou votre DOI Zenodo
+            filename: "https://doi.org/10.5281/zenodo.22135013",
             title_en: "The Nakamoto Thermal Time Theorem: Information Geometry and Gauge Autopoiesis in Decentralized Consensus Networks",
             title_fr: "Le Théorème du Temps Thermique de Nakamoto : Géométrie de l'Information et Autopoïèse de Jauge dans les Réseaux de Consensus Décentralisés",
             desc_en: "A thermodynamic formalization of the Nakamoto protocol via Rovelli-Connes thermal time and GKSL master equation, proving algebraic KMS condition breaking, non-equilibrium entropy production, and an autopoietic isomorphism for complex living systems.",
-            desc_fr: "Une formalisation thermodynamique du protocole Nakamoto via le temps thermique de Rovelli-Connes et l'équation masters GKSL, démontrant la brisure de la condition KMS, la production d'entropie hors-équilibre et un isomorphisme autopoïétique pour les systèmes vivants complexes.",
+            desc_fr: "Une formalisation thermodynamique du protocole Nakamoto via le temps thermique de Rovelli-Connes et l'équation maîtresse GKSL, démontrant la brisure de la condition KMS, la production d'entropie hors-équilibre et un isomorphisme autopoïétique pour les systèmes vivants complexes.",
             date: "August 2026",
             tags_en: "Thermal Time · Information Geometry · Non-Equilibrium Thermodynamics · Autopoiesis · Quantum Gravity",
             tags_fr: "Temps Thermique · Géométrie de l'Information · Thermodynamique Hors-Équilibre · Autopoïèse · Gravité Quantique"
@@ -561,37 +547,53 @@
             date: "April 2026",
             tags_en: "Econophysics",
             tags_fr: "Éconophysique"
-        }        
+        }
     ];
 
-    // 2. Fonction pour générer le HTML
-    function renderPDFs() {
+    async function loadAndRenderPDFs() {
         const container = document.getElementById('pdf-container');
-        
-        pdfFiles.forEach(pdf => {
+        if (!container) return;
+        container.innerHTML = '';
+
+        const merged = [...BASE_PDF_FILES];
+        const seen = new Set(merged.map(p => p.filename));
+
+        try {
+            const r = await fetch('../assets/data/pdf_registry.json', { cache: 'no-cache' });
+            if (r.ok) {
+                const extra = await r.json();
+                if (Array.isArray(extra)) {
+                    extra.forEach(item => {
+                        if (item && item.filename && !seen.has(item.filename)) {
+                            seen.unshift ? null : null;
+                            merged.unshift(item);
+                            seen.add(item.filename);
+                        }
+                    });
+                }
+            }
+        } catch (e) {}
+
+        merged.forEach(pdf => {
             const card = document.createElement('a');
             card.href = pdf.filename;
             card.className = 'article-card';
-            card.target = '_blank'; // Ouvre le PDF dans un nouvel onglet
-            
+            card.target = '_blank';
+            card.rel = 'noopener';
             card.innerHTML = `
                 <div class="article-tags">
                     <span class="tag-badge" lang="en">${pdf.tags_en}</span>
                     <span class="tag-badge" lang="fr">${pdf.tags_fr}</span>
                 </div>
-                
                 <div class="pdf-icon">📄</div>
-                
                 <span class="article-date">
                     <span lang="en">${pdf.date}</span>
                     <span lang="fr">${pdf.date}</span>
                 </span>
-                
                 <h2 lang="en">${pdf.title_en}</h2>
                 <h2 lang="fr">${pdf.title_fr}</h2>
                 <p lang="en">${pdf.desc_en}</p>
                 <p lang="fr">${pdf.desc_fr}</p>
-                
                 <span class="read-more">
                     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
                     <span lang="en">Download PDF</span>
@@ -602,23 +604,19 @@
         });
     }
 
-    // 3. Gestion de la langue (synchronise aussi la Constellation Lean 4)
     function setLang(lang) {
         lang = (lang || 'en').toLowerCase();
         if (lang !== 'en' && lang !== 'fr') lang = 'en';
-        
         document.body.className = 'lang-' + lang;
         try { localStorage.setItem('sun-std-lang', lang); } catch (e) {}
-        
         const url = new URL(window.location);
         url.searchParams.set('lg', lang.toUpperCase());
         window.history.replaceState({}, '', url);
         window.dispatchEvent(new Event('sun-lang-changed'));
     }
 
-    // 4. Initialisation au chargement de la page
     window.addEventListener('DOMContentLoaded', () => {
-        renderPDFs();
+        loadAndRenderPDFs();
         const urlParams = new URLSearchParams(window.location.search);
         const urlLang = urlParams.get('lg');
         const savedLang = urlLang ? urlLang : (localStorage.getItem('sun-std-lang') || 'en');
@@ -626,7 +624,7 @@
     });
 
     /* =========================================================================
-       5. CONSTELLATION LEAN 4 & GALERIE DYNAMIQUE (/articles/*.lean)
+       CONSTELLATION LEAN 4 & GALERIE DYNAMIQUE (lean_registry.json + /articles)
        ========================================================================= */
     (function() {
         const CURATED_KERNELS = [
@@ -635,6 +633,7 @@
                 cat: "civilization",
                 color: "#f7931a",
                 ots: true,
+                prov: true,
                 article: "fokker-planck.html",
                 title_fr: "Distribution des Richesses : Équation de Fokker–Planck & Limite de Liouville",
                 title_en: "Wealth Distribution: Fokker–Planck Equation & Liouville Limit",
@@ -647,30 +646,46 @@
                 cat: "cosmology",
                 color: "#ff2e93",
                 ots: true,
+                prov: true,
                 article: "age-du-dos-droit.html#lean4-nakamoto-proof",
                 title_fr: "Cosmologie Quantique & Gravité Émergente de Nakamoto",
                 title_en: "Nakamoto Quantum Cosmology & Emergent Gravity",
                 desc_fr: "Noyau unifié en 7 piliers : limite asymptotique de Landauer–Planck (2140), identité de Ward BMS sur S², flot KMS complet (z = a + ib), décohérence GKSL, pont de Riemann Δ^(1/2), horloge de Page–Wootters et homéostasie de Jacobson Λ_DAA (144 blocs/j).",
                 desc_en: "7-pillar unified kernel: 2140 Landauer–Planck limit, S² BMS Ward identity, full KMS modular strip (z = a + ib), GKSL decoherence, Riemann Δ^(1/2) bridge, Page–Wootters clock, and Jacobson Λ_DAA homeostasis (144 blocks/day).",
-                links: ["RiemannNakamotoOverlap.lean", "HorizonZero2044.lean", "BlackGoldToDigitalGold.lean", "FokkerPlanckWealthDistribution.lean"]
+                links: ["RiemannNakamotoOverlap.lean", "HorizonZero2044.lean", "BlackGoldToDigitalGold.lean", "FokkerPlanckWealthDistribution.lean", "NakamotoAnalysis.lean"]
+            },
+            {
+                file: "NakamotoAnalysis.lean",
+                cat: "cosmology",
+                color: "#22d3ee",
+                ots: true,
+                prov: true,
+                article: "nautile-nakamoto.html",
+                title_fr: "Analyse Stochastique du Consensus de Nakamoto & Stabilité DAA",
+                title_en: "Stochastic Analysis of Nakamoto Consensus & DAA Stability",
+                desc_fr: "Formalise la dynamique cybernétique de l'ajustement de difficulté (fenêtre de 2016 blocs), la loi d'Erlang/Poisson de découverte des blocs et les bornes d'amortissement face aux chocs de hashrate.",
+                desc_en: "Formalizes the cybernetic Difficulty Adjustment Algorithm (2016-block window), Erlang/Poisson block arrival dynamics, and bounded damping invariants under hashrate shocks.",
+                links: ["NakamotoCosmology.lean", "RiemannNakamotoOverlap.lean"]
             },
             {
                 file: "RiemannNakamotoOverlap.lean",
                 cat: "cosmology",
                 color: "#00e5ff",
                 ots: true,
+                prov: true,
                 article: "nakamoto-riemann.html",
                 title_fr: "Dualité Spectrale de Riemann & Invariant Critique 1/2",
                 title_en: "Riemann Spectral Duality & Critical 1/2 Invariant",
                 desc_fr: "Formalise le point fixe de réflexion critique Re(s) = 1/2, le recouvrement symétrique de la demi-bande KMS de Tomita–Takesaki et la factorisation multiplicative de Bost–Connes Z(β) = ζ(β).",
                 desc_en: "Formalizes the Re(s) = 1/2 critical reflection fixed point, Tomita–Takesaki mid-strip KMS overlap symmetry, and Bost–Connes multiplicative factorization Z(β) = ζ(β).",
-                links: ["NakamotoCosmology.lean", "LemuriaCrystalShtuka.lean"]
+                links: ["NakamotoCosmology.lean", "LemuriaCrystalShtuka.lean", "NakamotoAnalysis.lean"]
             },
             {
                 file: "HorizonZero2044.lean",
                 cat: "civilization",
                 color: "#c084fc",
                 ots: true,
+                prov: true,
                 article: "horizon-zero-2044.html#lean4-horizon-zero",
                 title_fr: "Pyramide Systémique L0–L4, Moteur d'Oubli & Pacte Symbiotique",
                 title_en: "L0–L4 Systemic Pyramid, Forgetting Engine & Symbiotic Pact",
@@ -683,6 +698,7 @@
                 cat: "engineering",
                 color: "#38bdf8",
                 ots: true,
+                prov: true,
                 article: "tisserand-lemurie-cristaux.html",
                 title_fr: "Cristaux Optiques 5D, Vortex BKT & Shtuka Thermodynamique",
                 title_en: "5D Optical Crystals, BKT Vortices & Thermodynamic Shtuka",
@@ -695,6 +711,7 @@
                 cat: "civilization",
                 color: "#ffcc00",
                 ots: true,
+                prov: true,
                 article: "ornoir_ornum.html",
                 title_fr: "De l'Or Noir à l'Or Numérique : Géodésique du Grand Filtre",
                 title_en: "From Black Gold to Digital Gold: Great Filter Geodesic",
@@ -706,7 +723,8 @@
                 file: "HailMaryCrystallineArk.lean",
                 cat: "engineering",
                 color: "#fb7185",
-                ots: false,
+                ots: true,
+                prov: true,
                 article: "HailMary.html",
                 title_fr: "Project Hail Mary : Arche Cristalline & Cogénération Spatiale",
                 title_en: "Project Hail Mary: Crystalline Ark & Space Cogeneration",
@@ -719,13 +737,14 @@
                 cat: "engineering",
                 color: "#44ee77",
                 ots: true,
+                prov: true,
                 article: "weboflife.html",
                 title_fr: "La Toile de la Vie (Mega-POD) : Monades H3 & Circularité Ouroboros",
                 title_en: "Web of Life (Mega-POD): H3 Monads & Ouroboros Circularity",
                 desc_fr: "Bilans de conservation matière/exergie sur pavage hexagonal planétaire H3 : couplage cogénération souterraine, eau MOF-303, Biochar, biolixiviation Ouroboros et Unités de Bien-Être (WU).",
                 desc_en: "Matter/exergy conservation across planetary H3 hexagonal cells: coupling subterranean cogeneration, MOF-303 water, Biochar, Ouroboros bio-leaching, and Wellbeing Units (WU).",
                 links: ["HorizonZero2044.lean", "BlackGoldToDigitalGold.lean", "HailMaryCrystallineArk.lean", "FokkerPlanckWealthDistribution.lean"]
-            },
+            }
         ];
 
         const kernels = [];
@@ -737,18 +756,38 @@
 
         function parseLeanSource(src, fallbackName) {
             const lines = src.split('\n');
-            const declRegex = /^\s*(?:private\s+|protected\s+)?(theorem|lemma|def|structure|class|inductive)\s+([A-Za-z0-9_']+)/;
+            const declRegex = /^\s*(?:private\s+|protected\s+|noncomputable\s+)*(theorem|lemma|def|abbrev|structure|class|inductive|axiom)\s+([A-Za-z0-9_']+)/;
             const theorems = [];
             const allDecls = [];
-            lines.forEach((line, idx) => {
+            let axiomCount = 0;
+            let inBlockComment = false;
+
+            lines.forEach((rawLine, idx) => {
+                let line = rawLine;
+                if (inBlockComment) {
+                    const endIdx = line.indexOf('-/');
+                    if (endIdx === -1) return;
+                    line = line.slice(endIdx + 2);
+                    inBlockComment = false;
+                }
+                line = line.replace(/\/-.*?\-\//g, '');
+                const startBlock = line.indexOf('/-');
+                if (startBlock !== -1) {
+                    line = line.slice(0, startBlock);
+                    inBlockComment = true;
+                }
+                const lineComment = line.indexOf('--');
+                if (lineComment !== -1) line = line.slice(0, lineComment);
+
                 const m = line.match(declRegex);
                 if (m) {
                     const item = { kind: m[1], name: m[2], line: idx + 1 };
                     allDecls.push(item);
                     if (m[1] === 'theorem' || m[1] === 'lemma') theorems.push(item);
+                    if (m[1] === 'axiom') axiomCount++;
                 }
             });
-            // Ignore word "sorry" inside comments
+
             const codeOnly = src.replace(/\/-[\s\S]*?-\//g, '').replace(/--.*$/gm, '');
             const sorryMatches = codeOnly.match(/\bsorry\b/g);
             const sorryCount = sorryMatches ? sorryMatches.length : 0;
@@ -762,6 +801,7 @@
                 theorems,
                 allDecls,
                 sorryCount,
+                axiomCount,
                 autoTitle
             };
         }
@@ -770,41 +810,68 @@
             const mapByName = new Map();
             CURATED_KERNELS.forEach(k => mapByName.set(k.file, { ...k }));
 
-            // Auto-découverte via l'API GitHub (détecte automatiquement tout nouveau .lean ajouté dans /articles !)
+            // 1. Source primaire sans limite de requêtes : ../assets/data/lean_registry.json (généré par add_blog.py)
+            let loadedFromStaticRegistry = false;
             try {
-                const cached = sessionStorage.getItem('sun_lean_dir_v1');
-                let list = cached ? JSON.parse(cached) : null;
-                if (!list) {
-                    const res = await fetch('https://api.github.com/repos/pascalranoroarijaona/TheSunStandard/contents/articles');
-                    if (res.ok) {
-                        list = await res.json();
-                        sessionStorage.setItem('sun_lean_dir_v1', JSON.stringify(list));
-                    }
+                const regRes = await fetch('../assets/data/lean_registry.json', { cache: 'no-cache' });
+                if (regRes.ok) {
+                    const regData = await regRes.json();
+                    Object.values(regData).forEach(entry => {
+                        const fname = entry && (entry.file || entry.filename);
+                        if (!fname) return;
+                        const prev = mapByName.get(fname) || {};
+                        mapByName.set(fname, {
+                            file: fname,
+                            cat: entry.cat || prev.cat || "engineering",
+                            color: entry.color || prev.color || "#34d399",
+                            ots: entry.ots !== undefined ? entry.ots : (prev.ots !== undefined ? prev.ots : true),
+                            prov: entry.prov !== undefined ? entry.prov : (prev.prov !== undefined ? prev.prov : true),
+                            article: entry.article || (entry.linked_page ? entry.linked_page.replace(/^pages\//, '') : prev.article) || "index_1.html",
+                            title_fr: entry.title_fr || prev.title_fr || fname.replace('.lean', ''),
+                            title_en: entry.title_en || prev.title_en || fname.replace('.lean', ''),
+                            desc_fr: entry.desc_fr || prev.desc_fr || "Noyau formel Lean 4 vérifié.",
+                            desc_en: entry.desc_en || prev.desc_en || "Verified Lean 4 formal kernel.",
+                            links: (Array.isArray(entry.links) && entry.links.length) ? entry.links : (prev.links || ["NakamotoCosmology.lean"])
+                        });
+                    });
+                    loadedFromStaticRegistry = true;
                 }
-                if (Array.isArray(list)) {
-                    const namesSet = new Set(list.map(x => x.name));
-                    list.forEach(item => {
-                        if (item.name && item.name.endsWith('.lean')) {
-                            if (!mapByName.has(item.name)) {
+            } catch (e) {}
+
+            // 2. Fallback secondaire API GitHub uniquement si lean_registry.json est indisponible
+            if (!loadedFromStaticRegistry) {
+                try {
+                    const cached = sessionStorage.getItem('sun_lean_dir_v1');
+                    let list = cached ? JSON.parse(cached) : null;
+                    if (!list) {
+                        const res = await fetch('https://api.github.com/repos/pascalranoroarijaona/TheSunStandard/contents/articles');
+                        if (res.ok) {
+                            list = await res.json();
+                            sessionStorage.setItem('sun_lean_dir_v1', JSON.stringify(list));
+                        }
+                    }
+                    if (Array.isArray(list)) {
+                        const namesSet = new Set(list.map(x => x.name));
+                        list.forEach(item => {
+                            if (item.name && item.name.endsWith('.lean') && !mapByName.has(item.name)) {
                                 mapByName.set(item.name, {
                                     file: item.name,
                                     cat: "engineering",
                                     color: "#34d399",
                                     ots: namesSet.has(item.name + '.ots'),
-                                    article: "matrice-inversee.html",
+                                    prov: namesSet.has(item.name + '.provenance.json'),
+                                    article: "index_1.html",
                                     title_fr: item.name.replace('.lean', ''),
                                     title_en: item.name.replace('.lean', ''),
                                     desc_fr: "Noyau formel Lean 4 auto-découvert dans /articles/.",
                                     desc_en: "Auto-discovered Lean 4 formal kernel in /articles/.",
                                     links: ["NakamotoCosmology.lean", "WebOfLifeMegaPOD.lean"]
                                 });
-                            } else {
-                                mapByName.get(item.name).ots = namesSet.has(item.name + '.ots');
                             }
-                        }
-                    });
-                }
-            } catch (e) {}
+                        });
+                    }
+                } catch (e) {}
+            }
 
             const entries = Array.from(mapByName.values());
             await Promise.all(entries.map(async (k, i) => {
@@ -819,35 +886,19 @@
                         if (r2.ok) src = await r2.text();
                     } catch (e) {}
                 }
-                if (!src && k.file === "FokkerPlanckWealthDistribution.lean") {
-                    src = [
-                        "namespace FokkerPlanckWealthDistribution",
-                        "",
-                        "structure ExactRegime where",
-                        "  J : Nat",
-                        "  v : Nat",
-                        "  hJ : 0 < J",
-                        "  hv : 0 < v",
-                        "",
-                        "theorem cantillon_tail_thickening (J v₁ v₂ : Nat) (hJ : 0 < J) (hv : v₁ < v₂) :",
-                        "    J * v₁ < J * v₂ :=",
-                        "  Nat.mul_lt_mul_of_pos_left hv hJ",
-                        "",
-                        "theorem liouville_limit_zero_diffusion (x : Int) :",
-                        "    (0 : Int) * (x * x) = 0 := by",
-                        "  simp",
-                        "",
-                        "theorem liouville_mass_conservation (fluxIn fluxOut : Int) (hClosed : fluxIn = fluxOut) :",
-                        "    fluxIn - fluxOut = 0 := by",
-                        "  omega",
-                        "",
-                        "theorem no_cantillon_windfall (x₁ x₂ : Int) :",
-                        "    (0 : Int) * (x₁ * x₁) = (0 : Int) * (x₂ * x₂) := by",
-                        "  simp",
-                        "",
-                        "end FokkerPlanckWealthDistribution"
-                    ].join("\n");
+
+                // Vérification directe same-origin des preuves Trinité (.ots et .provenance.json)
+                if (window.location.protocol.startsWith('http')) {
+                    try {
+                        const [otsRes, provRes] = await Promise.all([
+                            fetch('../articles/' + k.file + '.ots', { method: 'HEAD' }),
+                            fetch('../articles/' + k.file + '.provenance.json', { method: 'HEAD' })
+                        ]);
+                        k.ots = otsRes.ok;
+                        k.prov = provRes.ok;
+                    } catch (e) {}
                 }
+
                 const parsed = parseLeanSource(src || '-- Source loading unavailable offline', k.file);
                 if (k.title_fr === k.file.replace('.lean', '') && parsed.autoTitle) {
                     k.title_fr = parsed.autoTitle;
@@ -869,7 +920,6 @@
             }));
 
             kernels.sort((a, b) => a.order - b.order);
-
             updateGlobalStats();
             renderGallery();
             initConstellationCanvas();
@@ -879,11 +929,12 @@
             const totalLines = kernels.reduce((acc, k) => acc + k.lineCount, 0);
             const totalDecls = kernels.reduce((acc, k) => acc + k.allDecls.length, 0);
             const totalSorry = kernels.reduce((acc, k) => acc + k.sorryCount, 0);
+            const totalAxioms = kernels.reduce((acc, k) => acc + (k.axiomCount || 0), 0);
 
             document.getElementById('stat-lean-files').textContent = kernels.length;
             document.getElementById('stat-lean-theorems').textContent = totalDecls;
             document.getElementById('stat-lean-lines').textContent = totalLines.toLocaleString();
-            document.getElementById('stat-lean-sorry').textContent = totalSorry + ' sorry';
+            document.getElementById('stat-lean-sorry').textContent = `${totalSorry} sorry · ${totalAxioms} ax`;
         }
 
         function getPlaygroundUrl(src) {
@@ -916,6 +967,9 @@
                 const otsHtml = k.ots
                     ? `<a href="../articles/${k.file}.ots" download class="lean-act-btn ghost" title="OpenTimestamps Bitcoin Proof">⛓️ .OTS</a>`
                     : '';
+                const provHtml = k.prov
+                    ? `<a href="../articles/${k.file}.provenance.json" target="_blank" rel="noopener" class="lean-act-btn ghost" title="Trinity Nostr NIP-94 Proof">👁️ Nostr</a>`
+                    : '';
 
                 card.innerHTML = `
                     <div>
@@ -930,7 +984,7 @@
                     </div>
                     <div class="lean-card-actions">
                         <button type="button" class="lean-act-btn primary btn-inspect">
-                            🔍 <span>${isFr() ? 'Inspecter le Code' : 'Inspect Code'}</span>
+                            🔍 <span>${isFr() ? 'Inspecter' : 'Inspect'}</span>
                         </button>
                         <a href="${getPlaygroundUrl(k.src)}" target="_blank" rel="noopener noreferrer" class="lean-act-btn live">
                             ⚡ <span>Lean Live</span>
@@ -939,6 +993,7 @@
                             📖 <span>${isFr() ? 'Article' : 'Essay'}</span>
                         </a>
                         ${otsHtml}
+                        ${provHtml}
                     </div>
                 `;
 
@@ -953,15 +1008,8 @@
             });
         }
 
-        /* ── Coloration Syntaxique & Modale Lean 4 ── */
-        /* ── Coloration Syntaxique & Modale Lean 4 ── */
         function escHtml(s) {
-            const amp = String.fromCharCode(38);
-            const lt  = String.fromCharCode(60);
-            const gt  = String.fromCharCode(62);
-            return s.split(amp).join(amp + 'amp;')
-                    .split(lt).join(amp + 'lt;')
-                    .split(gt).join(amp + 'gt;');
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
 
         function highlightLeanCode(src) {
@@ -979,10 +1027,10 @@
                 const codePart = cIdx >= 0 ? raw.slice(0, cIdx) : raw;
                 const comPart  = cIdx >= 0 ? raw.slice(cIdx) : '';
                 let h = escHtml(codePart)
-                    .replace(/\b(namespace|end|class|structure|instance|theorem|lemma|def|inductive|where|extends|by|fun|at|if|then|else|let|deriving)\b/g, '<span class="lk-kw">$1</span>')
-                    .replace(/\b(have|rw|exact|unfold|repeat|congrArg|simp|split|decide|rfl|rename_i)\b/g, '<span class="lk-tac">$1</span>')
-                    .replace(/\b(Type|Prop|Nat|Bool|And|CommRing)\b/g, '<span class="lk-ty">$1</span>')
-                    .replace(/(#check|#print axioms)/g, '<span class="lk-fn">$1</span>');
+                    .replace(/\b(namespace|end|class|structure|instance|theorem|lemma|def|abbrev|noncomputable|axiom|inductive|where|extends|by|fun|at|if|then|else|let|deriving|open|import)\b/g, '<span class="lk-kw">$1</span>')
+                    .replace(/\b(have|rw|exact|unfold|repeat|congrArg|simp|split|decide|rfl|rename_i|omega|linarith|ring|intro|intros|apply| constructor|cases)\b/g, '<span class="lk-tac">$1</span>')
+                    .replace(/\b(Type|Prop|Nat|Int|Float|String|Bool|List|Fin|And|Or|CommRing)\b/g, '<span class="lk-ty">$1</span>')
+                    .replace(/(#check|#print axioms|#eval)/g, '<span class="lk-fn">$1</span>');
                 if (comPart) h += `<span class="lk-cm">${escHtml(comPart)}</span>`;
                 return `<div class="lm-row" id="lm-L${idx+1}"><span class="lm-ln">${idx+1}</span><span class="lm-src">${h || ' '}</span></div>`;
             }).join('');
@@ -994,13 +1042,22 @@
             document.getElementById('lm-subtitle').textContent =
                 `${isFr() ? k.title_fr : k.title_en} · ${k.lineCount} lines · ${k.theorems.length} theorems · ${k.sorryCount} sorry`;
             document.getElementById('lm-live-link').href = getPlaygroundUrl(k.src);
+
             const dl = document.getElementById('lm-dl-link');
             dl.href = '../articles/' + k.file;
             dl.setAttribute('download', k.file);
 
+            const otsBtn = document.getElementById('lm-ots-link');
+            otsBtn.style.display = k.ots ? 'inline-flex' : 'none';
+            otsBtn.href = '../articles/' + k.file + '.ots';
+
+            const provBtn = document.getElementById('lm-prov-link');
+            provBtn.style.display = k.prov ? 'inline-flex' : 'none';
+            provBtn.href = '../articles/' + k.file + '.provenance.json';
+
             const bar = document.getElementById('lm-thm-bar');
             bar.innerHTML = k.allDecls.map(d =>
-                `<button type="button" class="lean-thm-chip" onclick="jumpToLeanLine(${d.line})">${d.kind === 'theorem' ? '⊢' : '◈'} ${d.name}</button>`
+                `<button type="button" class="lean-thm-chip" onclick="jumpToLeanLine(${d.line})">${(d.kind === 'theorem' || d.kind === 'lemma') ? '⊢' : '◈'} ${d.name}</button>`
             ).join('');
 
             document.getElementById('lm-code-box').innerHTML = highlightLeanCode(k.src);
@@ -1031,7 +1088,6 @@
             if (e.target.id === 'leanModalBackdrop') e.target.classList.remove('open');
         });
 
-        /* ── Scène Canvas 3D de la Constellation Lean 4 ── */
         function initConstellationCanvas() {
             const cv = document.getElementById('leanConstellationCanvas');
             const tip = document.getElementById('constellationTooltip');
@@ -1107,7 +1163,6 @@
 
                 ctx.clearRect(0, 0, W, H);
 
-                // Fond étoilé
                 bgStars.forEach(s => {
                     const a = 0.25 + 0.45 * Math.sin(t * 1.5 + s.ph);
                     ctx.fillStyle = `rgba(186, 230, 253, ${a})`;
@@ -1119,7 +1174,6 @@
                 const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
                 const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
 
-                // Projection 3D des noyaux .lean
                 kernels.forEach(k => {
                     const x1 = k.x3d * cosY - k.z3d * sinY;
                     const z1 = k.z3d * cosY + k.x3d * sinY;
@@ -1132,7 +1186,6 @@
                     k._sc = persp;
                 });
 
-                // Rayons vers le Soleil central (Noyau CommRing Zéro-Axiome)
                 kernels.forEach(k => {
                     ctx.strokeStyle = hoveredStar === k ? k.color : 'rgba(255, 204, 0, 0.16)';
                     ctx.lineWidth = hoveredStar === k ? 1.8 : 1;
@@ -1141,7 +1194,6 @@
                     ctx.setLineDash([]);
                 });
 
-                // Ponts inter-théorèmes entre fichiers .lean
                 const byFile = Object.fromEntries(kernels.map(k => [k.file, k]));
                 kernels.forEach(k => {
                     (k.links || []).forEach(targetName => {
@@ -1152,7 +1204,6 @@
                         ctx.lineWidth = isHi ? 2.2 : 1.1;
                         ctx.beginPath(); ctx.moveTo(k._sx, k._sy); ctx.lineTo(m._sx, m._sy); ctx.stroke();
 
-                        // Quanta lumineux circulant sur l'arête
                         const p = (t * 0.35 + k.pulse) % 1;
                         const qx = k._sx + (m._sx - k._sx) * p;
                         const qy = k._sy + (m._sy - k._sy) * p;
@@ -1161,7 +1212,6 @@
                     });
                 });
 
-                // Soleil Central : Noyau Zéro-Dépendance (0 sorry · 0 axioms)
                 const sunGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 44);
                 sunGrad.addColorStop(0, '#fffbeb');
                 sunGrad.addColorStop(0.35, '#ffcc00');
@@ -1175,7 +1225,6 @@
                 ctx.fillStyle = '#44ee77';
                 ctx.fillText('0 sorry · 0 axioms', cx, cy + 42);
 
-                // Tri par profondeur Z et dessin des Étoiles Lean 4
                 [...kernels].sort((a, b) => a._sz - b._sz).forEach(k => {
                     const isHi = hoveredStar === k;
                     const rad = (9 + Math.min(7, k.theorems.length * 0.7)) * k._sc * (isHi ? 1.25 : 1);
@@ -1199,7 +1248,6 @@
             requestAnimationFrame(draw);
         }
 
-        // Événements Filtres, Recherche et Changement de langue
         document.querySelectorAll('#lean-filter-pills .lean-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('#lean-filter-pills .lean-filter-btn').forEach(b => b.classList.remove('active'));

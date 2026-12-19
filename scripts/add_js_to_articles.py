@@ -1,44 +1,53 @@
 #!/usr/bin/env python3
+import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PAGES_DIR = REPO_ROOT / "pages"
+SITE_ORIGIN = "https://www.thesunstandard.net"
 
-TARGET_FILES = [
-    "l-univers-participatif.html",
-    "le-monde-est-complexe.html",
-    "nautile-nakamoto.html",
-    "matrice-inversee.html",
-    "nakamoto-riemann.html",
-    "ornoir_ornum.html",
-    "weboflife.html",
-    "wood-wide-web.html",
-    "horloge-cosmo-btc-cadran-mu.html",
-    "horizon-zero-2044.html",
-]
+INDEX_PAGES = {"index.html", "index_1.html"}
+SCRIPT_TAG = '    <script defer src="../assets/js/corpus-atlas.js"></script>\n</body>'
 
-SCRIPT_TAG = '<script defer src="../assets/js/corpus-atlas.js"></script>\n</body>'
 
-for fname in TARGET_FILES:
-    fpath = PAGES_DIR / fname
+def enrich_article_file(fpath: Path) -> bool:
     if not fpath.exists():
-        print(f"Skipped (not found): {fpath}")
-        continue
+        return False
+
+    fname = fpath.name
     html = fpath.read_text(encoding="utf-8")
+    orig = html
 
-    updated = False
-    if "corpus-atlas.js" not in html and "</body>" in html:
+    # 1. Suppression du CDN compromis polyfill.io s'il est présent
+    html = re.sub(r"\s*<script[^>]*polyfill\.io[^>]*>\s*</script>", "", html, flags=re.IGNORECASE)
+
+    # 2. Réparation et dédoublonnage de <link rel="canonical"> (corrige les URLs Markdown corrompues)
+    canonical_url = f"{SITE_ORIGIN}/pages/{fname}"
+    clean_canonical = f'\n    <link rel="canonical" href="{canonical_url}" />'
+    canonical_re = re.compile(r'\s*<link\s+rel=["\']canonical["\'][^>]*>', re.IGNORECASE)
+
+    if canonical_re.search(html):
+        html_without_canon = canonical_re.sub("", html)
+        if "</title>" in html_without_canon:
+            html = html_without_canon.replace("</title>", f"</title>{clean_canonical}", 1)
+    elif "</title>" in html:
+        html = html.replace("</title>", f"</title>{clean_canonical}", 1)
+
+    # 3. Injection de corpus-atlas.js sur tous les articles (hors index)
+    if fname not in INDEX_PAGES and "corpus-atlas.js" not in html and "</body>" in html:
         html = html.replace("</body>", SCRIPT_TAG, 1)
-        updated = True
 
-    canonical_url = f"[https://www.thesunstandard.net/pages/](https://www.thesunstandard.net/pages/){fname}"
-    if f'href="{canonical_url}"' not in html and "</title>" in html:
-        canonical = f'</title>\n    <link rel="canonical" href="{canonical_url}" />'
-        html = html.replace("</title>", canonical, 1)
-        updated = True
-
-    if updated:
+    if html != orig:
         fpath.write_text(html, encoding="utf-8")
-        print(f"Updated: pages/{fname}")
-    else:
-        print(f"Already up to date: pages/{fname}")
+        print(f"[OK - JS/Canonical] pages/{fname}")
+        return True
+    return False
+
+
+def main():
+    for fpath in sorted(PAGES_DIR.glob("*.html")):
+        enrich_article_file(fpath)
+
+
+if __name__ == "__main__":
+    main()
