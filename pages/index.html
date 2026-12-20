@@ -813,7 +813,15 @@
             // 1. Source primaire sans limite de requêtes : ../assets/data/lean_registry.json (généré par add_blog.py)
             let loadedFromStaticRegistry = false;
             try {
-                const regRes = await fetch('../assets/data/lean_registry.json', { cache: 'no-cache' });
+                // Chargement du registre JSON de la Constellation
+                const regRes = await fetch(`../assets/data/lean_registry.json?v=${Date.now()}`, {
+                cache: 'no-store'
+                });
+                // Chargement du fichier .lean au clic sur "Inspecter le code"
+                const versionTag = entry.size_bytes || Date.now();
+                const leanRes = await fetch(`../articles/${entry.file}?v=${versionTag}`, {
+                cache: 'no-store'
+                });
                 if (regRes.ok) {
                     const regData = await regRes.json();
                     Object.values(regData).forEach(entry => {
