@@ -1,12 +1,12 @@
 {
-  "id": "37aef297c28a29fa35d727fdc05025183ae7ff0ff44dae74024efb40849819f6",
+  "id": "8e36384212a85b46bc1548c7e9211b6cf0bb11ab2426c2bf6e2845b4a0f6263a",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797649632,
+  "created_at": 1797750235,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "784e13f6d02b2994f6f0954fedcfd5af9a252fa59e58f487020d3bf20bc565bd"
+      "93f7d634f3a2035bf70deb50755abfcf309a94a73088fd78d7240e969d46a2a7"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "5"
+      "6"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/index_1.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: index_1.html (rev 5)\n\n• SHA256: 784e13f6d02b2994f6f0954fedcfd5af9a252fa59e58f487020d3bf20bc565bd\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/index_1.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/index_1.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "6d620518bac86e17d5730a40f54ecd0f7414955a47bbcade559bd4f86c732bd63fd8173abe2de0fda1ff113a99add4a2891709ebbba47b3d2f6520be4558cfda"
+  "content": "📄 Trinity Proof of Provenance: index_1.html (rev 6)\n\n• SHA256: 93f7d634f3a2035bf70deb50755abfcf309a94a73088fd78d7240e969d46a2a7\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/index_1.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/index_1.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "59f2a7dfb5747b63eab5f9cd2fa7287df5dfe284782c4b456583cb9ecc0241f5aa792101441f29a9e2eb4471638bb0c1602fad4c9cb36a140299598add55b38d"
 }
