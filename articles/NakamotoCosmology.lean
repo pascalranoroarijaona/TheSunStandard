@@ -1,16 +1,21 @@
 /-!
 # Formalisation Lean 4 (Noyau Natif Zéro-Dépendance - v4.35.0)
-Cosmologie Quantique & Gravité Émergente de Nakamoto (Pascal Ranaora — v2.0)
+Copyright (c) 2026 Pascal Ranoroarijaona (Pascal Ranaora). All rights reserved.
+Released under Apache 2.0 / MIT license.
+-/
+/-!
+# Formalisation Lean 4 (Noyau Algébrique Zéro-Dépendance - v4.35.0)
+Identités Algébriques Conditionnelles du Modèle Thermique de Nakamoto (Pascal Ranaora — v2.0)
 Aucune dépendance externe (Mathlib non requis · 0 sorry · 0 axiome externe).
 
-Architecture en 7 Piliers Unifiés :
-  1. Échelle de Landauer–Margolus–Levitin : k_Nak(t) = Ξ_tech(t) · h ──(2140)──► h
-  2. Identité de Ward BMS sur S² : résidu de graviton mou nul ⇒ E_out + E_fee = E_in
-  3. Algèbre de Tomita–Takesaki & Condition KMS complète dans la bande z = a + ib
-  4. Décohérence ouverte GKSL (Lindblad) : invariance du flux dissipatif vers une chaîne unique
-  5. Pont Riemann (Alpöge Nov. 2026) & Bost–Connes : symétrie miroir KMS sur Δ^(1/2) (Re(s) = 1/2)
-  6. Cosmologie Quantique : contrainte de Wheeler–DeWitt (Page–Wootters) & No-Boundary Genesis
-  7. Gravité Émergente de Ted Jacobson : δQ = T·δS_DAG ⇒ G_ij + Λ_DAA·g_ij = κ_Nak·T_ij
+Architecture en 7 Modules Algébriques :
+  1. Loi d'échelle de Landauer–Margolus–Levitin : k_Nak(t) = Ξ_tech(t) · h ──(Ξ_tech = 1)──► h
+  2. Conservation linéaire (analogie Ward BMS) : résidu nul ⇒ E_out + E_fee = E_in
+  3. Trace modulaire abstraite & identité KMS au bord z = a + iβk_Nak
+  4. Conservation linéaire sous projection dissipative (pA * W + pB * W = W)
+  5. Symétrie miroir KMS à demi-bande Δ^(1/2) (point fixe 1/2) & factorisation de type Bost–Connes
+  6. Contrainte linéaire de type Page–Wootters & semi-groupe modulaire
+  7. Identité algébrique de Clausius–Jacobson & homéostasie après verrouillage Λ_DAA
 -/
 
 namespace NakamotoQuantumGravity
@@ -166,7 +171,7 @@ theorem decoherence_sum_invariant {R : Type} [CommRing R]
   rw [← CommRing.right_distrib, h_prob, one_mul_lit]
 
 -- ============================================================================
--- 5. PONT RIEMANN (NOV 2026) & BOST-CONNES : DEMI-BANDE KMS Δ^(1/2) (Re(s)=1/2)
+-- 5. SYMÉTRIE MIROIR À DEMI-BANDE KMS Δ^(1/2) & FACTORISATION DE TYPE BOST-CONNES
 -- ============================================================================
 
 def criticalReflection {R : Type} [CommRing R] (sigma : R) : R := 1 - sigma

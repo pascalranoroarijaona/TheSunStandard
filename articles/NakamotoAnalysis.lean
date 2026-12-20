@@ -1,5 +1,8 @@
+/-
+Copyright (c) 2026 Pascal Ranoroarijaona. Released under Apache 2.0 license.
+Axioms: Standard Lean/Mathlib foundational axioms only (propext, Classical.choice, Quot.sound).
+-/
 import Mathlib.Basic.Complex.Basic
-import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp

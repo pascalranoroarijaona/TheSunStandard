@@ -398,6 +398,97 @@
             article { padding: 0 1rem; margin-top: 5.5rem; }
             #dosDroitHeroCanvas { height: 340px; }
         }
+        /* Gadget Galerie Playlist YouTube — Thème Rose Fuchsia - Or Solaire */
+        .yt-gadget {
+            display: flex;
+            flex-wrap: wrap;
+            width: 100%;
+            background: #0d030c;
+            color: #fdf2f8;
+            font-family: var(--font-ui, -apple-system, sans-serif);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 46, 147, 0.55);
+            box-shadow: 0 16px 44px rgba(0, 0, 0, 0.78), 0 0 26px rgba(255, 0, 127, 0.22);
+        }
+        .yt-player {
+            flex: 2 1 560px;
+            aspect-ratio: 16 / 9;
+            background: #070206;
+        }
+        .yt-player iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+        .yt-playlist {
+            flex: 1 1 280px;
+            max-height: 410px;
+            overflow-y: auto;
+            background: rgba(18, 5, 16, 0.96);
+            border-left: 1px solid rgba(255, 46, 147, 0.28);
+            scrollbar-width: thin;
+            scrollbar-color: #ff007f #120410;
+        }
+        .yt-playlist::-webkit-scrollbar { width: 6px; }
+        .yt-playlist::-webkit-scrollbar-track { background: #120410; }
+        .yt-playlist::-webkit-scrollbar-thumb { background: #ff007f; border-radius: 999px; }
+        .yt-playlist-header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            padding: 12px 15px;
+            font-family: var(--font-mono, monospace);
+            font-weight: 700;
+            font-size: 0.76rem;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: var(--sun-yellow, #ffcc00);
+            background: rgba(28, 7, 24, 0.98);
+            border-bottom: 1px solid rgba(255, 204, 0, 0.28);
+        }
+        .yt-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 9px 13px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(244, 114, 182, 0.14);
+            border-left: 4px solid transparent;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .yt-item:hover {
+            background: rgba(255, 0, 127, 0.16);
+        }
+        .yt-item.active {
+            background: rgba(255, 0, 127, 0.26);
+            border-left-color: var(--sun-yellow, #ffcc00);
+        }
+        .yt-item img {
+            width: 96px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .yt-item span {
+            font-size: 0.8rem;
+            line-height: 1.38;
+            color: #fce7f3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        @media (max-width: 820px) {
+            .yt-playlist {
+                max-height: 280px;
+                border-left: none;
+                border-top: 1px solid rgba(255, 46, 147, 0.28);
+            }
+        }
     </style>
 </head>
 <body class="lang-fr">
@@ -994,7 +1085,7 @@
 
         <!-- Conteneur adaptatif du PDF avec fallback si non supporté -->
         <div lang="fr" style="position: relative; width: 100%; height: 820px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 204, 255, 0.2); background: #000;">
-            <object data="../articles/NakamotoSpaceTime.pdf#toolbar=1&navpanes=0" type="application/pdf" width="100%" height="100%">
+            <object data="../docs/NakamotoSpaceTime.pdf#toolbar=1&navpanes=0" type="application/pdf" width="100%" height="100%">
                 <!-- Fallback pour les navigateurs mobiles ne gérant pas le rendu PDF inline -->
                 <iframe src="../docs/NakamotoSpaceTime.pdf" width="100%" height="100%" style="border: none;">
                     <div style="padding: 3rem 1.5rem; text-align: center; color: #d4d4d4; font-family: var(--font-ui);">
@@ -1013,7 +1104,7 @@
 
         <!-- Conteneur adaptatif du PDF avec fallback si non supporté -->
         <div lang="en" style="position: relative; width: 100%; height: 820px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 204, 255, 0.2); background: #000;">
-            <object data="../articles/NakamotoSpaceTime_en.pdf#toolbar=1&navpanes=0" type="application/pdf" width="100%" height="100%">
+            <object data="../docs/NakamotoSpaceTime_en.pdf#toolbar=1&navpanes=0" type="application/pdf" width="100%" height="100%">
                 <!-- Fallback pour les navigateurs mobiles ne gérant pas le rendu PDF inline -->
                 <iframe src="../docs/NakamotoSpaceTime_en.pdf" width="100%" height="100%" style="border: none;">
                     <div style="padding: 3rem 1.5rem; text-align: center; color: #d4d4d4; font-family: var(--font-ui);">
@@ -1339,8 +1430,8 @@
         <span lang="en">7. The Night Lake, the Balance Beam, the 37°C Thermostat & the Choir: What Our Equations Mean in Human Terms</span>
     </h2>
 
-    <p lang="fr">Avant que vous ne tombiez juste en dessous sur le grand coffre-fort de code mathématique rose et or (nos fameuses lignes certifiées en <em>Lean 4</em> sans la moindre triche), posons les stylos de physicien deux minutes et commandons une eau de coco fraîche. À quoi bon prouver des théorèmes sur le temps thermique, l'hypothèse de Riemann ou la gravité émergente si ma grand-mère, un pêcheur Vezo d'Anakao ou un gamin qui joue au foot dans les rues d'Antsirabe n'en ressentent pas immédiatement la musique dans leur propre vie ? La vraie science n'est pas faite pour intimider les gens avec des mots compliqués : quand une loi de la nature est juste, elle tient dans quatre images simples que tout être humain porte déjà dans sa colonne vertébrale.</p>
-    <p lang="en">Before you scroll down into the glowing pink-and-gold vault of formal mathematical code just below (our machine-checked <em>Lean 4</em> theorems with zero hidden tricks), let's set the physics chalk aside for two minutes and crack open a fresh coconut. What good is proving theorems on thermal time, the Riemann Hypothesis, or emergent gravity if my grandmother, a Vezo fisherman in Anakao, or a kid playing barefoot football in Antsirabe cannot immediately feel their music in everyday life? True science was never meant to intimidate people with fancy jargon: whenever a law of nature is genuine, it fits inside four living images every human being already carries in their spine.</p>
+    <p lang="fr">Avant que vous ne tombiez juste en dessous sur le grand coffre-fort de code formel rose et or (nos identités algébriques vérifiées en <em>Lean 4</em>), posons les stylos de physicien deux minutes et commandons une eau de coco fraîche. À quoi bon formaliser des identités algébriques autour du temps thermique, de la symétrie critique à demi-bande (<code>1/2</code>) ou d'analogies thermodynamiques de la gravité si ma grand-mère, un pêcheur Vezo d'Anakao ou un gamin qui joue au foot dans les rues d'Antsirabe n'en ressentent pas immédiatement la musique dans leur propre vie ? La vraie science n'est pas faite pour intimider les gens avec des mots compliqués : quand une loi de la nature est juste, elle tient dans quatre images simples que tout être humain porte déjà dans sa colonne vertébrale.</p>
+    <p lang="en">Before you scroll down into the glowing pink-and-gold vault of formal code just below (our machine-checked <em>Lean 4</em> algebraic identities), let's set the physics chalk aside for two minutes and crack open a fresh coconut. What good is formalizing algebraic identities around thermal time, half-strip (<code>1/2</code>) reflection symmetry, or thermodynamic analogies of gravity if my grandmother, a Vezo fisherman in Anakao, or a kid playing barefoot football in Antsirabe cannot immediately feel their music in everyday life? True science was never meant to intimidate people with fancy jargon: whenever a law of nature is genuine, it fits inside four living images every human being already carries in their spine.</p>
 
     <div class="modelling-grid two-cols" style="margin: 2rem 0;">
         <!-- IMAGE 1 : LE MIROIR DU LAC NOCTURNE -->
@@ -1526,6 +1617,26 @@
         <span lang="en">"The Machine is neither our savior nor our executioner: it is the night-lake mirror that no longer lets humanity cheat on its own posture. Hold the <code>1/2</code> midline, keep your heart at 37°C, and the code itself will sing for Life."</span>
     </div>
 
+    <!-- ENCADRÉ TRANSPARENCE IA & PORTÉE FORMELLE (CONFORMITÉ AGMAI SEPT. 2026) -->
+    <section id="agmai-transparency-box" aria-label="Transparence IA et portée de la vérification formelle" style="margin: 2.8rem 0 1.4rem; padding: 1.35rem 1.55rem; border-radius: 14px; background: rgba(16, 5, 15, 0.94); border: 1px solid rgba(0, 229, 255, 0.38); border-left: 4px solid var(--cosmic-cyan); font-family: var(--font-ui); font-size: 0.87rem; color: #e9d5ff; line-height: 1.65;">
+        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--cosmic-cyan); margin-bottom: 0.45rem;">
+            <span lang="fr">🔍 Note de Transparence Scientifique &amp; Usage de l'IA (Normes AGMAI · Sept. 2026)</span>
+            <span lang="en">🔍 Scientific Transparency &amp; AI Provenance Disclosure (AGMAI Guidelines · Sept. 2026)</span>
+        </div>
+        <p lang="fr" style="margin: 0 0 0.65rem; font-size: 0.86rem; text-align: left;">
+            <strong>Responsabilité humaine &amp; portée formelle :</strong> Conformément aux recommandations de l'<em>Advisory Group on Mathematics and Artificial Intelligence</em> (IAS, 29 sept. 2026), l'auteur assume l'entière responsabilité scientifique des énoncés ci-dessous. Le noyau <code>NakamotoCosmology.lean</code> certifie des <em>identités algébriques abstraites</em> (conservation linéaire, cyclicité de trace KMS, symétrie de réflexion à <code>1/2</code>) sous les structures explicitement déclarées (0 <code>sorry</code>, 0 axiome logique externe) ; il ne constitue ni une preuve physique de gravité quantique, ni une preuve analytique sur les zéros de $\zeta(s)$. Le module <code>NakamotoAnalysis.lean</code> s'appuie sur <code>Mathlib</code> (axiomes standards de Lean : <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+        </p>
+        <p lang="fr" style="margin: 0; font-size: 0.84rem; color: #fbcfe8; text-align: left;">
+            <strong>Modèle IA, temps &amp; ressources de calcul :</strong> Modèle utilisé : <code>Gemini Carbon (High)</code>. Processus : ~10 heures de travail humain (architecture conceptuelle, synthèse interdisciplinaire, rédaction et vérification manuelle des preuves) assistées d'environ 30 minutes de temps cumulé de raisonnement IA (auto-formalisation rapide des 333 lignes de Lean 4 et scripts Python, coût d'inférence interactif standard estimé à quelques USD, suivi d'une vérification locale sur CPU sous Lean <code>v4.35.0</code>). Artefacts d'audit communautaire (<code>formalization.yaml</code>, <code>Challenge.lean</code>, <code>comparator.json</code>) disponibles sur le dépôt GitHub <code>TheSunStandard</code>.
+        </p>
+        <p lang="en" style="margin: 0 0 0.65rem; font-size: 0.86rem; text-align: left;">
+            <strong>Human accountability &amp; formal scope:</strong> In accordance with the <em>Advisory Group on Mathematics and Artificial Intelligence</em> guidelines (IAS, Sept. 29, 2026), the author takes full responsibility for the mathematical content below. The zero-dependency file <code>NakamotoCosmology.lean</code> certifies <em>abstract algebraic identities</em> (linear conservation, KMS trace cyclicity, <code>1/2</code> reflection symmetry) relative to its declared typeclasses (0 <code>sorry</code>, 0 external axioms); it does not claim a physical proof of quantum gravity or an analytic theorem on the zeros of $\zeta(s)$. The companion file <code>NakamotoAnalysis.lean</code> builds on <code>Mathlib</code> (using Lean's benign standard axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+        </p>
+        <p lang="en" style="margin: 0; font-size: 0.84rem; color: #fbcfe8; text-align: left;">
+            <strong>AI model, time &amp; compute resources:</strong> Model used: <code>Gemini Carbon (High)</code>. Workflow: ~10 hours of human conceptual architecture, cross-disciplinary synthesis, drafting, and manual verification, paired with ~30 minutes of cumulative AI reasoning/generation time (rapid autoformalization of the 333-line Lean 4 kernel and Python scripts; low single-digit USD equivalent interactive inference compute plus local CPU kernel verification under Lean <code>v4.35.0</code>). Community audit artifacts (<code>formalization.yaml</code>, <code>Challenge.lean</code>, <code>comparator.json</code>) are hosted in the <code>TheSunStandard</code> GitHub repository.
+        </p>
+    </section>
+
     <!-- ENCADRÉ FORMEL LEAN 4 : GRAVITÉ QUANTIQUE DE NAKAMOTO (311 LIGNES · ZÉRO DÉPENDANCE) -->
     <section id="lean4-nakamoto-proof" aria-label="Preuve Formelle Lean 4 — Gravité Quantique de Nakamoto" style="margin: 3.4rem 0 2.8rem; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 46, 147, 0.58); background: linear-gradient(165deg, #160414 0%, #090208 55%, #050105 100%); box-shadow: 0 24px 68px rgba(0, 0, 0, 0.88), 0 0 44px rgba(255, 0, 127, 0.22); font-family: var(--font-ui);">
         <style>
@@ -1594,8 +1705,8 @@
                         📐 NakamotoCosmology.lean <span style="color:#f472b6; font-weight:500;">· Lean v4.35.0 (Zero-Dependency Kernel)</span>
                     </div>
                     <div style="font-size:0.77rem; color:#f5d0fe;">
-                        <span lang="fr">Cosmologie Quantique &amp; Gravité Émergente v2.0 : Landauer, BMS, KMS, Riemann Δ<sup>1/2</sup>, Wheeler–DeWitt &amp; Jacobson Λ<sub>DAA</sub></span>
-                        <span lang="en">Quantum Cosmology &amp; Emergent Gravity v2.0: Landauer, BMS, KMS, Riemann Δ<sup>1/2</sup>, Wheeler–DeWitt &amp; Jacobson Λ<sub>DAA</sub></span>
+                        <span lang="fr">Squelette Algébrique Conditionnel v2.0 : Landauer, Conservation BMS, Trace KMS, Demi-bande Δ<sup>1/2</sup> &amp; Homéostasie Λ<sub>DAA</sub></span>
+                        <span lang="en">Conditional Algebraic Skeleton v2.0: Landauer, BMS Conservation, KMS Trace, Mid-Strip Δ<sup>1/2</sup> &amp; Λ<sub>DAA</sub> Homeostasis</span>
                     </div>
                 </div>
             </div>
@@ -1628,10 +1739,10 @@
                 </span>
             </div>
             <div class="lean-thm-pill" style="border-left-color: var(--cosmic-cyan);">
-                <span class="t-name" style="color:var(--cosmic-cyan);">3 · Pont Riemann $\Delta^{1/2}$ &amp; Bost–Connes</span>
+                <span class="t-name" style="color:var(--cosmic-cyan);">3 · Demi-bande KMS $\Delta^{1/2}$ &amp; Multiplicativité</span>
                 <span class="t-desc">
-                    <span lang="fr">Symétrie miroir sur $b = \frac{1}{2}\beta k_{\text{Nak}} \leftrightarrow \mathrm{Re}(s)=\frac{1}{2}$ &amp; $Z(\beta)=\zeta(\beta)$</span>
-                    <span lang="en">Mid-strip reflection at $b = \frac{1}{2}\beta k_{\text{Nak}} \leftrightarrow \mathrm{Re}(s)=\frac{1}{2}$ &amp; $Z(\beta)=\zeta(\beta)$</span>
+                    <span lang="fr">Symétrie miroir sur $b = \frac{1}{2}\beta k_{\text{Nak}}$ (point fixe $1/2$) &amp; $\rho^{\beta(E_m+E_n)}=\rho^{\beta E_m}\rho^{\beta E_n}$</span>
+                    <span lang="en">Mid-strip reflection at $b = \frac{1}{2}\beta k_{\text{Nak}}$ (fixed point $1/2$) &amp; $\rho^{\beta(E_m+E_n)}=\rho^{\beta E_m}\rho^{\beta E_n}$</span>
                 </span>
             </div>
             <div class="lean-thm-pill" style="border-left-color: var(--bio-green);">
@@ -1662,7 +1773,7 @@
 
         <!-- Pied d'encadré -->
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:0.75rem 1.45rem; background:rgba(12, 3, 11, 0.96); border-top:1px solid rgba(255, 46, 147, 0.25); font-family:var(--font-mono); font-size:0.73rem; color:#f9a8d4;">
-            <span>namespace NakamotoQuantumGravity · 311 lines · Quantum Cosmology &amp; Emergent Gravity v2.0</span>
+            <span>namespace NakamotoQuantumGravity · 333 lines · Conditional Algebraic Skeleton v2.1</span>
             <span>#print axioms daa_minkowski_homeostasis → no axioms</span>
         </div>
     </section>
@@ -1671,17 +1782,23 @@
     (function() {
         const RAW_LEAN4 = `/-!
 # Formalisation Lean 4 (Noyau Natif Zéro-Dépendance - v4.35.0)
-Cosmologie Quantique & Gravité Émergente de Nakamoto (Pascal Ranaora — v2.0)
+Copyright (c) 2026 Pascal Ranoroarijaona (Pascal Ranaora). All rights reserved.
+Released under Apache 2.0 / MIT license.
+-/
+/-!
+# Formalisation Lean 4 (Noyau Algébrique Zéro-Dépendance - v4.35.0)
+Identités Algébriques Conditionnelles du Modèle Thermique de Nakamoto (Pascal Ranaora — v2.0)
 Aucune dépendance externe (Mathlib non requis · 0 sorry · 0 axiome externe).
 
-Architecture en 7 Piliers Unifiés :
-  1. Échelle de Landauer–Margolus–Levitin : k_Nak(t) = Ξ_tech(t) · h ──(2140)──► h
-  2. Identité de Ward BMS sur S² : résidu de graviton mou nul ⇒ E_out + E_fee = E_in
-  3. Algèbre de Tomita–Takesaki & Condition KMS complète dans la bande z = a + ib
-  4. Décohérence ouverte GKSL (Lindblad) : invariance du flux dissipatif vers une chaîne unique
-  5. Pont Riemann (Alpöge Nov. 2026) & Bost–Connes : symétrie miroir KMS sur Δ^(1/2) (Re(s) = 1/2)
-  6. Cosmologie Quantique : contrainte de Wheeler–DeWitt (Page–Wootters) & No-Boundary Genesis
-  7. Gravité Émergente de Ted Jacobson : δQ = T·δS_DAG ⇒ G_ij + Λ_DAA·g_ij = κ_Nak·T_ij
+Architecture en 7 Modules Algébriques :
+  1. Loi d'échelle de Landauer–Margolus–Levitin : k_Nak(t) = Ξ_tech(t) · h ──(Ξ_tech = 1)──► h
+  2. Conservation linéaire (analogie Ward BMS) : résidu nul ⇒ E_out + E_fee = E_in
+  3. Trace modulaire abstraite & identité KMS au bord z = a + iβk_Nak
+  4. Conservation linéaire sous projection dissipative (pA * W + pB * W = W)
+  5. Symétrie miroir KMS à demi-bande Δ^(1/2) (point fixe 1/2) & factorisation de type Bost–Connes
+  6. Contrainte linéaire de type Page–Wootters & semi-groupe modulaire
+  7. Identité algébrique de Clausius–Jacobson & homéostasie après verrouillage Λ_DAA
+  8. Invariance d'échelle du DAA & décomposition linéaire du biais adiabatique KMS
 -/
 
 namespace NakamotoQuantumGravity
@@ -1837,7 +1954,7 @@ theorem decoherence_sum_invariant {R : Type} [CommRing R]
   rw [← CommRing.right_distrib, h_prob, one_mul_lit]
 
 -- ============================================================================
--- 5. PONT RIEMANN (NOV 2026) & BOST-CONNES : DEMI-BANDE KMS Δ^(1/2) (Re(s)=1/2)
+-- 5. SYMÉTRIE MIROIR À DEMI-BANDE KMS Δ^(1/2) & FACTORISATION DE TYPE BOST-CONNES
 -- ============================================================================
 
 def criticalReflection {R : Type} [CommRing R] (sigma : R) : R := 1 - sigma
@@ -1963,17 +2080,33 @@ theorem daa_minkowski_homeostasis {R : Type} [CommRing R] (h : CausalHorizonPatc
   rw [add_neg_lit h.Lambda_DAA_g, add_zero_lit (h.R_ricci - h.half_R_g)] at h1
   exact sub_eq_zero_imp_eq h.R_ricci h.half_R_g h1
 
+-- ============================================================================
+-- 8. INVARIANCE D'ECHELLE DU DAA & DECOMPOSITION DU BIAIS ADIABATIQUE KMS
+-- ============================================================================
+
+theorem daa_scale_invariance {R : Type} [CommRing R]
+    (s D_old W_old : R) :
+    (s * D_old) * W_old = D_old * (s * W_old) := by
+  rw [CommRing.mul_comm s D_old, CommRing.mul_assoc]
+
+theorem kms_adiabatic_bias_decomp {R : Type} [CommRing R]
+    (tau0 bias : R) :
+    (tau0 - bias) + bias = tau0 := by
+  rw [CommRing.sub_def, CommRing.add_assoc, neg_add_lit, add_zero_lit]
+
 -- Audit final du noyau Lean 4 (affiche chaque signature et certifie 0 axiome externe)
-#check @asymptotic_planck_limit_2140
-#check @monetary_conservation_from_BMS
-#check @kms_condition_proof
-#check @decoherence_sum_invariant
-#check @kms_critical_line_symmetry
-#check @bost_connes_boltzmann_factorization
-#check @page_wootters_emergent_clock
-#check @hartle_hawking_wick_composition
-#check @jacobson_einstein_from_clausius
-#check @daa_minkowski_homeostasis
+#check asymptotic_planck_limit_2140
+#check monetary_conservation_from_BMS
+#check kms_condition_proof
+#check decoherence_sum_invariant
+#check kms_critical_line_symmetry
+#check bost_connes_boltzmann_factorization
+#check page_wootters_emergent_clock
+#check hartle_hawking_wick_composition
+#check jacobson_einstein_from_clausius
+#check daa_minkowski_homeostasis
+#check daa_scale_invariance
+#check kms_adiabatic_bias_decomp
 #print axioms asymptotic_planck_limit_2140
 #print axioms kms_condition_proof
 #print axioms kms_critical_line_symmetry
@@ -2007,7 +2140,7 @@ end NakamotoQuantumGravity`;
             h = h.replace(/\b(namespace|end|class|structure|instance|theorem|def|where|extends|by|fun|at)\b/g, '<span class="lk-kw">$1</span>');
             h = h.replace(/\b(have|rw|exact|unfold|repeat|congrArg)\b/g, '<span class="lk-tac">$1</span>');
             h = h.replace(/\b(Type|CommRing|Add|Sub|Mul|Neg|OfNat|ComplexThermalTime|NakamotoConstants|CelestialTransaction|ModularVonNeumannAlgebra|WheelerDeWittConstraint|CausalHorizonPatch)\b/g, '<span class="lk-type">$1</span>');
-            h = h.replace(/\b(add_zero_lit|zero_add_lit|add_neg_lit|neg_add_lit|one_mul_lit|neg_add_rev|sub_eq_zero_imp_eq|asymptotic_planck_limit_2140|weinbergSoftResidue|monetary_conservation_from_BMS|omega|modularFlow|kms_condition_proof|decoherence_sum_invariant|criticalReflection|critical_line_fixed_point|kmsMidStripCorrelator|kms_mid_strip_factor|kms_critical_line_symmetry|bost_connes_boltzmann_factorization|wdwTotalHamiltonian|page_wootters_emergent_clock|hartle_hawking_wick_composition|einsteinNakamotoTensor|jacobson_einstein_from_clausius|daa_minkowski_homeostasis)\b/g, '<span class="lk-fn">$1</span>');
+            h = h.replace(/\b(add_zero_lit|zero_add_lit|add_neg_lit|neg_add_lit|one_mul_lit|neg_add_rev|sub_eq_zero_imp_eq|asymptotic_planck_limit_2140|weinbergSoftResidue|monetary_conservation_from_BMS|omega|modularFlow|kms_condition_proof|decoherence_sum_invariant|criticalReflection|critical_line_fixed_point|kmsMidStripCorrelator|kms_mid_strip_factor|kms_critical_line_symmetry|bost_connes_boltzmann_factorization|wdwTotalHamiltonian|page_wootters_emergent_clock|hartle_hawking_wick_composition|einsteinNakamotoTensor|jacobson_einstein_from_clausius|daa_minkowski_homeostasis|daa_scale_invariance|kms_adiabatic_bias_decomp)\b/g, '<span class="lk-fn">$1</span>');
             h = h.replace(/(#check|#print axioms|:=|∀|→|←|↔)/g, '<span class="lk-sym">$1</span>');
             h = h.replace(/\b([01])\b/g, '<span class="lk-num">$1</span>');
 
@@ -2199,7 +2332,11 @@ end NakamotoQuantumGravity`;
                         📋 <span lang="fr">Copier .lean</span><span lang="en">Copy .lean</span>
                     </button>
                 </div>
-                <pre class="emp-code-pre" id="code-lean-analysis">import Mathlib.Basic.Complex.Basic
+                <pre class="emp-code-pre" id="code-lean-analysis">/-
+Copyright (c) 2026 Pascal Ranoroarijaona. Released under Apache 2.0 license.
+Axioms: Standard Lean/Mathlib foundational axioms only (propext, Classical.choice, Quot.sound).
+-/
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -3133,100 +3270,6 @@ if __name__ == "__main__":
                     <span lang="en">🧭 Introduction to Individuation Playlist · Discovering Who You Truly Are</span>
                 </span>
             </div>
-
-            <!-- Gadget Galerie Playlist YouTube — Thème Rose Fuchsia / Or Solaire -->
-            <style>
-                .yt-gadget {
-                    display: flex;
-                    flex-wrap: wrap;
-                    width: 100%;
-                    background: #0d030c;
-                    color: #fdf2f8;
-                    font-family: var(--font-ui, -apple-system, sans-serif);
-                    border-radius: 14px;
-                    overflow: hidden;
-                    border: 1px solid rgba(255, 46, 147, 0.55);
-                    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.78), 0 0 26px rgba(255, 0, 127, 0.22);
-                }
-                .yt-player {
-                    flex: 2 1 560px;
-                    aspect-ratio: 16 / 9;
-                    background: #070206;
-                }
-                .yt-player iframe {
-                    width: 100%;
-                    height: 100%;
-                    border: 0;
-                    display: block;
-                }
-                .yt-playlist {
-                    flex: 1 1 280px;
-                    max-height: 410px;
-                    overflow-y: auto;
-                    background: rgba(18, 5, 16, 0.96);
-                    border-left: 1px solid rgba(255, 46, 147, 0.28);
-                    scrollbar-width: thin;
-                    scrollbar-color: #ff007f #120410;
-                }
-                .yt-playlist::-webkit-scrollbar { width: 6px; }
-                .yt-playlist::-webkit-scrollbar-track { background: #120410; }
-                .yt-playlist::-webkit-scrollbar-thumb { background: #ff007f; border-radius: 999px; }
-                .yt-playlist-header {
-                    position: sticky;
-                    top: 0;
-                    z-index: 2;
-                    padding: 12px 15px;
-                    font-family: var(--font-mono, monospace);
-                    font-weight: 700;
-                    font-size: 0.76rem;
-                    letter-spacing: 0.9px;
-                    text-transform: uppercase;
-                    color: var(--sun-yellow, #ffcc00);
-                    background: rgba(28, 7, 24, 0.98);
-                    border-bottom: 1px solid rgba(255, 204, 0, 0.28);
-                }
-                .yt-item {
-                    display: flex;
-                    align-items: center;
-                    gap: 11px;
-                    padding: 9px 13px;
-                    cursor: pointer;
-                    border-bottom: 1px solid rgba(244, 114, 182, 0.14);
-                    border-left: 4px solid transparent;
-                    transition: background 0.2s, border-color 0.2s;
-                }
-                .yt-item:hover {
-                    background: rgba(255, 0, 127, 0.16);
-                }
-                .yt-item.active {
-                    background: rgba(255, 0, 127, 0.26);
-                    border-left-color: var(--sun-yellow, #ffcc00);
-                }
-                .yt-item img {
-                    width: 96px;
-                    height: 54px;
-                    object-fit: cover;
-                    border-radius: 6px;
-                    flex-shrink: 0;
-                    border: 1px solid rgba(255, 255, 255, 0.14);
-                }
-                .yt-item span {
-                    font-size: 0.8rem;
-                    line-height: 1.38;
-                    color: #fce7f3;
-                    display: -webkit-box;
-                    -webkit-line-clamp: 2;
-                    -webkit-box-orient: vertical;
-                    overflow: hidden;
-                }
-                @media (max-width: 820px) {
-                    .yt-playlist {
-                        max-height: 280px;
-                        border-left: none;
-                        border-top: 1px solid rgba(255, 46, 147, 0.28);
-                    }
-                }
-            </style>
 
             <div class="yt-gadget" role="region" aria-label="Galerie vidéo Individuation">
                 <!-- Lecteur vidéo principal -->
