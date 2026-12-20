@@ -1,4 +1,4 @@
-/* /assets/js/corpus-atlas.js — Unified Navigation Atlas, Bilingual Podcast Player, Plain-Language Enclaves & Live Timechain Telemetry */
+/* /assets/js/corpus-atlas.js — Unified Navigation Atlas, 3D WebGL Hierarchical Star System, Bilingual Podcast Player, Plain-Language Enclaves & Live Timechain Telemetry */
 (function () {
     const CORPUS = [
         // Track 1: The Core Tetralogy
@@ -140,8 +140,67 @@
             en: 'The Weaver of Lemuria: 5D Crystals, BKT Vortices & Thermodynamic Shtuka',
             enclave_title_fr: "Des câbles sous-marins à l'optique cristalline : on ne change pas de monde en claquant des doigts « à la Thanos »",
             enclave_title_en: 'From Subsea Cables to Crystalline Optics: Civilizations Never Upgrade with a "Thanos Snap"',
-            enclave_fr: "Aujourd'hui, nous avons bâti une première civilisation mondiale cohérente grâce à des millions de kilomètres de fibre optique et de grands câbles sous-marins. Demain, une civilisation avancée remplacera progressivement ce lourd câblage par une optique cristalline durable (quartz 5D éternel, semi-conducteurs cristallins en symbiose thermique). Mais cela ne se fera jamais en claquant des doigts à la Thanos ! Toute la sagesse du Shtuka consiste à réparer et élever le réseau fil après fil, sans jamais déchirer brutalement l'héritage de ceux qui ont tissé avant nous.",
+            enclave_fr: "Aujourd'hui, nous avons bâti une première civilisation mondiale cohérente grâce à des millions de kilomètres de fibre optique et de grands câbles sous-marins. Demain, une civilisation avancée remplacera progressivement ce lourd câblage par une optique cristalline durable (quartz 5D éternel, semi-conducteurs cristallins en symbiose thermique). Mais cela ne se fera jamais en claquant des doigts à la Thanos ! Toute la sagesse du Shtuka consiste à réparer et élever le réseau fil après fil, sans jamais déchirer brutalement l'héage de ceux qui ont tissé avant nous.",
             enclave_en: "Today, humanity is wired into a first coherent global civilization through millions of kilometers of glass fiber and subsea cables. Tomorrow, an advanced civilization will progressively replace that heavy cabling with enduring crystalline photonics and 5D quartz memory. Yet that leap will never happen with a Thanos finger-snap! The entire wisdom of the Shtuka loom is upgrading our world thread by thread—keeping 99.9% of our shared fabric intact while knotting the future without betraying the past."
+        }
+    ];
+
+    const TRACK_STARS = [
+        {
+            key: 'tetralogy',
+            roman: 'I',
+            fr: 'I. La Tétralogie Fondatrice',
+            en: 'I. The Core Tetralogy',
+            shortFr: 'I. Tétralogie',
+            shortEn: 'I. Tetralogy',
+            hex: '#ffb703',
+            rgb: [1.0, 0.72, 0.08],
+            orbitR: 7.4,
+            baseAngle: 0.0,
+            tiltX: 0.11,
+            tiltZ: -0.05
+        },
+        {
+            key: 'math',
+            roman: 'II',
+            fr: 'II. Temps Complexe & Spectre',
+            en: 'II. Complex Time & Spectrum',
+            shortFr: 'II. Spectre',
+            shortEn: 'II. Spectrum',
+            hex: '#00e5ff',
+            rgb: [0.0, 0.90, 1.0],
+            orbitR: 7.8,
+            baseAngle: Math.PI * 0.5,
+            tiltX: -0.12,
+            tiltZ: 0.08
+        },
+        {
+            key: 'ecology',
+            roman: 'III',
+            fr: 'III. Énergie, Forêt & Mega-POD',
+            en: 'III. Energy, Forest & Mega-POD',
+            shortFr: 'III. Écologie',
+            shortEn: 'III. Ecology',
+            hex: '#44ee77',
+            rgb: [0.27, 0.93, 0.47],
+            orbitR: 8.3,
+            baseAngle: Math.PI,
+            tiltX: 0.09,
+            tiltZ: 0.10
+        },
+        {
+            key: 'poetry',
+            roman: 'IV',
+            fr: 'IV. Love, Poétique & Aquaphysique',
+            en: 'IV. Love, Poetics & Aquaphysics',
+            shortFr: 'IV. Poétique',
+            shortEn: 'IV. Poetics',
+            hex: '#ff2e93',
+            rgb: [0.96, 0.25, 0.72],
+            orbitR: 7.5,
+            baseAngle: Math.PI * 1.5,
+            tiltX: -0.10,
+            tiltZ: -0.09
         }
     ];
 
@@ -191,6 +250,9 @@
         }
     };
 
+    // Shared hover bridge between the 4-column list and the 3D WebGL Planetary System
+    let externalHoveredFile = null;
+
     function detectActiveLang() {
         if (document.body) {
             if (document.body.classList.contains('lang-en')) return 'en';
@@ -226,6 +288,7 @@
 
         const currentFile = window.location.pathname.split('/').pop() || 'index.html';
         const currentEntry = CORPUS.find(item => item.file === currentFile);
+        const homeHref = document.querySelector('nav a.logo')?.getAttribute('href') || '../index.html';
 
         const style = document.createElement('style');
         style.textContent = `
@@ -404,8 +467,6 @@
                 filter: brightness(1.08);
                 box-shadow: 0 10px 26px var(--pod-glow);
             }
-
-            /* Barre de contrôle & Waveform interactive */
             .pod-player-bar {
                 display: flex; align-items: center; gap: 12px;
                 padding: 0.7rem 0.9rem; border-radius: 11px;
@@ -446,7 +507,6 @@
                 user-select: none;
             }
             .pod-time.current { color: #ffffff; font-weight: 700; }
-
             .pod-scrubber-stage {
                 position: relative; flex: 1; height: 32px;
                 display: flex; align-items: center; min-width: 110px;
@@ -472,6 +532,172 @@
                 display: flex; align-items: center; gap: 6px; flex-shrink: 0;
             }
 
+            /* === SYSTÈME PLANÉTAIRE 3D WEBGL (GRANDE ÉTOILE JAUNE + 4 ÉTOILES-PISTES + 15 PLANÈTES) === */
+            .atlas-galaxy-shell {
+                position: relative;
+                margin: 0 0 1.45rem;
+                border-radius: 14px;
+                overflow: hidden;
+                border: 1px solid rgba(255, 204, 0, 0.32);
+                background: #03050a;
+                box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), inset 0 0 40px rgba(255, 204, 0, 0.06);
+            }
+            .atlas-galaxy-toolbar {
+                display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+                gap: 8px; padding: 0.7rem 1rem;
+                background: rgba(7, 10, 18, 0.94);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .galaxy-focus-pills {
+                display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+            }
+            .galaxy-pill-btn {
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                color: #cbd5e1;
+                border-radius: 999px;
+                padding: 4px 11px;
+                font-family: 'Fira Code', monospace;
+                font-size: 0.69rem; font-weight: 700;
+                cursor: pointer; transition: 0.2s ease;
+                display: inline-flex; align-items: center; gap: 5px;
+            }
+            .galaxy-pill-btn:hover {
+                color: #ffffff;
+                border-color: var(--pill-color, #ffcc00);
+                background: rgba(255, 255, 255, 0.09);
+            }
+            .galaxy-pill-btn.is-active {
+                color: #06080f;
+                background: var(--pill-color, #ffcc00);
+                border-color: var(--pill-color, #ffcc00);
+                box-shadow: 0 0 14px rgba(255, 204, 0, 0.35);
+            }
+            .galaxy-cam-tools {
+                display: flex; align-items: center; gap: 5px;
+            }
+            .galaxy-tool-btn {
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.13);
+                color: #e2e8f0; border-radius: 7px;
+                height: 28px; min-width: 28px; padding: 0 7px;
+                font-family: 'Fira Code', monospace; font-size: 0.72rem; font-weight: 700;
+                cursor: pointer; transition: 0.18s;
+            }
+            .galaxy-tool-btn:hover {
+                border-color: #ffcc00; color: #ffcc00;
+            }
+            .atlas-galaxy-viewport {
+                position: relative;
+                width: 100%;
+                height: 460px;
+                overflow: hidden;
+                user-select: none;
+                background: radial-gradient(circle at 50% 50%, #0b0f1e 0%, #030408 75%);
+            }
+            #atlas-galaxy-canvas {
+                display: block;
+                width: 100%;
+                height: 100%;
+                cursor: grab;
+                touch-action: none;
+            }
+            #atlas-galaxy-canvas.is-dragging { cursor: grabbing; }
+            #atlas-galaxy-canvas.is-pointer { cursor: pointer; }
+
+            /* Calque d'étiquettes 3D projetées (GPU transform3d) */
+            .atlas-galaxy-labels {
+                position: absolute; inset: 0;
+                pointer-events: none;
+                overflow: hidden;
+            }
+            .gal-pin {
+                position: absolute; top: 0; left: 0;
+                transform: translate3d(-9999px, -9999px, 0);
+                font-family: 'Fira Code', monospace;
+                white-space: nowrap;
+                pointer-events: auto;
+                cursor: pointer;
+                will-change: transform, opacity;
+                transition: opacity 0.18s ease;
+            }
+            .gal-pin-inner {
+                display: inline-flex; align-items: center; gap: 4px;
+                transform: translate(-50%, -100%);
+                padding: 2px 7px; border-radius: 999px;
+                font-size: 0.62rem; font-weight: 700;
+                background: rgba(5, 8, 16, 0.82);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                color: #e2e8f0;
+                backdrop-filter: blur(4px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+                transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+            }
+            .gal-pin.is-sun .gal-pin-inner {
+                border-color: #ffcc00; color: #ffcc00;
+                background: rgba(20, 14, 4, 0.88);
+                font-size: 0.68rem; font-weight: 800;
+                box-shadow: 0 0 16px rgba(255, 204, 0, 0.32);
+            }
+            .gal-pin.is-star .gal-pin-inner {
+                font-size: 0.65rem; font-weight: 800;
+                background: rgba(8, 12, 22, 0.88);
+            }
+            .gal-pin.is-current .gal-pin-inner {
+                border-color: #ffcc00 !important;
+                background: rgba(255, 204, 0, 0.22);
+                color: #ffffff;
+                box-shadow: 0 0 14px rgba(255, 204, 0, 0.45);
+            }
+            .gal-pin:hover .gal-pin-inner,
+            .gal-pin.is-hovered .gal-pin-inner {
+                transform: translate(-50%, -108%) scale(1.08);
+                border-color: #ffffff !important;
+                color: #ffffff;
+                background: rgba(22, 28, 48, 0.96);
+                z-index: 10;
+            }
+            .atlas-galaxy-ShellLabelsOff .gal-pin.is-planet:not(.is-current):not(.is-hovered) {
+                opacity: 0 !important;
+                pointer-events: none;
+            }
+
+            /* Barre d'inspection HUD en bas du système planétaire */
+            .atlas-galaxy-hud {
+                display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+                gap: 10px; padding: 0.68rem 1.05rem;
+                background: rgba(7, 10, 18, 0.96);
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                font-size: 0.8rem;
+            }
+            .galaxy-hud-info {
+                display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;
+            }
+            .galaxy-hud-dot {
+                width: 10px; height: 10px; border-radius: 50%;
+                background: #ffcc00; box-shadow: 0 0 10px #ffcc00; flex-shrink: 0;
+            }
+            .galaxy-hud-text {
+                color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            }
+            .galaxy-hud-text strong {
+                color: #ffffff; font-weight: 700;
+            }
+            .galaxy-hud-hint {
+                font-family: 'Fira Code', monospace; font-size: 0.68rem; color: #94a3b8;
+            }
+            .galaxy-hud-cta {
+                font-family: 'Fira Code', monospace; font-size: 0.71rem; font-weight: 700;
+                color: #ffcc00; text-decoration: none;
+                padding: 4px 11px; border-radius: 999px;
+                background: rgba(255, 204, 0, 0.12);
+                border: 1px solid rgba(255, 204, 0, 0.4);
+                transition: 0.2s; white-space: nowrap;
+            }
+            .galaxy-hud-cta:hover {
+                background: #ffcc00; color: #05070d;
+            }
+
             /* === GRILLE DES PISTES DE L'ATLAS === */
             .atlas-tracks {
                 display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;
@@ -491,8 +717,10 @@
                 background: rgba(0, 0, 0, 0.35); border: 1px solid transparent;
                 transition: 0.2s;
             }
-            .atlas-link:hover {
-                border-color: rgba(255, 204, 0, 0.45); color: #fff; transform: translateX(3px);
+            .atlas-link:hover,
+            .atlas-link.is-3d-hovered {
+                border-color: rgba(255, 204, 0, 0.55); color: #fff; transform: translateX(3px);
+                background: rgba(255, 204, 0, 0.08);
             }
             .atlas-link.is-current {
                 background: rgba(255, 204, 0, 0.14); border-color: #ffcc00;
@@ -509,6 +737,8 @@
                 .pod-dl-btn { justify-content: center; width: 100%; }
                 .pod-player-bar { flex-wrap: wrap; justify-content: space-between; }
                 .pod-scrubber-stage { order: -1; flex: 1 1 100%; margin-bottom: 4px; }
+                .atlas-galaxy-viewport { height: 370px; }
+                .galaxy-hud-hint { display: none; }
             }
         `;
         document.head.appendChild(style);
@@ -540,30 +770,36 @@
             }
         }
 
-        // 2. Inject Unified Corpus Atlas + Online Podcast Player
+        // 2. Inject Unified Corpus Atlas + Podcast Player + 3D WebGL Planetary System
         if (!document.getElementById('sun-corpus-atlas')) {
-            const renderCol = (trackKey, titleFr, titleEn, accentColor) => {
-                const links = CORPUS.filter(item => item.track === trackKey).map(item => {
+            const renderCol = (trackObj) => {
+                const links = CORPUS.filter(item => item.track === trackObj.key).map(item => {
                     const active = item.file === currentFile ? ' is-current' : '';
-                    return `<a href="${item.file}" class="atlas-link${active}">
-                        <span class="atlas-badge" style="color:${accentColor}">${item.badge}</span>
+                    return `<a href="${item.file}" class="atlas-link${active}" data-atlas-file="${item.file}">
+                        <span class="atlas-badge" style="color:${trackObj.hex}">${item.badge}</span>
                         <span lang="fr">${item.fr}</span>
                         <span lang="en">${item.en}</span>
                     </a>`;
                 }).join('');
                 return `<div class="atlas-col">
-                    <h4 style="color:${accentColor};"><span lang="fr">${titleFr}</span><span lang="en">${titleEn}</span></h4>
+                    <h4 style="color:${trackObj.hex};"><span lang="fr">${trackObj.fr}</span><span lang="en">${trackObj.en}</span></h4>
                     ${links}
                 </div>`;
             };
 
-            // Generate 44 organic waveform bars
             const BAR_COUNT = 44;
             let waveformBarsHTML = '';
             for (let i = 0; i < BAR_COUNT; i++) {
                 const h = Math.round(24 + 72 * Math.abs(Math.sin(i * 0.47 + 0.6) * 0.68 + Math.cos(i * 1.13) * 0.32));
                 waveformBarsHTML += `<span class="pod-wf-bar" style="height:${Math.min(100, Math.max(20, h))}%;"></span>`;
             }
+
+            const focusPillsHTML = TRACK_STARS.map(ts => {
+                const count = CORPUS.filter(c => c.track === ts.key).length;
+                return `<button type="button" class="galaxy-pill-btn" data-galaxy-focus="${ts.key}" style="--pill-color:${ts.hex};">
+                    ★ <span lang="fr">${ts.shortFr} (${count})</span><span lang="en">${ts.shortEn} (${count})</span>
+                </button>`;
+            }).join('');
 
             const wrapper = document.createElement('section');
             wrapper.id = 'sun-corpus-atlas';
@@ -635,11 +871,43 @@
                     </div>
                 </div>
 
+                <!-- SYSTÈME PLANÉTAIRE 3D WEBGL : 1 ÉTOILE JAUNE CENTRALE -> 4 ÉTOILES-PISTES -> 15 PLANÈTES-ARTICLES -->
+                <div class="atlas-galaxy-shell" id="atlas-galaxy-shell">
+                    <div class="atlas-galaxy-toolbar">
+                        <div class="galaxy-focus-pills">
+                            <button type="button" class="galaxy-pill-btn is-active" data-galaxy-focus="sun" style="--pill-color:#ffcc00;">
+                                ☀ <span lang="fr">Système Solaire (15)</span><span lang="en">Full Solar System (15)</span>
+                            </button>
+                            ${focusPillsHTML}
+                        </div>
+                        <div class="galaxy-cam-tools">
+                            <button type="button" class="galaxy-tool-btn" id="galaxy-btn-pause" title="Pause / Orbite">⏸</button>
+                            <button type="button" class="galaxy-tool-btn" id="galaxy-btn-labels" title="Afficher/Masquer les étiquettes">🏷️</button>
+                            <button type="button" class="galaxy-tool-btn" id="galaxy-btn-zoom-in" title="Zoom +">＋</button>
+                            <button type="button" class="galaxy-tool-btn" id="galaxy-btn-zoom-out" title="Zoom −">－</button>
+                        </div>
+                    </div>
+
+                    <div class="atlas-galaxy-viewport" id="atlas-galaxy-viewport">
+                        <canvas id="atlas-galaxy-canvas" aria-label="Carte céleste 3D WebGL interactive du corpus L'Étalon Solaire"></canvas>
+                        <div class="atlas-galaxy-labels" id="atlas-galaxy-labels"></div>
+                    </div>
+
+                    <div class="atlas-galaxy-hud">
+                        <div class="galaxy-hud-info">
+                            <span class="galaxy-hud-dot" id="galaxy-hud-dot"></span>
+                            <div class="galaxy-hud-text" id="galaxy-hud-text"></div>
+                        </div>
+                        <span class="galaxy-hud-hint">
+                            <span lang="fr">🖱️ Glisser : orbiter 3D · Clic étoile : zoom · Clic planète : ouvrir</span>
+                            <span lang="en">🖱️ Drag: 3D orbit · Click star: focus · Click planet: open</span>
+                        </span>
+                        <a class="galaxy-hud-cta" id="galaxy-hud-cta" href="${homeHref}"></a>
+                    </div>
+                </div>
+
                 <div class="atlas-tracks">
-                    ${renderCol('tetralogy', 'I. La Tétralogie Fondatrice', 'I. The Core Tetralogy', '#ffcc00')}
-                    ${renderCol('math', 'II. Temps Complexe & Spectre', 'II. Complex Time & Spectrum', '#00e5ff')}
-                    ${renderCol('ecology', 'III. Énergie, Forêt & Mega-POD', 'III. Energy, Forest & Mega-POD', '#44ee77')}
-                    ${renderCol('poetry', 'IV. Love, Poétique & Aquaphysique', 'IV. Love, Poetics & Aquaphysics', '#c084fc')}
+                    ${TRACK_STARS.map(renderCol).join('')}
                 </div>
             `;
 
@@ -650,7 +918,20 @@
                 article.appendChild(wrapper);
             }
 
+            // Cross-hover from 4-column list to 3D planets
+            wrapper.querySelectorAll('.atlas-link[data-atlas-file]').forEach(link => {
+                link.addEventListener('pointerenter', () => {
+                    externalHoveredFile = link.getAttribute('data-atlas-file');
+                });
+                link.addEventListener('pointerleave', () => {
+                    if (externalHoveredFile === link.getAttribute('data-atlas-file')) {
+                        externalHoveredFile = null;
+                    }
+                });
+            });
+
             initPodcastController();
+            initGalaxyWebGL(currentFile, currentEntry, homeHref);
 
             // Live Mempool Heartbeat sync
             fetch('https://mempool.space/api/v1/blocks')
@@ -667,6 +948,924 @@
         }
     }
 
+    /* =========================================================================
+       3D WEBGL PLANETARY & STELLAR SYSTEM ENGINE (ZERO DEPENDENCY)
+       ========================================================================= */
+    function initGalaxyWebGL(currentFile, currentEntry, homeHref) {
+        const shell = document.getElementById('atlas-galaxy-shell');
+        const viewport = document.getElementById('atlas-galaxy-viewport');
+        const canvas = document.getElementById('atlas-galaxy-canvas');
+        const labelsLayer = document.getElementById('atlas-galaxy-labels');
+        const hudDot = document.getElementById('galaxy-hud-dot');
+        const hudText = document.getElementById('galaxy-hud-text');
+        const hudCta = document.getElementById('galaxy-hud-cta');
+        if (!shell || !viewport || !canvas || !labelsLayer) return;
+
+        const gl = canvas.getContext('webgl', { antialias: true, alpha: false }) ||
+                   canvas.getContext('experimental-webgl');
+        if (!gl) {
+            shell.style.display = 'none';
+            return;
+        }
+
+        // --- 1. Compile GLSL Shaders ---
+        function compileShader(type, src) {
+            const sh = gl.createShader(type);
+            gl.shaderSource(sh, src);
+            gl.compileShader(sh);
+            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+                gl.deleteShader(sh);
+                return null;
+            }
+            return sh;
+        }
+
+        function createProgram(vsSrc, fsSrc) {
+            const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+            const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+            if (!vs || !fs) return null;
+            const p = gl.createProgram();
+            gl.attachShader(p, vs);
+            gl.attachShader(p, fs);
+            gl.linkProgram(p);
+            if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+            return p;
+        }
+
+        const PRECISION_HEADER = `
+            #ifdef GL_FRAGMENT_PRECISION_HIGH
+            precision highp float;
+            #else
+            precision mediump float;
+            #endif
+        `;
+
+        // Program A: 3D Spheres (Central Giant Yellow Star, 4 Track Stars, 15 Article Planets)
+        const sphereProg = createProgram(`
+            attribute vec3 a_pos;
+            uniform mat4 u_vp;
+            uniform vec3 u_center;
+            uniform float u_radius;
+            varying vec3 v_norm;
+            varying vec3 v_world;
+            void main() {
+                v_norm = a_pos;
+                v_world = u_center + a_pos * u_radius;
+                gl_Position = u_vp * vec4(v_world, 1.0);
+            }
+        `, PRECISION_HEADER + `
+            uniform vec3 u_color;
+            uniform float u_kind;      // 0.0 = Central Sun, 1.0 = Track Star, 2.0 = Planet, 3.0 = Highlighted Planet
+            uniform float u_time;
+            uniform vec3 u_parentPos;
+            uniform vec3 u_camPos;
+            varying vec3 v_norm;
+            varying vec3 v_world;
+
+            void main() {
+                vec3 N = normalize(v_norm);
+                vec3 V = normalize(u_camPos - v_world);
+                float ndv = max(dot(N, V), 0.0);
+
+                if (u_kind < 1.5) {
+                    // Self-luminous Star with 3D convective plasma granulation
+                    float speed = (u_kind < 0.5) ? 1.35 : 1.85;
+                    vec3 q = N * ((u_kind < 0.5) ? 5.5 : 7.0);
+                    float gran1 = sin(q.x + u_time * speed) * cos(q.y - u_time * 0.9) * sin(q.z + u_time * 0.7);
+                    float gran2 = sin(q.x * 2.3 - u_time * 1.7) * cos(q.z * 2.1 + u_time * 1.4);
+                    float plasma = 0.5 + 0.32 * gran1 + 0.18 * gran2;
+
+                    vec3 hotCore = vec3(1.0, 0.98, 0.88);
+                    vec3 midCol = mix(u_color, hotCore, pow(ndv, 1.45) * 0.78 + plasma * 0.18);
+                    vec3 limbCol = u_color * (0.75 + 0.45 * plasma);
+                    vec3 finalStar = mix(limbCol, midCol, smoothstep(0.05, 0.85, ndv));
+                    gl_FragColor = vec4(finalStar, 1.0);
+                } else {
+                    // Planet illuminated by Central Yellow Sun (0,0,0) + Parent Track Star (u_parentPos)
+                    vec3 L_sun = normalize(-v_world);
+                    vec3 L_star = normalize(u_parentPos - v_world);
+
+                    float diffSun = max(dot(N, L_sun), 0.0);
+                    float diffStar = max(dot(N, L_star), 0.0);
+
+                    // Subtle atmospheric banding on planet surface
+                    float bands = 0.88 + 0.12 * sin(N.y * 15.0 + sin(N.x * 4.0 + u_time * 0.4) * 1.4);
+                    vec3 baseAlbedo = u_color * bands;
+
+                    vec3 sunLight = vec3(1.0, 0.90, 0.62) * (0.14 + 0.72 * diffSun);
+                    vec3 starLight = mix(u_color, vec3(1.0), 0.35) * (0.55 * diffStar);
+
+                    // Specular glint + Fresnel atmosphere rim
+                    vec3 H = normalize(L_sun + V);
+                    float spec = pow(max(dot(N, H), 0.0), 26.0) * 0.38;
+                    float rim = pow(1.0 - ndv, 2.4);
+                    vec3 rimGlow = mix(u_color, vec3(1.0, 0.86, 0.35), (u_kind > 2.5) ? 0.6 : 0.2) * rim * ((u_kind > 2.5) ? 1.15 : 0.68);
+
+                    vec3 col = baseAlbedo * (sunLight + starLight) + vec3(1.0, 0.95, 0.8) * spec + rimGlow;
+                    gl_FragColor = vec4(col, 1.0);
+                }
+            }
+        `);
+
+        // Program B: Additive Volumetric Corona Billboards
+        const glowProg = createProgram(`
+            attribute vec2 a_quad;
+            uniform mat4 u_vp;
+            uniform vec3 u_center;
+            uniform vec3 u_camRight;
+            uniform vec3 u_camUp;
+            uniform float u_size;
+            varying vec2 v_uv;
+            void main() {
+                v_uv = a_quad;
+                vec3 world = u_center + (u_camRight * a_quad.x + u_camUp * a_quad.y) * u_size;
+                gl_Position = u_vp * vec4(world, 1.0);
+            }
+        `, PRECISION_HEADER + `
+            uniform vec3 u_color;
+            uniform float u_intensity;
+            varying vec2 v_uv;
+            void main() {
+                float d = length(v_uv);
+                if (d > 1.0) discard;
+                float core = exp(-d * d * 5.2);
+                float halo = pow(max(1.0 - d, 0.0), 2.4) * 0.55;
+                float alpha = (core + halo) * u_intensity;
+                vec3 col = mix(u_color, vec3(1.0, 0.97, 0.86), core * 0.65);
+                gl_FragColor = vec4(col * alpha, alpha);
+            }
+        `);
+
+        // Program C: 3D Orbit Lines & Rings
+        const lineProg = createProgram(`
+            attribute vec3 a_pos;
+            uniform mat4 u_vp;
+            void main() {
+                gl_Position = u_vp * vec4(a_pos, 1.0);
+            }
+        `, PRECISION_HEADER + `
+            uniform vec4 u_color;
+            void main() {
+                gl_FragColor = u_color;
+            }
+        `);
+
+        // Program D: 3D Background Starfield
+        const bgStarProg = createProgram(`
+            attribute vec3 a_pos;
+            attribute float a_seed;
+            uniform mat4 u_vp;
+            uniform float u_time;
+            uniform float u_dpr;
+            varying float v_twinkle;
+            varying float v_seed;
+            void main() {
+                v_seed = a_seed;
+                v_twinkle = 0.55 + 0.45 * sin(u_time * 1.9 + a_seed * 43.0);
+                gl_Position = u_vp * vec4(a_pos, 1.0);
+                gl_PointSize = (1.1 + mod(a_seed * 17.0, 1.8)) * u_dpr;
+            }
+        `, PRECISION_HEADER + `
+            varying float v_twinkle;
+            varying float v_seed;
+            void main() {
+                vec2 p = gl_PointCoord - vec2(0.5);
+                float r = length(p);
+                if (r > 0.5) discard;
+                float soft = smoothstep(0.5, 0.05, r);
+                vec3 tint = mix(vec3(0.85, 0.92, 1.0), vec3(1.0, 0.86, 0.58), fract(v_seed * 7.3));
+                gl_FragColor = vec4(tint, soft * v_twinkle * 0.85);
+            }
+        `);
+
+        if (!sphereProg || !glowProg || !lineProg || !bgStarProg) return;
+
+        // --- 2. Build Reusable 3D Geometry Buffers ---
+        // UV Sphere (26x18)
+        const latBands = 18, lonBands = 26;
+        const sphereVerts = [];
+        const sphereIdx = [];
+        for (let lat = 0; lat <= latBands; lat++) {
+            const theta = (lat * Math.PI) / latBands;
+            const sinT = Math.sin(theta), cosT = Math.cos(theta);
+            for (let lon = 0; lon <= lonBands; lon++) {
+                const phi = (lon * 2 * Math.PI) / lonBands;
+                sphereVerts.push(Math.cos(phi) * sinT, cosT, Math.sin(phi) * sinT);
+            }
+        }
+        for (let lat = 0; lat < latBands; lat++) {
+            for (let lon = 0; lon < lonBands; lon++) {
+                const first = lat * (lonBands + 1) + lon;
+                const second = first + lonBands + 1;
+                sphereIdx.push(first, second, first + 1, second, second + 1, first + 1);
+            }
+        }
+        const sphereVbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, sphereVbo);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(sphereVerts), gl.STATIC_DRAW);
+
+        const sphereIbo = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, sphereIbo);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(sphereIdx), gl.STATIC_DRAW);
+        const sphereIndexCount = sphereIdx.length;
+
+        // Billboard Quad
+        const quadVbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadVbo);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+        // Dynamic Line Buffer for Orbits
+        const ORBIT_SEGMENTS = 72;
+        const orbitScratch = new Float32Array(ORBIT_SEGMENTS * 3);
+        const lineVbo = gl.createBuffer();
+
+        // 3D Deep-Space Starfield (550 stars)
+        const BG_STAR_COUNT = 550;
+        const bgStarData = new Float32Array(BG_STAR_COUNT * 4);
+        for (let i = 0; i < BG_STAR_COUNT; i++) {
+            const u = Math.random() * 2 - 1;
+            const phi = Math.random() * Math.PI * 2;
+            const rad = 36 + Math.random() * 28;
+            const s = Math.sqrt(1 - u * u);
+            bgStarData[i * 4 + 0] = rad * s * Math.cos(phi);
+            bgStarData[i * 4 + 1] = rad * u * 0.72;
+            bgStarData[i * 4 + 2] = rad * s * Math.sin(phi);
+            bgStarData[i * 4 + 3] = Math.random();
+        }
+        const bgStarVbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, bgStarVbo);
+        gl.bufferData(gl.ARRAY_BUFFER, bgStarData, gl.STATIC_DRAW);
+
+        // --- 3. Assemble Celestial Hierarchy (1 Central Sun + 4 Track Stars + 15 Article Planets) ---
+        const bodies = [];
+
+        const centralSun = {
+            id: 'sun',
+            kind: 'sun',
+            fr: "L'Étalon Solaire (Grande Étoile Centrale)",
+            en: 'The Sun Standard (Central Star)',
+            badge: '☀ 432 Hz',
+            hex: '#ffcc00',
+            rgb: [1.0, 0.80, 0.05],
+            radius: 1.48,
+            pos: [0, 0, 0],
+            href: homeHref
+        };
+        bodies.push(centralSun);
+
+        const starMap = {};
+        TRACK_STARS.forEach(ts => {
+            const starBody = {
+                id: `star-${ts.key}`,
+                kind: 'star',
+                trackKey: ts.key,
+                roman: ts.roman,
+                fr: ts.fr,
+                en: ts.en,
+                shortFr: ts.shortFr,
+                shortEn: ts.shortEn,
+                badge: `★ ${ts.roman}`,
+                hex: ts.hex,
+                rgb: ts.rgb,
+                radius: 0.60,
+                orbitR: ts.orbitR,
+                baseAngle: ts.baseAngle,
+                tiltX: ts.tiltX,
+                tiltZ: ts.tiltZ,
+                pos: [0, 0, 0]
+            };
+            starMap[ts.key] = starBody;
+            bodies.push(starBody);
+        });
+
+        TRACK_STARS.forEach(ts => {
+            const trackItems = CORPUS.filter(c => c.track === ts.key);
+            trackItems.forEach((item, idx) => {
+                const isCurrent = item.file === currentFile;
+                const orbitR = 1.22 + idx * 0.36;
+                const speed = (0.78 / Math.pow(orbitR, 0.85)) * (idx % 2 === 0 ? 1 : 0.88);
+                bodies.push({
+                    id: `planet-${item.file}`,
+                    kind: 'planet',
+                    file: item.file,
+                    trackKey: ts.key,
+                    parentStar: starMap[ts.key],
+                    fr: item.fr,
+                    en: item.en,
+                    badge: item.badge,
+                    hex: ts.hex,
+                    rgb: ts.rgb,
+                    isCurrent: isCurrent,
+                    radius: isCurrent ? 0.31 : 0.23,
+                    orbitR: orbitR,
+                    speed: speed,
+                    phase: idx * 2.39996, // Golden-angle distribution
+                    inclX: ((idx % 3) - 1) * 0.14,
+                    inclZ: ((idx % 2) - 0.5) * 0.12,
+                    pos: [0, 0, 0]
+                });
+            });
+        });
+
+        // Create lightweight DOM Pins for 3D projection
+        bodies.forEach(b => {
+            const pin = document.createElement('div');
+            pin.className = `gal-pin is-${b.kind}` + (b.isCurrent ? ' is-current' : '');
+            const inner = document.createElement('span');
+            inner.className = 'gal-pin-inner';
+            if (b.kind === 'star') {
+                inner.style.borderColor = b.hex;
+                inner.style.color = b.hex;
+            } else if (b.kind === 'planet' && !b.isCurrent) {
+                inner.style.borderColor = b.hex + '66';
+            }
+            pin.appendChild(inner);
+
+            pin.addEventListener('pointerenter', () => { hoveredBody = b; });
+            pin.addEventListener('pointerleave', () => { if (hoveredBody === b) hoveredBody = null; });
+            pin.addEventListener('click', (e) => {
+                e.stopPropagation();
+                activateBody(b);
+            });
+
+            labelsLayer.appendChild(pin);
+            b.pinEl = pin;
+            b.pinInnerEl = inner;
+        });
+
+        function refreshPinLabels() {
+            const lang = detectActiveLang();
+            bodies.forEach(b => {
+                if (b.kind === 'sun') {
+                    b.pinInnerEl.textContent = lang === 'en' ? '☀ THE SUN STANDARD' : "☀ L'ÉTALON SOLAIRE";
+                } else if (b.kind === 'star') {
+                    b.pinInnerEl.textContent = `★ ${lang === 'en' ? b.shortEn : b.shortFr}`;
+                } else {
+                    b.pinInnerEl.textContent = b.isCurrent
+                        ? `★ ${b.badge}`
+                        : b.badge;
+                }
+            });
+        }
+
+        // --- 4. 3D Matrix Utilities (Column-Major OpenGL) ---
+        function mat4Perspective(fovy, aspect, near, far) {
+            const f = 1.0 / Math.tan(fovy * 0.5);
+            const nf = 1.0 / (near - far);
+            const out = new Float32Array(16);
+            out[0] = f / aspect;
+            out[5] = f;
+            out[10] = (far + near) * nf;
+            out[11] = -1.0;
+            out[14] = (2.0 * far * near) * nf;
+            return out;
+        }
+
+        function mat4LookAt(eye, target, up) {
+            let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+            let len = Math.hypot(zx, zy, zz) || 1;
+            zx /= len; zy /= len; zz /= len;
+
+            let xx = up[1] * zz - up[2] * zy;
+            let xy = up[2] * zx - up[0] * zz;
+            let xz = up[0] * zy - up[1] * zx;
+            len = Math.hypot(xx, xy, xz) || 1;
+            xx /= len; xy /= len; xz /= len;
+
+            const yx = zy * xz - zz * xy;
+            const yy = zz * xx - zx * xz;
+            const yz = zx * xy - zy * xx;
+
+            const out = new Float32Array(16);
+            out[0] = xx; out[1] = yx; out[2] = zx; out[3] = 0;
+            out[4] = xy; out[5] = yy; out[6] = zy; out[7] = 0;
+            out[8] = xz; out[9] = yz; out[10] = zz; out[11] = 0;
+            out[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+            out[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+            out[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+            out[15] = 1;
+            return out;
+        }
+
+        function mat4Multiply(a, b) {
+            const out = new Float32Array(16);
+            for (let col = 0; col < 4; col++) {
+                const b0 = b[col * 4], b1 = b[col * 4 + 1], b2 = b[col * 4 + 2], b3 = b[col * 4 + 3];
+                out[col * 4 + 0] = a[0] * b0 + a[4] * b1 + a[8]  * b2 + a[12] * b3;
+                out[col * 4 + 1] = a[1] * b0 + a[5] * b1 + a[9]  * b2 + a[13] * b3;
+                out[col * 4 + 2] = a[2] * b0 + a[6] * b1 + a[10] * b2 + a[14] * b3;
+                out[col * 4 + 3] = a[3] * b0 + a[7] * b1 + a[11] * b2 + a[15] * b3;
+            }
+            return out;
+        }
+
+        function projectWorld(p, vp, w, h) {
+            const cx = vp[0] * p[0] + vp[4] * p[1] + vp[8]  * p[2] + vp[12];
+            const cy = vp[1] * p[0] + vp[5] * p[1] + vp[9]  * p[2] + vp[13];
+            const cz = vp[2] * p[0] + vp[6] * p[1] + vp[10] * p[2] + vp[14];
+            const cw = vp[3] * p[0] + vp[7] * p[1] + vp[11] * p[2] + vp[15];
+            if (cw <= 0.05) return { visible: false, x: -9999, y: -9999, depth: 9999 };
+            const ndcX = cx / cw;
+            const ndcY = cy / cw;
+            return {
+                visible: ndcX >= -1.15 && ndcX <= 1.15 && ndcY >= -1.15 && ndcY <= 1.15,
+                x: (ndcX * 0.5 + 0.5) * w,
+                y: (1.0 - (ndcY * 0.5 + 0.5)) * h,
+                depth: cz / cw,
+                cw: cw
+            };
+        }
+
+        function computeOrbitPoint(center, radius, angle, tiltX, tiltZ, out) {
+            const x0 = Math.cos(angle) * radius;
+            const z0 = Math.sin(angle) * radius;
+            const y = x0 * Math.sin(tiltZ) + z0 * Math.sin(tiltX);
+            out[0] = center[0] + x0;
+            out[1] = center[1] + y;
+            out[2] = center[2] + z0;
+        }
+
+        // --- 5. Camera, Interaction & Focus State ---
+        let camYaw = 0.62;
+        let camPitch = 0.58;
+        let camDist = 19.5;
+        let targetDist = 19.5;
+        let camTarget = [0, 0, 0];
+        let focusMode = 'sun'; // 'sun' or trackKey
+        let isPaused = false;
+        let showPlanetLabels = true;
+        let orbitalClock = 0;
+        let hoveredBody = null;
+        let lastHudSignature = '';
+
+        const focusBtns = Array.from(shell.querySelectorAll('[data-galaxy-focus]'));
+        function setFocusMode(mode) {
+            focusMode = mode;
+            targetDist = mode === 'sun' ? 19.5 : 7.6;
+            focusBtns.forEach(btn => {
+                btn.classList.toggle('is-active', btn.getAttribute('data-galaxy-focus') === mode);
+            });
+            updateHudBar(true);
+        }
+
+        focusBtns.forEach(btn => {
+            btn.addEventListener('click', () => setFocusMode(btn.getAttribute('data-galaxy-focus')));
+        });
+
+        function activateBody(b) {
+            if (!b) return;
+            if (b.kind === 'sun') {
+                if (focusMode !== 'sun') {
+                    setFocusMode('sun');
+                } else {
+                    window.location.href = homeHref;
+                }
+            } else if (b.kind === 'star') {
+                setFocusMode(focusMode === b.trackKey ? 'sun' : b.trackKey);
+            } else if (b.kind === 'planet') {
+                window.location.href = b.file;
+            }
+        }
+
+        // Toolbar controls
+        const btnPause = document.getElementById('galaxy-btn-pause');
+        const btnLabels = document.getElementById('galaxy-btn-labels');
+        const btnZoomIn = document.getElementById('galaxy-btn-zoom-in');
+        const btnZoomOut = document.getElementById('galaxy-btn-zoom-out');
+
+        btnPause.addEventListener('click', () => {
+            isPaused = !isPaused;
+            btnPause.textContent = isPaused ? '▶' : '⏸';
+        });
+        btnLabels.addEventListener('click', () => {
+            showPlanetLabels = !showPlanetLabels;
+            shell.classList.toggle('atlas-galaxy-ShellLabelsOff', !showPlanetLabels);
+        });
+        btnZoomIn.addEventListener('click', () => {
+            targetDist = Math.max(4.5, targetDist * 0.8);
+        });
+        btnZoomOut.addEventListener('click', () => {
+            targetDist = Math.min(30.0, targetDist * 1.25);
+        });
+
+        // Pointer drag orbit + screen-space picking
+        let dragging = false;
+        let downX = 0, downY = 0, lastX = 0, lastY = 0, dragTravel = 0;
+        let screenProjections = [];
+
+        canvas.addEventListener('pointerdown', (e) => {
+            dragging = true;
+            downX = lastX = e.clientX;
+            downY = lastY = e.clientY;
+            dragTravel = 0;
+            canvas.classList.add('is-dragging');
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+
+            if (dragging) {
+                const dx = e.clientX - lastX;
+                const dy = e.clientY - lastY;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                dragTravel += Math.hypot(dx, dy);
+                camYaw -= dx * 0.0065;
+                camPitch = Math.max(0.10, Math.min(1.42, camPitch + dy * 0.0055));
+                return;
+            }
+
+            // Pick closest projected 3D sphere under pointer
+            let best = null;
+            let bestDist = Infinity;
+            for (let i = 0; i < screenProjections.length; i++) {
+                const sp = screenProjections[i];
+                if (!sp.proj.visible) continue;
+                const hitRadius = Math.max(15, (sp.body.radius * 420) / Math.max(2, sp.proj.cw));
+                const d = Math.hypot(mx - sp.proj.x, my - sp.proj.y);
+                if (d < hitRadius && d < bestDist) {
+                    bestDist = d;
+                    best = sp.body;
+                }
+            }
+            hoveredBody = best;
+            canvas.classList.toggle('is-pointer', Boolean(best));
+        });
+
+        function endPointer(e) {
+            if (!dragging) return;
+            dragging = false;
+            canvas.classList.remove('is-dragging');
+            try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+            if (dragTravel < 6 && hoveredBody) {
+                activateBody(hoveredBody);
+            }
+        }
+        canvas.addEventListener('pointerup', endPointer);
+        canvas.addEventListener('pointercancel', endPointer);
+        canvas.addEventListener('pointerleave', () => {
+            if (!dragging) hoveredBody = null;
+        });
+
+        // Ctrl/Cmd + wheel zoom so normal page scrolling remains unobstructed
+        canvas.addEventListener('wheel', (e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) {
+                e.preventDefault();
+                targetDist = Math.max(4.5, Math.min(30.0, targetDist * (e.deltaY > 0 ? 1.1 : 0.9)));
+            }
+        }, { passive: false });
+
+        function updateHudBar(force) {
+            const lang = detectActiveLang();
+            const activeExternal = externalHoveredFile
+                ? bodies.find(b => b.file === externalHoveredFile)
+                : null;
+            const inspected = hoveredBody || activeExternal ||
+                (focusMode !== 'sun' ? starMap[focusMode] : null) ||
+                bodies.find(b => b.isCurrent) ||
+                centralSun;
+
+            const sig = `${lang}:${inspected.id}:${focusMode}`;
+            if (!force && sig === lastHudSignature) return;
+            lastHudSignature = sig;
+
+            // Highlight matching link in 4-column list
+            document.querySelectorAll('#sun-corpus-atlas .atlas-link[data-atlas-file]').forEach(a => {
+                a.classList.toggle('is-3d-hovered', Boolean(hoveredBody && hoveredBody.file === a.getAttribute('data-atlas-file')));
+            });
+
+            hudDot.style.background = inspected.hex;
+            hudDot.style.boxShadow = `0 0 10px ${inspected.hex}`;
+
+            if (inspected.kind === 'sun') {
+                hudText.innerHTML = lang === 'en'
+                    ? `<strong>☀ The Sun Standard</strong> · Central Yellow Star (4 Track Stars &amp; 15 orbiting Articles)`
+                    : `<strong>☀ L'Étalon Solaire</strong> · Grande Étoile Jaune centrale (4 Étoiles-Pistes &amp; 15 Articles en orbite)`;
+                hudCta.textContent = lang === 'en' ? 'Portal Home →' : 'Accueil Portail →';
+                hudCta.href = homeHref;
+                hudCta.onclick = null;
+            } else if (inspected.kind === 'star') {
+                const count = CORPUS.filter(c => c.track === inspected.trackKey).length;
+                hudText.innerHTML = lang === 'en'
+                    ? `<strong>★ ${inspected.en}</strong> · Track Star (${count} orbiting article-planets)`
+                    : `<strong>★ ${inspected.fr}</strong> · Étoile-Piste (${count} planètes-articles en orbite)`;
+                const zoomedHere = focusMode === inspected.trackKey;
+                hudCta.textContent = zoomedHere
+                    ? (lang === 'en' ? '☀ Reset View' : '☀ Vue Globale')
+                    : (lang === 'en' ? '🔭 Focus Star' : '🔭 Zoom Étoile');
+                hudCta.href = '#atlas-galaxy-shell';
+                hudCta.onclick = (ev) => {
+                    ev.preventDefault();
+                    setFocusMode(zoomedHere ? 'sun' : inspected.trackKey);
+                };
+            } else {
+                const hereTag = inspected.isCurrent
+                    ? (lang === 'en' ? ' · <em>(Current Page)</em>' : ' · <em>(Page actuelle)</em>')
+                    : '';
+                hudText.innerHTML = `<strong>🪐 [${inspected.badge}]</strong> ${lang === 'en' ? inspected.en : inspected.fr}${hereTag}`;
+                hudCta.textContent = lang === 'en' ? 'Read Article →' : "Lire l'article →";
+                hudCta.href = inspected.file;
+                hudCta.onclick = null;
+            }
+        }
+
+        // --- 6. Resize & Viewport Visibility Management ---
+        let viewW = 1, viewH = 1, dpr = 1;
+        function resizeCanvas() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            viewW = Math.max(1, viewport.clientWidth);
+            viewH = Math.max(1, viewport.clientHeight);
+            const pw = Math.round(viewW * dpr);
+            const ph = Math.round(viewH * dpr);
+            if (canvas.width !== pw || canvas.height !== ph) {
+                canvas.width = pw;
+                canvas.height = ph;
+                gl.viewport(0, 0, pw, ph);
+            }
+        }
+        new ResizeObserver(resizeCanvas).observe(viewport);
+        resizeCanvas();
+        refreshPinLabels();
+
+        window.addEventListener('sun-lang-change', () => {
+            refreshPinLabels();
+            updateHudBar(true);
+        });
+        const langObs = new MutationObserver(() => {
+            refreshPinLabels();
+            updateHudBar(true);
+        });
+        if (document.body) {
+            langObs.observe(document.body, { attributes: true, attributeFilter: ['class', 'lang', 'data-lang'] });
+        }
+
+        // Pause WebGL loop when scrolled far away to save GPU resources
+        let isVisibleInViewport = true;
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                isVisibleInViewport = entries.some(en => en.isIntersecting);
+            }, { rootMargin: '250px' });
+            io.observe(shell);
+        }
+
+        // --- 7. Uniform & Attribute Locations ---
+        const locSphere = {
+            pos: gl.getAttribLocation(sphereProg, 'a_pos'),
+            vp: gl.getUniformLocation(sphereProg, 'u_vp'),
+            center: gl.getUniformLocation(sphereProg, 'u_center'),
+            radius: gl.getUniformLocation(sphereProg, 'u_radius'),
+            color: gl.getUniformLocation(sphereProg, 'u_color'),
+            kind: gl.getUniformLocation(sphereProg, 'u_kind'),
+            time: gl.getUniformLocation(sphereProg, 'u_time'),
+            parentPos: gl.getUniformLocation(sphereProg, 'u_parentPos'),
+            camPos: gl.getUniformLocation(sphereProg, 'u_camPos')
+        };
+
+        const locGlow = {
+            quad: gl.getAttribLocation(glowProg, 'a_quad'),
+            vp: gl.getUniformLocation(glowProg, 'u_vp'),
+            center: gl.getUniformLocation(glowProg, 'u_center'),
+            camRight: gl.getUniformLocation(glowProg, 'u_camRight'),
+            camUp: gl.getUniformLocation(glowProg, 'u_camUp'),
+            size: gl.getUniformLocation(glowProg, 'u_size'),
+            color: gl.getUniformLocation(glowProg, 'u_color'),
+            intensity: gl.getUniformLocation(glowProg, 'u_intensity')
+        };
+
+        const locLine = {
+            pos: gl.getAttribLocation(lineProg, 'a_pos'),
+            vp: gl.getUniformLocation(lineProg, 'u_vp'),
+            color: gl.getUniformLocation(lineProg, 'u_color')
+        };
+
+        const locBg = {
+            pos: gl.getAttribLocation(bgStarProg, 'a_pos'),
+            seed: gl.getAttribLocation(bgStarProg, 'a_seed'),
+            vp: gl.getUniformLocation(bgStarProg, 'u_vp'),
+            time: gl.getUniformLocation(bgStarProg, 'u_time'),
+            dpr: gl.getUniformLocation(bgStarProg, 'u_dpr')
+        };
+
+        function drawOrbitRing(center, radius, tiltX, tiltZ, rgba) {
+            for (let i = 0; i < ORBIT_SEGMENTS; i++) {
+                const ang = (i / ORBIT_SEGMENTS) * Math.PI * 2;
+                const x0 = Math.cos(ang) * radius;
+                const z0 = Math.sin(ang) * radius;
+                orbitScratch[i * 3 + 0] = center[0] + x0;
+                orbitScratch[i * 3 + 1] = center[1] + x0 * Math.sin(tiltZ) + z0 * Math.sin(tiltX);
+                orbitScratch[i * 3 + 2] = center[2] + z0;
+            }
+            gl.bindBuffer(gl.ARRAY_BUFFER, lineVbo);
+            gl.bufferData(gl.ARRAY_BUFFER, orbitScratch, gl.DYNAMIC_DRAW);
+            gl.vertexAttribPointer(locLine.pos, 3, gl.FLOAT, false, 0, 0);
+            gl.uniform4f(locLine.color, rgba[0], rgba[1], rgba[2], rgba[3]);
+            gl.drawArrays(gl.LINE_LOOP, 0, ORBIT_SEGMENTS);
+        }
+
+        // --- 8. Main 60 FPS WebGL Render Loop ---
+        let lastFrameTime = performance.now();
+        function renderFrame(now) {
+            requestAnimationFrame(renderFrame);
+            const dt = Math.min((now - lastFrameTime) * 0.001, 0.05);
+            lastFrameTime = now;
+            if (!isVisibleInViewport) return;
+
+            const shaderTime = now * 0.001;
+            const hoverSlowdown = (hoveredBody || externalHoveredFile) ? 0.12 : 1.0;
+            if (!isPaused) {
+                orbitalClock += dt * hoverSlowdown;
+            }
+            if (!dragging && !isPaused && !hoveredBody) {
+                camYaw += dt * 0.045;
+            }
+
+            // Update 3D positions of the 4 Track Stars around the Central Yellow Star (0,0,0)
+            TRACK_STARS.forEach((ts, idx) => {
+                const sb = starMap[ts.key];
+                const resonantAngle = sb.baseAngle + orbitalClock * 0.16 + 0.09 * Math.sin(orbitalClock * 0.45 + idx * 1.5);
+                computeOrbitPoint(centralSun.pos, sb.orbitR, resonantAngle, sb.tiltX, sb.tiltZ, sb.pos);
+            });
+
+            // Update 3D positions of the 15 Article Planets around their respective Track Star
+            bodies.forEach(b => {
+                if (b.kind !== 'planet') return;
+                const ang = b.phase + orbitalClock * b.speed;
+                computeOrbitPoint(b.parentStar.pos, b.orbitR, ang, b.inclX, b.inclZ, b.pos);
+            });
+
+            // Smooth camera target & zoom interpolation
+            const desiredTarget = (focusMode !== 'sun' && starMap[focusMode])
+                ? starMap[focusMode].pos
+                : centralSun.pos;
+            const lerp = Math.min(1, dt * 5.5);
+            camTarget[0] += (desiredTarget[0] - camTarget[0]) * lerp;
+            camTarget[1] += (desiredTarget[1] - camTarget[1]) * lerp;
+            camTarget[2] += (desiredTarget[2] - camTarget[2]) * lerp;
+            camDist += (targetDist - camDist) * lerp;
+
+            const cosP = Math.cos(camPitch), sinP = Math.sin(camPitch);
+            const eye = [
+                camTarget[0] + camDist * cosP * Math.cos(camYaw),
+                camTarget[1] + camDist * sinP,
+                camTarget[2] + camDist * cosP * Math.sin(camYaw)
+            ];
+
+            const projMat = mat4Perspective(0.74, viewW / viewH, 0.2, 160.0);
+            const viewMat = mat4LookAt(eye, camTarget, [0, 1, 0]);
+            const vpMat = mat4Multiply(projMat, viewMat);
+            const camRight = [viewMat[0], viewMat[4], viewMat[8]];
+            const camUp = [viewMat[1], viewMat[5], viewMat[9]];
+
+            gl.clearColor(0.016, 0.022, 0.048, 1.0);
+            gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+            // Pass 1: Background 3D Starfield
+            gl.disable(gl.DEPTH_TEST);
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+            gl.useProgram(bgStarProg);
+            gl.bindBuffer(gl.ARRAY_BUFFER, bgStarVbo);
+            gl.enableVertexAttribArray(locBg.pos);
+            gl.vertexAttribPointer(locBg.pos, 3, gl.FLOAT, false, 16, 0);
+            gl.enableVertexAttribArray(locBg.seed);
+            gl.vertexAttribPointer(locBg.seed, 1, gl.FLOAT, false, 16, 12);
+            gl.uniformMatrix4fv(locBg.vp, false, vpMat);
+            gl.uniform1f(locBg.time, shaderTime);
+            gl.uniform1f(locBg.dpr, dpr);
+            gl.drawArrays(gl.POINTS, 0, BG_STAR_COUNT);
+            gl.disableVertexAttribArray(locBg.seed);
+
+            // Pass 2: 3D Orbital Rings (Heliocentric + Planetary + Current-Planet Saturn Ring)
+            gl.enable(gl.DEPTH_TEST);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.useProgram(lineProg);
+            gl.enableVertexAttribArray(locLine.pos);
+            gl.uniformMatrix4fv(locLine.vp, false, vpMat);
+
+            TRACK_STARS.forEach(ts => {
+                const sb = starMap[ts.key];
+                drawOrbitRing(centralSun.pos, sb.orbitR, sb.tiltX, sb.tiltZ, [sb.rgb[0], sb.rgb[1], sb.rgb[2], 0.26]);
+            });
+
+            bodies.forEach(b => {
+                if (b.kind !== 'planet') return;
+                const isHi = b.isCurrent || b === hoveredBody || b.file === externalHoveredFile;
+                const alpha = isHi ? 0.55 : (focusMode === b.trackKey ? 0.28 : 0.14);
+                drawOrbitRing(b.parentStar.pos, b.orbitR, b.inclX, b.inclZ, [b.rgb[0], b.rgb[1], b.rgb[2], alpha]);
+                if (isHi) {
+                    drawOrbitRing(b.pos, b.radius * 1.95, 0.35, -0.2, [1.0, 0.82, 0.18, 0.88]);
+                }
+            });
+
+            // Pass 3: Solid 3D Celestial Spheres
+            gl.disable(gl.BLEND);
+            gl.depthMask(true);
+            gl.useProgram(sphereProg);
+            gl.bindBuffer(gl.ARRAY_BUFFER, sphereVbo);
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, sphereIbo);
+            gl.enableVertexAttribArray(locSphere.pos);
+            gl.vertexAttribPointer(locSphere.pos, 3, gl.FLOAT, false, 0, 0);
+            gl.uniformMatrix4fv(locSphere.vp, false, vpMat);
+            gl.uniform1f(locSphere.time, shaderTime);
+            gl.uniform3f(locSphere.camPos, eye[0], eye[1], eye[2]);
+
+            bodies.forEach(b => {
+                const isHi = b === hoveredBody || (b.file && b.file === externalHoveredFile);
+                const scale = isHi ? 1.24 : 1.0;
+                const kindCode = b.kind === 'sun'
+                    ? 0.0
+                    : (b.kind === 'star' ? 1.0 : ((b.isCurrent || isHi) ? 3.0 : 2.0));
+                const pPos = b.kind === 'planet' ? b.parentStar.pos : centralSun.pos;
+
+                gl.uniform3f(locSphere.center, b.pos[0], b.pos[1], b.pos[2]);
+                gl.uniform1f(locSphere.radius, b.radius * scale);
+                gl.uniform3f(locSphere.color, b.rgb[0], b.rgb[1], b.rgb[2]);
+                gl.uniform1f(locSphere.kind, kindCode);
+                gl.uniform3f(locSphere.parentPos, pPos[0], pPos[1], pPos[2]);
+                gl.drawElements(gl.TRIANGLES, sphereIndexCount, gl.UNSIGNED_SHORT, 0);
+            });
+
+            // Pass 4: Additive Solar & Stellar Coronas
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+            gl.depthMask(false);
+            gl.useProgram(glowProg);
+            gl.bindBuffer(gl.ARRAY_BUFFER, quadVbo);
+            gl.enableVertexAttribArray(locGlow.quad);
+            gl.vertexAttribPointer(locGlow.quad, 2, gl.FLOAT, false, 0, 0);
+            gl.uniformMatrix4fv(locGlow.vp, false, vpMat);
+            gl.uniform3f(locGlow.camRight, camRight[0], camRight[1], camRight[2]);
+            gl.uniform3f(locGlow.camUp, camUp[0], camUp[1], camUp[2]);
+
+            bodies.forEach(b => {
+                const isHi = b === hoveredBody || (b.file && b.file === externalHoveredFile);
+                if (b.kind === 'sun') {
+                    const pulse = 1.0 + 0.05 * Math.sin(shaderTime * 2.4);
+                    gl.uniform3f(locGlow.center, 0, 0, 0);
+                    gl.uniform1f(locGlow.size, b.radius * 3.5 * pulse);
+                    gl.uniform3f(locGlow.color, 1.0, 0.72, 0.08);
+                    gl.uniform1f(locGlow.intensity, 0.95);
+                    gl.drawArrays(gl.TRIANGLES, 0, 6);
+                } else if (b.kind === 'star') {
+                    gl.uniform3f(locGlow.center, b.pos[0], b.pos[1], b.pos[2]);
+                    gl.uniform1f(locGlow.size, b.radius * (isHi ? 3.4 : 2.7));
+                    gl.uniform3f(locGlow.color, b.rgb[0], b.rgb[1], b.rgb[2]);
+                    gl.uniform1f(locGlow.intensity, isHi ? 0.95 : 0.75);
+                    gl.drawArrays(gl.TRIANGLES, 0, 6);
+                } else if (b.isCurrent || isHi) {
+                    gl.uniform3f(locGlow.center, b.pos[0], b.pos[1], b.pos[2]);
+                    gl.uniform1f(locGlow.size, b.radius * 3.0);
+                    gl.uniform3f(locGlow.color, isHi ? 1.0 : b.rgb[0], isHi ? 0.85 : b.rgb[1], isHi ? 0.25 : b.rgb[2]);
+                    gl.uniform1f(locGlow.intensity, 0.72);
+                    gl.drawArrays(gl.TRIANGLES, 0, 6);
+                }
+            });
+            gl.depthMask(true);
+
+            // Pass 5: Project 3D Coordinates to Floating Interactive DOM Pins
+            screenProjections = [];
+            bodies.forEach(b => {
+                const proj = projectWorld(b.pos, vpMat, viewW, viewH);
+                screenProjections.push({ body: b, proj: proj });
+
+                const isHi = b === hoveredBody || (b.file && b.file === externalHoveredFile);
+                b.pinEl.classList.toggle('is-hovered', isHi);
+
+                if (!proj.visible) {
+                    b.pinEl.style.opacity = '0';
+                    b.pinEl.style.transform = 'translate3d(-9999px, -9999px, 0)';
+                    return;
+                }
+
+                // Declutter distant planet badges when viewing from afar unless focused/current/hovered
+                let opacity = 1;
+                if (b.kind === 'planet' && !b.isCurrent && !isHi) {
+                    if (focusMode !== 'sun' && focusMode !== b.trackKey) {
+                        opacity = 0.18;
+                    } else if (viewW < 620 && focusMode === 'sun') {
+                        opacity = 0;
+                    } else {
+                        opacity = 0.82;
+                    }
+                }
+                const yOffset = Math.max(10, (b.radius * 370) / Math.max(2.5, proj.cw));
+                b.pinEl.style.opacity = String(opacity);
+                b.pinEl.style.pointerEvents = opacity < 0.1 ? 'none' : 'auto';
+                b.pinEl.style.transform = `translate3d(${proj.x.toFixed(1)}px, ${(proj.y - yOffset).toFixed(1)}px, 0)`;
+            });
+
+            updateHudBar(false);
+        }
+
+        requestAnimationFrame(renderFrame);
+    }
+
+    /* =========================================================================
+       BILINGUAL PODCAST PLAYER CONTROLLER
+       ========================================================================= */
     function initPodcastController() {
         const card = document.getElementById('atlas-podcast-player');
         const audio = document.getElementById('atlas-pod-audio');
@@ -734,7 +1933,6 @@
             dlBtn.setAttribute('download', cfg.filename);
             dlText.textContent = cfg.dlLabel;
 
-            // Switch audio source cleanly
             audio.pause();
             audio.src = cfg.src;
             audio.playbackRate = SPEEDS[speedIdx];
@@ -746,7 +1944,6 @@
             paintWaveform(0);
             renderPlayIcon(false);
 
-            // If user switched language mid-listen, seamlessly start the translated track
             if (wasPlaying) {
                 audio.play().catch(() => {});
             }
@@ -786,7 +1983,6 @@
             muteBtn.textContent = audio.muted ? '🔇' : '🔊';
         });
 
-        // Clicking the edition pill toggles the page language (or player language if page lacks setLang)
         editionBtn.addEventListener('click', () => {
             const nextLang = activeTrackLang === 'fr' ? 'en' : 'fr';
             if (typeof window.setLang === 'function') {
@@ -834,7 +2030,6 @@
             paintWaveform(1);
         });
 
-        // Synchronisation automatique avec le sélecteur FR / EN de n'importe quelle page du corpus
         const syncFromPage = () => applyLanguage(detectActiveLang());
         window.addEventListener('sun-lang-change', syncFromPage);
 
@@ -844,7 +2039,6 @@
         }
         langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'lang', 'data-lang'] });
 
-        // Initialisation
         syncFromPage();
     }
 
