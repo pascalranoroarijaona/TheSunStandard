@@ -1,12 +1,12 @@
 {
-  "id": "95237132a9aba203efa234c78fb0e6a5a7adacceb41877ce5f373fc04bc98a70",
+  "id": "a127b646d5d0a46177c5ff4e9c0f305258cc33651c8fdabf5874fc39b1ac8a4c",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797082099,
+  "created_at": 1797748608,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "a244dca43a4516e8e8d932823f59fba84c4010b9c27f8a3d7b99081ee7659265"
+      "1a458fe7daab0a06934b5042ced7dd3886fb4f1106d130cf6d21ac4e939e79be"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "5"
+      "6"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoCosmology.lean"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: NakamotoCosmology.lean (rev 5)\n\n• SHA256: a244dca43a4516e8e8d932823f59fba84c4010b9c27f8a3d7b99081ee7659265\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoCosmology.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoCosmology.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "45bd9bdf6a61dec16b4715f919006266f2a149ca41e8a4afebe1d696eca7f213e0e4d68139fcc679199a5fb602e9af043f15fabf1a34730c3661f92b849a3120"
+  "content": "📄 Trinity Proof of Provenance: NakamotoCosmology.lean (rev 6)\n\n• SHA256: 1a458fe7daab0a06934b5042ced7dd3886fb4f1106d130cf6d21ac4e939e79be\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoCosmology.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoCosmology.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "00d42fbbf3a725430f5f4220f296e9ef9c14d3ebc8047d9046daa739343679aeb13d33db82d28b1eecb35a087b8330d1a6396bd1bd81ea9553bbb0799f3ded5f"
 }
