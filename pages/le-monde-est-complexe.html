@@ -1333,6 +1333,73 @@ uint256 OrthogonalProjection(CBlockHeader& header, uint64_t& joules_burned) {
         <a target="_blank" href="../docs/NakamotoSpaceTime.pdf" lang="fr">📄 Pour les plus curieux, cliquez ici pour lire l'ébauche du modèle cosmologique associé (NakamotoSpaceTime.pdf).</a>
     </p>
 
+    <!-- FORMULAIRE DE RETOUR -->
+    <div class="feedback-container">
+        <h3 lang="en" class="feedback-title">Help Improve This Theory</h3>
+        <h3 lang="fr" class="feedback-title">Aidez à améliorer cette théorie</h3>
+
+        <p lang="en" class="feedback-desc">This is an ongoing phenomenological research effort. Your feedback is vital to clarify the mechanics and refine the model.</p>
+        <p lang="fr" class="feedback-desc">Il s'agit d'un effort de recherche phénoménologique en cours. Vos retours sont précieux pour clarifier la mécanique et affiner le modèle.</p>
+
+        <form id="feedback-form" action="https://formspree.io/f/xrejrzrz" method="POST">
+            <input type="hidden" name="article_title" value="Le monde est complexe (v3 Enrichie)">
+
+            <div class="star-rating">
+                <input type="radio" id="star5" name="rating" value="5" required />
+                <label for="star5" title="Excellent">★</label>
+                <input type="radio" id="star4" name="rating" value="4" />
+                <label for="star4" title="Very Good">★</label>
+                <input type="radio" id="star3" name="rating" value="3" />
+                <label for="star3" title="Average">★</label>
+                <input type="radio" id="star2" name="rating" value="2" />
+                <label for="star2" title="Poor">★</label>
+                <input type="radio" id="star1" name="rating" value="1" />
+                <label for="star1" title="Bad">★</label>
+            </div>
+
+            <label lang="en" class="feedback-label">Which concepts seem obscure? What could be improved?</label>
+            <label lang="fr" class="feedback-label">Quels concepts vous semblent obscurs ? Qu'est-ce qui pourrait être amélioré ?</label>
+
+            <textarea name="feedback" class="feedback-textarea" required></textarea>
+
+            <p lang="en" class="feedback-anon">🔒 This survey is 100% anonymous unless you specify your name in the comment.</p>
+            <p lang="fr" class="feedback-anon">🔒 Ce retour est 100 % anonyme, à moins que vous n'indiquiez explicitement votre nom.</p>
+
+            <button type="submit" class="feedback-submit" id="feedback-btn">
+                <span lang="en">Submit Feedback</span>
+                <span lang="fr">Envoyer le retour</span>
+            </button>
+        </form>
+    </div>
+
+    <div id="success-popup" class="feedback-popup">
+        <span lang="en">✅ Feedback successfully submitted! Thank you.</span>
+        <span lang="fr">✅ Retour envoyé avec succès. Merci.</span>
+    </div>
+
+    <!-- NAVIGATION INTER-ARTICLES -->
+    <div class="article-navigation">
+        <a href="l-univers-participatif.html" class="nav-card">
+            <div style="width: 100%;">
+                <div class="nav-direction" lang="en">← Act I (Previous Article)</div>
+                <div class="nav-direction" lang="fr">← Acte I (Article Précédent)</div>
+                <div class="nav-title" lang="en">The Awakening of the Participatory Universe</div>
+                <div class="nav-title" lang="fr">L'Éveil de l'Univers Participatif</div>
+            </div>
+            <img src="../assets/images/UniversJumeau.png" alt="L'Univers Participatif" onerror="this.style.display='none'">
+        </a>
+
+        <a href="nautile-nakamoto.html" class="nav-card">
+            <div style="width: 100%;">
+                <div class="nav-direction" lang="en">Act III (Next Article) →</div>
+                <div class="nav-direction" lang="fr">Acte III (Article Suivant) →</div>
+                <div class="nav-title" lang="en">The Nakamoto Nautilus</div>
+                <div class="nav-title" lang="fr">Le Nautile de Nakamoto</div>
+            </div>
+            <img src="../assets/images/NautileNakamotoIM.png" alt="Le Nautile de Nakamoto" onerror="this.style.display='none'">
+        </a>
+    </div>
+
     <!-- SECTION AUTEUR & RESSOURCES OPEN-SOURCE UNIFIÉE (CORPUS L'ÉTALON SOLAIRE) -->
 <section id="about" class="author-section unified-author-card" aria-label="À propos de l'auteur et ressources">
     <style>
@@ -2025,73 +2092,6 @@ uint256 OrthogonalProjection(CBlockHeader& header, uint64_t& joules_burned) {
 
     </div>
 </section>
-
-    <!-- FORMULAIRE DE RETOUR -->
-    <div class="feedback-container">
-        <h3 lang="en" class="feedback-title">Help Improve This Theory</h3>
-        <h3 lang="fr" class="feedback-title">Aidez à améliorer cette théorie</h3>
-
-        <p lang="en" class="feedback-desc">This is an ongoing phenomenological research effort. Your feedback is vital to clarify the mechanics and refine the model.</p>
-        <p lang="fr" class="feedback-desc">Il s'agit d'un effort de recherche phénoménologique en cours. Vos retours sont précieux pour clarifier la mécanique et affiner le modèle.</p>
-
-        <form id="feedback-form" action="https://formspree.io/f/xrejrzrz" method="POST">
-            <input type="hidden" name="article_title" value="Le monde est complexe (v3 Enrichie)">
-
-            <div class="star-rating">
-                <input type="radio" id="star5" name="rating" value="5" required />
-                <label for="star5" title="Excellent">★</label>
-                <input type="radio" id="star4" name="rating" value="4" />
-                <label for="star4" title="Very Good">★</label>
-                <input type="radio" id="star3" name="rating" value="3" />
-                <label for="star3" title="Average">★</label>
-                <input type="radio" id="star2" name="rating" value="2" />
-                <label for="star2" title="Poor">★</label>
-                <input type="radio" id="star1" name="rating" value="1" />
-                <label for="star1" title="Bad">★</label>
-            </div>
-
-            <label lang="en" class="feedback-label">Which concepts seem obscure? What could be improved?</label>
-            <label lang="fr" class="feedback-label">Quels concepts vous semblent obscurs ? Qu'est-ce qui pourrait être amélioré ?</label>
-
-            <textarea name="feedback" class="feedback-textarea" required></textarea>
-
-            <p lang="en" class="feedback-anon">🔒 This survey is 100% anonymous unless you specify your name in the comment.</p>
-            <p lang="fr" class="feedback-anon">🔒 Ce retour est 100 % anonyme, à moins que vous n'indiquiez explicitement votre nom.</p>
-
-            <button type="submit" class="feedback-submit" id="feedback-btn">
-                <span lang="en">Submit Feedback</span>
-                <span lang="fr">Envoyer le retour</span>
-            </button>
-        </form>
-    </div>
-
-    <div id="success-popup" class="feedback-popup">
-        <span lang="en">✅ Feedback successfully submitted! Thank you.</span>
-        <span lang="fr">✅ Retour envoyé avec succès. Merci.</span>
-    </div>
-
-    <!-- NAVIGATION INTER-ARTICLES -->
-    <div class="article-navigation">
-        <a href="l-univers-participatif.html" class="nav-card">
-            <div style="width: 100%;">
-                <div class="nav-direction" lang="en">← Act I (Previous Article)</div>
-                <div class="nav-direction" lang="fr">← Acte I (Article Précédent)</div>
-                <div class="nav-title" lang="en">The Awakening of the Participatory Universe</div>
-                <div class="nav-title" lang="fr">L'Éveil de l'Univers Participatif</div>
-            </div>
-            <img src="../assets/images/UniversJumeau.png" alt="L'Univers Participatif" onerror="this.style.display='none'">
-        </a>
-
-        <a href="nautile-nakamoto.html" class="nav-card">
-            <div style="width: 100%;">
-                <div class="nav-direction" lang="en">Act III (Next Article) →</div>
-                <div class="nav-direction" lang="fr">Acte III (Article Suivant) →</div>
-                <div class="nav-title" lang="en">The Nakamoto Nautilus</div>
-                <div class="nav-title" lang="fr">Le Nautile de Nakamoto</div>
-            </div>
-            <img src="../assets/images/NautileNakamotoIM.png" alt="Le Nautile de Nakamoto" onerror="this.style.display='none'">
-        </a>
-    </div>
 </article>
 
 <div id="sun-toast" class="sun-toast" role="status" aria-live="polite"></div>
