@@ -139,10 +139,10 @@ SEED_LEAN_CATALOG = {
         "cat": "civilization",
         "color": "#ffcc00",
         "article": "ornoir_ornum.html",
-        "title_fr": "De l'Or Noir à l'Or Numérique : Géodésique du Grand Filtre",
-        "title_en": "From Black Gold to Digital Gold: Great Filter Geodesic",
-        "desc_fr": "Certifie la bifurcation thermodynamique entre l'extraction irréversible du stock fossile ancien et la capture régénérative du flux solaire présent via la Preuve de Travail.",
-        "desc_en": "Certifies the thermodynamic bifurcation from irreversible fossil-stock depletion to regenerative solar-flow monetization via Proof-of-Work.",
+        "title_fr": "De l'Or Noir à l'Or Numérique : Déflation IA de Landauer & Grand Filtre",
+        "title_en": "From Black Gold to Digital Gold: Landauer AI Deflation & Great Filter",
+        "desc_fr": "Certifie en 14 théorèmes l'invariance L0–L5, l'extinction des torchères CH₄, l'écrasement déflationniste IA des biens non énergétiques vers le plancher de Landauer, le paradoxe de Jevons/Booth et la géodésique 2044.",
+        "desc_en": "Certifies in 14 theorems L0–L5 scale invariance, CH₄ flare abatement, AI deflationary collapse of non-energetic goods toward the Landauer floor, the Jevons/Booth paradox, and the 2044 geodesic.",
         "links": ["NakamotoCosmology.lean", "WebOfLifeMegaPOD.lean", "FokkerPlanckWealthDistribution.lean"],
     },
     "HailMaryCrystallineArk.lean": {
@@ -330,7 +330,8 @@ def enrich_constellation_metadata(lean_path: Path, stats: dict, existing_registr
     available_peers = [p.name for p in sorted(ARTICLES_DIR.glob("*.lean")) if p.name != fname]
 
     if existing_entry:
-        merged = {**existing_entry, **stats}
+        seed_override = SEED_LEAN_CATALOG.get(fname) or {}
+        merged = {**existing_entry, **seed_override, **stats}
         if linked_html:
             merged["article"] = f"{linked_html}#lean4-verification"
         return merged
