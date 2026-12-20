@@ -1,0 +1,66 @@
+{
+  "id": "1cee515c619172270bb2b069bfe1f10833b3fb7ed62556c2e7d4de4970fe96e2",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797656639,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "c8ff2184855260a05a0b4dd6169d0d6fa9a010ddc535619ca3bea186a1aca085"
+    ],
+    [
+      "filename",
+      "ornoir_ornum.html"
+    ],
+    [
+      "path",
+      "pages/ornoir_ornum.html"
+    ],
+    [
+      "revision",
+      "6"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ornoir_ornum.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ornoir_ornum.html.ots"
+    ],
+    [
+      "title",
+      "ornoir_ornum.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for ornoir_ornum.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ornoir_ornum.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: ornoir_ornum.html (rev 6)\n\n• SHA256: c8ff2184855260a05a0b4dd6169d0d6fa9a010ddc535619ca3bea186a1aca085\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ornoir_ornum.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/ornoir_ornum.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "5705184c7533d16993fc2d9d648a222531be382ab3c5b27eea3d704f3f82949ac557de7739a2bc4c69ecb3f5e5cbd98516d8bde2bae0f99ac7daead4eb2455f1"
+}

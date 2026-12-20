@@ -1,0 +1,66 @@
+{
+  "id": "a016171efd36cfc7ea52126f308072d9813fa14f2f415ac9b5643a1423ff1d5d",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797153113,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "94044e8e774687a452c79fffb036aa4de9c344b3946486497833e4d067dd586f"
+    ],
+    [
+      "filename",
+      "BlackGoldToDigitalGold.lean"
+    ],
+    [
+      "path",
+      "articles/BlackGoldToDigitalGold.lean"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/BlackGoldToDigitalGold.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/BlackGoldToDigitalGold.lean.ots"
+    ],
+    [
+      "title",
+      "BlackGoldToDigitalGold.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for BlackGoldToDigitalGold.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/BlackGoldToDigitalGold.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: BlackGoldToDigitalGold.lean (rev 1)\n\n• SHA256: 94044e8e774687a452c79fffb036aa4de9c344b3946486497833e4d067dd586f\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/BlackGoldToDigitalGold.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/BlackGoldToDigitalGold.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "c87bd012432b2bb4bb9ef8c6b783e1458937d30843dfa13edd2e2c749d9f88193c4e7884ff9ed353d628ce1780c7f890cb2767c1e065aaa51789385bff120465"
+}
