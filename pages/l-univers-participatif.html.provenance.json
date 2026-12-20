@@ -1,12 +1,12 @@
 {
-  "id": "2f1f065b3310ec1d0c3ca7a5530ee6476ca97b7e48cfcddfacfdf7ac6062b475",
+  "id": "baba32a892010d4ccb686a9af76fb5abb649303fc659d85997bfbfc05c99cd20",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797649640,
+  "created_at": 1797753439,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "65c41e13f72975d32ff1d37cd600ede483fbbef3bd652f9c23149641f1622586"
+      "6d0a5908021059c49e1df5d9a9cc6653b79e63cf24735f651b1928eec468355e"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "5"
+      "6"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 5)\n\n• SHA256: 65c41e13f72975d32ff1d37cd600ede483fbbef3bd652f9c23149641f1622586\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "c7daab3afebb72ca79f6978c352cbe7a2e32615a508a17fbe84e5dac7183ea295b7a61c07b3efae7c1a35f855835406d0dd9a63b4f057724afc7ede41d176972"
+  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 6)\n\n• SHA256: 6d0a5908021059c49e1df5d9a9cc6653b79e63cf24735f651b1928eec468355e\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "313ae6415c6dade790d7f0b2ea9971d363bb7f9f684c2a22f3eb72cae4b3fd79712526051fd165e50773d70eab777021f82682b65fb159ea0ef1cadf573906a6"
 }
