@@ -1,4 +1,4 @@
-/* /assets/js/corpus-atlas.js — Unified Navigation Atlas, Plain-Language Enclaves & Live Timechain Telemetry */
+/* /assets/js/corpus-atlas.js — Unified Navigation Atlas, Bilingual Podcast Player, Plain-Language Enclaves & Live Timechain Telemetry */
 (function () {
     const CORPUS = [
         // Track 1: The Core Tetralogy
@@ -145,6 +145,81 @@
         }
     ];
 
+    const PODCAST_CONFIG = {
+        fr: {
+            src: 'audio/thesunstandard-synthese-fr.mp3',
+            filename: 'thesunstandard-synthese-fr.mp3',
+            flag: '🇫🇷',
+            code: 'FR',
+            edition: 'ÉDITION FRANÇAISE · 432 Hz',
+            kicker: 'Format Podcast Audio · Synthèse Intégrale',
+            title: "L'Étalon Solaire : Synthèse de toute la vision sur <code>thesunstandard.net</code>",
+            desc: 'Temps Thermique KMS · Éconophysique Solaire · Capital Life · Standard Wu Wei · Fihavanana & Bloc #1 000 000.',
+            dlLabel: 'Télécharger .MP3 (FR)',
+            playAria: 'Lire le podcast en français',
+            pauseAria: 'Mettre le podcast en pause',
+            svgArtwork: `
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="24" r="9" stroke="#ffcc00" stroke-width="2.2" fill="rgba(255,204,0,0.18)"/>
+                    <path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M36.7 11.3l-3.5 3.5M14.8 33.2l-3.5 3.5" stroke="#ffcc00" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M11 26v-2a13 13 0 0 1 26 0v2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="8" y="24" width="5" height="9" rx="2.5" fill="#ff2e93"/>
+                    <rect x="35" y="24" width="5" height="9" rx="2.5" fill="#ff2e93"/>
+                </svg>`
+        },
+        en: {
+            src: 'audio/thesunstandard-synthesis-en.mp3',
+            filename: 'thesunstandard-synthesis-en.mp3',
+            flag: '🇬🇧',
+            code: 'EN',
+            edition: 'ENGLISH EDITION · 432 Hz',
+            kicker: 'Audio Podcast Format · Complete Vision Synthesis',
+            title: 'The Sun Standard: Complete Synthesis of My Work &amp; Vision on <code>thesunstandard.net</code>',
+            desc: 'KMS Thermal Time · Solar Econophysics · Capital Life · Wu Wei Standard · Fihavanana & Block #1,000,000.',
+            dlLabel: 'Download .MP3 (EN)',
+            playAria: 'Play English podcast',
+            pauseAria: 'Pause English podcast',
+            svgArtwork: `
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="24" r="10" stroke="#00e5ff" stroke-width="2" fill="rgba(0,229,255,0.14)"/>
+                    <ellipse cx="24" cy="24" rx="5" ry="10" stroke="#ffcc00" stroke-width="1.6"/>
+                    <path d="M14.5 24h19M16 19h16M16 29h16" stroke="#00e5ff" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M10 26v-2a14 14 0 0 1 28 0v2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="7" y="24" width="5" height="9" rx="2.5" fill="#ffcc00"/>
+                    <rect x="36" y="24" width="5" height="9" rx="2.5" fill="#ffcc00"/>
+                </svg>`
+        }
+    };
+
+    function detectActiveLang() {
+        if (document.body) {
+            if (document.body.classList.contains('lang-en')) return 'en';
+            if (document.body.classList.contains('lang-fr')) return 'fr';
+            const bLang = (document.body.getAttribute('data-lang') || document.body.getAttribute('lang') || '').toLowerCase();
+            if (bLang.startsWith('en')) return 'en';
+            if (bLang.startsWith('fr')) return 'fr';
+        }
+        const hLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+        if (document.documentElement.classList.contains('lang-en')) return 'en';
+        if (document.documentElement.classList.contains('lang-fr')) return 'fr';
+        try {
+            const saved = localStorage.getItem('sun-std-lang');
+            if (saved === 'en' || saved === 'fr') return saved;
+        } catch (e) {}
+        return hLang.startsWith('en') ? 'en' : 'fr';
+    }
+
+    function formatAudioTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '--:--';
+        const total = Math.floor(sec);
+        const hrs = Math.floor(total / 3600);
+        const mins = Math.floor((total % 3600) / 60);
+        const secs = total % 60;
+        const mm = String(mins).padStart(2, '0');
+        const ss = String(secs).padStart(2, '0');
+        return hrs > 0 ? `${hrs}:${mm}:${ss}` : `${mm}:${ss}`;
+    }
+
     function injectCorpusAtlas() {
         const article = document.querySelector('article');
         if (!article) return;
@@ -192,7 +267,7 @@
             }
             .atlas-head {
                 display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-                gap: 10px; margin-bottom: 1.2rem; padding-bottom: 0.8rem;
+                gap: 10px; margin-bottom: 1.25rem; padding-bottom: 0.85rem;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             }
             .atlas-title {
@@ -205,6 +280,199 @@
                 background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.35);
                 color: #00e5ff;
             }
+
+            /* === LECTEUR PODCAST EN LIGNE BILINGUE === */
+            .atlas-podcast-card {
+                --pod-accent: #ff2e93;
+                --pod-accent-2: #ffcc00;
+                --pod-glow: rgba(255, 46, 147, 0.24);
+                position: relative;
+                margin: 0 0 1.45rem;
+                padding: 1.25rem 1.35rem;
+                border-radius: 14px;
+                background:
+                    radial-gradient(circle at 0% 0%, var(--pod-glow) 0%, transparent 52%),
+                    linear-gradient(135deg, rgba(20, 14, 32, 0.96) 0%, rgba(9, 12, 22, 0.98) 100%);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-left: 4px solid var(--pod-accent);
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+                transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            }
+            .atlas-podcast-card.is-en {
+                --pod-accent: #00e5ff;
+                --pod-accent-2: #ffcc00;
+                --pod-glow: rgba(0, 229, 255, 0.22);
+            }
+            .pod-top-row {
+                display: flex; align-items: center; justify-content: space-between;
+                gap: 1.1rem; flex-wrap: wrap; margin-bottom: 1rem;
+            }
+            .pod-brand-group {
+                display: flex; align-items: center; gap: 1rem; flex: 1 1 420px; min-width: 0;
+            }
+            .pod-disc-orb {
+                position: relative;
+                width: 66px; height: 66px; flex-shrink: 0;
+                border-radius: 16px;
+                display: flex; align-items: center; justify-content: center;
+                background: radial-gradient(circle at 30% 25%, rgba(255, 46, 147, 0.38), rgba(15, 8, 28, 0.95) 72%);
+                border: 1.5px solid rgba(255, 204, 0, 0.45);
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 18px var(--pod-glow);
+                cursor: pointer;
+                transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+            }
+            .atlas-podcast-card.is-en .pod-disc-orb {
+                background: radial-gradient(circle at 30% 25%, rgba(0, 229, 255, 0.36), rgba(8, 18, 32, 0.95) 72%);
+            }
+            .pod-disc-orb:hover {
+                transform: scale(1.04) rotate(-2deg);
+                border-color: var(--pod-accent-2);
+            }
+            .atlas-podcast-card.is-playing .pod-disc-orb {
+                box-shadow: 0 0 26px var(--pod-glow), 0 0 12px rgba(255, 204, 0, 0.35);
+                border-color: #ffcc00;
+            }
+            .pod-flag-chip {
+                position: absolute; bottom: -6px; right: -6px;
+                display: inline-flex; align-items: center; gap: 3px;
+                padding: 2px 7px; border-radius: 999px;
+                background: #0b0f1a; border: 1px solid var(--pod-accent);
+                color: #ffffff; font-family: 'Fira Code', monospace;
+                font-size: 0.64rem; font-weight: 800; line-height: 1.2;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            }
+            .pod-eq-bars {
+                position: absolute; top: 6px; right: 6px;
+                display: flex; align-items: flex-end; gap: 2px; height: 11px;
+                opacity: 0; transition: opacity 0.2s ease;
+            }
+            .atlas-podcast-card.is-playing .pod-eq-bars { opacity: 1; }
+            .pod-eq-bars i {
+                display: block; width: 2.5px; border-radius: 2px;
+                background: #ffcc00; height: 3px;
+                animation: podEqBounce 0.8s ease-in-out infinite alternate;
+            }
+            .pod-eq-bars i:nth-child(2) { animation-delay: 0.18s; background: var(--pod-accent); }
+            .pod-eq-bars i:nth-child(3) { animation-delay: 0.34s; }
+            @keyframes podEqBounce {
+                0% { height: 3px; }
+                100% { height: 11px; }
+            }
+            .pod-meta { min-width: 0; flex: 1; }
+            .pod-kicker-row {
+                display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 0.28rem;
+            }
+            .pod-kicker-text {
+                font-family: 'Fira Code', monospace; font-size: 0.7rem; font-weight: 700;
+                letter-spacing: 1.1px; text-transform: uppercase; color: #ffcc00;
+            }
+            .pod-lang-pill {
+                font-family: 'Fira Code', monospace; font-size: 0.64rem; font-weight: 700;
+                padding: 2px 8px; border-radius: 999px;
+                background: rgba(255, 255, 255, 0.07);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                color: #f8fafc; cursor: pointer; transition: 0.2s;
+            }
+            .pod-lang-pill:hover {
+                border-color: var(--pod-accent); color: #ffcc00;
+            }
+            .pod-title {
+                margin: 0; font-size: 1.02rem; font-weight: 800; color: #ffffff;
+                line-height: 1.35;
+            }
+            .pod-title code {
+                font-family: 'Fira Code', monospace; font-size: 0.88em;
+                color: var(--pod-accent-2); background: rgba(255, 204, 0, 0.09);
+                padding: 1px 6px; border-radius: 5px;
+            }
+            .pod-desc {
+                margin: 0.26rem 0 0; font-size: 0.8rem; color: #cbd5e1;
+                line-height: 1.48; text-align: left !important;
+            }
+            .pod-dl-btn {
+                display: inline-flex; align-items: center; gap: 8px;
+                padding: 9px 16px; border-radius: 999px;
+                background: linear-gradient(135deg, var(--pod-accent), rgba(255, 204, 0, 0.88));
+                color: #07090f; font-family: 'Fira Code', monospace;
+                font-size: 0.74rem; font-weight: 800; text-decoration: none;
+                box-shadow: 0 6px 20px var(--pod-glow);
+                transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+                white-space: nowrap; flex-shrink: 0;
+            }
+            .pod-dl-btn:hover {
+                transform: translateY(-2px);
+                filter: brightness(1.08);
+                box-shadow: 0 10px 26px var(--pod-glow);
+            }
+
+            /* Barre de contrôle & Waveform interactive */
+            .pod-player-bar {
+                display: flex; align-items: center; gap: 12px;
+                padding: 0.7rem 0.9rem; border-radius: 11px;
+                background: rgba(4, 6, 12, 0.72);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .pod-transport {
+                display: flex; align-items: center; gap: 7px; flex-shrink: 0;
+            }
+            .pod-icon-btn {
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                color: #e2e8f0; border-radius: 8px;
+                height: 32px; padding: 0 8px;
+                font-family: 'Fira Code', monospace; font-size: 0.68rem; font-weight: 700;
+                display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+                cursor: pointer; transition: 0.18s ease;
+            }
+            .pod-icon-btn:hover {
+                background: rgba(255, 255, 255, 0.12);
+                border-color: var(--pod-accent); color: #ffffff;
+            }
+            .pod-play-btn {
+                width: 42px; height: 42px; border-radius: 50%; border: none;
+                background: linear-gradient(135deg, var(--pod-accent), var(--pod-accent-2));
+                color: #06080e; display: inline-flex; align-items: center; justify-content: center;
+                cursor: pointer; flex-shrink: 0;
+                box-shadow: 0 0 18px var(--pod-glow);
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .pod-play-btn:hover {
+                transform: scale(1.07);
+                box-shadow: 0 0 26px var(--pod-glow);
+            }
+            .pod-time {
+                font-family: 'Fira Code', monospace; font-size: 0.72rem;
+                color: #94a3b8; min-width: 42px; text-align: center; flex-shrink: 0;
+                user-select: none;
+            }
+            .pod-time.current { color: #ffffff; font-weight: 700; }
+
+            .pod-scrubber-stage {
+                position: relative; flex: 1; height: 32px;
+                display: flex; align-items: center; min-width: 110px;
+            }
+            .pod-waveform {
+                display: flex; align-items: center; justify-content: space-between;
+                gap: 2px; width: 100%; height: 26px; pointer-events: none;
+            }
+            .pod-wf-bar {
+                flex: 1; border-radius: 999px;
+                background: rgba(255, 255, 255, 0.16);
+                transition: background-color 0.15s ease, transform 0.2s ease;
+            }
+            .pod-wf-bar.is-played {
+                background: linear-gradient(180deg, var(--pod-accent-2), var(--pod-accent));
+                box-shadow: 0 0 6px var(--pod-glow);
+            }
+            .pod-seek-slider {
+                position: absolute; inset: 0; width: 100%; height: 100%;
+                opacity: 0; cursor: pointer; margin: 0; z-index: 3;
+            }
+            .pod-extras {
+                display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+            }
+
+            /* === GRILLE DES PISTES DE L'ATLAS === */
             .atlas-tracks {
                 display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;
             }
@@ -234,6 +502,13 @@
                 font-family: 'Fira Code', monospace; font-size: 0.67rem; font-weight: 700;
                 padding: 2px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.08);
                 color: #ffcc00; white-space: nowrap;
+            }
+
+            @media (max-width: 760px) {
+                .pod-top-row { flex-direction: column; align-items: stretch; }
+                .pod-dl-btn { justify-content: center; width: 100%; }
+                .pod-player-bar { flex-wrap: wrap; justify-content: space-between; }
+                .pod-scrubber-stage { order: -1; flex: 1 1 100%; margin-bottom: 4px; }
             }
         `;
         document.head.appendChild(style);
@@ -265,7 +540,7 @@
             }
         }
 
-        // 2. Inject Unified Corpus Atlas
+        // 2. Inject Unified Corpus Atlas + Online Podcast Player
         if (!document.getElementById('sun-corpus-atlas')) {
             const renderCol = (trackKey, titleFr, titleEn, accentColor) => {
                 const links = CORPUS.filter(item => item.track === trackKey).map(item => {
@@ -282,6 +557,14 @@
                 </div>`;
             };
 
+            // Generate 44 organic waveform bars
+            const BAR_COUNT = 44;
+            let waveformBarsHTML = '';
+            for (let i = 0; i < BAR_COUNT; i++) {
+                const h = Math.round(24 + 72 * Math.abs(Math.sin(i * 0.47 + 0.6) * 0.68 + Math.cos(i * 1.13) * 0.32));
+                waveformBarsHTML += `<span class="pod-wf-bar" style="height:${Math.min(100, Math.max(20, h))}%;"></span>`;
+            }
+
             const wrapper = document.createElement('section');
             wrapper.id = 'sun-corpus-atlas';
             wrapper.innerHTML = `
@@ -294,6 +577,64 @@
                         ⏱️ <span lang="fr">Méditation 144 blocs/j · Synchro...</span><span lang="en">144 blocks/day · Syncing...</span>
                     </div>
                 </div>
+
+                <!-- LECTEUR PODCAST DYNAMIQUE FR / EN -->
+                <div class="atlas-podcast-card" id="atlas-podcast-player" role="region" aria-label="Podcast Audio — The Sun Standard">
+                    <audio id="atlas-pod-audio" preload="metadata"></audio>
+                    <div class="pod-top-row">
+                        <div class="pod-brand-group">
+                            <div class="pod-disc-orb" id="atlas-pod-orb" title="Lire / Pause">
+                                <div id="atlas-pod-svg"></div>
+                                <div class="pod-eq-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+                                <span class="pod-flag-chip" id="atlas-pod-flag">🇫🇷 FR</span>
+                            </div>
+                            <div class="pod-meta">
+                                <div class="pod-kicker-row">
+                                    <span class="pod-kicker-text" id="atlas-pod-kicker"></span>
+                                    <button type="button" class="pod-lang-pill" id="atlas-pod-edition" title="Basculer la langue / Switch language"></button>
+                                </div>
+                                <h4 class="pod-title" id="atlas-pod-title"></h4>
+                                <p class="pod-desc" id="atlas-pod-desc"></p>
+                            </div>
+                        </div>
+
+                        <a id="atlas-pod-dl" class="pod-dl-btn" href="audio/thesunstandard-synthese-fr.mp3" download="thesunstandard-synthese-fr.mp3">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span id="atlas-pod-dl-text">Télécharger .MP3 (FR)</span>
+                        </a>
+                    </div>
+
+                    <div class="pod-player-bar">
+                        <div class="pod-transport">
+                            <button type="button" class="pod-icon-btn" id="atlas-pod-back" title="-15s" aria-label="-15 secondes">↺ 15s</button>
+                            <button type="button" class="pod-play-btn" id="atlas-pod-play" aria-label="Play">
+                                <svg id="atlas-pod-play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <polygon points="6,4 20,12 6,20"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="pod-icon-btn" id="atlas-pod-fwd" title="+15s" aria-label="+15 secondes">15s ↻</button>
+                        </div>
+
+                        <span class="pod-time current" id="atlas-pod-cur">00:00</span>
+
+                        <div class="pod-scrubber-stage">
+                            <div class="pod-waveform" id="atlas-pod-waveform">${waveformBarsHTML}</div>
+                            <input type="range" class="pod-seek-slider" id="atlas-pod-seek" min="0" max="1000" value="0" step="1" aria-label="Progression audio">
+                        </div>
+
+                        <span class="pod-time" id="atlas-pod-dur">--:--</span>
+
+                        <div class="pod-extras">
+                            <button type="button" class="pod-icon-btn" id="atlas-pod-speed" title="Vitesse de lecture / Playback speed">1×</button>
+                            <button type="button" class="pod-icon-btn" id="atlas-pod-mute" title="Son / Mute" aria-label="Mute">🔊</button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="atlas-tracks">
                     ${renderCol('tetralogy', 'I. La Tétralogie Fondatrice', 'I. The Core Tetralogy', '#ffcc00')}
                     ${renderCol('math', 'II. Temps Complexe & Spectre', 'II. Complex Time & Spectrum', '#00e5ff')}
@@ -309,6 +650,8 @@
                 article.appendChild(wrapper);
             }
 
+            initPodcastController();
+
             // Live Mempool Heartbeat sync
             fetch('https://mempool.space/api/v1/blocks')
                 .then(r => r.ok ? r.json() : null)
@@ -322,6 +665,187 @@
                 })
                 .catch(() => {});
         }
+    }
+
+    function initPodcastController() {
+        const card = document.getElementById('atlas-podcast-player');
+        const audio = document.getElementById('atlas-pod-audio');
+        if (!card || !audio) return;
+
+        const orb = document.getElementById('atlas-pod-orb');
+        const svgBox = document.getElementById('atlas-pod-svg');
+        const flagChip = document.getElementById('atlas-pod-flag');
+        const kickerEl = document.getElementById('atlas-pod-kicker');
+        const editionBtn = document.getElementById('atlas-pod-edition');
+        const titleEl = document.getElementById('atlas-pod-title');
+        const descEl = document.getElementById('atlas-pod-desc');
+        const dlBtn = document.getElementById('atlas-pod-dl');
+        const dlText = document.getElementById('atlas-pod-dl-text');
+        const playBtn = document.getElementById('atlas-pod-play');
+        const playIcon = document.getElementById('atlas-pod-play-icon');
+        const backBtn = document.getElementById('atlas-pod-back');
+        const fwdBtn = document.getElementById('atlas-pod-fwd');
+        const curEl = document.getElementById('atlas-pod-cur');
+        const durEl = document.getElementById('atlas-pod-dur');
+        const seekInput = document.getElementById('atlas-pod-seek');
+        const wfBars = Array.from(document.querySelectorAll('#atlas-pod-waveform .pod-wf-bar'));
+        const speedBtn = document.getElementById('atlas-pod-speed');
+        const muteBtn = document.getElementById('atlas-pod-mute');
+
+        const SPEEDS = [1, 1.25, 1.5, 1.75, 2];
+        let speedIdx = 0;
+        let activeTrackLang = null;
+        let isScrubbing = false;
+
+        function renderPlayIcon(playing) {
+            card.classList.toggle('is-playing', playing);
+            const cfg = PODCAST_CONFIG[activeTrackLang || 'fr'];
+            playBtn.setAttribute('aria-label', playing ? cfg.pauseAria : cfg.playAria);
+            playIcon.innerHTML = playing
+                ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+                : '<polygon points="6,4 20,12 6,20"/>';
+        }
+
+        function paintWaveform(ratio) {
+            const clamped = Math.max(0, Math.min(1, ratio || 0));
+            const activeBars = Math.round(clamped * wfBars.length);
+            for (let i = 0; i < wfBars.length; i++) {
+                wfBars[i].classList.toggle('is-played', i < activeBars);
+            }
+        }
+
+        function applyLanguage(lang) {
+            const normalized = lang === 'en' ? 'en' : 'fr';
+            if (normalized === activeTrackLang) return;
+
+            const wasPlaying = !audio.paused;
+            activeTrackLang = normalized;
+            const cfg = PODCAST_CONFIG[normalized];
+
+            card.classList.toggle('is-en', normalized === 'en');
+            svgBox.innerHTML = cfg.svgArtwork;
+            flagChip.textContent = `${cfg.flag} ${cfg.code}`;
+            kickerEl.textContent = `🎧 ${cfg.kicker}`;
+            editionBtn.textContent = `${cfg.flag} ${cfg.edition}`;
+            titleEl.innerHTML = cfg.title;
+            descEl.textContent = cfg.desc;
+
+            dlBtn.href = cfg.src;
+            dlBtn.setAttribute('download', cfg.filename);
+            dlText.textContent = cfg.dlLabel;
+
+            // Switch audio source cleanly
+            audio.pause();
+            audio.src = cfg.src;
+            audio.playbackRate = SPEEDS[speedIdx];
+            audio.load();
+
+            curEl.textContent = '00:00';
+            durEl.textContent = '--:--';
+            seekInput.value = '0';
+            paintWaveform(0);
+            renderPlayIcon(false);
+
+            // If user switched language mid-listen, seamlessly start the translated track
+            if (wasPlaying) {
+                audio.play().catch(() => {});
+            }
+        }
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play().catch(() => {});
+            } else {
+                audio.pause();
+            }
+        }
+
+        playBtn.addEventListener('click', togglePlay);
+        orb.addEventListener('click', togglePlay);
+
+        backBtn.addEventListener('click', () => {
+            if (Number.isFinite(audio.duration)) {
+                audio.currentTime = Math.max(0, audio.currentTime - 15);
+            }
+        });
+
+        fwdBtn.addEventListener('click', () => {
+            if (Number.isFinite(audio.duration)) {
+                audio.currentTime = Math.min(audio.duration, audio.currentTime + 15);
+            }
+        });
+
+        speedBtn.addEventListener('click', () => {
+            speedIdx = (speedIdx + 1) % SPEEDS.length;
+            audio.playbackRate = SPEEDS[speedIdx];
+            speedBtn.textContent = `${SPEEDS[speedIdx]}×`;
+        });
+
+        muteBtn.addEventListener('click', () => {
+            audio.muted = !audio.muted;
+            muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+        });
+
+        // Clicking the edition pill toggles the page language (or player language if page lacks setLang)
+        editionBtn.addEventListener('click', () => {
+            const nextLang = activeTrackLang === 'fr' ? 'en' : 'fr';
+            if (typeof window.setLang === 'function') {
+                window.setLang(nextLang);
+            } else {
+                applyLanguage(nextLang);
+            }
+        });
+
+        seekInput.addEventListener('input', () => {
+            isScrubbing = true;
+            const ratio = Number(seekInput.value) / 1000;
+            paintWaveform(ratio);
+            if (Number.isFinite(audio.duration)) {
+                curEl.textContent = formatAudioTime(ratio * audio.duration);
+            }
+        });
+
+        seekInput.addEventListener('change', () => {
+            const ratio = Number(seekInput.value) / 1000;
+            if (Number.isFinite(audio.duration)) {
+                audio.currentTime = ratio * audio.duration;
+            }
+            isScrubbing = false;
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            durEl.textContent = formatAudioTime(audio.duration);
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (isScrubbing) return;
+            curEl.textContent = formatAudioTime(audio.currentTime);
+            if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                const ratio = audio.currentTime / audio.duration;
+                seekInput.value = String(Math.round(ratio * 1000));
+                paintWaveform(ratio);
+            }
+        });
+
+        audio.addEventListener('play', () => renderPlayIcon(true));
+        audio.addEventListener('pause', () => renderPlayIcon(false));
+        audio.addEventListener('ended', () => {
+            renderPlayIcon(false);
+            paintWaveform(1);
+        });
+
+        // Synchronisation automatique avec le sélecteur FR / EN de n'importe quelle page du corpus
+        const syncFromPage = () => applyLanguage(detectActiveLang());
+        window.addEventListener('sun-lang-change', syncFromPage);
+
+        const langObserver = new MutationObserver(syncFromPage);
+        if (document.body) {
+            langObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'lang', 'data-lang'] });
+        }
+        langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'lang', 'data-lang'] });
+
+        // Initialisation
+        syncFromPage();
     }
 
     if (document.readyState === 'loading') {
