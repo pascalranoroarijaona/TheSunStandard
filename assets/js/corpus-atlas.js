@@ -283,9 +283,11 @@
     }
 
     function injectCorpusAtlas() {
+        const topSlot = document.getElementById('corpus-atlas-top');
         const article = document.querySelector('article');
-        if (!article) return;
-
+        const host = topSlot || article || document.querySelector('main');
+        if (!host) return;
+        
         const currentFile = window.location.pathname.split('/').pop() || 'index.html';
         const currentEntry = CORPUS.find(item => item.file === currentFile);
         const homeHref = document.querySelector('nav a.logo')?.getAttribute('href') || '../index.html';
@@ -743,10 +745,12 @@
         `;
         document.head.appendChild(style);
 
-        const anchorBefore = article.querySelector('.author-section') || article.querySelector('.article-navigation');
+        const anchorBefore = article
+            ? (article.querySelector('.author-section') || article.querySelector('.article-navigation'))
+            : null;
 
         // 1. Inject Plain-Language Enclave at the very end of the article content if not already hardcoded
-        if (currentEntry && !document.getElementById('enclave-vulgarisation')) {
+        if (article && currentEntry && !document.getElementById('enclave-vulgarisation')) {
             const enclave = document.createElement('aside');
             enclave.id = 'enclave-vulgarisation';
             enclave.className = 'sun-auto-enclave';
@@ -911,11 +915,17 @@
                 </div>
             `;
 
-            const navBlock = article.querySelector('.article-navigation');
-            if (navBlock) {
-                navBlock.parentNode.insertBefore(wrapper, navBlock);
+            if (topSlot) {
+                topSlot.appendChild(wrapper);
+            } else if (article) {
+                const navBlock = article.querySelector('.article-navigation');
+                if (navBlock) {
+                    navBlock.parentNode.insertBefore(wrapper, navBlock);
+                } else {
+                    article.appendChild(wrapper);
+                }
             } else {
-                article.appendChild(wrapper);
+                host.appendChild(wrapper);
             }
 
             // Cross-hover from 4-column list to 3D planets
