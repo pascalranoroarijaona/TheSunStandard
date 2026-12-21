@@ -1137,49 +1137,66 @@
         <span lang="en">🎬 Understanding the thermodynamic emergence of time (Alain Connes & Carlo Rovelli) — The physical foundation of KMS flow:</span>
     </p>
 
-    <div class="yt-gadget" id="thermal-time-gadget">
-        <!-- Lecteur Principal -->
+    <!-- BLOC VIDÉO : TEMPS THERMIQUE & FLOT KMS (CONNES & ROVELLI) -->
+<div style="margin: 2.4rem 0;">
+    <p style="font-family: var(--font-ui); font-size: 0.92rem; color: var(--sun-yellow); text-align: center; margin-bottom: 0.85rem; font-weight: 600;">
+        <span lang="fr">🎬 Comprendre l'émergence thermodynamique du temps (Alain Connes & Carlo Rovelli) — Le socle physique du flot KMS :</span>
+        <span lang="en">🎬 Understanding the thermodynamic emergence of time (Alain Connes & Carlo Rovelli) — The physical foundation of KMS flow:</span>
+    </p>
+
+    <div class="yt-gadget" id="thermal-time-gadget" role="region" aria-label="Galerie vidéo Temps Thermique">
+        <!-- Lecteur vidéo principal -->
         <div class="yt-player">
-            <iframe id="yt-main-iframe"
+            <iframe
+                id="thermal-main-player"
                 src="https://youtube.com"
-                title="Is Time Real? The Physics Behind the Illusion of Time"
+                title="Lecteur Playlist Temps Thermique"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                loading="lazy"
                 allowfullscreen>
             </iframe>
         </div>
 
-        <!-- Colonne Playlist -->
+        <!-- Liste des vidéos -->
         <div class="yt-playlist">
             <div class="yt-playlist-header">
-                <span lang="fr">⏱ Playlist Temps Thermique</span>
-                <span lang="en">⏱ Thermal Time Playlist</span>
+                <span lang="fr">⏱ Playlist Temps Thermique (3 vidéos)</span>
+                <span lang="en">⏱ Thermal Time Playlist (3 videos)</span>
             </div>
 
-            <!-- Vidéo 1 : Quanta Magazine (Active par défaut) -->
-            <div class="yt-item active" onclick="switchThermalVideo(this, 'PuLaUYQFIwg', 'Is Time Real? The Physics Behind the Illusion of Time')">
-                <img src="https://ytimg.com" alt="Quanta Magazine - Is Time Real?">
-                <span>
-                    <strong style="color: var(--sun-yellow);">[EN]</strong> Quanta Magazine — Is Time Real? (Carlo Rovelli)
-                </span>
+            <div class="yt-item active" onclick="playThermalVideo('PuLaUYQFIwg', this)">
+                <img src="https://youtube.com" alt="Miniature vidéo 1" loading="lazy">
+                <span>1. [EN] Is Time Real? The Physics Behind the Illusion of Time | Quanta Magazine</span>
             </div>
 
-            <!-- Vidéo 2 : Alain Connes en Français -->
-            <div class="yt-item" onclick="switchThermalVideo(this, 'ODAngTW8deg', 'Alain Connes - Temps et aléa du quantique')">
-                <img src="https://ytimg.com" alt="Alain Connes - Temps et aléa du quantique">
-                <span>
-                    <strong style="color: var(--fuchsia-soft);">[FR]</strong> Alain Connes — Temps et aléa du quantique
-                </span>
+            <div class="yt-item" onclick="playThermalVideo('ODAngTW8deg', this)">
+                <img src="https://youtube.com" alt="Miniature vidéo 2" loading="lazy">
+                <span>2. [FR] Alain Connes — Temps et aléa du quantique</span>
             </div>
 
-            <!-- Vidéo 3 : Royal Institution Carlo Rovelli -->
-            <div class="yt-item" onclick="switchThermalVideo(this, '-6rWqJhDv7M', 'The Physics and Philosophy of Time - Carlo Rovelli')">
-                <img src="https://ytimg.com" alt="Royal Institution - Carlo Rovelli">
-                <span>
-                    <strong style="color: var(--sun-yellow);">[EN]</strong> Royal Institution — The Physics & Philosophy of Time
-                </span>
+            <div class="yt-item" onclick="playThermalVideo('-6rWqJhDv7M', this)">
+                <img src="https://youtube.com" alt="Miniature vidéo 3" loading="lazy">
+                <span>3. [EN] The Physics and Philosophy of Time | Carlo Rovelli (Royal Institution)</span>
             </div>
         </div>
     </div>
+</div>
+
+<script>
+function playThermalVideo(videoId, element) {
+    const iframe = document.getElementById('thermal-main-player');
+    if (iframe) {
+        iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1';
+    }
+    const items = document.querySelectorAll('#thermal-time-gadget .yt-item');
+    items.forEach(item => item.classList.remove('active'));
+    if (element) {
+        element.classList.add('active');
+    }
+}
+</script>
+
 </div>
 
 <!-- Script de navigation de la playlist (à placer ici ou avant </body>) -->
