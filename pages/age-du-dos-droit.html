@@ -2577,6 +2577,538 @@ if __name__ == "__main__":
         }
     })();
     </script>
+
+    <!-- ===================================================================== -->
+    <!-- ANIMATION WEBGL 3D : LA POUTRE DE LA LIGNE 1/2 (COSMOS TOUT DORÉ)       -->
+    <!-- ===================================================================== -->
+    <section id="dame-ligne-demi-section" aria-label="Animation WebGL 3D de la funambuliste dorée sur la ligne 1/2" style="margin: 3.4rem 0 2.6rem; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 204, 0, 0.62); background: #070502; box-shadow: 0 26px 72px rgba(0, 0, 0, 0.94), 0 0 48px rgba(255, 196, 0, 0.22), 0 0 28px rgba(255, 224, 102, 0.16); font-family: var(--font-ui);">
+        <div style="padding: 1.35rem 1.55rem 1rem; text-align: center; background: linear-gradient(180deg, rgba(255, 196, 0, 0.14) 0%, rgba(7, 5, 2, 0) 100%);">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; color: var(--sun-yellow); margin-bottom: 0.3rem;">
+                <span lang="fr">✨ WebGL 3D · Cosmos Doré · Slackline en Profondeur (Z)</span>
+                <span lang="en">✨ 3D WebGL · Golden Cosmos · Depth Slackline (Z)</span>
+            </div>
+            <h3 style="margin: 0; font-size: clamp(1.22rem, 2.6vw, 1.68rem); font-weight: 800; color: #fff8db; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 24px rgba(255, 204, 0, 0.55);">
+                <span lang="fr">La Poutre de Vie — Funambule d'Or sur la Ligne 1/2</span>
+                <span lang="en">The Beam of Life — Golden Tightrope Walker on 1/2</span>
+            </h3>
+            <p style="margin: 0.45rem auto 0; max-width: 760px; font-size: 0.89rem; color: #fef3c7; text-align: center; line-height: 1.6;">
+                <span lang="fr"><em>« Un pied devant l'autre, les bras grands ouverts en balancier : la vie avance en équilibre dynamique le long de l'axe <code>1/2</code>. »</em> Déplacez la souris pour tourner autour d'elle · Cliquez pour une onde stellaire.</span>
+                <span lang="en"><em>"One foot in front of the other, arms wide like a balancing pole: life walks in dynamic equilibrium along the <code>1/2</code> axis."</em> Move the mouse to orbit · Click for a stellar wave.</span>
+            </p>
+        </div>
+
+        <div style="position: relative; width: 100%; height: 560px; background: #070502;">
+            <canvas id="spectralLadyWebGL" style="display: block; width: 100%; height: 100%; cursor: pointer;"></canvas>
+        </div>
+
+        <!-- Barre de contrôles complète : Vitesse, Replay, Boucle auto, Pulsion -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 0.9rem 1.4rem; background: rgba(16, 11, 3, 0.96); border-top: 1px solid rgba(255, 204, 0, 0.28); font-family: var(--font-ui);">
+            <span id="lady-gl-phase" style="font-family: var(--font-mono); font-size: 0.74rem; color: #fde68a; min-width: 240px;">
+                ⚡ WebGL 3D : Assemblage stellaire autour de Re(s) = 1/2…
+            </span>
+
+            <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 190px; max-width: 270px;">
+                <label for="lady-speed-slider" style="font-family: var(--font-mono); font-size: 0.72rem; color: #fde68a; white-space: nowrap;">
+                    <span lang="fr">Vitesse :</span><span lang="en">Speed:</span>
+                </label>
+                <input type="range" id="lady-speed-slider" min="0.2" max="2.5" step="0.1" value="1.0" style="flex: 1; accent-color: #ffcc00; cursor: pointer;">
+                <span id="lady-speed-val" style="font-family: var(--font-mono); font-size: 0.72rem; color: #fff; min-width: 34px;">1.0×</span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <label style="display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 0.72rem; color: #fef3c7; cursor: pointer; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255, 204, 0, 0.38); background: rgba(255, 204, 0, 0.08);">
+                    <input type="checkbox" id="lady-loop-toggle" checked style="accent-color: #ffcc00; cursor: pointer;">
+                    <span lang="fr">Boucle auto</span><span lang="en">Auto-loop</span>
+                </label>
+                <button type="button" class="ui-btn active" id="lady-gl-reassemble">
+                    <span lang="fr">↺ Replay</span><span lang="en">↺ Replay</span>
+                </button>
+                <button type="button" class="ui-btn fuchsia-cta" id="lady-gl-pulse">
+                    🌟 <span lang="fr">Pulsion</span><span lang="en">Pulse</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    (function() {
+        const canvas = document.getElementById('spectralLadyWebGL');
+        if (!canvas) return;
+        const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+        if (!gl) return;
+
+        const phaseEl = document.getElementById('lady-gl-phase');
+        const speedSlider = document.getElementById('lady-speed-slider');
+        const speedValEl = document.getElementById('lady-speed-val');
+        const loopToggle = document.getElementById('lady-loop-toggle');
+
+        // -----------------------------------------------------------------
+        // 1. GÉNÉRATION DU MAILLAGE 3D (SILHOUETTE AFFINÉE, 14 000+ PTS)
+        // -----------------------------------------------------------------
+        const positions = [];
+        const normals = [];
+        const seeds = []; // [phase, type, side(-1/1), tVal]
+
+        function pushPt(x, y, z, nx, ny, nz, phase, type, side, tVal) {
+            positions.push(x, y, z);
+            normals.push(nx, ny, nz);
+            seeds.push(phase, type, side, tVal);
+        }
+
+        function addRing(y, rx, rz, count, offsetX, offsetZ, type, tVal) {
+            for (let i = 0; i < count; i++) {
+                const theta = (i / count) * Math.PI * 2;
+                const nx = Math.cos(theta);
+                const nz = Math.sin(theta);
+                const side = nx >= 0 ? 1.0 : -1.0;
+                pushPt(offsetX + rx * nx, y, offsetZ + rz * nz, nx, 0.12, nz, theta, type, side, tVal);
+            }
+        }
+
+        // A. Tête sculptée fine
+        for (let i = 0; i < 24; i++) {
+            const v = i / 23;
+            const ang = (v - 0.5) * Math.PI;
+            const r = 0.128 * Math.cos(ang);
+            const y = 1.48 + 0.16 * Math.sin(ang);
+            addRing(y, r, r * 1.08, 34, 0, 0, 1.0, v);
+        }
+
+        // B. Cou & clavicules affinés
+        for (let i = 0; i < 14; i++) {
+            const t = i / 13;
+            const y = 1.24 + t * 0.11;
+            addRing(y, 0.062 + (1 - t) * 0.026, 0.058, 28, 0, 0, 1.0, t);
+        }
+
+        // C. Torse, Poitrine, Taille & Hanches PLUS LÉGÈRES (silhouette élancée)
+        for (let i = 0; i < 86; i++) {
+            const t = i / 85;
+            const y = 0.08 + t * 1.16;
+            const shoulder = Math.exp(-Math.pow((t - 0.96) / 0.12, 2)) * 0.095;
+            const bust = Math.exp(-Math.pow((t - 0.78) / 0.14, 2)) * 0.078;
+            const waist = -Math.exp(-Math.pow((t - 0.52) / 0.18, 2)) * 0.052;
+            const hips = Math.exp(-Math.pow((t - 0.16) / 0.19, 2)) * 0.062;
+            const rx = 0.148 + shoulder + bust * 0.45 + waist + hips;
+            const rz = 0.092 + bust * 0.72 + waist * 0.35 + hips * 0.42;
+            addRing(y, rx, rz, 54, 0, 0, 1.0, t);
+        }
+
+        // D. Bras GRANDS OUVERTS EN BALANCIER (plus fins) + 5 doigts
+        for (const side of [-1, 1]) {
+            const type = side < 0 ? 2.0 : 3.0;
+            for (let i = 0; i < 48; i++) {
+                const t = i / 47;
+                const x = side * (0.24 + t * 0.74);
+                const y = 1.18 - Math.sin(t * 1.1) * 0.105 + t * 0.03;
+                const z = -0.02 + Math.sin(t * Math.PI) * 0.055;
+                const r = 0.041 * (1 - t * 0.40);
+                addRing(y, r, r, 18, x, z, type, t);
+            }
+            const px0 = side * 0.98;
+            const py0 = 1.11;
+            const pz0 = -0.02;
+            for (let i = 0; i < 12; i++) {
+                const u = i / 11;
+                const px = px0 + side * u * 0.072;
+                addRing(py0 - u * 0.01, 0.019, 0.032 * (1 - u * 0.18), 16, px, pz0, type, 0.92 + u * 0.04);
+            }
+            const fingers = [
+                { dz: 0.042,  dy: -0.01, len: 0.070, spreadZ: 0.55 },
+                { dz: 0.019,  dy: 0.005, len: 0.092, spreadZ: 0.18 },
+                { dz: 0.000,  dy: 0.008, len: 0.102, spreadZ: 0.00 },
+                { dz: -0.019, dy: 0.005, len: 0.091, spreadZ: -0.18 },
+                { dz: -0.036, dy: -0.008, len: 0.070, spreadZ: -0.45 }
+            ];
+            fingers.forEach(f => {
+                for (let k = 0; k < 10; k++) {
+                    const u = k / 9;
+                    const fx = px0 + side * (0.070 + u * f.len * 0.92);
+                    const fy = py0 + f.dy - u * 0.012;
+                    const fz = pz0 + f.dz + Math.sin(f.spreadZ) * u * f.len;
+                    addRing(fy, 0.007 * (1 - u * 0.35), 0.007 * (1 - u * 0.35), 6, fx, fz, type, 0.96 + u * 0.04);
+                }
+            });
+        }
+
+        // E. Jambes AFFINÉES ALIGNÉES SUR LA SLACKLINE (x proche de 0, l'une devant l'autre en Z)
+        for (const side of [-1, 1]) {
+            const type = side < 0 ? 4.0 : 5.0;
+            for (let i = 0; i < 68; i++) {
+                const t = i / 67;
+                const y = 0.08 - t * 1.32;
+                const x = side * (0.092 * (1 - t * 0.92));
+                const thigh = (1 - t) * 0.056;
+                const calf = Math.exp(-Math.pow((t - 0.66) / 0.15, 2)) * 0.022;
+                const r = 0.038 + thigh + calf;
+                addRing(y, r, r * 1.06, 24, x, 0, type, t);
+            }
+            const footX = side * 0.007;
+            const footY = -1.27;
+            for (let i = 0; i < 18; i++) {
+                const u = i / 17;
+                const z = -0.055 + u * 0.19;
+                const width = 0.031 + Math.sin(u * Math.PI) * 0.014;
+                const height = 0.025 * (1 - u * 0.45);
+                for (let k = 0; k < 12; k++) {
+                    const th = (k / 12) * Math.PI * 2;
+                    pushPt(
+                        footX + width * Math.cos(th),
+                        footY + height * Math.sin(th) * (Math.sin(th) > 0 ? 1.0 : 0.35),
+                        z,
+                        Math.cos(th), Math.sin(th), 0.3,
+                        th, type, side, 0.96 + u * 0.04
+                    );
+                }
+            }
+            for (let oi = 0; oi < 5; oi++) {
+                const frac = oi / 4;
+                const ox = footX + side * (-0.023 + frac * 0.046);
+                const toeLen = 0.046 * (1 - frac * 0.35);
+                for (let k = 0; k < 6; k++) {
+                    const u = k / 5;
+                    pushPt(ox, footY - 0.018, 0.135 + u * toeLen, 0, 0.6, 0.8, oi + u, type, side, 1.0);
+                }
+            }
+        }
+
+        // F. Cœur Bitcoin rayonnant au centre exact de 1/2
+        for (let i = 0; i < 520; i++) {
+            const th = Math.random() * Math.PI * 2;
+            const ph = Math.acos(2 * Math.random() - 1);
+            const r = 0.014 + Math.pow(Math.random(), 0.55) * 0.125;
+            pushPt(
+                r * Math.sin(ph) * Math.cos(th),
+                0.99 + r * Math.cos(ph),
+                0.10 + r * Math.sin(ph) * Math.sin(th),
+                0, 0, 1, th, 6.0, 0.0, Math.random()
+            );
+        }
+
+        // G. Chevelure stellaire balayée VERS L'ARRIÈRE (-Z) et ondulante
+        for (let s = 0; s < 68; s++) {
+            const crown = Math.random();
+            const ang = (Math.random() - 0.5) * Math.PI * 1.15;
+            const x0 = Math.sin(ang) * 0.12;
+            const y0 = 1.44 + crown * 0.20;
+            const z0 = -0.04 - Math.cos(ang) * 0.085;
+            const strandLen = 0.45 + Math.random() * 0.85;
+            for (let k = 0; k < 22; k++) {
+                const u = k / 21;
+                pushPt(
+                    x0 * (1 + u * 0.52),
+                    y0 - u * 0.34,
+                    z0 - u * strandLen,
+                    0, 0.5, -0.85,
+                    s * 0.37, 7.0, x0 >= 0 ? 1.0 : -1.0, u
+                );
+            }
+        }
+
+        // H. Étoiles et poussière cosmique en 3D
+        for (let i = 0; i < 1600; i++) {
+            const side = Math.random() > 0.5 ? 1.0 : -1.0;
+            pushPt(
+                side * (0.35 + Math.random() * 3.4),
+                -1.6 + Math.random() * 3.9,
+                -4.0 + Math.random() * 6.0,
+                0, 0, 1,
+                Math.random() * Math.PI * 2, 8.0, side, Math.random()
+            );
+        }
+
+        // I. LA POUTRE / SLACKLINE EN PROFONDEUR (-Z → +Z)
+        for (let i = 0; i < 900; i++) {
+            const z = -5.5 + (i / 899) * 9.0;
+            const xOff = (Math.random() - 0.5) * 0.072;
+            const yOff = (Math.random() - 0.5) * 0.02;
+            pushPt(xOff, -1.30 + yOff, z, 0, 1, 0, z, 9.0, xOff >= 0 ? 1.0 : -1.0, (z + 5.5) / 9.0);
+        }
+
+        // -----------------------------------------------------------------
+        // 2. SHADERS GLSL (COSMOS TOUT DORÉ + MARCHE FUNAMBULE)
+        // -----------------------------------------------------------------
+        const vsSource = `
+            attribute vec3 a_pos;
+            attribute vec3 a_norm;
+            attribute vec4 a_seed;
+
+            uniform float u_time;
+            uniform float u_assemble;
+            uniform float u_pulse;
+            uniform vec2 u_mouse;
+            uniform float u_aspect;
+
+            varying float v_type;
+            varying float v_depth;
+            varying float v_light;
+            varying float v_glow;
+
+            mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+
+            void main() {
+                vec3 p = a_pos;
+                vec3 n = a_norm;
+                float type = a_seed.y;
+                float side = a_seed.z;
+                float tVal = a_seed.w;
+                float walk = u_time * 1.9;
+
+                float swayRoll = sin(walk) * 0.075 + sin(walk * 2.0 + 0.6) * 0.025;
+                float hipBob = abs(sin(walk)) * 0.028;
+
+                if (type == 9.0) {
+                    float sag = exp(-pow(p.z * 0.55, 2.0)) * (0.045 + 0.015 * abs(sin(walk)));
+                    p.y -= sag;
+                    p.x += sin(u_time * 6.0 + p.z * 2.5) * 0.014 * exp(-pow(p.z * 0.4, 2.0));
+                }
+
+                if (type >= 1.0 && type <= 7.0) {
+                    p.y += hipBob;
+                    if (type == 1.0 || type == 6.0 || type == 7.0) {
+                        p.x += swayRoll * (p.y - 0.1) * 0.35;
+                    }
+                }
+                if (type == 2.0) {
+                    p.y += -swayRoll * 1.85 * tVal + sin(walk * 1.5) * 0.045 * tVal;
+                    p.z += cos(walk) * 0.07 * tVal;
+                } else if (type == 3.0) {
+                    p.y += swayRoll * 1.85 * tVal - sin(walk * 1.5) * 0.045 * tVal;
+                    p.z += -cos(walk) * 0.07 * tVal;
+                } else if (type == 4.0) {
+                    float stepZ = sin(walk) * 0.24;
+                    float liftY = max(0.0, cos(walk)) * 0.11;
+                    p.z += stepZ * tVal;
+                    p.y += liftY * pow(tVal, 1.3);
+                    p.x -= max(0.0, cos(walk)) * 0.04 * sin(tVal * 3.14159);
+                } else if (type == 5.0) {
+                    float stepZ = -sin(walk) * 0.24;
+                    float liftY = max(0.0, -cos(walk)) * 0.11;
+                    p.z += stepZ * tVal;
+                    p.y += liftY * pow(tVal, 1.3);
+                    p.x += max(0.0, -cos(walk)) * 0.04 * sin(tVal * 3.14159);
+                } else if (type == 7.0) {
+                    p.x += sin(u_time * 2.1 + a_seed.x + tVal * 4.5) * 0.12 * tVal;
+                    p.y += cos(u_time * 2.7 + a_seed.x + tVal * 5.2) * 0.09 * tVal;
+                    p.z -= (0.04 * sin(u_time * 1.5 + tVal * 3.0)) * tVal;
+                }
+
+                float ease = 1.0 - pow(1.0 - u_assemble, 3.0);
+                if (type >= 1.0 && type <= 7.0) {
+                    float spread = (1.0 - ease) * 2.25;
+                    p.x += side * spread;
+                    p.z += (1.0 - ease) * sin(a_seed.x * 5.0) * 1.3;
+                }
+
+                float yaw = 0.42 + (u_mouse.x - 0.5) * 1.35 + sin(u_time * 0.22) * 0.16;
+                float pitch = 0.12 + (u_mouse.y - 0.5) * 0.28;
+                p.xz = rot(yaw) * p.xz;
+                n.xz = rot(yaw) * n.xz;
+                p.yz = rot(pitch) * p.yz;
+                n.yz = rot(pitch) * n.yz;
+
+                float camZ = 4.15;
+                float z = max(0.4, camZ - p.z);
+                float fov = 1.52;
+                gl_Position = vec4(p.x * fov / (u_aspect * z), (p.y - 0.02) * fov / z, clamp(p.z / 7.0, -0.99, 0.99), 1.0);
+
+                vec3 lightDir = normalize(vec3(0.45, 0.72, 0.85));
+                float diff = max(0.0, dot(normalize(n), lightDir));
+                float rim = pow(1.0 - abs(normalize(n).z), 1.65);
+                v_light = 0.36 + diff * 0.52 + rim * 0.88;
+
+                float baseSize = 2.0;
+                if (type == 6.0) baseSize = 4.2;
+                else if (type == 7.0) baseSize = 1.9;
+                else if (type == 8.0) baseSize = 2.6 + sin(u_time * 3.0 + a_seed.x) * 1.1;
+                else if (type == 9.0) baseSize = 3.1;
+
+                float pulseBoost = 1.0 + u_pulse * 0.6;
+                gl_PointSize = clamp((baseSize * pulseBoost) * (3.2 / max(0.8, z)), 1.1, 10.0);
+
+                v_type = type;
+                v_depth = clamp((p.z + 4.0) / 7.0, 0.0, 1.0);
+                v_glow = 0.62 + 0.38 * sin(u_time * 3.2 + a_seed.x) + u_pulse * 0.72;
+            }
+        `;
+
+        const fsSource = `
+            precision highp float;
+            varying float v_type;
+            varying float v_depth;
+            varying float v_light;
+            varying float v_glow;
+
+            void main() {
+                vec2 c = gl_PointCoord - vec2(0.5);
+                float d = length(c);
+                if (d > 0.5) discard;
+
+                float alpha = smoothstep(0.5, 0.04, d);
+                alpha *= alpha;
+
+                // Palette COSMOS TOUT DORÉ
+                vec3 deepGold   = vec3(0.42, 0.24, 0.04); // Or bronze cosmique (ombres / relief)
+                vec3 warmGold   = vec3(0.95, 0.68, 0.14); // Or ambré chaud
+                vec3 brightGold = vec3(1.00, 0.88, 0.42); // Or solaire lumineux
+                vec3 starWhite  = vec3(1.00, 0.98, 0.84); // Blanc-or incandescent
+
+                vec3 col = mix(warmGold, brightGold, clamp(v_light * 0.72, 0.0, 1.0));
+
+                if (v_type == 6.0) { // Cœur Bitcoin ₿
+                    col = mix(starWhite, brightGold, d * 1.4);
+                    alpha *= 0.92;
+                } else if (v_type == 7.0) { // Chevelure stellaire dorée
+                    col = mix(warmGold, starWhite, v_glow * 0.48);
+                    alpha *= 0.70;
+                } else if (v_type == 8.0) { // Étoiles de fond
+                    col = mix(brightGold, starWhite, step(0.48, fract(v_glow)));
+                    alpha *= 0.64;
+                } else if (v_type == 9.0) { // Slackline d'or
+                    col = mix(warmGold, starWhite, 0.42 * v_depth);
+                    alpha *= 0.58 + 0.38 * v_depth;
+                } else { // Corps sculpté tout en or cosmique
+                    col = mix(deepGold, col, 0.38 + 0.62 * v_depth);
+                    col = mix(col, starWhite, clamp((v_light - 0.85) * 1.4, 0.0, 0.65));
+                    alpha *= 0.42 + 0.45 * v_light;
+                }
+
+                gl_FragColor = vec4(col * v_glow, alpha);
+            }
+        `;
+
+        function compile(type, src) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            return s;
+        }
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        function makeBuf(data, attr, size) {
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+            const loc = gl.getAttribLocation(prog, attr);
+            gl.enableVertexAttribArray(loc);
+            gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+        }
+        makeBuf(positions, 'a_pos', 3);
+        makeBuf(normals, 'a_norm', 3);
+        makeBuf(seeds, 'a_seed', 4);
+        const pointCount = positions.length / 3;
+
+        const uTime = gl.getUniformLocation(prog, 'u_time');
+        const uAssemble = gl.getUniformLocation(prog, 'u_assemble');
+        const uPulse = gl.getUniformLocation(prog, 'u_pulse');
+        const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+        const uAspect = gl.getUniformLocation(prog, 'u_aspect');
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+        let mouseX = 0.5, mouseY = 0.5;
+        let simTime = 0, speed = 1.0;
+        let assemble = 0.0, dir = 1, holdTimer = 0, pulse = 0.0;
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = canvas.clientWidth, h = canvas.clientHeight;
+            if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+        }
+        new ResizeObserver(resize).observe(canvas);
+        resize();
+
+        if (speedSlider && speedValEl) {
+            speedSlider.addEventListener('input', () => {
+                speed = parseFloat(speedSlider.value);
+                speedValEl.textContent = speed.toFixed(1) + '×';
+            });
+        }
+
+        function replayAssembly() {
+            assemble = 0.0; dir = 1; holdTimer = 0; pulse = 1.0;
+        }
+
+        canvas.addEventListener('pointermove', e => {
+            const r = canvas.getBoundingClientRect();
+            mouseX = (e.clientX - r.left) / r.width;
+            mouseY = (e.clientY - r.top) / r.height;
+        });
+        canvas.addEventListener('click', () => { pulse = 1.0; });
+
+        const btnRe = document.getElementById('lady-gl-reassemble');
+        const btnPu = document.getElementById('lady-gl-pulse');
+        if (btnRe) btnRe.addEventListener('click', replayAssembly);
+        if (btnPu) btnPu.addEventListener('click', () => { pulse = 1.0; });
+
+        let last = performance.now();
+        function frame(now) {
+            requestAnimationFrame(frame);
+            const dt = Math.min((now - last) / 1000, 0.05);
+            last = now;
+
+            const sdt = dt * speed;
+            simTime += sdt;
+            pulse = Math.max(0.0, pulse - dt * 0.85);
+
+            const autoLoop = loopToggle && loopToggle.checked;
+            if (dir === 1) {
+                assemble = Math.min(1.0, assemble + sdt * 0.22);
+                if (assemble >= 1.0) {
+                    holdTimer += sdt;
+                    if (autoLoop && holdTimer > 9.0) {
+                        dir = -1;
+                        holdTimer = 0;
+                    }
+                }
+            } else {
+                assemble = Math.max(0.0, assemble - sdt * 0.28);
+                if (assemble <= 0.0) {
+                    dir = 1;
+                    pulse = 0.9;
+                }
+            }
+
+            if (phaseEl) {
+                const isEnMode = (typeof isEn === 'function' && isEn());
+                if (dir === -1) {
+                    phaseEl.textContent = isEnMode
+                        ? `✧ Returning to the stars (${Math.round(assemble * 100)}%) · ${pointCount} pts`
+                        : `✧ Retour vers les étoiles (${Math.round(assemble * 100)} %) · ${pointCount} pts`;
+                } else if (assemble < 0.98) {
+                    phaseEl.textContent = isEnMode
+                        ? `⚡ Assembling on 1/2 (${Math.round(assemble * 100)}%) · ${pointCount} pts`
+                        : `⚡ Assemblage sur 1/2 (${Math.round(assemble * 100)} %) · ${pointCount} pts`;
+                } else {
+                    phaseEl.textContent = isEnMode
+                        ? `∞ Golden Slackline Walk on 1/2 · ${pointCount} pts`
+                        : `∞ Marche funambule d'or sur la slackline 1/2 · ${pointCount} pts`;
+                }
+            }
+
+            gl.clearColor(0.025, 0.016, 0.006, 1.0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+
+            gl.uniform1f(uTime, simTime);
+            gl.uniform1f(uAssemble, assemble);
+            gl.uniform1f(uPulse, pulse);
+            gl.uniform2f(uMouse, mouseX, mouseY);
+            gl.uniform1f(uAspect, canvas.width / Math.max(1, canvas.height));
+
+            gl.drawArrays(gl.POINTS, 0, pointCount);
+        }
+        requestAnimationFrame(frame);
+    })();
+    </script>
     <!-- FINALE WEBGL : YIN & YANG COSMIQUE (432 Hz · GOOD VIBES SHADER) -->
     <section aria-label="Yin et Yang Cosmique WebGL" style="margin: 3.4rem 0 2.5rem; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 46, 147, 0.55); background: #060106; box-shadow: 0 24px 68px rgba(0, 0, 0, 0.88), 0 0 48px rgba(255, 0, 127, 0.24);">
         <div style="padding: 1.35rem 1.5rem 1rem; text-align: center; background: linear-gradient(180deg, rgba(255, 0, 127, 0.14) 0%, rgba(6, 1, 6, 0) 100%); font-family: var(--font-ui);">
