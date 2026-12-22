@@ -1,12 +1,12 @@
 {
-  "id": "1130d4c64aeb0e1277b4bb4755b4d7ac720fb6ef4b8928bfcaaeea9afad684b3",
+  "id": "f6367ac2b2446ac66129b76e2064c6a012fcc8f695271578fbbb0c879fa910c9",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797910975,
+  "created_at": 1797916256,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "1da7758ae8c8cf96101fd323721970001d222e6111b7809a746e72e211c14fb4"
+      "fbe4b9ab80799c5f8c75eb920687033097ce4495610e2899799ef123b3fcf3c2"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "9"
+      "10"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/matrice-inversee.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: matrice-inversee.html (rev 9)\n\n• SHA256: 1da7758ae8c8cf96101fd323721970001d222e6111b7809a746e72e211c14fb4\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/matrice-inversee.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/matrice-inversee.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "ddba9cca5cb3fc14ff20ca0879a8f68b239cd1a427e87e6168af323d778a9d9468680f95e515247dbe6e665393c5f3a5ed04edb7114064b6b7aec5571d07b9b2"
+  "content": "📄 Trinity Proof of Provenance: matrice-inversee.html (rev 10)\n\n• SHA256: fbe4b9ab80799c5f8c75eb920687033097ce4495610e2899799ef123b3fcf3c2\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/matrice-inversee.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/matrice-inversee.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "3bb537d7baae940e0dd6ee5b021bc885dd223036fa4271fb34cdd6eeb7191c60418a0197176e892fb070ad4d8133d16d6d2a737d7eb7abe36c114802c184cfe4"
 }
