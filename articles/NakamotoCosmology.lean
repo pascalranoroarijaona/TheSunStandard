@@ -16,6 +16,7 @@ Architecture en 7 Modules Algébriques :
   5. Symétrie miroir KMS à demi-bande Δ^(1/2) (point fixe 1/2) & factorisation de type Bost–Connes
   6. Contrainte linéaire de type Page–Wootters & semi-groupe modulaire
   7. Identité algébrique de Clausius–Jacobson & homéostasie après verrouillage Λ_DAA
+  8. Invariance d'échelle du DAA & décomposition linéaire du biais adiabatique KMS
 -/
 
 namespace NakamotoQuantumGravity
