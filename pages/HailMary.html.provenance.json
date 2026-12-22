@@ -1,12 +1,12 @@
 {
-  "id": "191bf92e92d30859b176358e76338fd40ad2a2ce1a43b08316f81e33f1442939",
+  "id": "3ae86210ee5cc36b10d4db05cdc276b37096a1ad8b3d8d7f0eb38abf948040ac",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797906898,
+  "created_at": 1797908268,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "c17b59be6fa51d478daa6bfabde5104d6a9b034e54454787fc4ca67084e4f9d9"
+      "ff33408889cb53374f46ee5e2fff355dff5e0036f95fa370aff3cfcb3c39252c"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "10"
+      "11"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HailMary.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: HailMary.html (rev 10)\n\n• SHA256: c17b59be6fa51d478daa6bfabde5104d6a9b034e54454787fc4ca67084e4f9d9\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HailMary.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HailMary.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "ccd434c258b16dfe6e9d6663a1f8dd205c396fbd39e1fbcf69525bc7d7839ca85dbaca871a6317f1fa636ac168c359975486594adcb2296c33a36b75c8cb561b"
+  "content": "📄 Trinity Proof of Provenance: HailMary.html (rev 11)\n\n• SHA256: ff33408889cb53374f46ee5e2fff355dff5e0036f95fa370aff3cfcb3c39252c\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HailMary.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HailMary.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "1a8ba018f5fd74877b57e6d10c644c51f626466e5d37ed85560952735238a3a9e4f4f72a52e261398257fbbb64d68f4aa9ea75d4057143812c57f5a2777b4b9d"
 }
