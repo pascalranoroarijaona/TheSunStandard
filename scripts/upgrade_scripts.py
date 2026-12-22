@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Met à jour tous les scripts de scripts/ pour la nouvelle arborescence :
-- pages/ (anciens articles de blog + index_1.html pour l'index du blog)
+- pages/ (anciens articles de blog + blog.html pour l'index du blog)
 - assets/images/ (toutes les images)
 - assets/js/ (corpus-atlas.js, plot_nervosite.js)
 - docs/ (PDFs et documents)
@@ -143,10 +143,10 @@ def main():
     date_fr = now.strftime("%d %B %Y") + f" · {meta['tags_fr']}"
     timeline_date = now.strftime("Blog Post - %B %dth, %Y — ") + meta['tags_en']
 
-    # 3. Mise à jour de pages/index_1.html (ancien blog/index.html)
-    blog_index_path = pages_dir / "index_1.html"
+    # 3. Mise à jour de pages/blog.html (ancien blog/index.html)
+    blog_index_path = pages_dir / "blog.html"
     if not blog_index_path.exists():
-        print("❌ Erreur : pages/index_1.html est introuvable.")
+        print("❌ Erreur : pages/blog.html est introuvable.")
         sys.exit(1)
 
     blog_index_content = blog_index_path.read_text(encoding="utf-8")
@@ -180,9 +180,9 @@ def main():
     if grid_marker in blog_index_content:
         blog_index_content = blog_index_content.replace(grid_marker, f"{grid_marker}\\n{new_article_card}")
         blog_index_path.write_text(blog_index_content, encoding="utf-8")
-        print("✅ pages/index_1.html mis à jour avec le nouveau post.")
+        print("✅ pages/blog.html mis à jour avec le nouveau post.")
     else:
-        print("⚠️ Avertissement : Marqueur <main class='blog-grid'> introuvable dans pages/index_1.html.")
+        print("⚠️ Avertissement : Marqueur <main class='blog-grid'> introuvable dans pages/blog.html.")
 
     # 4. Mise à jour du lien "Article Suivant" dans l'ancien dernier article
     if old_top_blog:
@@ -290,8 +290,8 @@ def main():
     else:
         print(f"⚠️ Avertissement : Le fichier assets/images/{img_name} n'existe pas.")
 
-    # 2. Nettoyage dans pages/index_1.html
-    blog_index_path = pages_dir / "index_1.html"
+    # 2. Nettoyage dans pages/blog.html
+    blog_index_path = pages_dir / "blog.html"
     if blog_index_path.exists():
         blog_index_content = blog_index_path.read_text(encoding="utf-8")
         if '<a href="' in blog_index_content:
@@ -303,7 +303,7 @@ def main():
             for card in cards:
                 if card.startswith(f'{html_name}"'):
                     removed_card = True
-                    print(f"✅ Carte article pour {html_name} retirée de pages/index_1.html.")
+                    print(f"✅ Carte article pour {html_name} retirée de pages/blog.html.")
                 else:
                     new_cards.append(card)
             if removed_card:
@@ -312,7 +312,7 @@ def main():
 
     # 3. Nettoyage des liens "Article Suivant" dans pages/*.html
     for f in pages_dir.glob("*.html"):
-        if f.name in {"index.html", "index_1.html"}:
+        if f.name in {"index.html", "blog.html"}:
             continue
         content = f.read_text(encoding="utf-8")
         if html_name in content and '<a href="' in content:
@@ -508,7 +508,7 @@ def patch_harmonize_author():
             "horizon-zero-2044.html",
             "HorizonZeroArchitecture.html",
             "horloge-cosmo-btc-cadran-mu.html",
-            "index_1.html",
+            "blog.html",
             "l-univers-participatif.html",
             "le-monde-est-complexe.html",
             "matrice-inversee.html",

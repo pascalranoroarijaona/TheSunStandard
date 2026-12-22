@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Orchestrateur Phase 4 pour TheSunStandard.net :
-- Ajoute un article HTML dans pages/, son image dans assets/images/, sa carte dans pages/index_1.html
+- Ajoute un article HTML dans pages/, son image dans assets/images/, sa carte dans pages/blog.html
   et son entrée exactement avant le </div> fermant de <div class="timeline"> dans index.html.
 - Option --lean : copie le .lean dans articles/, injecte la bannière dans l'article ET ajoute l'étoile
   3D complète (FR/EN, catégorie, couleur, liens inter-théorèmes) dans assets/data/lean_registry.json
@@ -362,7 +362,7 @@ def enrich_constellation_metadata(lean_path: Path, stats: dict, existing_registr
         **stats,
         "cat": cat,
         "color": CAT_COLORS[cat],
-        "article": f"{linked_html}#lean4-verification" if linked_html else "index_1.html",
+        "article": f"{linked_html}#lean4-verification" if linked_html else "blog.html",
         "title_fr": ai_meta.get("title_fr") or stats["doc_title"],
         "title_en": ai_meta.get("title_en") or stats["doc_title"],
         "desc_fr": ai_meta.get("desc_fr") or f"Noyau formel Lean 4 ({stats['theorem_count']} théorèmes).",
@@ -479,12 +479,12 @@ def register_pdf_manuscript(pdf_arg: str, doi_url: str | None = None):
 
 
 # =============================================================================
-# MISE À JOUR DES INDEX (pages/index_1.html & index.html)
+# MISE À JOUR DES INDEX (pages/blog.html & index.html)
 # =============================================================================
 def update_blog_grid(target_html_name: str, target_img_name: str, meta: dict, date_en: str, date_fr: str) -> str | None:
-    blog_index_path = PAGES_DIR / "index_1.html"
+    blog_index_path = PAGES_DIR / "blog.html"
     if not blog_index_path.exists():
-        print("⚠️ pages/index_1.html est introuvable.")
+        print("⚠️ pages/blog.html est introuvable.")
         return None
 
     content = blog_index_path.read_text(encoding="utf-8")
@@ -496,7 +496,7 @@ def update_blog_grid(target_html_name: str, target_img_name: str, meta: dict, da
     old_top_blog = match_first.group(1) if match_first else None
 
     if f'href="{target_html_name}"' in content:
-        print(f"ℹ️ {target_html_name} figure déjà dans pages/index_1.html.")
+        print(f"ℹ️ {target_html_name} figure déjà dans pages/blog.html.")
         return None if old_top_blog == target_html_name else old_top_blog
 
     new_article_card = f"""    <!-- NOUVEAU POST : AUTOMATISÉ VIA GEMINI -->
@@ -520,7 +520,7 @@ def update_blog_grid(target_html_name: str, target_img_name: str, meta: dict, da
     if grid_marker in content:
         content = content.replace(grid_marker, f"{grid_marker}\n{new_article_card}", 1)
         blog_index_path.write_text(content, encoding="utf-8")
-        print("✅ pages/index_1.html mis à jour.")
+        print("✅ pages/blog.html mis à jour.")
     return old_top_blog
 
 

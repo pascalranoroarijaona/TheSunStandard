@@ -38,8 +38,8 @@ def main():
     else:
         print(f"⚠️ Avertissement : Le fichier assets/images/{img_name} n'existe pas.")
 
-    # 2. Nettoyage dans pages/index_1.html
-    blog_index_path = pages_dir / "index_1.html"
+    # 2. Nettoyage dans pages/blog.html
+    blog_index_path = pages_dir / "blog.html"
     if blog_index_path.exists():
         blog_index_content = blog_index_path.read_text(encoding="utf-8")
         if '<a href="' in blog_index_content:
@@ -51,7 +51,7 @@ def main():
             for card in cards:
                 if card.startswith(f'{html_name}"'):
                     removed_card = True
-                    print(f"✅ Carte article pour {html_name} retirée de pages/index_1.html.")
+                    print(f"✅ Carte article pour {html_name} retirée de pages/blog.html.")
                 else:
                     new_cards.append(card)
             if removed_card:
@@ -60,7 +60,7 @@ def main():
 
     # 3. Nettoyage des liens "Article Suivant" dans pages/*.html
     for f in pages_dir.glob("*.html"):
-        if f.name in {"index.html", "index_1.html"}:
+        if f.name in {"index.html", "blog.html"}:
             continue
         content = f.read_text(encoding="utf-8")
         if html_name in content and '<a href="' in content:

@@ -355,7 +355,7 @@
             </a>
         </li>
         <li>
-            <a href="index_1.html" style="color: var(--sun-yellow); font-weight: 700;">
+            <a href="blog.html" style="color: var(--sun-yellow); font-weight: 700;">
                 <span>Blog</span>
             </a>
         </li>
@@ -834,7 +834,7 @@
                             color: entry.color || prev.color || "#34d399",
                             ots: entry.ots !== undefined ? entry.ots : (prev.ots !== undefined ? prev.ots : true),
                             prov: entry.prov !== undefined ? entry.prov : (prev.prov !== undefined ? prev.prov : true),
-                            article: entry.article || (entry.linked_page ? entry.linked_page.replace(/^pages\//, '') : prev.article) || "index_1.html",
+                            article: entry.article || (entry.linked_page ? entry.linked_page.replace(/^pages\//, '') : prev.article) || "blog.html",
                             title_fr: entry.title_fr || prev.title_fr || fname.replace('.lean', ''),
                             title_en: entry.title_en || prev.title_en || fname.replace('.lean', ''),
                             desc_fr: entry.desc_fr || prev.desc_fr || "Noyau formel Lean 4 vérifié.",
@@ -868,7 +868,7 @@
                                     color: "#34d399",
                                     ots: namesSet.has(item.name + '.ots'),
                                     prov: namesSet.has(item.name + '.provenance.json'),
-                                    article: "index_1.html",
+                                    article: "blog.html",
                                     title_fr: item.name.replace('.lean', ''),
                                     title_en: item.name.replace('.lean', ''),
                                     desc_fr: "Noyau formel Lean 4 auto-découvert dans /articles/.",

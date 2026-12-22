@@ -6,7 +6,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 PAGES_DIR = REPO_ROOT / "pages"
 SITE_ORIGIN = "https://www.thesunstandard.net"
 
-INDEX_PAGES = {"index.html", "index_1.html"}
+INDEX_PAGES = {"index.html", "blog.html"}
 SCRIPT_TAG = '    <script defer src="../assets/js/corpus-atlas.js"></script>\n</body>'
 
 
