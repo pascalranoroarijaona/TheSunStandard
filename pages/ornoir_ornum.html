@@ -285,6 +285,17 @@
             .stage-selector-bar { grid-template-columns: repeat(2, 1fr); }
             .course-gauges-grid { grid-template-columns: 1fr; }
         }
+        .hero-img, .article-image {
+            width: 100%; height: auto; border-radius: 12px;
+            border: 1px solid var(--border-glow); margin: 1.8rem 0 2.6rem;
+            box-shadow: 0 14px 42px rgba(0,0,0,0.68);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            display: block;
+        }
+        .hero-img:hover, .article-image:hover {
+            transform: scale(1.012);
+            box-shadow: 0 18px 52px rgba(255, 170, 0, 0.18);
+        }
     </style>
 </head>
 <body class="lang-fr">
@@ -344,7 +355,7 @@
     </header>
 
 <!-- LEAN4_PROOF_BANNER_START -->
-<section class="lean4-proof-banner" id="lean4-verification" style="max-width:1020px; margin:2rem auto; padding:1.4rem 1.8rem; background:linear-gradient(145deg, rgba(6,14,24,0.94), rgba(4,8,15,0.98)); border:1px solid rgba(0,229,255,0.35); border-left:4px solid #00e5ff; border-radius:12px; font-family:var(--font-ui, 'Inter', sans-serif);">
+<!-- <section class="lean4-proof-banner" id="lean4-verification" style="max-width:1020px; margin:2rem auto; padding:1.4rem 1.8rem; background:linear-gradient(145deg, rgba(6,14,24,0.94), rgba(4,8,15,0.98)); border:1px solid rgba(0,229,255,0.35); border-left:4px solid #00e5ff; border-radius:12px; font-family:var(--font-ui, 'Inter', sans-serif);">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.8rem; margin-bottom:0.8rem;">
         <div style="font-family:var(--font-mono, 'Fira Code', monospace); font-size:0.82rem; font-weight:700; color:#00e5ff; text-transform:uppercase; letter-spacing:1px;">
             🔬 <span lang="fr">Formalisation Lean 4 associée :</span><span lang="en">Associated Lean 4 Formalization:</span> <code>BlackGoldToDigitalGold.lean</code>
@@ -361,7 +372,7 @@
         <a href="../articles/BlackGoldToDigitalGold.lean.ots" target="_blank" rel="noopener" style="color:#ffcc00; text-decoration:none;">⛓️ Bitcoin .ots →</a>
         <a href="../articles/BlackGoldToDigitalGold.lean.provenance.json" target="_blank" rel="noopener" style="color:#44ee77; text-decoration:none;">👁️ Trinité Nostr →</a>
     </div>
-</section>
+</section> -->
 <!-- LEAN4_PROOF_BANNER_END -->
 
 
@@ -380,7 +391,9 @@
             </button>
         </div>
     </div>
-
+    <!-- IMAGE HERO ORIGINALE -->
+    <img src="../assets/images/ornoir_ornum.jpg" alt="Fokker-Planck - Distribution des Richesses" class="hero-img" onerror="this.style.display='none'">
+    
     <!-- MODULE 1 : SCÈNE HERO DE TRANSMUTATION ALCHIMIQUE -->
     <div class="hero-stage-card">
         <canvas id="alchemicalHeroCanvas" aria-label="Simulation interactive de la transmutation énergétique de l'Or Noir vers l'Or Numérique et la Biosphère"></canvas>
