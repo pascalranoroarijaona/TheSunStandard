@@ -8,7 +8,7 @@ Released under Apache 2.0 / MIT license.
 Identités Algébriques Conditionnelles du Modèle Thermique de Nakamoto (Pascal Ranaora — v2.0)
 Aucune dépendance externe (Mathlib non requis · 0 sorry · 0 axiome externe).
 
-Architecture en 7 Modules Algébriques :
+Architecture en 8 Modules Algébriques :
   1. Loi d'échelle de Landauer–Margolus–Levitin : k_Nak(t) = Ξ_tech(t) · h ──(Ξ_tech = 1)──► h
   2. Conservation linéaire (analogie Ward BMS) : résidu nul ⇒ E_out + E_fee = E_in
   3. Trace modulaire abstraite & identité KMS au bord z = a + iβk_Nak
