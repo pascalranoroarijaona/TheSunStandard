@@ -1,0 +1,66 @@
+{
+  "id": "ab4c91892dd65d584b3856d7f0704f2be55fcbfb3915e3df7aa5c71d52d768f5",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1797916247,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "1e324c59bfe2b8a71e0a30bb3678c22c65616be7300f36fa2a835c0a8e7cfbe3"
+    ],
+    [
+      "filename",
+      "le-monde-est-complexe.html"
+    ],
+    [
+      "path",
+      "pages/le-monde-est-complexe.html"
+    ],
+    [
+      "revision",
+      "5"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html.ots"
+    ],
+    [
+      "title",
+      "le-monde-est-complexe.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for le-monde-est-complexe.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: le-monde-est-complexe.html (rev 5)\n\n• SHA256: 1e324c59bfe2b8a71e0a30bb3678c22c65616be7300f36fa2a835c0a8e7cfbe3\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "4ae4f5eccac119d425e80aa8862282423d28891135113c63b851a87faa8d7f3c00de0b33662b966e0e932b16ae4a379d5c2c7e29f10db00c3a177b4cc248972a"
+}

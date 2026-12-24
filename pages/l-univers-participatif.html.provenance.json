@@ -1,12 +1,12 @@
 {
-  "id": "4ab08c4da2de4d60fa4cca0351683269f86fcfbb12b7cc1c53903d0ea76de904",
+  "id": "e8dba830e7478dffeea9654c3a5a6cb4939061a82ee4394dbb6cfd7d59ceb829",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797916239,
+  "created_at": 1798094791,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "239d53137e7df778ee8b8184a52b8fe29cd1288c4a83390bac264d7744711154"
+      "cf970601cab89bec5222d8848fd629b8ff8e086804bb1526b22fcffcbb7baf79"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "7"
+      "8"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 7)\n\n• SHA256: 239d53137e7df778ee8b8184a52b8fe29cd1288c4a83390bac264d7744711154\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "459c78ea3b51ceeb7f87e4321459258656ab6b4316192e8043672de92aced582b80e6c7258459534cdb1b82b3252545619b082c9e3d794ec20cfe49d516bdc47"
+  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 8)\n\n• SHA256: cf970601cab89bec5222d8848fd629b8ff8e086804bb1526b22fcffcbb7baf79\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "dd21d33cc2256869a509cac21726623a8af7fec190156ac2ec65c942577600699ba02a945aa1e3ad056682b2ca082331fbaf32547f1e40467579c8923ad8860a"
 }

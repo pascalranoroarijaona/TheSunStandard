@@ -1,12 +1,12 @@
 {
-  "id": "7274a734c66730f22eb96880fb8fcfe76fdb0f75f686cb2c4b1367f669a6585a",
+  "id": "9d1a092234ff4b49fcf3df3b43fdf64f9dcfd665935c62986f04611149fa7d3c",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797649687,
+  "created_at": 1798094839,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "c6f7163b47dc89a363026bf4ebb4636521532832247f47cc4ae9f69035909986"
+      "cf6a2b5eab90c776ef4831c31271a85e8ddf19d811f1921ab4398bd7fcf1ad57"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "2"
+      "3"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/starship_arche_thermodynamique_c_ur_vibrant.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: starship_arche_thermodynamique_c_ur_vibrant.html (rev 2)\n\n• SHA256: c6f7163b47dc89a363026bf4ebb4636521532832247f47cc4ae9f69035909986\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/starship_arche_thermodynamique_c_ur_vibrant.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/starship_arche_thermodynamique_c_ur_vibrant.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "cd0bfe4bfc14548b915486b9a38e519a54e2401285128dcec9918ff9f4e659cf45e9546d2cdca56d6528514fe305a214b5b4a5a5a8d99c76152d148e07ec1716"
+  "content": "📄 Trinity Proof of Provenance: starship_arche_thermodynamique_c_ur_vibrant.html (rev 3)\n\n• SHA256: cf6a2b5eab90c776ef4831c31271a85e8ddf19d811f1921ab4398bd7fcf1ad57\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/starship_arche_thermodynamique_c_ur_vibrant.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/starship_arche_thermodynamique_c_ur_vibrant.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "f92d16172e4bb71520cfcb6f3a28187750f7cceb53d74e68ac48c16fcea8bc3e038698a79612c9f157e3aea80b60c5c5f8557341c5dd269f1b8c1f41c5d9b09a"
 }

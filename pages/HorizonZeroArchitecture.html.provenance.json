@@ -1,12 +1,12 @@
 {
-  "id": "04dbe6452e89ba0c404367ebecac2e2288c6e8687dbee1f2a391ba2446251a32",
+  "id": "f45926fa3b00b9b95c4617154a62fa0134f9af9128094e27f279a661ebbfb403",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797916180,
+  "created_at": 1798094727,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "5911578a543d13a966957ee2fbedab71bab49b1d6334973920622e0954758efc"
+      "21cb2cd1cea5d0e8d50e07481e4fb1b1fc72c91289ee5b05b90fe8c931cf0b91"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "4"
+      "5"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: HorizonZeroArchitecture.html (rev 4)\n\n• SHA256: 5911578a543d13a966957ee2fbedab71bab49b1d6334973920622e0954758efc\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "85bed89d8e9910825b90ff6abc3b8f448332637e8e9b90427cf4f60189ee86a4d747210eb7c47dc69910b3d19955fb1b964b19d6edcc72ed23f9f2343b8d319d"
+  "content": "📄 Trinity Proof of Provenance: HorizonZeroArchitecture.html (rev 5)\n\n• SHA256: 21cb2cd1cea5d0e8d50e07481e4fb1b1fc72c91289ee5b05b90fe8c931cf0b91\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "9b26d6b1d86ece749db5407305538e4b7230c845b1760802067fb7f3b9dcfcef6e7c0a6216392aa254783c80136e372d8fa13e6738ddde93ec62ec8dbf7790e2"
 }
