@@ -1,12 +1,12 @@
 {
-  "id": "25797a31882c67a52761242dfdebdb501581e23fd6bb16eed684258d332b6d0f",
+  "id": "51f13c41385238b9fc2153349b5340be566c20ed8b5aaa6e470d55aeebd7955c",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797748600,
+  "created_at": 1798200235,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "acf322ab3cc28be4eb8827593edcb0a5b55a4be99cf0874d7e86e518699042af"
+      "df1ba844bc32f495c0ad171afb4153b41b7f06e8f8949376d95d869f504ab057"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "3"
+      "4"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoAnalysis.lean"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: NakamotoAnalysis.lean (rev 3)\n\n• SHA256: acf322ab3cc28be4eb8827593edcb0a5b55a4be99cf0874d7e86e518699042af\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoAnalysis.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoAnalysis.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "18e6d72e624ec45800e3c9f64c6c90d4a39b8b3fd5af96dabb3b9124f59867b91eff91b8e3607bf998136bd3c7222bfe9ca1c2bd6698377ec32de62da5f308bf"
+  "content": "📄 Trinity Proof of Provenance: NakamotoAnalysis.lean (rev 4)\n\n• SHA256: df1ba844bc32f495c0ad171afb4153b41b7f06e8f8949376d95d869f504ab057\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoAnalysis.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/NakamotoAnalysis.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "897988dd9216e1ce261bd51d6225d2d55120f874868c5393a3043c0251bbc8be03c7b5241c62adbda957736148538413551cec46169e3c6d9f7b5e9a9d2af197"
 }
