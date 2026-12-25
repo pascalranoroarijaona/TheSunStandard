@@ -6,11 +6,40 @@ Vérification numérique sur données réelles Bitcoin + modèle concret KMS M_n
 + transition spectrale empirique (Arbre b_1=0 -> GOE -> GUE sur le 2-cœur).
 
 Emplacement conseillé : scripts/nakamoto_real_data.py
-Dépendances : pip install numpy scipy requests matplotlib
+Dépendances : pip install numpy scipy requests matplotlib certifi
 """
 
+import argparse
 import hashlib
+import os
+import sys
 import time
+
+# --- Correctif SSL Anaconda Windows (à placer AVANT import requests) ---
+def _resolve_ca_bundle() -> str | bool:
+    candidates = [
+        os.environ.get("REQUESTS_CA_BUNDLE"),
+        os.environ.get("SSL_CERT_FILE"),
+    ]
+    try:
+        import certifi
+        candidates.append(certifi.where())
+    except Exception:
+        pass
+    candidates.append(os.path.join(sys.prefix, "Library", "ssl", "cacert.pem"))
+    candidates.append(r"C:\Users\Pascal\anaconda3\Library\ssl\cacert.pem")
+
+    for p in candidates:
+        if p and os.path.isfile(p):
+            os.environ["REQUESTS_CA_BUNDLE"] = p
+            os.environ["SSL_CERT_FILE"] = p
+            os.environ["CURL_CA_BUNDLE"] = p
+            return p
+    return True
+
+CA_BUNDLE = _resolve_ca_bundle()
+# -----------------------------------------------------------------------
+
 import requests
 import numpy as np
 from scipy import stats
@@ -24,7 +53,7 @@ def fetch_recent_bitcoin_blocks(n_blocks: int = 300) -> np.ndarray:
     timestamps = []
     url = "https://mempool.space/api/blocks"
     while len(timestamps) < n_blocks:
-        resp = requests.get(url, timeout=10)
+        resp = requests.get(url, timeout=15, verify=CA_BUNDLE)
         resp.raise_for_status()
         batch = resp.json()
         if not batch:
@@ -142,6 +171,7 @@ def verify_empirical_gue_on_mempool_blocks(
     n_recent_blocks: int = 4,
     pages_per_block: int = 4,
     request_pause_s: float = 0.15,
+    strict_live: bool = False,
 ):
     """
     Étape 4 : mesure par ablation l'escalier spectral (Arbre b_1=0 -> GOE -> GUE)
@@ -150,12 +180,12 @@ def verify_empirical_gue_on_mempool_blocks(
     edges = {}
     source_label = "mempool.space"
     try:
-        blocks = requests.get("https://mempool.space/api/blocks", timeout=10).json()[:n_recent_blocks]
+        blocks = requests.get("https://mempool.space/api/blocks", timeout=15, verify=CA_BUNDLE).json()[:n_recent_blocks]
         for blk in blocks:
             bhash = blk["id"]
             for p_idx in range(pages_per_block):
                 start_idx = p_idx * 25
-                r = requests.get(f"https://mempool.space/api/block/{bhash}/txs/{start_idx}", timeout=10)
+                r = requests.get(f"https://mempool.space/api/block/{bhash}/txs/{start_idx}", timeout=15, verify=CA_BUNDLE)
                 if r.status_code != 200:
                     break
                 txs = r.json()
@@ -182,11 +212,12 @@ def verify_empirical_gue_on_mempool_blocks(
                 if request_pause_s > 0:
                     time.sleep(request_pause_s)
     except Exception as e:
+        if strict_live:
+            raise RuntimeError(f"Échec mempool.space en mode --strict-live : {e}") from e
         print(f"=== 4. TRANSITION SPECTRALE : repli synthétique ({e}) ===")
         edges = _synthetic_2core_edges()
         source_label = "synthétique (repli)"
 
-    # 1. Élagage itératif du 2-cœur (suppression des feuilles de degré < 2 où b_1 = 0)
     adj = {}
     for u, v in edges:
         adj.setdefault(u, set()).add(v)
@@ -204,7 +235,7 @@ def verify_empirical_gue_on_mempool_blocks(
     if len(nodes) < 40:
         print(
             f"=== 4. TRANSITION SPECTRALE ({source_label}) : 2-cœur trop petit "
-            f"(|V_2core|={len(nodes)}) ; augmentez n_recent_blocks ou pages_per_block. ==="
+            f"(|V_2core|={len(nodes)}) ; augmentez --blocks ou pages_per_block. ==="
         )
         return
 
@@ -237,9 +268,15 @@ def verify_empirical_gue_on_mempool_blocks(
         L_norm = np.eye(len(deg), dtype=complex) - (isd[:, None] * A_mag * isd[None, :])
         L_norm = 0.5 * (L_norm + L_norm.conj().T)
         ev = np.sort(np.real(np.linalg.eigvalsh(L_norm)))
-        bulk = ev[int(0.2 * len(ev)):int(0.8 * len(ev))]
+        n_ev = len(ev)
+        bulk = ev[int(0.1 * n_ev):int(0.9 * n_ev)] if n_ev >= 60 else ev
         sp = np.diff(bulk)
-        sp = sp[sp > 1e-10]
+        sp = sp[sp > 1e-9]
+        if len(sp) < 2:
+            sp_all = np.diff(ev)
+            sp = sp_all[sp_all > 1e-9]
+        if len(sp) < 2:
+            return np.array([np.nan])
         return np.minimum(sp[:-1], sp[1:]) / np.maximum(sp[:-1], sp[1:])
 
     r_tree = bulk_ratios(W_tree, Theta_tree)
@@ -272,15 +309,23 @@ def verify_empirical_gue_on_mempool_blocks(
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Audit numérique Nakamoto")
+    parser.add_argument("--strict-live", action="store_true", help="Interdit le repli synthétique")
+    parser.add_argument("--blocks", type=int, default=6, help="Nombre de blocs récents")
+    args = parser.parse_args()
+
+    print(f"CA_BUNDLE actif : {CA_BUNDLE}\n")
     verify_landauer_bound(asic_j_per_th=15.0, temp_kelvin=310.15)
     verify_concrete_kms_model(n=4, beta=1.3, a_time=0.7)
     try:
         ts = fetch_recent_bitcoin_blocks(n_blocks=300)
         analyze_interblock_times(ts, k_conf=6)
     except Exception as e:
+        if args.strict_live:
+            raise
         print(f"API mempool.space inaccessible ({e}). Utilisation d'un échantillon simulé.")
         rng = np.random.default_rng(7)
         fake_dt = rng.exponential(scale=582.0, size=299)
         fake_ts = np.concatenate([[0.0], np.cumsum(fake_dt)])
         analyze_interblock_times(fake_ts, k_conf=6)
-    verify_empirical_gue_on_mempool_blocks(n_recent_blocks=4)
+    verify_empirical_gue_on_mempool_blocks(n_recent_blocks=args.blocks, strict_live=args.strict_live)
