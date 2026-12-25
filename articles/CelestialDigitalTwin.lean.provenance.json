@@ -1,0 +1,66 @@
+{
+  "id": "e935677f0743f1cc265191037bca601891095e70dde2dfafbbb75aba1cf1ca63",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798241179,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "21a1f42c16c8e030ce889ad04347ca7408c5b0275a6e1d23b10682555b841ecd"
+    ],
+    [
+      "filename",
+      "CelestialDigitalTwin.lean"
+    ],
+    [
+      "path",
+      "articles/CelestialDigitalTwin.lean"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/CelestialDigitalTwin.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/CelestialDigitalTwin.lean.ots"
+    ],
+    [
+      "title",
+      "CelestialDigitalTwin.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for CelestialDigitalTwin.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/CelestialDigitalTwin.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: CelestialDigitalTwin.lean (rev 1)\n\n• SHA256: 21a1f42c16c8e030ce889ad04347ca7408c5b0275a6e1d23b10682555b841ecd\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/CelestialDigitalTwin.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/CelestialDigitalTwin.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "d249d54afedd716b27c69393ea0069f1c42b39ad155a8c5fabb294677ac6c29c9962754825b43e02684a0c2e2b27d8da9f0fb2dcb3716e9d2da097e51ecc31e6"
+}
