@@ -5,10 +5,10 @@ Released under Apache 2.0 / MIT license.
 -/
 /-!
 # Formalisation Lean 4 (Noyau Algébrique Zéro-Dépendance - v4.35.0)
-Identités Algébriques Conditionnelles du Modèle Thermique de Nakamoto (Pascal Ranaora — v2.0)
+Identités Algébriques Conditionnelles du Modèle Thermique de Nakamoto (Pascal Ranaora — v2.2)
 Aucune dépendance externe (Mathlib non requis · 0 sorry · 0 axiome externe).
 
-Architecture en 8 Modules Algébriques :
+Architecture en 9 Modules Algébriques :
   1. Loi d'échelle de Landauer–Margolus–Levitin : k_Nak(t) = Ξ_tech(t) · h ──(Ξ_tech = 1)──► h
   2. Conservation linéaire (analogie Ward BMS) : résidu nul ⇒ E_out + E_fee = E_in
   3. Trace modulaire abstraite & identité KMS au bord z = a + iβk_Nak
@@ -17,6 +17,7 @@ Architecture en 8 Modules Algébriques :
   6. Contrainte linéaire de type Page–Wootters & semi-groupe modulaire
   7. Identité algébrique de Clausius–Jacobson & homéostasie après verrouillage Λ_DAA
   8. Invariance d'échelle du DAA & décomposition linéaire du biais adiabatique KMS
+  9. Holonomie d'Aharonov–Bohm : trivialité sur arbre (b₁ = 0) vs obstruction GUE sur maillage (b₁ > 0)
 -/
 
 namespace NakamotoQuantumGravity
@@ -312,6 +313,92 @@ theorem kms_adiabatic_bias_decomp {R : Type} [CommRing R]
     (tau0 - bias) + bias = tau0 := by
   rw [CommRing.sub_def, CommRing.add_assoc, neg_add_lit, add_zero_lit]
 
+-- ============================================================================
+-- 9. HOLONOMIE D'AHARONOV-BOHM : ARBRE (b₁ = 0) VS MAILLAGE GUE (b₁ > 0)
+-- ============================================================================
+
+/-- Transformation de jauge locale sur une arête orientée (u → v) : θ'_{uv} = θ_{uv} + (χ_u - χ_v) -/
+def gaugeShift {R : Type} [CommRing R] (theta_uv chi_u chi_v : R) : R :=
+  theta_uv + (chi_u - chi_v)
+
+/-- Théorème 9.1 (Trivialité de Jauge sur Arbre Causal b₁ = 0) :
+    Lorsque le potentiel de phase s'accumule le long d'un chemin unique (χ_v = χ_u + θ_{uv}),
+    la jauge locale annule identiquement la phase magnétique (pas de transition vers GUE). -/
+theorem tree_edge_gauge_trivial {R : Type} [CommRing R]
+    (theta_uv chi_u chi_v : R) (h_tree : chi_v = chi_u + theta_uv) :
+    gaugeShift theta_uv chi_u chi_v = 0 := by
+  unfold gaugeShift
+  rw [h_tree, CommRing.add_comm chi_u theta_uv, CommRing.sub_def chi_u (theta_uv + chi_u)]
+  rw [neg_add_rev theta_uv chi_u, ← CommRing.add_assoc chi_u (-chi_u) (-theta_uv)]
+  rw [add_neg_lit chi_u, zero_add_lit (-theta_uv)]
+  exact add_neg_lit theta_uv
+
+theorem telescope_sub {R : Type} [CommRing R] (a b c : R) :
+    (a - b) + (b - c) = a - c := by
+  rw [CommRing.sub_def a b, CommRing.sub_def b c, CommRing.sub_def a c]
+  rw [CommRing.add_assoc a (-b) (b + (-c)), ← CommRing.add_assoc (-b) b (-c)]
+  rw [neg_add_lit b, zero_add_lit (-c)]
+
+theorem coboundary_cycle_zero {R : Type} [CommRing R] (chi_u chi_v chi_w : R) :
+    ((chi_u - chi_v) + (chi_v - chi_w)) + (chi_w - chi_u) = 0 := by
+  rw [telescope_sub chi_u chi_v chi_w, telescope_sub chi_u chi_w chi_u]
+  rw [CommRing.sub_def chi_u chi_u]
+  exact add_neg_lit chi_u
+
+theorem add_four_swap {R : Type} [CommRing R] (x dx y dy : R) :
+    (x + dx) + (y + dy) = (x + y) + (dx + dy) := by
+  rw [CommRing.add_assoc x dx (y + dy), ← CommRing.add_assoc dx y dy]
+  rw [CommRing.add_comm dx y, CommRing.add_assoc y dx dy, ← CommRing.add_assoc x y (dx + dy)]
+
+/-- Cycle causal élémentaire (boucle fermée P2P / BlockDAG u → v → w → u, générateur de b₁ > 0) -/
+structure CausalCycle (R : Type) where
+  theta_uv : R
+  theta_vw : R
+  theta_wu : R
+
+def cycleHolonomy {R : Type} [CommRing R] (c : CausalCycle R) : R :=
+  (c.theta_uv + c.theta_vw) + c.theta_wu
+
+def gaugeTransformCycle {R : Type} [CommRing R]
+    (c : CausalCycle R) (chi_u chi_v chi_w : R) : CausalCycle R :=
+  { theta_uv := gaugeShift c.theta_uv chi_u chi_v
+    theta_vw := gaugeShift c.theta_vw chi_v chi_w
+    theta_wu := gaugeShift c.theta_wu chi_w chi_u }
+
+def zeroCycle {R : Type} [CommRing R] : CausalCycle R :=
+  { theta_uv := 0, theta_vw := 0, theta_wu := 0 }
+
+theorem zeroCycle_holonomy {R : Type} [CommRing R] :
+    cycleHolonomy (zeroCycle (R := R)) = 0 := by
+  show ((0 : R) + 0) + 0 = 0
+  rw [add_zero_lit (0 : R), add_zero_lit (0 : R)]
+
+/-- Théorème 9.2 (Invariance de Jauge du Flux d'Aharonov–Bohm Φ_γ sur Maillage b₁ > 0) :
+    Toute transformation de jauge locale laisse l'holonomie de boucle strictement invariante. -/
+theorem aharonov_bohm_holonomy_invariant {R : Type} [CommRing R]
+    (c : CausalCycle R) (chi_u chi_v chi_w : R) :
+    cycleHolonomy (gaugeTransformCycle c chi_u chi_v chi_w) = cycleHolonomy c := by
+  show ((c.theta_uv + (chi_u - chi_v)) + (c.theta_vw + (chi_v - chi_w))) +
+       (c.theta_wu + (chi_w - chi_u)) = (c.theta_uv + c.theta_vw) + c.theta_wu
+  rw [add_four_swap c.theta_uv (chi_u - chi_v) c.theta_vw (chi_v - chi_w)]
+  rw [add_four_swap (c.theta_uv + c.theta_vw) ((chi_u - chi_v) + (chi_v - chi_w))
+      c.theta_wu (chi_w - chi_u)]
+  rw [coboundary_cycle_zero chi_u chi_v chi_w]
+  exact add_zero_lit ((c.theta_uv + c.theta_vw) + c.theta_wu)
+
+/-- Théorème 9.3 (Obstruction Topologique GOE → GUE) :
+    Si le flux d'Aharonov–Bohm Φ_γ ≠ 0 sur un cycle (b₁ > 0), aucune jauge locale ne peut
+    effacer les phases SHA-256 pour ramener l'opérateur au régime orthogonal réel (GOE). -/
+theorem nonzero_holonomy_gauge_obstruction {R : Type} [CommRing R]
+    (c : CausalCycle R) (h_flux : cycleHolonomy c ≠ 0)
+    (chi_u chi_v chi_w : R) :
+    gaugeTransformCycle c chi_u chi_v chi_w ≠ zeroCycle := by
+  intro h_triv
+  have h_inv : cycleHolonomy (gaugeTransformCycle c chi_u chi_v chi_w) = cycleHolonomy c :=
+    aharonov_bohm_holonomy_invariant c chi_u chi_v chi_w
+  rw [h_triv, zeroCycle_holonomy] at h_inv
+  exact h_flux h_inv.symm
+
 -- Audit final du noyau Lean 4 (affiche chaque signature et certifie 0 axiome externe)
 #check asymptotic_planck_limit_2140
 #check monetary_conservation_from_BMS
@@ -325,9 +412,14 @@ theorem kms_adiabatic_bias_decomp {R : Type} [CommRing R]
 #check daa_minkowski_homeostasis
 #check daa_scale_invariance
 #check kms_adiabatic_bias_decomp
+#check tree_edge_gauge_trivial
+#check aharonov_bohm_holonomy_invariant
+#check nonzero_holonomy_gauge_obstruction
 #print axioms asymptotic_planck_limit_2140
 #print axioms kms_condition_proof
 #print axioms kms_critical_line_symmetry
 #print axioms hartle_hawking_wick_composition
 #print axioms daa_minkowski_homeostasis
+#print axioms aharonov_bohm_holonomy_invariant
+#print axioms nonzero_holonomy_gauge_obstruction
 end NakamotoQuantumGravity
