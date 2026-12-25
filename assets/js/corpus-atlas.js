@@ -142,6 +142,15 @@
             enclave_title_en: 'From Subsea Cables to Crystalline Optics: Civilizations Never Upgrade with a "Thanos Snap"',
             enclave_fr: "Aujourd'hui, nous avons bâti une première civilisation mondiale cohérente grâce à des millions de kilomètres de fibre optique et de grands câbles sous-marins. Demain, une civilisation avancée remplacera progressivement ce lourd câblage par une optique cristalline durable (quartz 5D éternel, semi-conducteurs cristallins en symbiose thermique). Mais cela ne se fera jamais en claquant des doigts à la Thanos ! Toute la sagesse du Shtuka consiste à réparer et élever le réseau fil après fil, sans jamais déchirer brutalement l'héage de ceux qui ont tissé avant nous.",
             enclave_en: "Today, humanity is wired into a first coherent global civilization through millions of kilometers of glass fiber and subsea cables. Tomorrow, an advanced civilization will progressively replace that heavy cabling with enduring crystalline photonics and 5D quartz memory. Yet that leap will never happen with a Thanos finger-snap! The entire wisdom of the Shtuka loom is upgrading our world thread by thread—keeping 99.9% of our shared fabric intact while knotting the future without betraying the past."
+        },
+        {
+            track: 'poetry', file: 'jumeau-numerique-celeste.html', badge: 'Céleste · S²',
+            fr: 'La Naissance du Jumeau Numérique Céleste',
+            en: 'The Birth of the Celestial Digital Twin',
+            enclave_title_fr: "Votre « Double Numérique » n'est pas un clone qui vous remplace : c'est votre phare sur la carte commune",
+            enclave_title_en: 'Your "Digital Twin" Is Not a Clone Replacing You: It Is Your Lighthouse on the Shared Map',
+            enclave_fr: "Chaque humain garde sa vie privée à l'intérieur de sa maison (sa couverture de Markov), tandis que son double pair-à-pair n'expose sur la sphère céleste commune S² que ses engagements vérifiés, ses canaux de réciprocité Lightning et son heure partagée.",
+            enclave_en: "Each human keeps private life inside their home (Markov blanket), while their peer-to-peer twin exposes only verifiable commitments, bilateral Lightning reciprocity channels, and shared clock time on the celestial sphere S²."
         }
     ];
 

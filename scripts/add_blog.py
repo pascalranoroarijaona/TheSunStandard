@@ -236,7 +236,7 @@ def call_gemini_json(prompt: str) -> dict | None:
         return None
     try:
         from google import genai
-        model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
         client = genai.Client(api_key=api_key)
         response = client.models.generate_content(model=model_name, contents=prompt)
         cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", response.text.strip())
