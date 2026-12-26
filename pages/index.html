@@ -744,6 +744,19 @@
                 desc_fr: "Bilans de conservation matière/exergie sur pavage hexagonal planétaire H3 : couplage cogénération souterraine, eau MOF-303, Biochar, biolixiviation Ouroboros et Unités de Bien-Être (WU).",
                 desc_en: "Matter/exergy conservation across planetary H3 hexagonal cells: coupling subterranean cogeneration, MOF-303 water, Biochar, Ouroboros bio-leaching, and Wellbeing Units (WU).",
                 links: ["HorizonZero2044.lean", "BlackGoldToDigitalGold.lean", "HailMaryCrystallineArk.lean", "FokkerPlanckWealthDistribution.lean"]
+            },
+            {
+                file: "CelestialDigitalTwin.lean",
+                cat: "cosmology",
+                color: "#00e5ff",
+                ots: false,
+                prov: false,
+                article: "jumeau-numerique-celeste.html#lean4-verification",
+                title_fr: "La Naissance du Jumeau Numérique Céleste : Holographie S², Couverture de Markov & HTLC",
+                title_en: "The Birth of the Celestial Digital Twin: S² Holography, Markov Blanket & HTLC",
+                desc_fr: "Certifie en 8 modules constructifs (0 import, 0 sorry, 0 axiome) l'involution d'ombre conforme sur S², l'annulation BMS en l=0,1 et l'éveil quadripolaire l=2, l'invariance privée de la couverture de Markov, la conservation HTLC L2 et l'obstruction d'holonomie GUE (b₁ ≥ 1).",
+                desc_en: "Certifies across 8 constructive modules (0 imports, 0 sorry, 0 axioms) S² conformal shadow involution, BMS vanishing at l=0,1 and quadrupole activation at l=2, Markov blanket privacy invariance, L2 HTLC conservation, and GUE holonomy obstruction (b₁ ≥ 1).",
+                links: ["NakamotoCosmology.lean", "LemuriaCrystalShtuka.lean", "HailMaryCrystallineArk.lean", "HorizonZero2044.lean"]
             }
         ];
 
@@ -815,12 +828,7 @@
             try {
                 // Chargement du registre JSON de la Constellation
                 const regRes = await fetch(`../assets/data/lean_registry.json?v=${Date.now()}`, {
-                cache: 'no-store'
-                });
-                // Chargement du fichier .lean au clic sur "Inspecter le code"
-                const versionTag = entry.size_bytes || Date.now();
-                const leanRes = await fetch(`../articles/${entry.file}?v=${versionTag}`, {
-                cache: 'no-store'
+                    cache: 'no-store'
                 });
                 if (regRes.ok) {
                     const regData = await regRes.json();
@@ -884,8 +892,9 @@
             const entries = Array.from(mapByName.values());
             await Promise.all(entries.map(async (k, i) => {
                 let src = '';
+                const versionTag = k.size_bytes || Date.now();
                 try {
-                    const r = await fetch('../articles/' + k.file);
+                    const r = await fetch(`../articles/${k.file}?v=${versionTag}`, { cache: 'no-store' });
                     if (r.ok) src = await r.text();
                 } catch (e) {}
                 if (!src) {
