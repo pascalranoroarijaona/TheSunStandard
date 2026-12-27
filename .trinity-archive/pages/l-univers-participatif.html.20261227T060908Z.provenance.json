@@ -1,0 +1,66 @@
+{
+  "id": "e8dba830e7478dffeea9654c3a5a6cb4939061a82ee4394dbb6cfd7d59ceb829",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798094791,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "cf970601cab89bec5222d8848fd629b8ff8e086804bb1526b22fcffcbb7baf79"
+    ],
+    [
+      "filename",
+      "l-univers-participatif.html"
+    ],
+    [
+      "path",
+      "pages/l-univers-participatif.html"
+    ],
+    [
+      "revision",
+      "8"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots"
+    ],
+    [
+      "title",
+      "l-univers-participatif.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for l-univers-participatif.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 8)\n\n• SHA256: cf970601cab89bec5222d8848fd629b8ff8e086804bb1526b22fcffcbb7baf79\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "dd21d33cc2256869a509cac21726623a8af7fec190156ac2ec65c942577600699ba02a945aa1e3ad056682b2ca082331fbaf32547f1e40467579c8923ad8860a"
+}

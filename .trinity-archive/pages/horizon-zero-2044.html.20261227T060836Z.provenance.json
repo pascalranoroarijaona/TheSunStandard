@@ -1,0 +1,66 @@
+{
+  "id": "e4057bd72550eacd37527749d84edb1e15df66423b6e6b788fa4ef7fd38c57de",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798094767,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "dc0633c75aeacf062cb4254061e5bec214a5cd22e22ce382c6311d48058f6c38"
+    ],
+    [
+      "filename",
+      "horizon-zero-2044.html"
+    ],
+    [
+      "path",
+      "pages/horizon-zero-2044.html"
+    ],
+    [
+      "revision",
+      "8"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horizon-zero-2044.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horizon-zero-2044.html.ots"
+    ],
+    [
+      "title",
+      "horizon-zero-2044.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for horizon-zero-2044.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horizon-zero-2044.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: horizon-zero-2044.html (rev 8)\n\n• SHA256: dc0633c75aeacf062cb4254061e5bec214a5cd22e22ce382c6311d48058f6c38\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horizon-zero-2044.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horizon-zero-2044.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "d574242a72377cb2a0084d692236b99d04a2dab708802548cd7d84f7f9c2d30d3b2481f89f3bf489603f9ce41141f81ddf60525996fd99a6185ed5d029d35872"
+}

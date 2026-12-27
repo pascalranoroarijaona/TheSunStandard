@@ -1,12 +1,12 @@
 {
-  "id": "a433406ff160b2b40644e03366186077e7eabfb0d73d8e4df5e3b5c231c8e05c",
+  "id": "cbcda41cbf88ac625966136719082050e83b1af7f64c1b23811515175d28568d",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798241209,
+  "created_at": 1798351742,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "999307690824737828efbca1ec2a72081ab32bf461e3e5caa8046ddaf0031615"
+      "f93554cd27ec8f8d1b6799b2211c8ed81f6198bee960ab6f49658340a7094f10"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "1"
+      "2"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: jumeau-numerique-celeste.html (rev 1)\n\n• SHA256: 999307690824737828efbca1ec2a72081ab32bf461e3e5caa8046ddaf0031615\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "6e47f1303d57fe520c3f9a1cff5345890b002b444c23056a34c9a715a252a305ab53686dc42d8e8e87082e7c5c7e8dc89d88e1dea8f68662ab54fa1b506f7e9b"
+  "content": "📄 Trinity Proof of Provenance: jumeau-numerique-celeste.html (rev 2)\n\n• SHA256: f93554cd27ec8f8d1b6799b2211c8ed81f6198bee960ab6f49658340a7094f10\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "25118ff2f5a4a22ac6cd54031ede1dbd6eda188762d409d0c6e4a0ade81538038cc02eeddbe37dfbd6ed6818867532e91db69a9d7df8aca2f7173001621c2c3b"
 }

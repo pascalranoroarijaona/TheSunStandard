@@ -1,12 +1,12 @@
 {
-  "id": "f45926fa3b00b9b95c4617154a62fa0134f9af9128094e27f279a661ebbfb403",
+  "id": "b4458515e3a6aadaeb5cf8485ae680ebd237072f5d8910caa55fd96d9e46d054",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798094727,
+  "created_at": 1798351677,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "21cb2cd1cea5d0e8d50e07481e4fb1b1fc72c91289ee5b05b90fe8c931cf0b91"
+      "ca673b99c2015421e7652cdb135ea268c60ac77322c5b3652b663d6fca65726e"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "5"
+      "6"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: HorizonZeroArchitecture.html (rev 5)\n\n• SHA256: 21cb2cd1cea5d0e8d50e07481e4fb1b1fc72c91289ee5b05b90fe8c931cf0b91\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "9b26d6b1d86ece749db5407305538e4b7230c845b1760802067fb7f3b9dcfcef6e7c0a6216392aa254783c80136e372d8fa13e6738ddde93ec62ec8dbf7790e2"
+  "content": "📄 Trinity Proof of Provenance: HorizonZeroArchitecture.html (rev 6)\n\n• SHA256: ca673b99c2015421e7652cdb135ea268c60ac77322c5b3652b663d6fca65726e\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "2b2f133b68f7fcaee7e522a23af0a2bd68ae8ed2d506075bf87944626aa360ed199f024f6939aca802853d4af15fcb5e8f9eb7d13d7c499fd6fa325f0f93e396"
 }

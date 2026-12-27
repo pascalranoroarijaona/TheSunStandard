@@ -1,0 +1,66 @@
+{
+  "id": "a433406ff160b2b40644e03366186077e7eabfb0d73d8e4df5e3b5c231c8e05c",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798241209,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "999307690824737828efbca1ec2a72081ab32bf461e3e5caa8046ddaf0031615"
+    ],
+    [
+      "filename",
+      "jumeau-numerique-celeste.html"
+    ],
+    [
+      "path",
+      "pages/jumeau-numerique-celeste.html"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html.ots"
+    ],
+    [
+      "title",
+      "jumeau-numerique-celeste.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for jumeau-numerique-celeste.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: jumeau-numerique-celeste.html (rev 1)\n\n• SHA256: 999307690824737828efbca1ec2a72081ab32bf461e3e5caa8046ddaf0031615\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "6e47f1303d57fe520c3f9a1cff5345890b002b444c23056a34c9a715a252a305ab53686dc42d8e8e87082e7c5c7e8dc89d88e1dea8f68662ab54fa1b506f7e9b"
+}

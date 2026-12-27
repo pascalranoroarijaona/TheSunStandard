@@ -1,12 +1,12 @@
 {
-  "id": "aaa3d17ffb6c44150f0c4fdb9aabf2da8b66ba27928a6e8ee9e7427ed94e6d4a",
+  "id": "8d12ebee51e492019bc16d93f37e104070acf1e66c2d7098c166852ed64d38e8",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798094855,
+  "created_at": 1798351806,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "ff6b5e045fc2f0bab920c699520582e9e352b358413d474729ee309cd2131bd2"
+      "1dd30d9c2acddb85fcfdb2d1afe1774c67bdadfaa2441406724949763969c5d8"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "6"
+      "7"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/weboflife.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: weboflife.html (rev 6)\n\n• SHA256: ff6b5e045fc2f0bab920c699520582e9e352b358413d474729ee309cd2131bd2\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/weboflife.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/weboflife.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "2c5f135f46f7e0c057bb7b15e69f4a45352873aaa667f2e798d349a69d3dd74ff57786f958c1366afa2123d8b2a0c2e9c59ac49ee4ecb172a02c936c874a2b9b"
+  "content": "📄 Trinity Proof of Provenance: weboflife.html (rev 7)\n\n• SHA256: 1dd30d9c2acddb85fcfdb2d1afe1774c67bdadfaa2441406724949763969c5d8\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/weboflife.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/weboflife.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "0fec53f6741326fae7383531db98bf49783e2b49f96a185dd864a164129abb60a6ea141b6fc0d6f408b85fb32790cb82ab3184c28bf9ca5c1a83314e00ba33f4"
 }

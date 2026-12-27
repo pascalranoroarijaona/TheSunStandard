@@ -1,0 +1,66 @@
+{
+  "id": "da194c38354650adad14edd94deeb76696ea636d3bc47910f5f222f6c9ee4ed9",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798200270,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "6bb67201da319004e727cda4454bd00fdf38d13cbf8860457c035317dbe3ba87"
+    ],
+    [
+      "filename",
+      "nakamoto-riemann.html"
+    ],
+    [
+      "path",
+      "pages/nakamoto-riemann.html"
+    ],
+    [
+      "revision",
+      "12"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/nakamoto-riemann.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/nakamoto-riemann.html.ots"
+    ],
+    [
+      "title",
+      "nakamoto-riemann.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for nakamoto-riemann.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/nakamoto-riemann.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: nakamoto-riemann.html (rev 12)\n\n• SHA256: 6bb67201da319004e727cda4454bd00fdf38d13cbf8860457c035317dbe3ba87\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/nakamoto-riemann.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/nakamoto-riemann.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "1e0109ad60ad0fe145a4cdd885d949d9c206f50a08757f669074f4b4ca3d31e94eaa0443b7ce6f9612c38218aa75369e4ec23a86493a796c932e9b3c02003c81"
+}

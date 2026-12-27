@@ -1,12 +1,12 @@
 {
-  "id": "e8dba830e7478dffeea9654c3a5a6cb4939061a82ee4394dbb6cfd7d59ceb829",
+  "id": "2611b406cc35c925d20c9e3f4569537007ea0c1922d56569dc109675e5684d2f",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798094791,
+  "created_at": 1798351750,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "cf970601cab89bec5222d8848fd629b8ff8e086804bb1526b22fcffcbb7baf79"
+      "bad7a5e46fe233cf35369f9555a662c2877d500c337eceab4a96037cdeb38d8f"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "8"
+      "9"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 8)\n\n• SHA256: cf970601cab89bec5222d8848fd629b8ff8e086804bb1526b22fcffcbb7baf79\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "dd21d33cc2256869a509cac21726623a8af7fec190156ac2ec65c942577600699ba02a945aa1e3ad056682b2ca082331fbaf32547f1e40467579c8923ad8860a"
+  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 9)\n\n• SHA256: bad7a5e46fe233cf35369f9555a662c2877d500c337eceab4a96037cdeb38d8f\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "cff386d8e0372472ce4bc436e650ddc3c8b61233658a75aa0e340da796e251c62e465a4e363f6128926c10657bb79a1147ddd584a38ae5377c1bc2ea4c6cac6e"
 }
