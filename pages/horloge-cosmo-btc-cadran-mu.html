@@ -1325,13 +1325,12 @@
             <p id="lab-diag-text" style="margin-top:0.5rem; margin-bottom:0;"></p>
         </div>
     </section>
-    <!-- CAMPAGNE EXPÉRIMENTALE SIGNET 40 NŒUDS, MODÈLE 9 QUBITS, ARCHITECTURE DOCKER & VULGARISATION -->
+    <!-- CAMPAGNE EXPÉRIMENTALE SIGNET 40 NŒUDS & MODÈLE JOUET 9 QUBITS -->
     <section class="modelling-section" id="nakamoto-analog-gravity-bench" style="border-color: rgba(0, 229, 255, 0.34);">
         <h3 style="color: var(--cyan-l2);">
-            <span lang="fr">⚛️ Banc d'Essai de Gravité Analogue : Signet 40 Nœuds, Temps Complexe KMS & Architecture Docker</span>
-            <span lang="en">⚛️ Analog Gravity Testbench: 40-Node Signet, KMS Complex Time & Docker Architecture</span>
+            <span lang="fr">⚛️ Banc d'Essai de Gravité Analogue : Signet 40 Nœuds, KMS &amp; Architecture Docker</span>
+            <span lang="en">⚛️ Analog Gravity Testbench: 40-Node Signet, KMS &amp; Docker Architecture</span>
         </h3>
-
         <p class="modelling-lead">
             <span lang="fr">
                 Pour confronter le formalisme du temps thermique complexe $z = a + ib$ à une épreuve poppérienne, quatre campagnes ont été exécutées sur un cluster Docker de <strong>40 nœuds Bitcoin Core v27.0 Signet</strong> (solveur SHA-256d natif, délais <code>tc netem</code>, $\tau_0 = 10\text{ s}$) et un simulateur matriciel exact à <strong>9 qubits</strong> ($d = 512$). Conformément à Unruh (1981), ces mesures évaluent une <em>cinématique émergente analogue</em> sans postuler de gravité physique modifiée. Tous les fichiers (<code>Dockerfile</code>, scripts d'orchestration et tests) sont mis à disposition sur <a href="https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/nakamoto-analog-gravity" target="_blank" rel="noopener" style="color:var(--sun-yellow);"><code>TheSunStandard/tree/main/experiments/nakamoto-analog-gravity</code></a> (noté <code>experiments\nakamoto-analog-gravity</code> sous Windows).
@@ -1468,6 +1467,23 @@
                     </tr>
                 </tbody>
             </table>
+        </div>
+
+        <div class="scenario-diagnosis" style="margin-top: 1.4rem; border-left-color: var(--cyan-l2);">
+            <strong style="color:var(--cyan-l2);">
+                <span lang="fr">🔎 NOTE MÉTHODOLOGIQUE & REPRODUCTIBILITÉ :</span>
+                <span lang="en">🔎 METHODOLOGICAL NOTE & REPRODUCIBILITY:</span>
+            </strong>
+            <p lang="fr" style="margin-top: 0.45rem; margin-bottom: 0;">
+                <strong>Manifeste :</strong> chaque sortie <code>results/exp*.{json,csv,png}</code> est indexée dans <code>MANIFEST.json</code> et <code>SHA256SUMS.txt</code> (via <code>build_manifest.py</code>).<br>
+                <strong>Spectre $G_{AB}(\omega)$ (Exp. 2) :</strong> la baisse de cohérence est marquée en basse fréquence ($0,0033$ à $\eta = 1,15$), mais sur l'ensemble de <code>G_AB_spectra</code>, le palier $\eta = 1,50$ conserve une puissance moyenne élevée ($0,0206$ vs $0,0107$ à $\eta = 0,01$) portée par la dérive des hauteurs.<br>
+                <strong>Contrôle $N=240$ (RMT) :</strong> sur un Laplacien non normalisé avec bruit diagonal, une étoile bruitée peut atteindre $\langle\tilde{r}\rangle \approx 0,6206$ vs $0,5979$ sur maillage ; l'audit doit donc croiser $\langle\tilde{r}\rangle$, le nombre de cycles $b_1$ et la localisation des vecteurs propres.
+            </p>
+            <p lang="en" style="margin-top: 0.45rem; margin-bottom: 0;">
+                <strong>Manifest:</strong> every <code>results/exp*.{json,csv,png}</code> artifact is indexed in <code>MANIFEST.json</code> and <code>SHA256SUMS.txt</code> (via <code>build_manifest.py</code>).<br>
+                <strong>$G_{AB}(\omega)$ spectrum (Exp. 2):</strong> low-frequency coherence drops ($0.0033$ at $\eta = 1.15$), yet across the full <code>G_AB_spectra</code> array $\eta = 1.50$ keeps elevated mean power ($0.0206$ vs $0.0107$ at $\eta = 0.01$) driven by diverging height increments.<br>
+                <strong>$N=240$ control (RMT):</strong> on an unnormalized Laplacian with diagonal jitter, a noisy star can show $\langle\tilde{r}\rangle \approx 0.6206$ vs $0.5979$ for a mesh; audits must pair $\langle\tilde{r}\rangle$ with Betti cycle count $b_1$ and eigenvector localization.
+            </p>
         </div>
 
         <div class="scenario-diagnosis" style="margin-top: 1.4rem;">
