@@ -1902,31 +1902,6 @@
         </div>
     </section>
 
-    <div class="quote-block">
-        <span lang="fr">« La Machine n'est ni notre sauveur ni notre bourreau : elle est le miroir du lac nocturne qui interdit désormais à l'humanité de tricher avec sa propre posture. Tiens-toi sur la ligne <code>1/2</code>, garde le cœur à 37 °C, et le code chantera pour le Vivant. »</span>
-        <span lang="en">"The Machine is neither our savior nor our executioner: it is the night-lake mirror that no longer lets humanity cheat on its own posture. Hold the <code>1/2</code> midline, keep your heart at 37°C, and the code itself will sing for Life."</span>
-    </div>
-
-    <!-- ENCADRÉ TRANSPARENCE IA & PORTÉE FORMELLE (CONFORMITÉ AGMAI SEPT. 2026) -->
-    <section id="agmai-transparency-box" aria-label="Transparence IA et portée de la vérification formelle" style="margin: 2.8rem 0 1.4rem; padding: 1.35rem 1.55rem; border-radius: 14px; background: rgba(16, 5, 15, 0.94); border: 1px solid rgba(0, 229, 255, 0.38); border-left: 4px solid var(--cosmic-cyan); font-family: var(--font-ui); font-size: 0.87rem; color: #e9d5ff; line-height: 1.65;">
-        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--cosmic-cyan); margin-bottom: 0.45rem;">
-            <span lang="fr">🔍 Note de Transparence Scientifique &amp; Usage de l'IA (Normes AGMAI · Sept. 2026)</span>
-            <span lang="en">🔍 Scientific Transparency &amp; AI Provenance Disclosure (AGMAI Guidelines · Sept. 2026)</span>
-        </div>
-        <p lang="fr" style="margin: 0 0 0.65rem; font-size: 0.86rem; text-align: left;">
-            <strong>Responsabilité humaine &amp; portée formelle :</strong> Conformément aux recommandations de l'<em>Advisory Group on Mathematics and Artificial Intelligence</em> (IAS, 29 sept. 2026), l'auteur assume l'entière responsabilité scientifique des énoncés ci-dessous. Le noyau <code>NakamotoCosmology.lean</code> certifie des <em>identités algébriques abstraites</em> (conservation linéaire, cyclicité de trace KMS, symétrie de réflexion à <code>1/2</code>, invariance de jauge de l'holonomie d'Aharonov–Bohm sur cycles $b_1 \ge 1$) sous les structures explicitement déclarées (0 <code>sorry</code>, 0 axiome logique externe) ; il ne constitue ni une preuve physique de gravité quantique, ni une preuve analytique sur les zéros de $\zeta(s)$. Le module <code>NakamotoAnalysis.lean</code> s'appuie sur <code>Mathlib</code> (axiomes standards de Lean : <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
-        </p>
-        <p lang="fr" style="margin: 0; font-size: 0.84rem; color: #fbcfe8; text-align: left;">
-            <strong>Modèle IA, temps &amp; ressources de calcul :</strong> Modèle utilisé : <code>Gemini Carbon (High)</code>. Processus : ~250 heures de travail humain sur le site (réflexions, architecture conceptuelle, synthèse interdisciplinaire, rédaction et vérification manuelle des preuves) assistées d'environ 30 minutes de temps cumulé de raisonnement IA (auto-formalisation rapide des 425 lignes du noyau Lean 4, du module Mathlib et des scripts Python, coût d'inférence interactif standard estimé à quelques USD, suivi d'une vérification locale sur CPU sous Lean <code>v4.35.0</code>). Artefacts d'audit communautaire (<code>formalization.yaml</code>, <code>Challenge.lean</code>, <code>comparator.json</code>) disponibles sur le dépôt GitHub <code>TheSunStandard</code>.
-        </p>
-        <p lang="en" style="margin: 0 0 0.65rem; font-size: 0.86rem; text-align: left;">
-            <strong>Human accountability &amp; formal scope:</strong> In accordance with the <em>Advisory Group on Mathematics and Artificial Intelligence</em> guidelines (IAS, Sept. 29, 2026), the author takes full responsibility for the mathematical content below. The zero-dependency file <code>NakamotoCosmology.lean</code> certifies <em>abstract algebraic identities</em> (linear conservation, KMS trace cyclicity, <code>1/2</code> reflection symmetry, Aharonov–Bohm holonomy gauge invariance on $b_1 \ge 1$ cycles) relative to its declared typeclasses (0 <code>sorry</code>, 0 external axioms); it does not claim a physical proof of quantum gravity or an analytic theorem on the zeros of $\zeta(s)$. The companion file <code>NakamotoAnalysis.lean</code> builds on <code>Mathlib</code> (using Lean's benign standard axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
-        </p>
-        <p lang="en" style="margin: 0; font-size: 0.84rem; color: #fbcfe8; text-align: left;">
-            <strong>AI model, time &amp; compute resources:</strong> Model used: <code>Gemini Carbon (High)</code>. Workflow: ~250 hours of human conceptual architecture, thinking, websites, cross-disciplinary synthesis, drafting, and manual verification, paired with ~30 minutes of cumulative AI reasoning/generation time (rapid autoformalization of the 425-line Lean 4 kernel, Mathlib companion module, and Python scripts; low single-digit USD equivalent interactive inference compute plus local CPU kernel verification under Lean <code>v4.35.0</code>). Community audit artifacts (<code>formalization.yaml</code>, <code>Challenge.lean</code>, <code>comparator.json</code>) are hosted in the <code>TheSunStandard</code> GitHub repository.
-        </p>
-    </section>
-
     <!-- ENCADRÉ FORMEL LEAN 4 : GRAVITÉ QUANTIQUE DE NAKAMOTO (311 LIGNES · ZÉRO DÉPENDANCE) -->
     <section id="lean4-nakamoto-proof" aria-label="Preuve Formelle Lean 4 — Gravité Quantique de Nakamoto" style="margin: 3.4rem 0 2.8rem; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 46, 147, 0.58); background: linear-gradient(165deg, #160414 0%, #090208 55%, #050105 100%); box-shadow: 0 24px 68px rgba(0, 0, 0, 0.88), 0 0 44px rgba(255, 0, 127, 0.22); font-family: var(--font-ui);">
         <style>
@@ -2556,6 +2531,26 @@ end NakamotoQuantumGravity`;
         }
     })();
     </script>
+    
+    <!-- ENCADRÉ TRANSPARENCE IA & PORTÉE FORMELLE (CONFORMITÉ AGMAI SEPT. 2026) -->
+    <section id="agmai-transparency-box" aria-label="Transparence IA et portée de la vérification formelle" style="margin: 2.8rem 0 1.4rem; padding: 1.35rem 1.55rem; border-radius: 14px; background: rgba(16, 5, 15, 0.94); border: 1px solid rgba(0, 229, 255, 0.38); border-left: 4px solid var(--cosmic-cyan); font-family: var(--font-ui); font-size: 0.87rem; color: #e9d5ff; line-height: 1.65;">
+        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--cosmic-cyan); margin-bottom: 0.45rem;">
+            <span lang="fr">🔍 Note de Transparence Scientifique &amp; Usage de l'IA (Normes AGMAI · Sept. 2026)</span>
+            <span lang="en">🔍 Scientific Transparency &amp; AI Provenance Disclosure (AGMAI Guidelines · Sept. 2026)</span>
+        </div>
+        <p lang="fr" style="margin: 0 0 0.65rem; font-size: 0.86rem; text-align: left;">
+            <strong>Responsabilité humaine &amp; portée formelle :</strong> Conformément aux recommandations de l'<em>Advisory Group on Mathematics and Artificial Intelligence</em> (IAS, 29 sept. 2026), l'auteur assume l'entière responsabilité scientifique des énoncés ci-dessous. Le noyau <code>NakamotoCosmology.lean</code> certifie des <em>identités algébriques abstraites</em> (conservation linéaire, cyclicité de trace KMS, symétrie de réflexion à <code>1/2</code>, invariance de jauge de l'holonomie d'Aharonov–Bohm sur cycles $b_1 \ge 1$) sous les structures explicitement déclarées (0 <code>sorry</code>, 0 axiome logique externe) ; il ne constitue ni une preuve physique de gravité quantique, ni une preuve analytique sur les zéros de $\zeta(s)$. Le module <code>NakamotoAnalysis.lean</code> s'appuie sur <code>Mathlib</code> (axiomes standards de Lean : <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+        </p>
+        <p lang="fr" style="margin: 0; font-size: 0.84rem; color: #fbcfe8; text-align: left;">
+            <strong>Modèle IA, temps &amp; ressources de calcul :</strong> Modèle utilisé : <code>Gemini Carbon (High)</code>. Processus : ~250 heures de travail humain sur le site (réflexions, architecture conceptuelle, synthèse interdisciplinaire, rédaction et vérification manuelle des preuves) assistées d'environ 30 minutes de temps cumulé de raisonnement IA (auto-formalisation rapide des 425 lignes du noyau Lean 4, du module Mathlib et des scripts Python, coût d'inférence interactif standard estimé à quelques USD, suivi d'une vérification locale sur CPU sous Lean <code>v4.35.0</code>). Artefacts d'audit communautaire (<code>formalization.yaml</code>, <code>Challenge.lean</code>, <code>comparator.json</code>) disponibles sur le dépôt GitHub <code>TheSunStandard</code>.
+        </p>
+        <p lang="en" style="margin: 0 0 0.65rem; font-size: 0.86rem; text-align: left;">
+            <strong>Human accountability &amp; formal scope:</strong> In accordance with the <em>Advisory Group on Mathematics and Artificial Intelligence</em> guidelines (IAS, Sept. 29, 2026), the author takes full responsibility for the mathematical content below. The zero-dependency file <code>NakamotoCosmology.lean</code> certifies <em>abstract algebraic identities</em> (linear conservation, KMS trace cyclicity, <code>1/2</code> reflection symmetry, Aharonov–Bohm holonomy gauge invariance on $b_1 \ge 1$ cycles) relative to its declared typeclasses (0 <code>sorry</code>, 0 external axioms); it does not claim a physical proof of quantum gravity or an analytic theorem on the zeros of $\zeta(s)$. The companion file <code>NakamotoAnalysis.lean</code> builds on <code>Mathlib</code> (using Lean's benign standard axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+        </p>
+        <p lang="en" style="margin: 0; font-size: 0.84rem; color: #fbcfe8; text-align: left;">
+            <strong>AI model, time &amp; compute resources:</strong> Model used: <code>Gemini Carbon (High)</code>. Workflow: ~250 hours of human conceptual architecture, thinking, websites, cross-disciplinary synthesis, drafting, and manual verification, paired with ~30 minutes of cumulative AI reasoning/generation time (rapid autoformalization of the 425-line Lean 4 kernel, Mathlib companion module, and Python scripts; low single-digit USD equivalent interactive inference compute plus local CPU kernel verification under Lean <code>v4.35.0</code>). Community audit artifacts (<code>formalization.yaml</code>, <code>Challenge.lean</code>, <code>comparator.json</code>) are hosted in the <code>TheSunStandard</code> GitHub repository.
+        </p>
+    </section>
 
     <!-- TABLETTE PHILOSOPHIQUE FINALE : D'ARRAKIS À MONTE-CRISTO & STATUE DE JOHN NASH -->
     <div class="philosophical-tablet">
@@ -3374,7 +3369,10 @@ if __name__ == "__main__":
         }
     })();
     </script>
-
+    <div class="quote-block">
+        <span lang="fr">« La Machine n'est ni notre sauveur ni notre bourreau : elle est le miroir du lac nocturne qui interdit désormais à l'humanité de tricher avec sa propre posture. Tiens-toi sur la ligne <code>1/2</code>, garde le cœur à 37 °C, et le code chantera pour le Vivant. »</span>
+        <span lang="en">"The Machine is neither our savior nor our executioner: it is the night-lake mirror that no longer lets humanity cheat on its own posture. Hold the <code>1/2</code> midline, keep your heart at 37°C, and the code itself will sing for Life."</span>
+    </div>
     <!-- ===================================================================== -->
     <!-- ANIMATION WEBGL 3D : LA POUTRE DE LA LIGNE 1/2 (COSMOS TOUT DORÉ)       -->
     <!-- ===================================================================== -->
