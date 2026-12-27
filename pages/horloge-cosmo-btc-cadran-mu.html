@@ -1325,7 +1325,164 @@
             <p id="lab-diag-text" style="margin-top:0.5rem; margin-bottom:0;"></p>
         </div>
     </section>
+    <!-- CAMPAGNE EXPÉRIMENTALE SIGNET 40 NŒUDS, MODÈLE 9 QUBITS, ARCHITECTURE DOCKER & VULGARISATION -->
+    <section class="modelling-section" id="nakamoto-analog-gravity-bench" style="border-color: rgba(0, 229, 255, 0.34);">
+        <h3 style="color: var(--cyan-l2);">
+            <span lang="fr">⚛️ Banc d'Essai de Gravité Analogue : Signet 40 Nœuds, Temps Complexe KMS & Architecture Docker</span>
+            <span lang="en">⚛️ Analog Gravity Testbench: 40-Node Signet, KMS Complex Time & Docker Architecture</span>
+        </h3>
 
+        <p class="modelling-lead">
+            <span lang="fr">
+                Pour confronter le formalisme du temps thermique complexe $z = a + ib$ à une épreuve poppérienne, quatre campagnes ont été exécutées sur un cluster Docker de <strong>40 nœuds Bitcoin Core v27.0 Signet</strong> (solveur SHA-256d natif, délais <code>tc netem</code>, $\tau_0 = 10\text{ s}$) et un simulateur matriciel exact à <strong>9 qubits</strong> ($d = 512$). Conformément à Unruh (1981), ces mesures évaluent une <em>cinématique émergente analogue</em> sans postuler de gravité physique modifiée. Tous les fichiers (<code>Dockerfile</code>, scripts d'orchestration et tests) sont mis à disposition sur <a href="https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/nakamoto-analog-gravity" target="_blank" rel="noopener" style="color:var(--sun-yellow);"><code>TheSunStandard/tree/main/experiments/nakamoto-analog-gravity</code></a> (noté <code>experiments\nakamoto-analog-gravity</code> sous Windows).
+            </span>
+            <span lang="en">
+                To test complex thermal time $z = a + ib$ in a Popperian setting, four campaigns were run on a <strong>40-node Bitcoin Core v27.0 Signet</strong> Docker cluster (native SHA-256d PoW, <code>tc netem</code> delays, $\tau_0 = 10\text{ s}$) alongside an exact <strong>9-qubit</strong> density-matrix simulator ($d = 512$). Following Unruh (1981), these results probe <em>emergent analog kinematics</em> rather than physical spacetime curvature. The <code>Dockerfile</code>, orchestrators, and test suites are published at <a href="https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/nakamoto-analog-gravity" target="_blank" rel="noopener" style="color:var(--sun-yellow);"><code>TheSunStandard/tree/main/experiments/nakamoto-analog-gravity</code></a> (written <code>experiments\nakamoto-analog-gravity</code> on Windows).
+            </span>
+        </p>
+
+        <div class="epistemic-legend">
+            <span class="epistemic-badge status-a">
+                A · <span lang="fr">Télémétrie Signet & Matrice Densité</span><span lang="en">Signet Telemetry & Density Matrix</span>
+            </span>
+            <span class="epistemic-badge status-c">
+                C · <span lang="fr">Gravité Analogue (Tolman, Rindler, Jacobson)</span><span lang="en">Analog Gravity (Tolman, Rindler, Jacobson)</span>
+            </span>
+            <span class="epistemic-badge status-b">
+                <span lang="fr">4/4 Expériences Complètes (η ∈ [0,01 ; 1,50])</span><span lang="en">4/4 Experiments Complete (η ∈ [0.01, 1.50])</span>
+            </span>
+        </div>
+
+        <div class="math-block" style="color: var(--cyan-l2);">
+            $$ \tau_{\text{KMS}}(x) = a(x) + i\,\hbar_{\text{Nak}}\beta_{\text{eff}}(x), \qquad T_{\text{Crooks}}^{\text{joint}}(x)\,\alpha(x) \approx 0,54 \pm 0,08 \;\; (\eta \le 0,13), \qquad \Delta R_{\text{BD}} \approx \chi\,\frac{\delta Q_{\text{PoW}}}{T_{\text{KMS}}} $$
+        </div>
+
+        <!-- ARCHITECTURE DE TEST : DOCKERFILE, ROUTEUR & FICHIERS -->
+        <details class="layer-1" open style="margin-bottom: 1.6rem !important;">
+            <summary>
+                <span lang="fr">🐳 Architecture de Test : Dockerfile, Routeur tc netem & Dépôt Reproductible</span>
+                <span lang="en">🐳 Test Architecture: Dockerfile, tc netem Router & Reproducible Repository</span>
+            </summary>
+            <div class="drawer-content">
+                <p lang="fr">
+                    L'image <code>nakamoto-analog-gravity:latest</code> repose sur <code>debian:bookworm-slim</code> et embarque : (1) <strong>Bitcoin Core v27.0</strong> en mode <code>-signet -signetchallenge=51</code> avec caches bornés (<code>-dbcache=32 -maxmempool=10</code>) pour tenir 40 nœuds en mémoire ; (2) un solveur SHA-256d compilé en C (<code>fast_pow.so</code> via <code>gcc -O3 -shared -fPIC</code>) ; (3) <code>iproute2</code> et <code>iptables</code> pour le contrôle fin des files ; et (4) les contrôleurs Python (<code>signet_miner.py</code>, <code>spacetime_router.py</code>, <code>run_exp1_tolman_ehrenfest.py</code>, <code>run_exp2_rindler_horizon.py</code>, <code>run_exp3_jacobson_dag.py</code>, <code>run_exp4_quantum_fork.py</code> et <code>run_overnight.py</code>).
+                </p>
+                <p lang="en">
+                    The <code>nakamoto-analog-gravity:latest</code> image builds on <code>debian:bookworm-slim</code> and bundles: (1) <strong>Bitcoin Core v27.0</strong> in <code>-signet -signetchallenge=51</code> mode with bounded caches (<code>-dbcache=32 -maxmempool=10</code>) so 40 nodes fit in memory; (2) a C SHA-256d solver (<code>fast_pow.so</code> built with <code>gcc -O3 -shared -fPIC</code>); (3) <code>iproute2</code> and <code>iptables</code> for traffic shaping; and (4) the Python suites (<code>signet_miner.py</code>, <code>spacetime_router.py</code>, <code>run_exp1_tolman_ehrenfest.py</code>, <code>run_exp2_rindler_horizon.py</code>, <code>run_exp3_jacobson_dag.py</code>, <code>run_exp4_quantum_fork.py</code>, and <code>run_overnight.py</code>).
+                </p>
+                <ul>
+                    <li>
+                        <span lang="fr"><strong>Exemption du port de contrôle :</strong> dans l'Expérience 2, <code>spacetime_router.py</code> place une file <code>prio</code> avec exemption <code>u32</code> sur le port HTTP <code>:9200</code> afin que le pilotage reste réactif même lorsque les liens Terre–Mars atteignent <code>15 000 ms</code> ($\eta = 1,50$).</span>
+                        <span lang="en"><strong>Control-plane exemption:</strong> in Experiment 2, <code>spacetime_router.py</code> uses a <code>prio</code> qdisc with <code>u32</code> filters exempting HTTP port <code>:9200</code> so delay updates remain responsive up to <code>15,000 ms</code> ($\eta = 1.50$).</span>
+                    </li>
+                    <li>
+                        <span lang="fr"><strong>Exécution isolée :</strong> <code>run_overnight.py</code> enchaîne les topologies en série avec <code>docker compose down -v</code> entre chaque étape et expose <code>--only-exp2</code> pour rejouer uniquement le balayage de Rindler.</span>
+                        <span lang="en"><strong>Isolated orchestration:</strong> <code>run_overnight.py</code> runs topologies sequentially with <code>docker compose down -v</code> between stages and provides <code>--only-exp2</code> to replay the Rindler sweep alone.</span>
+                    </li>
+                </ul>
+            </div>
+        </details>
+
+        <!-- VULGARISATION GRAND PUBLIC -->
+        <details class="layer-2" open style="margin-bottom: 1.8rem !important;">
+            <summary>
+                <span lang="fr">🧭 Vulgarisation : comprendre la « météo temporelle » de Bitcoin sans équations</span>
+                <span lang="en">🧭 Plain-Language Guide: Understanding Bitcoin's "Temporal Weather" Without Equations</span>
+            </summary>
+            <div class="drawer-content">
+                <p lang="fr">
+                    Imaginez un orchestre planétaire sans chef d'orchestre : les nœuds s'échangent des blocs à travers des liaisons de plus en plus lentes. Tant que le trajet reste court devant l'intervalle entre deux blocs, tout le monde joue la même mesure. Dès que l'aller-retour dépasse ce rythme (horizon Terre–Mars), chaque planète tient son propre registre et la synchronisation instantanée tombe à $0\,\%$. Cela ne modifie pas la physique de l'univers, mais guide le choix entre registre unique et canaux asynchrones.
+                </p>
+                <p lang="en">
+                    Picture a conductorless planetary orchestra exchanging blocks over increasingly slow links. While round-trip travel is short compared to block spacing, peers stay on the same beat. Once delay crosses that threshold (Earth–Mars horizon), each world keeps its local ledger and zero-lag synchronization drops to $0\%$. This does not alter spacetime physics, but informs when asynchronous settlement layers are mandatory.
+                </p>
+            </div>
+        </details>
+
+        <!-- GRILLE DES 4 EXPÉRIENCES -->
+        <div class="modelling-grid" style="margin-top: 1.6rem;">
+            <article class="model-card" style="border-top: 2px solid var(--cyan-l2);">
+                <span class="epistemic-badge status-c">Exp. 1 · Tolman–Ehrenfest</span>
+                <h4><span lang="fr">1. Équilibre Thermique & Redshift</span><span lang="en">1. Thermal Equilibrium & Redshift</span></h4>
+                <p lang="fr"><strong>Contexte :</strong> Tolman–Ehrenfest (1930) & Rovelli–Smerlak (2011). <strong>Résultats :</strong> $900\text{ blocs}$ canoniques, $\alpha(\eta) \approx e^{-7,98\eta}$, produit conjoint $T^{\text{joint}}\cdot\alpha \approx 0,542 \pm 0,081$ sur $\eta \le 0,13$ ($\text{CV} = 14,9\,\%$ vs $35,1\,\%$ nul, $p = 0,042$), rupture sur Mars ($\alpha = 0,077$). <strong>Conclusion :</strong> régime cislunaire partiellement compatible, limite nette par percolation.</p>
+                <p lang="en"><strong>Context:</strong> Tolman–Ehrenfest (1930) & Rovelli–Smerlak (2011). <strong>Findings:</strong> $900$ canonical blocks, $\alpha(\eta) \approx e^{-7.98\eta}$, joint product $T^{\text{joint}}\cdot\alpha \approx 0.542 \pm 0.081$ for $\eta \le 0.13$ ($\text{CV} = 14.9\%$ vs $35.1\%$ null, $p = 0.042$), Mars collapse ($\alpha = 0.077$). <strong>Conclusion:</strong> partial cislunar agreement bounded by percolation.</p>
+            </article>
+
+            <article class="model-card" style="border-top: 2px solid var(--magenta-l3);">
+                <span class="epistemic-badge status-a">Exp. 2 · Horizon de Rindler</span>
+                <h4><span lang="fr">2. Rampe d'Unruh & Coupure Terre–Mars</span><span lang="en">2. Unruh Ramp & Earth–Mars Cutoff</span></h4>
+                <p lang="fr"><strong>Contexte :</strong> Rindler (1966), Unruh (1976) & limites carrolliennes. <strong>Résultats (10 paliers, $\eta \in [0,01\,;\,1,50]$) :</strong> $T_{\text{Unruh}}$ suit une rampe sous l'horizon ($dT/d\kappa = 6,96$, $r = 0,900$) puis grimpe jusqu'à $17,79$ à $\eta = 1,50$ ; la divergence $\langle|h_A - h_B|\rangle$ passe de $0,065$ à $26,27$ et la sync tombe à $0,0\,\%$ dès $\eta = 0,25$–$0,50$. Sur le spectre complet $G_{AB}(\omega)$, $\eta = 1,50$ garde une puissance moyenne élevée ($0,0206$ vs $0,0107$ à $0,01$). <strong>Conclusion :</strong> découplage net des pointes avec règlement différé requis.</p>
+                <p lang="en"><strong>Context:</strong> Rindler (1966), Unruh (1976) & Carrollian limits. <strong>Findings (10 steps, $\eta \in [0.01, 1.50]$):</strong> $T_{\text{Unruh}}$ climbs along a sub-horizon ramp ($dT/d\kappa = 6.96$, $r = 0.900$) to $17.79$ at $\eta = 1.50$; mean divergence jumps from $0.065$ to $26.27$ and sync hits $0.0\%$ by $\eta = 0.25$–$0.50$. Across full $G_{AB}(\omega)$, $\eta = 1.50$ retains elevated mean power ($0.0206$ vs $0.0107$ at $0.01$). <strong>Conclusion:</strong> tip decoupling requires asynchronous settlement.</p>
+            </article>
+
+            <article class="model-card" style="border-top: 2px solid var(--orange-l1);">
+                <span class="epistemic-badge status-a">Exp. 3 · BlockDAG & Jacobson</span>
+                <h4><span lang="fr">3. Ensembles Causaux & Loi d'État</span><span lang="en">3. Causal Sets & Equation of State</span></h4>
+                <p lang="fr"><strong>Contexte :</strong> Jacobson (1995), Myrheim–Meyer & Benincasa–Dowker. <strong>Résultats :</strong> $2\,858$ blocs DAG, réponse linéaire $\Delta R_{\text{BD}}$ vs $\delta Q/T_{\text{KMS}}$ ($\chi = 0,0020$, $R^2 = 0,684$, $p = 0,0015$), mais $d_{\text{MM}} \approx 1,003$. <strong>Conclusion :</strong> réponse thermodynamique présente, dimension bornée par l'arbre à parent unique.</p>
+                <p lang="en"><strong>Context:</strong> Jacobson (1995), Myrheim–Meyer & Benincasa–Dowker. <strong>Findings:</strong> $2,858$ DAG blocks, linear $\Delta R_{\text{BD}}$ vs $\delta Q/T_{\text{KMS}}$ ($\chi = 0.0020$, $R^2 = 0.684$, $p = 0.0015$), yet $d_{\text{MM}} \approx 1.003$. <strong>Conclusion:</strong> thermodynamic response holds, dimension capped by single-parent trees.</p>
+            </article>
+
+            <article class="model-card" style="border-top: 2px solid var(--purple-l4);">
+                <span class="epistemic-badge status-a">Exp. 4 · Modèle Jouet 9 Qubits</span>
+                <h4><span lang="fr">4. Ordre Causal & Darwinisme Quantique</span><span lang="en">4. Causal Order & Quantum Darwinism</span></h4>
+                <p lang="fr"><strong>Contexte :</strong> Page–Wootters (1983), Quantum Switch & Zurek. <strong>Résultats :</strong> visibilité $\mathcal{V}(\gamma) = \frac{1}{8}\sqrt{1-\gamma}$, variance PW de $2,00$ à $2,50$, plateau $I/H_{\mathcal{S}} \ge 0,999$ dès $m=2$. <strong>Conclusion :</strong> la redondance collective projette $ib$ vers l'axe classique $+a$.</p>
+                <p lang="en"><strong>Context:</strong> Page–Wootters (1983), Quantum Switch & Zurek. <strong>Findings:</strong> visibility $\mathcal{V}(\gamma) = \frac{1}{8}\sqrt{1-\gamma}$, PW variance $2.00 \to 2.50$, plateau $I/H_{\mathcal{S}} \ge 0.999$ by $m=2$. <strong>Conclusion:</strong> collective redundancy projects $ib$ onto classical $+a$.</p>
+            </article>
+        </div>
+
+        <!-- TABLEAU SYNTHÉTIQUE FINAL -->
+        <div class="table-scroll" style="margin-top: 1.8rem;">
+            <table class="glossary-table">
+                <thead>
+                    <tr>
+                        <th><span lang="fr">Expérience</span><span lang="en">Experiment</span></th>
+                        <th><span lang="fr">Échelle</span><span lang="en">Scale</span></th>
+                        <th><span lang="fr">Observable clé</span><span lang="en">Key Observable</span></th>
+                        <th><span lang="fr">Résultat / Statut</span><span lang="en">Result / Status</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Exp. 1 · Tolman–Ehrenfest</strong></td>
+                        <td>40 nœuds · 900 bl.</td>
+                        <td>$T^{\text{joint}}\cdot\alpha$ & $\alpha(\eta)$</td>
+                        <td>$\text{CV}_{0..3}=14{,}9\,\%$ ($p=0{,}042$) · Complet</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exp. 2 · Rindler Terre–Mars</strong></td>
+                        <td>40 nœuds · 10 paliers</td>
+                        <td>$T_{\text{Unruh}}(\eta)$ & $\langle|h_A-h_B|\rangle$</td>
+                        <td>$dT/d\kappa=6{,}96$ ($r=0{,}900$), $T_{1.5}=17{,}79$ · Complet</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exp. 3 · BlockDAG & Jacobson</strong></td>
+                        <td>40 nœuds · 2 858 bl.</td>
+                        <td>$\Delta R_{\text{BD}}$ vs $\delta Q/T$</td>
+                        <td>$R^2=0{,}684$ ($p=0{,}0015$), $d_{\text{MM}}\approx 1{,}003$ · Complet</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exp. 4 · Fork Quantique</strong></td>
+                        <td>9 qubits · 25 $\gamma$</td>
+                        <td>$\mathcal{V}(\gamma)$ & $I/H_{\mathcal{S}}$</td>
+                        <td>$\frac{1}{8}\sqrt{1-\gamma}$ & plateau $\ge 0{,}999$ · Complet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="scenario-diagnosis" style="margin-top: 1.4rem;">
+            <strong style="color:var(--sun-yellow);">
+                <span lang="fr">CONCLUSION GÉNÉRALE :</span>
+                <span lang="en">OVERALL CONCLUSION:</span>
+            </strong>
+            <p lang="fr" style="margin-top: 0.45rem; margin-bottom: 0;">
+                La suite complète (4/4 expériences) valide l'utilité d'une gravité analogue falsifiable pour diagnostiquer les limites d'un consensus distribué : équilibre cislunaire borné par la percolation martienne, découplage des pointes dès l'horizon de Rindler ($\eta \ge 0,25$–$0,50$), réponse thermodynamique sur le DAG et projection $ib \to +a$ par redondance.
+            </p>
+            <p lang="en" style="margin-top: 0.45rem; margin-bottom: 0;">
+                The complete 4/4 suite supports falsifiable analog gravity as a diagnostic for distributed consensus limits: cislunar balance bounded by Martian percolation, tip decoupling across the Rindler horizon ($\eta \ge 0.25$–$0.50$), DAG thermodynamic response, and $ib \to +a$ projection via redundancy.
+            </p>
+        </div>
+    </section>
     <!-- PROTOCOLE DE FALSIFIABILITÉ : LE PARADOXE SATOSHI–PTP & LE TEMPS THERMIQUE -->
     <section class="modelling-section" id="satoshi-ptp-paradox" style="border-color: rgba(255, 123, 0, 0.35);">
         <h3 style="color: #ff9040;">

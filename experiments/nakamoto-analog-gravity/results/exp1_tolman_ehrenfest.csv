@@ -1,0 +1,6 @@
+shell,latency_ms,eta_prop_over_tau0,blocks_mined,blocks_canonical,orphan_rate,alpha_lapse,alpha_exp_theory,fork_samples_pos,fork_samples_neg,T_crooks_eff,T_crooks_se,T_crooks_ci16,T_crooks_ci84,tolman_product_T_alpha,reorg_events
+shell0_fiber,10.0,0.001,306,298,0.0261,0.9739,0.999,1369,21,1000.0,0.0,250.0,250.0,973.8562,128
+shell1_tor,400.0,0.04,310,266,0.1419,0.8581,0.9608,961,68,1000.0,0.0,250.0,250.0,858.0645,245
+shell2_geosat,700.0,0.07,281,187,0.3345,0.6655,0.9324,1194,124,43.527,105.9331,38.1337,250.0,28.9664,326
+shell3_lunar,1300.0,0.13,277,127,0.5415,0.4585,0.8781,1388,188,99.2567,96.9146,56.1708,250.0,45.5076,422
+shell4_mars_eq,3000.0,0.3,285,22,0.9228,0.0772,0.7408,1339,341,96.3929,97.1409,55.7182,250.0,7.4409,580

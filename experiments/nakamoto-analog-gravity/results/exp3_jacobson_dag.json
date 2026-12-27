@@ -1,0 +1,160 @@
+{
+  "nodes": 40,
+  "total_dag_blocks": 2858,
+  "canonical_span": [
+    47,
+    629
+  ],
+  "T_kms_eff": 1.2618,
+  "baseline_d_MM": 1.0078,
+  "baseline_R_BD": 1.9841,
+  "jacobson_chi_slope": 0.002,
+  "jacobson_r2": 0.6843,
+  "jacobson_perm_p_value": 0.0015,
+  "windows": [
+    {
+      "h_start": 49,
+      "h_end": 97,
+      "epoch": "I_baseline",
+      "dag_events": 200,
+      "antichain_fork_ratio": 0.76,
+      "d_myrheim_meyer": 1.0312,
+      "R_benincasa_dowker": 1.9631,
+      "delta_R_BD": -0.021,
+      "exergy_work_Q": 405.427,
+      "delta_Q_over_T": -5.0809
+    },
+    {
+      "h_start": 97,
+      "h_end": 145,
+      "epoch": "I_baseline",
+      "dag_events": 206,
+      "antichain_fork_ratio": 0.767,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 1.9987,
+      "delta_R_BD": 0.0146,
+      "exergy_work_Q": 416.3761,
+      "delta_Q_over_T": 3.5964
+    },
+    {
+      "h_start": 145,
+      "h_end": 193,
+      "epoch": "I_baseline",
+      "dag_events": 209,
+      "antichain_fork_ratio": 0.7703,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 1.993,
+      "delta_R_BD": 0.0088,
+      "exergy_work_Q": 430.2963,
+      "delta_Q_over_T": 14.6284
+    },
+    {
+      "h_start": 193,
+      "h_end": 241,
+      "epoch": "I_baseline",
+      "dag_events": 204,
+      "antichain_fork_ratio": 0.7647,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 1.9817,
+      "delta_R_BD": -0.0024,
+      "exergy_work_Q": 395.253,
+      "delta_Q_over_T": -13.1439
+    },
+    {
+      "h_start": 241,
+      "h_end": 289,
+      "epoch": "II_pulse",
+      "dag_events": 209,
+      "antichain_fork_ratio": 0.7703,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 1.9767,
+      "delta_R_BD": -0.0074,
+      "exergy_work_Q": 397.5774,
+      "delta_Q_over_T": -11.3018
+    },
+    {
+      "h_start": 289,
+      "h_end": 337,
+      "epoch": "II_pulse",
+      "dag_events": 202,
+      "antichain_fork_ratio": 0.7624,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 1.9609,
+      "delta_R_BD": -0.0232,
+      "exergy_work_Q": 398.5425,
+      "delta_Q_over_T": -10.5369
+    },
+    {
+      "h_start": 337,
+      "h_end": 385,
+      "epoch": "II_pulse",
+      "dag_events": 201,
+      "antichain_fork_ratio": 0.7612,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 1.9455,
+      "delta_R_BD": -0.0386,
+      "exergy_work_Q": 387.2644,
+      "delta_Q_over_T": -19.475
+    },
+    {
+      "h_start": 385,
+      "h_end": 433,
+      "epoch": "II_pulse",
+      "dag_events": 201,
+      "antichain_fork_ratio": 0.7612,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 1.9277,
+      "delta_R_BD": -0.0565,
+      "exergy_work_Q": 366.8235,
+      "delta_Q_over_T": -35.6746
+    },
+    {
+      "h_start": 433,
+      "h_end": 481,
+      "epoch": "II_pulse",
+      "dag_events": 216,
+      "antichain_fork_ratio": 0.7778,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 2.0554,
+      "delta_R_BD": 0.0713,
+      "exergy_work_Q": 449.6482,
+      "delta_Q_over_T": 29.9649
+    },
+    {
+      "h_start": 481,
+      "h_end": 529,
+      "epoch": "III_relax",
+      "dag_events": 201,
+      "antichain_fork_ratio": 0.7612,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 1.9123,
+      "delta_R_BD": -0.0719,
+      "exergy_work_Q": 381.1409,
+      "delta_Q_over_T": -24.3279
+    },
+    {
+      "h_start": 529,
+      "h_end": 577,
+      "epoch": "III_relax",
+      "dag_events": 202,
+      "antichain_fork_ratio": 0.7624,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 1.906,
+      "delta_R_BD": -0.0781,
+      "exergy_work_Q": 381.0115,
+      "delta_Q_over_T": -24.4305
+    },
+    {
+      "h_start": 577,
+      "h_end": 625,
+      "epoch": "III_relax",
+      "dag_events": 210,
+      "antichain_fork_ratio": 0.7714,
+      "d_myrheim_meyer": 1.0,
+      "R_benincasa_dowker": 2.0248,
+      "delta_R_BD": 0.0407,
+      "exergy_work_Q": 397.8601,
+      "delta_Q_over_T": -11.0777
+    }
+  ]
+}
