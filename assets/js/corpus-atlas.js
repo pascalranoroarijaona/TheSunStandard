@@ -215,15 +215,9 @@
 
     const PODCAST_CONFIG = {
         fr: {
-            src: 'audio/thesunstandard-synthese-fr.mp3',
-            filename: 'thesunstandard-synthese-fr.mp3',
             flag: '🇫🇷',
             code: 'FR',
             edition: 'ÉDITION FRANÇAISE · 432 Hz',
-            kicker: 'Format Podcast Audio · Synthèse Intégrale',
-            title: "L'Étalon Solaire : Synthèse de toute la vision sur <code>thesunstandard.net</code>",
-            desc: 'Temps Thermique KMS · Éconophysique Solaire · Capital Life · Standard Wu Wei · Fihavanana & Bloc #1 000 000.',
-            dlLabel: 'Télécharger .MP3 (FR)',
             playAria: 'Lire le podcast en français',
             pauseAria: 'Mettre le podcast en pause',
             svgArtwork: `
@@ -233,18 +227,30 @@
                     <path d="M11 26v-2a13 13 0 0 1 26 0v2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
                     <rect x="8" y="24" width="5" height="9" rx="2.5" fill="#ff2e93"/>
                     <rect x="35" y="24" width="5" height="9" rx="2.5" fill="#ff2e93"/>
-                </svg>`
+                </svg>`,
+            variants: {
+                public: {
+                    src: '../assets/audio/thesunstandard-public-fr.mp3',
+                    filename: 'thesunstandard-public-fr.mp3',
+                    kicker: 'Podcast Grand Public · Vulgarisation',
+                    title: "L'Étalon Solaire : Édition Grand Public sur <code>thesunstandard.net</code>",
+                    desc: 'Sans équations : métaphores vivantes, énergie, sobriété, Fihavanana & avenir régénératif.',
+                    dlLabel: 'Télécharger .MP3 (FR Public)'
+                },
+                long: {
+                    src: '../assets/audio/thesunstandard-synthese-fr.mp3',
+                    filename: 'thesunstandard-synthese-fr.mp3',
+                    kicker: 'Format Podcast Audio · Version Longue',
+                    title: "L'Étalon Solaire : Synthèse longue sur <code>thesunstandard.net</code>",
+                    desc: 'Temps Thermique KMS · Éconophysique Solaire · Capital Life · Standard Wu Wei · Fihavanana & Bloc #1 000 000.',
+                    dlLabel: 'Télécharger .MP3 (FR Long)'
+                }
+            }
         },
         en: {
-            src: 'audio/thesunstandard-synthesis-en.mp3',
-            filename: 'thesunstandard-synthesis-en.mp3',
             flag: '🇬🇧',
             code: 'EN',
             edition: 'ENGLISH EDITION · 432 Hz',
-            kicker: 'Audio Podcast Format · Complete Vision Synthesis',
-            title: 'The Sun Standard: Complete Synthesis of My Work &amp; Vision on <code>thesunstandard.net</code>',
-            desc: 'KMS Thermal Time · Solar Econophysics · Capital Life · Wu Wei Standard · Fihavanana & Block #1,000,000.',
-            dlLabel: 'Download .MP3 (EN)',
             playAria: 'Play English podcast',
             pauseAria: 'Pause English podcast',
             svgArtwork: `
@@ -255,7 +261,25 @@
                     <path d="M10 26v-2a14 14 0 0 1 28 0v2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
                     <rect x="7" y="24" width="5" height="9" rx="2.5" fill="#ffcc00"/>
                     <rect x="36" y="24" width="5" height="9" rx="2.5" fill="#ffcc00"/>
-                </svg>`
+                </svg>`,
+            variants: {
+                public: {
+                    src: '../assets/audio/thesunstandard-public-en.mp3',
+                    filename: 'thesunstandard-public-en.mp3',
+                    kicker: 'General Public Podcast · Plain Language',
+                    title: 'The Sun Standard: Public Edition on <code>thesunstandard.net</code>',
+                    desc: 'Zero equations: everyday analogies, energy, circularity, Fihavanana & regenerative future.',
+                    dlLabel: 'Download .MP3 (EN Public)'
+                },
+                long: {
+                    src: '../assets/audio/thesunstandard-synthesis-en.mp3',
+                    filename: 'thesunstandard-synthesis-en.mp3',
+                    kicker: 'Audio Podcast Format · Long Version',
+                    title: 'The Sun Standard: Long Synthesis on <code>thesunstandard.net</code>',
+                    desc: 'KMS Thermal Time · Solar Econophysics · Capital Life · Wu Wei Standard · Fihavanana & Block #1,000,000.',
+                    dlLabel: 'Download .MP3 (EN Long)'
+                }
+            }
         }
     };
 
@@ -449,6 +473,24 @@
             }
             .pod-lang-pill:hover {
                 border-color: var(--pod-accent); color: #ffcc00;
+            }
+            .pod-version-switch {
+                display: inline-flex; align-items: center; gap: 3px;
+                padding: 2px; border-radius: 999px;
+                background: rgba(4, 6, 12, 0.78);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            .pod-ver-btn {
+                border: none; background: transparent; color: #94a3b8;
+                font-family: 'Fira Code', monospace; font-size: 0.64rem; font-weight: 700;
+                padding: 3px 9px; border-radius: 999px; cursor: pointer;
+                transition: all 0.2s ease; white-space: nowrap;
+            }
+            .pod-ver-btn:hover { color: #ffffff; }
+            .pod-ver-btn.is-active {
+                background: linear-gradient(135deg, var(--pod-accent-2), var(--pod-accent));
+                color: #06080f;
+                box-shadow: 0 0 12px var(--pod-glow);
             }
             .pod-title {
                 margin: 0; font-size: 1.02rem; font-weight: 800; color: #ffffff;
@@ -840,6 +882,14 @@
                             <div class="pod-meta">
                                 <div class="pod-kicker-row">
                                     <span class="pod-kicker-text" id="atlas-pod-kicker"></span>
+                                    <div class="pod-version-switch" role="group" aria-label="Format du podcast">
+                                        <button type="button" class="pod-ver-btn is-active" id="atlas-pod-ver-public" data-ver="public">
+                                            <span lang="fr">Grand public</span><span lang="en">Public</span>
+                                        </button>
+                                        <button type="button" class="pod-ver-btn" id="atlas-pod-ver-long" data-ver="long">
+                                            <span lang="fr">Version longue</span><span lang="en">Long version</span>
+                                        </button>
+                                    </div>
                                     <button type="button" class="pod-lang-pill" id="atlas-pod-edition" title="Basculer la langue / Switch language"></button>
                                 </div>
                                 <h4 class="pod-title" id="atlas-pod-title"></h4>
@@ -847,7 +897,7 @@
                             </div>
                         </div>
 
-                        <a id="atlas-pod-dl" class="pod-dl-btn" href="audio/thesunstandard-synthese-fr.mp3" download="thesunstandard-synthese-fr.mp3">
+                        <a id="atlas-pod-dl" class="pod-dl-btn" href="../assets/audio/thesunstandard-synthese-fr.mp3" download="thesunstandard-synthese-fr.mp3">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                 <polyline points="7 10 12 15 17 10"/>
@@ -1913,7 +1963,11 @@
         const SPEEDS = [1, 1.25, 1.5, 1.75, 2];
         let speedIdx = 0;
         let activeTrackLang = null;
+        let activeVersion = 'public'; // 'public' par défaut, 'long' pour la synthèse complète
         let isScrubbing = false;
+
+        const verPublicBtn = document.getElementById('atlas-pod-ver-public');
+        const verLongBtn = document.getElementById('atlas-pod-ver-long');
 
         function renderPlayIcon(playing) {
             card.classList.toggle('is-playing', playing);
@@ -1932,28 +1986,35 @@
             }
         }
 
-        function applyLanguage(lang) {
-            const normalized = lang === 'en' ? 'en' : 'fr';
-            if (normalized === activeTrackLang) return;
+        function syncTrack(lang, version, forceReload = false) {
+            const normalizedLang = lang === 'en' ? 'en' : 'fr';
+            const normalizedVer = version === 'long' ? 'long' : 'public';
+            if (!forceReload && normalizedLang === activeTrackLang && normalizedVer === activeVersion) return;
 
             const wasPlaying = !audio.paused;
-            activeTrackLang = normalized;
-            const cfg = PODCAST_CONFIG[normalized];
+            activeTrackLang = normalizedLang;
+            activeVersion = normalizedVer;
 
-            card.classList.toggle('is-en', normalized === 'en');
-            svgBox.innerHTML = cfg.svgArtwork;
-            flagChip.textContent = `${cfg.flag} ${cfg.code}`;
-            kickerEl.textContent = `🎧 ${cfg.kicker}`;
-            editionBtn.textContent = `${cfg.flag} ${cfg.edition}`;
-            titleEl.innerHTML = cfg.title;
-            descEl.textContent = cfg.desc;
+            const langCfg = PODCAST_CONFIG[normalizedLang];
+            const varCfg = langCfg.variants[normalizedVer];
 
-            dlBtn.href = cfg.src;
-            dlBtn.setAttribute('download', cfg.filename);
-            dlText.textContent = cfg.dlLabel;
+            card.classList.toggle('is-en', normalizedLang === 'en');
+            svgBox.innerHTML = langCfg.svgArtwork;
+            flagChip.textContent = `${langCfg.flag} ${langCfg.code}`;
+            kickerEl.textContent = `🎧 ${varCfg.kicker}`;
+            editionBtn.textContent = `${langCfg.flag} ${langCfg.edition}`;
+            titleEl.innerHTML = varCfg.title;
+            descEl.textContent = varCfg.desc;
+
+            if (verPublicBtn) verPublicBtn.classList.toggle('is-active', normalizedVer === 'public');
+            if (verLongBtn) verLongBtn.classList.toggle('is-active', normalizedVer === 'long');
+
+            dlBtn.href = varCfg.src;
+            dlBtn.setAttribute('download', varCfg.filename);
+            dlText.textContent = varCfg.dlLabel;
 
             audio.pause();
-            audio.src = cfg.src;
+            audio.src = varCfg.src;
             audio.playbackRate = SPEEDS[speedIdx];
             audio.load();
 
@@ -1967,6 +2028,13 @@
                 audio.play().catch(() => {});
             }
         }
+
+        function applyLanguage(lang) {
+            syncTrack(lang, activeVersion);
+        }
+
+        if (verPublicBtn) verPublicBtn.addEventListener('click', () => syncTrack(activeTrackLang || detectActiveLang(), 'public'));
+        if (verLongBtn) verLongBtn.addEventListener('click', () => syncTrack(activeTrackLang || detectActiveLang(), 'long'));
 
         function togglePlay() {
             if (audio.paused) {

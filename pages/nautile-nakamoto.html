@@ -3,8 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta name="description" content="Le Nautile de Nakamoto : Du Code Discret à la Géométrie Continue - preuve de travail, coût énergétique, irréversibilité probabiliste et économique, cycles de halving et analogies thermodynamiques explicitement bornées, sans équivalence physique littérale." />
+<meta name="description" content="Le Nautile de Nakamoto : Du Code Discret à la Géométrie Continue - preuve de travail, coût énergétique, irréversibilité probabiliste et économique, cycles de halving et analogies thermodynamiques explicitement bornées, sans équivalence physique littérale." />
     <meta name="keywords" content="Bitcoin, Nakamoto, preuve de travail, thermodynamique, théorie de l'information, halving, consensus, latence réseau, modèle phénoménologique" />
     <meta name="author" content="L'Étalon Solaire" />
     <meta name="robots" content="index, follow" />
@@ -42,12 +41,12 @@
     <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <!-- Three.js, D3, Plotly, Highlight.js & TikZJax (Chargement unique et propre) -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/dracula.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    <script src="https://d3js.org/d3.v7.min.js"></script>
-    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+    <script src="https://d3js.org/d3.v7.min.js" defer></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" defer></script>
     <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css" />
     <script defer src="https://tikzjax.com/v1/tikzjax.js"></script>
 
@@ -1438,7 +1437,31 @@
   box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
 }
     </style>
-  </head>
+      <style id="gh-pages-lqip-style">
+    img[width][height] { height: auto; }
+    img.lqip-img {
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+    }
+    img.lqip-loaded {
+        background-image: none !important;
+    }
+</style>
+<script id="gh-pages-lqip-script">
+(function() {
+    function markLoaded(img) {
+        if (img && img.tagName === 'IMG') img.classList.add('lqip-loaded');
+    }
+    document.addEventListener('load', function(e) { markLoaded(e.target); }, true);
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('img.lqip-img').forEach(function(img) {
+            if (img.complete && img.naturalWidth > 0) markLoaded(img);
+        });
+    });
+})();
+</script>
+</head>
   <body class="lang-fr">
     <div id="reading-progress"></div>
     <div id="reading-progress-percent" aria-label="Progression de lecture">
@@ -1529,15 +1552,13 @@
         </div>
     </div>
       <img
-        src="../assets/images/NautileNakamotoIM.png?v=4"
+        src="../assets/images/NautileNakamotoIM.webp"
         alt="Nautile Nakamoto"
-        style="
-          width: 100%;
+        style="width: 100%;
           border-radius: 8px;
           border: 1px solid rgba(255, 170, 0, 0.2);
-          margin-bottom: 2rem;
-        "
-      />
+          margin-bottom: 2rem; background-image:url('data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoYAA0APxmGtlMsqiUisAgBkCMJZQAAQc3btQrBN/G7AAD+7pQMgAlSYrGRfVVUxk399VYVHvEeQuEYfu/57oHbbtFRoAAA');background-size:cover;background-position:center;"
+       width="869" height="463" decoding="async" loading="eager" fetchpriority="high" class="lqip-img"/>
       <blockquote lang="en">
         « It from bit. Otherwise put, every 'it'—every particle, every field of
         force, even the space-time continuum itself—derives its function, its
@@ -1734,7 +1755,7 @@
                 title="Le Bitcoin et la Blockchain" 
                 frameborder="0" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
+                allowfullscreen loading="lazy">
               </iframe>
             </div>
           </div>
@@ -1748,7 +1769,7 @@
                 title="La cryptographie derrière Bitcoin" 
                 frameborder="0" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
+                allowfullscreen loading="lazy">
               </iframe>
             </div>
           </div>
@@ -9609,9 +9630,9 @@ document.addEventListener("DOMContentLoaded", () => {
               💻 Vidéos Bonus
             </div>
           </summary>
-          <p style="text-align: center;" lang="en"><iframe lang="en" width="560" height="315" src="https://www.youtube.com/embed/YtFOxNbmD38?si=zaTcI1_QzAzyjblx" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
-          <p style="text-align: center;" lang="fr"><iframe width="560" height="315" src="https://www.youtube.com/embed/5dRHjDqL6q8?si=p-Pfyz4CequqCcVI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
-          <p style="text-align: center;"><iframe width="560" height="315" src="https://www.youtube.com/embed/0yhv0Z_fOGk?si=0FaZMyRZRcvidzPU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
+          <p style="text-align: center;" lang="en"><iframe lang="en" width="560" height="315" src="https://www.youtube.com/embed/YtFOxNbmD38?si=zaTcI1_QzAzyjblx" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></p>
+          <p style="text-align: center;" lang="fr"><iframe width="560" height="315" src="https://www.youtube.com/embed/5dRHjDqL6q8?si=p-Pfyz4CequqCcVI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></p>
+          <p style="text-align: center;"><iframe width="560" height="315" src="https://www.youtube.com/embed/0yhv0Z_fOGk?si=0FaZMyRZRcvidzPU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></p>
         </details>
   </div>
 </div>
@@ -14070,7 +14091,7 @@ consensus.powLimit = <span class="function">uint256S</span>(<span class="string"
             web-share;
           "
           allowfullscreen
-        >
+         loading="lazy">
         </iframe>
       </div>
       
@@ -17756,7 +17777,7 @@ consensus.nPowTargetTimespan = <span class="number">14</span> * <span class="num
                 <div class="nav-title" lang="en">The World is Complex: $z = a + ib$</div>
                 <div class="nav-title" lang="fr">Le monde est complexe : $z = a + ib$</div>
             </div>
-            <img src="../assets/images/ComplexWorld.png" alt="Le monde est complexe" onerror="this.style.display='none'">
+            <img src="../assets/images/ComplexWorld.webp" alt="Le monde est complexe" onerror="this.style.display='none'" width="1176" height="661" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAgCdASoYAA0APxl0slCspqSjsAgBkCMJaQAAeyAA/u/mvqt8UPqQAAA=');background-size:cover;background-position:center;" class="lqip-img">
         </a>
 
         <a href="matrice-inversee.html" class="nav-card">
@@ -17766,7 +17787,7 @@ consensus.nPowTargetTimespan = <span class="number">14</span> * <span class="num
                 <div class="nav-title" lang="en">The Inverted Matrix · Regenerative Compute</div>
                 <div class="nav-title" lang="fr">La Matrice Inversée · Calcul Régénératif</div>
             </div>
-            <img src="../assets/images/VieOrganiqueSurface.png" alt="La Matrice Inversée" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/logo-lemuriatech.jpg';}else{this.style.display='none';}">
+            <img src="../assets/images/VieOrganiqueSurface.webp" alt="La Matrice Inversée" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/logo-lemuriatech.jpg';}else{this.style.display='none';}" width="553" height="484" decoding="async" loading="lazy">
         </a>
     </div>
             <!-- ACKNOWLEDGEMENTS / REMERCIEMENTS -->
@@ -18269,7 +18290,7 @@ consensus.nPowTargetTimespan = <span class="number">14</span> * <span class="num
         <p><em>&ldquo;Je ne crois pas au retour d&rsquo;une monnaie saine tant que nous n&rsquo;aurons pas retir&eacute; la monnaie des mains de l&rsquo;&Eacute;tat ; nous ne pouvons pas le faire violemment ; tout ce que nous pouvons faire, c&rsquo;est, par quelque moyen indirect et rus&eacute;, introduire quelque chose qu&rsquo;il ne peut pas stopper.&rdquo; <strong>1984 -</strong> <strong>F.A. von Hayek &mdash; Prix Nobel de sciences &eacute;conomiques en 1974 </strong></em></p></blockquote>
         <blockquote><iframe class="page-content-video-youtube" src="https://www.youtube.com/embed/if42Urh9auA" title="Milton Friedman prédit Bitcoin en 1999" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         <p><em>&ldquo;Je pense qu'Internet sera l'un des principaux moteurs de la r&eacute;duction du r&ocirc;le du gouvernement. Ce qui manque, mais qui sera bient&ocirc;t d&eacute;velopp&eacute;, c'est une monnaie &eacute;lectronique fiable : une m&eacute;thode permettant de transf&eacute;rer des fonds de A &agrave; B sans que A ne connaisse B, ni B ne connaisse A.&rdquo; <strong>1999</strong> - <strong>Milton Friedman &mdash; Prix Nobel de sciences &eacute;conomiques en 1976 </strong></em></p></blockquote> -->
-        <blockquote lang="fr"><iframe class="page-content-video-youtube" src="https://www.youtube.com/embed/g09cvKiMTMw" title="John Nash parle Bitcoin et honnêteté" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> 
+        <blockquote lang="fr"><iframe class="page-content-video-youtube" src="https://www.youtube.com/embed/g09cvKiMTMw" title="John Nash parle Bitcoin et honnêteté" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe> 
         <p><em>La monnaie devrait &ecirc;tre con&ccedil;ue pour agir comme une r&eacute;f&eacute;rence constante de la valeur, comparable &agrave; une unit&eacute; de mesure universelle, et sa stabilit&eacute; ne devrait pas &ecirc;tre alt&eacute;r&eacute;e par les interventions ou les politiques des autorit&eacute;s &eacute;conomiques. Une telle monnaie convergerait vers un id&eacute;al o&ugrave; elle refl&egrave;te fid&egrave;lement la valeur &eacute;conomique sans &ecirc;tre sujette &agrave; des manipulations, comme l'inflation ou les ajustements mon&eacute;taires discr&eacute;tionnaires.</em></p>
         <p><em><strong>2002 - </strong></em><a target="_blank" href="https://x.com/i/grok/share/IxBn47SW2aKcZcimzcrhladmj"><em><strong>Synth&egrave;se</strong></em></a><em><strong> de la vision d&rsquo;une monnaie id&eacute;ale (</strong></em><a target="_blank" href="https://archive.org/details/IdealMoneySouthernEconomicJournal/mode/2up"><em><strong>2002 Ideal Money</strong></em></a><em><strong>) selon John Nash &lsquo;</strong></em><a target="_blank" href="https://en.wikipedia.org/wiki/A_Beautiful_Mind_(film)"><em><strong>A Beautiful Mind</strong></em></a><em><strong>&rsquo; &mdash; Prix Nobel de sciences &eacute;conomiques en 1994</strong></em></p></blockquote>
         <blockquote lang="en">
@@ -19122,7 +19143,7 @@ the physical or biological metaphors should not be interpreted as literal identi
     </div>
 
     <div class="unified-author-video">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/hpMTGpB0zM0?si=PRPLvFPxi1Krexno" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/hpMTGpB0zM0?si=PRPLvFPxi1Krexno" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
     </div>
 
     <div class="unified-resources-heading">
@@ -19153,7 +19174,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="http://51.161.163.32:8502/?m=PITCH&LG=FR" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #10b981;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-angovo.png" alt="Projet ONG Angovo Madagascar" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-angovo.webp" alt="Projet ONG Angovo Madagascar" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBQCdASoYABgAPxlysVGspqSisBgMAZAjCWwArDKDNtAg5XR5z94s9YHP3CsrweAUsAD+6PEY9WNEsZtMhiYS6iYlxvFz6nESrPvGM6vPgAZKMWGJ5aCU4Kc8EEbMIm3UTlcmt3I4aWFHqzm3Vcgy79hf/XCjCWkAAA==');background-size:cover;background-position:center;">
                         <h4>🇲🇬 Angovo · ONG Madagascar</h4>
                     </div>
                     <p>
@@ -19170,7 +19191,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://www.thesunstandard.net/" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #ffcc00;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-sunstandard.jpg" alt="The Sun Standard" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-sunstandard.webp" alt="The Sun Standard" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBQCdASoYABgAPwVsrVCrpiSit/qoAXAgiWwAvkggb9WeJr7R/s0L/BBI1ppOXQrAAP7jS13BlO0b0wuuzHDlchp3bRfghLKs3NKSOP00hKRWCdovrbyxmXDDY1Fqlc2gAA==');background-size:cover;background-position:center;">
                         <h4>☀️ The Sun Standard</h4>
                     </div>
                     <p>
@@ -19187,7 +19208,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://www.regenerativecompute.io/" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #44ee77;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-lemuriatech.jpg" alt="Lemuria Technologies" class="unified-card-logo" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/logo-lemuriatech.png';}else{this.style.display='none';}">
+                        <img src="../assets/images/logo-lemuriatech.webp" alt="Lemuria Technologies" class="unified-card-logo lqip-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/logo-lemuriatech.png';}else{this.style.display='none';}" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBQCdASoYABgAPxl2sVEspySisBgMAZAjCWgAyNQQtk7+tUTMnI7rjRgijDm5mHpDoAD+2RORNC+2yyjpszZDn1RWOP4b/jXitiH0jakv+LWbIic3Rux0x8LVsMV+Y8AAAA==');background-size:cover;background-position:center;">
                         <h4>🌱 Regenerative Compute</h4>
                     </div>
                     <p>
@@ -19204,7 +19225,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://pascalranoroarijaona.github.io/Trinity/" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #00e5ff;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-trinity.png" alt="Protocole Trinité" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-trinity.webp" alt="Protocole Trinité" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwBACdASoYABgAPxl+uFSsp6WjKAqpkCMJQBhmgb3DghC1z0/dZ+x0sAAA/uNNP1rn3elxhzaTt5xQnEpwPaajfg7B8C8SmOnVtR88akQTcZ5gkZO70QAA');background-size:cover;background-position:center;">
                         <h4>👁️ Protocole Trinité</h4>
                     </div>
                     <p>
@@ -19239,7 +19260,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://github.com/pascalranoroarijaona/wellbeing-framework" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #fb923c;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-wellbeingframework.png" alt="Wellbeing Framework" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-wellbeingframework.webp" alt="Wellbeing Framework" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQBACdASoYABgAPxl8tFIsqCUisBgIAZAjCUAYmwG6B0qG6Bt5XJYeTIxgAP7jTT/bPYG2bTfagkwbTV/gwuwk2QBdjIqnEmBNQxoNyCHN1PeXCe3B8wLVwAA=');background-size:cover;background-position:center;">
                         <h4>🌿 Wellbeing Framework (WU)</h4>
                     </div>
                     <p>
@@ -19256,7 +19277,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://github.com/pascalranoroarijaona/sufficiency-protocol" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #c084fc;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-sufficiencyprotocol.png" alt="Sufficiency Protocol" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-sufficiencyprotocol.webp" alt="Sufficiency Protocol" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQBACdASoYABgAPxl0r1IspqQisBgMAZAjCUAYz4IgKpXJu48cVir/mnZnFwAA/uMQbI23rJhnL+ZqHSfL/tM3SnCZy6xF12Ew+qBcoRkempe/3V9UmugA');background-size:cover;background-position:center;">
                         <h4>⚙️ Protocole de Suffisance</h4>
                     </div>
                     <p>
@@ -19273,7 +19294,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://github.com/pascalranoroarijaona/wellbeing-identity" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #22d3ee;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-kayawellbeing.png" alt="Kaya Wellbeing Identity" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-kayawellbeing.webp" alt="Kaya Wellbeing Identity" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwBACdASoYABgAPxlys1GspiUisBgMAZAjCWIAuwA0cPUDFgPAyRXeu+JW9bdWmMAA/uvuRuXvhZvBUYdGGdHPO0nGW6JriLfMW61hLjbZP4ZbhSAAAA==');background-size:cover;background-position:center;">
                         <h4>🪪 Kaya Wellbeing Identity</h4>
                     </div>
                     <p>
@@ -19290,7 +19311,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://github.com/pascalranoroarijaona/WebOfLife" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #34d399;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/weboflife.jpg" alt="Web of Life" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/weboflife.webp" alt="Web of Life" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="1600" height="873" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoYAA0ALtmMxmMkLKysjIDYSxgGGaIWwJAYutJoGToAAP7pqjkdK0ol5wnmYzsh/X1bSTowza+fFzRDqe0+pjrMvWA+bAAA');background-size:cover;background-position:center;">
                         <h4>🕸️ Web of Life (Mega-POD)</h4>
                     </div>
                     <p>
@@ -19325,7 +19346,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://www.livre-bitcoin.fr/" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #f7931a;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/JohnNashPoW.png" alt="Le Livre Bitcoin" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/JohnNashPoW.webp" alt="Le Livre Bitcoin" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="1177" height="646" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoYAA0APxl2s1EspySisAgBkCMJagCdMoMh1E52SYkLvEj8FQRwAP7mfzqs36x8QQTEhK0DoZsbNb3do6U5MBf49zjsqTmYrkOxH9W9+h3MOeePAf0yMBOtyBUAAA==');background-size:cover;background-position:center;">
                         <h4>📘 Le Livre Bitcoin</h4>
                     </div>
                     <p>
@@ -19342,7 +19363,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://github.com/pascalranoroarijaona/BitcoinIsScience" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #00e5ff;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-bitcoinisscience.png" alt="Bitcoin Is Science" class="unified-card-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <img src="../assets/images/logo-bitcoinisscience.webp" alt="Bitcoin Is Science" class="unified-card-logo lqip-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwBACdASoYABgAPxl4tlQspqSjMBgIAZAjCUAYUAHpajL5zrrUejipQOSi0t8AAP7jRW9ZBLXAuWrK+Pt0RrKjc9VtKrOKhSXtq3JAbbC9je8lq/RQAA==');background-size:cover;background-position:center;">
                         <div aria-hidden="true" style="display:none; width:100%; max-width:150px; aspect-ratio:1/1; border-radius:14px; background:radial-gradient(circle at 50% 45%, rgba(247,147,26,0.22) 0%, rgba(0,229,255,0.14) 55%, #060911 100%); border:1px dashed rgba(0,229,255,0.55); box-shadow:0 6px 18px rgba(0,0,0,0.55); align-items:center; justify-content:center; flex-direction:column; gap:8px; font-family:var(--font-mono, 'Fira Code', monospace);">
                             <span style="font-size:2.3rem; line-height:1;">⚛️₿</span>
                             <span style="font-size:0.6rem; letter-spacing:1.4px; color:#00e5ff; text-transform:uppercase;">
@@ -19368,7 +19389,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <div class="unified-res-card" style="--card-accent: #fbbf24;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-simbtc.png" alt="Simulateur Bitcoin" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-simbtc.webp" alt="Simulateur Bitcoin" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwBACdASoYABgAPxmCuFYsqCUjqAgBkCMJYgCw7BEdFWtvpHlhVGRmMavpfhmgAP7r39jhIKs1x4+zITbQPe3AMo1hh5Aed37ZhQQT4CmzERbx/6KUbuaHokVGAAAA');background-size:cover;background-position:center;">
                         <h4><a href="https://www.simulateur-bitcoin.fr/" target="_blank" rel="noopener">⛏️ Simulateur Bitcoin</a></h4>
                     </div>
                     <p>
@@ -19386,7 +19407,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <div class="unified-res-card" style="--card-accent: #38bdf8;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-countbtc.png" alt="Compteur Bitcoin" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-countbtc.webp" alt="Compteur Bitcoin" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwBACdASoYABgAPxVusVCspiSit/VYAZAiiWYAAC34mVS2amOZ63Aom+aFR5UigkAA/uvk4KVtWLFUOleiAJIKKaMTSAHF3PndKo4EClL3Evds97sD4m4GslEBMy8f2iAhAAAA');background-size:cover;background-position:center;">
                         <h4><a href="https://www.compteur-bitcoin.fr/" target="_blank" rel="noopener">📈 Compteur Bitcoin</a></h4>
                     </div>
                     <p>
@@ -19422,7 +19443,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://www.thesunstandard.net/docs/HomoBiodiversitas.pdf" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #a3e635;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-homobiodiversitas.png" alt="Homo Biodiversitas" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-homobiodiversitas.webp" alt="Homo Biodiversitas" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoYABgAPwVurVCrpqQit/qoAXAgiWoAxzAh37j0fd+dt5JOR4nMCwAA/tjfR6+/hW4pFtfii5TtvN4Je79uAOl84aPrLc9eWsGEik4kdRjqMi3TSGJAr+AA');background-size:cover;background-position:center;">
                         <h4>🌱 Homo Biodiversitas</h4>
                     </div>
                     <p>
@@ -19439,7 +19460,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <a href="https://www.sufficiencyprotocol.org/HorizonZero.pdf" target="_blank" rel="noopener" class="unified-res-card" style="--card-accent: #38bdf8;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-horizonzero.png" alt="Horizon Zéro" class="unified-card-logo" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/HorizonZero.png';}else{this.style.display='none';}">
+                        <img src="../assets/images/logo-horizonzero.webp" alt="Horizon Zéro" class="unified-card-logo lqip-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/HorizonZero.png';}else{this.style.display='none';}" width="320" height="320" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwBACdASoYABgAPxlus1EspaSisBgMAZAjCUAWcAG7Nii0hrIn5vnXpkpx6ox1V4AA/tlY5XR7+7eydz3slxM7cEQlWZ+CwZNZCZPpuHtYc5kSaEv0o18WpjGivp5fRTph3R/+6CkQAA==');background-size:cover;background-position:center;">
                         <h4>🚀 Horizon Zéro</h4>
                     </div>
                     <p>
@@ -19456,7 +19477,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <div class="unified-res-card" style="--card-accent: #f59e0b;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-noosphere-scientifique.png" alt="Noosphère Scientifique" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-noosphere-scientifique.webp" alt="Noosphère Scientifique" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="319" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwBQCdASoYABgAPwlwslCrpqUisAwBcCEJYgDE2CBvy/0MHl8AjBZ/U6u2OT7DfW37YAD+6PA8X/J5Ek5x46TQhzVmCCHDOfphjkduvMzAJyQWuGBKoVtvEFeEsg+qRw99AAAA');background-size:cover;background-position:center;">
                         <h4><a href="https://pascalranoroarijaona.github.io/noosphere-scientifique/" target="_blank" rel="noopener">🃏 Noosphère Scientifique</a></h4>
                     </div>
                     <p>
@@ -19474,7 +19495,7 @@ the physical or biological metaphors should not be interpreted as literal identi
             <div class="unified-res-card" style="--card-accent: #3b82f6;">
                 <div>
                     <div class="unified-card-head">
-                        <img src="../assets/images/logo-republique6.png" alt="République 6" class="unified-card-logo" onerror="this.style.display='none'">
+                        <img src="../assets/images/logo-republique6.webp" alt="République 6" class="unified-card-logo lqip-img" onerror="this.style.display='none'" width="320" height="316" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQBACdASoYABgAPxl6tVKsp6UiqA1RkCMJZQAAJLQ6EdKy9cawLBpnpthgpXerQAD+y+0KJsUzWtKpX7IV9EANHSiQstxQmADyM73TpOj7c4PcDfnCqCvDQAA=');background-size:cover;background-position:center;">
                         <h4><a href="https://pascalranoroarijaona.github.io/Republique6/" target="_blank" rel="noopener">⚖️ République 6</a></h4>
                     </div>
                     <p>
