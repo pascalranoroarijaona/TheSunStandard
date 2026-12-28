@@ -4668,7 +4668,7 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
       </p>
     </div>
     <div
-      id="crystallization-plot-en"
+      id="crystallization-plot-horizon-en"
       lang="en"
       style="
         background: rgba(0, 0, 0, 0.6);
@@ -4681,7 +4681,7 @@ pindexNew->nChainWork = pindexPrev->nChainWork + <span class="function">GetBlock
     ></div>
 
     <div
-      id="crystallization-plot-fr"
+      id="crystallization-plot-horizon-fr"
       lang="fr"
       style="
         background: rgba(0, 0, 0, 0.6);
@@ -9710,12 +9710,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // === INITIALISATION DES CANEVAS ===
   const canvasBtc = document.getElementById('galaxyBitcoinCanvas');
+  const canvasFiat = document.getElementById('galaxyFiatCanvas');
+  if (!canvasBtc || !canvasFiat) return;
   const ctxBtc = canvasBtc.getContext('2d');
   const cxBtc = canvasBtc.width / 2;
   const cyBtc = canvasBtc.height / 2;
   const starsBtc = Array.from({length: numStars}, () => new Star(cxBtc, cyBtc, true));
 
-  const canvasFiat = document.getElementById('galaxyFiatCanvas');
   const ctxFiat = canvasFiat.getContext('2d');
   const cxFiat = canvasFiat.width / 2;
   const cyFiat = canvasFiat.height / 2;
@@ -20528,7 +20529,12 @@ the physical or biological metaphors should not be interpreted as literal identi
         // SECTION 3 : Surface 3D de la Température Effective de la Blockchain (Plotly)
         // ==========================================
         function drawTemperatureSurface(containerId, lang) {
-          if (!document.getElementById(containerId)) return;
+          const el = document.getElementById(containerId);
+          if (!el) return;
+          if (typeof Plotly === "undefined") {
+            el.innerHTML = '<p style="color:#aaa;text-align:center;padding:2rem;">Plotly indisponible (CDN bloqué ou hors ligne).</p>';
+            return;
+          }
 
           const t = lang === "fr"
               ? { title: "Température Effective de la Blockchain (T_eff)", x_axis: "Latence τ_L (s)", y_axis: "Énergie E_eff", z_axis: "Température T_eff" }
@@ -20615,8 +20621,46 @@ the physical or biological metaphors should not be interpreted as literal identi
           Plotly.newPlot(containerId, [surfaceTrace], layout, { responsive: true, displayModeBar: false });
         }
         
-        // Appel de la fonction
-        drawTemperatureSurface("teff-surface-plot", "fr"); // ou "en" selon ta gestion dynamique
+        // Initialisation différée sûre (attend Plotly / D3 même en file://)
+        function runDeferredCharts() {
+          if (typeof Plotly === "undefined" || typeof d3 === "undefined") {
+            if ((window._plotlyRetryCount || 0) < 40) {
+              window._plotlyRetryCount = (window._plotlyRetryCount || 0) + 1;
+              setTimeout(runDeferredCharts, 150);
+            }
+            return;
+          }
+          const activeLang = document.body.classList.contains("lang-en") ? "en" : "fr";
+          drawTemperatureSurface("teff-surface-plot", activeLang);
+          drawCrystallization("crystallization-plot-horizon-en", "en");
+          drawCrystallization("crystallization-plot-horizon-fr", "fr");
+          drawBKTTransition("bkt-transition-en", "en");
+          drawBKTTransition("bkt-transition-fr", "fr");
+          drawHolography("holography-plot-en", "en");
+          drawHolography("holography-plot-fr", "fr");
+          drawBetaFunction("beta-function-en", "en");
+          drawBetaFunction("beta-function-fr", "fr");
+          drawFreeEnergyLandscape("free-energy-plot-en", "en");
+          drawFreeEnergyLandscape("free-energy-plot-fr", "fr");
+        }
+        window.addEventListener("load", runDeferredCharts);
+        setTimeout(runDeferredCharts, 300);
+
+        // Redessine/redimensionne les graphiques cachés lors d'un clic sur <details>
+        document.querySelectorAll("details").forEach((det) => {
+          det.addEventListener("toggle", () => {
+            if (!det.open) return;
+            setTimeout(() => {
+              if (typeof Plotly !== "undefined") {
+                document.querySelectorAll(".js-plotly-plot").forEach((el) => {
+                  if (el.offsetParent !== null) {
+                    try { Plotly.Plots.resize(el); } catch (e) {}
+                  }
+                });
+              }
+            }, 80);
+          });
+        });
 
       // ==========================================
       // GRAPHIQUE : Plotly.js - Cristallisation / Effet Meissner
@@ -21311,8 +21355,25 @@ the physical or biological metaphors should not be interpreted as literal identi
       }
 
       // N'oublie pas d'appeler la fonction !
-      drawBetaFunction("beta-function-en", "en");
-      drawBetaFunction("beta-function-fr", "fr");
+      function safeDrawCharts() {
+        if (typeof Plotly !== "undefined") {
+          drawBetaFunction("beta-function-en", "en");
+          drawBetaFunction("beta-function-fr", "fr");
+          const lg = document.body.classList.contains("lang-en") ? "en" : "fr";
+          drawFreeEnergyLandscape("free-energy-plot-en", "en");
+          drawFreeEnergyLandscape("free-energy-plot-fr", "fr");
+          drawCrystallization("crystallization-plot-horizon-en", "en");
+          drawCrystallization("crystallization-plot-horizon-fr", "fr");
+          drawTemperatureSurface("teff-surface-plot", lg);
+        }
+        if (typeof d3 !== "undefined") {
+          drawBKTTransition("bkt-transition-en", "en");
+          drawBKTTransition("bkt-transition-fr", "fr");
+          drawHolography("holography-plot-en", "en");
+          drawHolography("holography-plot-fr", "fr");
+        }
+      }
+      window.addEventListener("load", safeDrawCharts);
 
       // ==========================================
     // GRAPHIQUE : Plotly.js - Paysage d'Énergie Libre (Friston)
@@ -21445,9 +21506,7 @@ the physical or biological metaphors should not be interpreted as literal identi
         Plotly.newPlot(containerId, [surfaceTrace, priorTrace, trajectoryTrace, startLabelTrace], layout, {responsive: true, displayModeBar: false});
     }
 
-    // Appel de la fonction
-    drawFreeEnergyLandscape("free-energy-plot-en", "en");
-    drawFreeEnergyLandscape("free-energy-plot-fr", "fr");
+    // Appel géré par runDeferredCharts() après chargement de Plotly
     </script>
     <script type="application/ld+json">
 {
