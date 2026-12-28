@@ -1,0 +1,66 @@
+{
+  "id": "45e3539ed42d0a49d29c547800b435858a810d7fa4c20ae1cc22d4f08b939747",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798489075,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "511515f83c1f71b315105f2d2cb94285603df716488ba5d3aabffb807418211a"
+    ],
+    [
+      "filename",
+      "vitruve-complexe.html"
+    ],
+    [
+      "path",
+      "assets/images/vitruve-complexe.html"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/assets/images/vitruve-complexe.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/assets/images/vitruve-complexe.html.ots"
+    ],
+    [
+      "title",
+      "vitruve-complexe.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for vitruve-complexe.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/assets/images/vitruve-complexe.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: vitruve-complexe.html (rev 1)\n\n• SHA256: 511515f83c1f71b315105f2d2cb94285603df716488ba5d3aabffb807418211a\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/assets/images/vitruve-complexe.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/assets/images/vitruve-complexe.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "48d1a5af7f8f2436b1e2e5daea20dc9be535b68be2f7d2141aef9660d0208ae57a6ab48280af8e033b1514e45395704183dc5929ddd7d386b018486d39587bff"
+}

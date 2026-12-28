@@ -1,12 +1,12 @@
 {
-  "id": "91373fdb670aa7272a8c787860e1aedfcf4b66362bd03842520e634358f3e7b5",
+  "id": "c297f1a05053baeb017aaafc4cdb0ab08987a7a9fa5d7f806801370e20ef98db",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798351758,
+  "created_at": 1798489085,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "e712119ae095329f5d327d029d8bbe03bcbecfe47a218aca13c78fe2854ffb0c"
+      "d9ff5ebf1155626e373a6a19a3ddc543f7fb8da5c6459d4ed4458095ea6e746c"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "7"
+      "8"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: le-monde-est-complexe.html (rev 7)\n\n• SHA256: e712119ae095329f5d327d029d8bbe03bcbecfe47a218aca13c78fe2854ffb0c\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "c1691ba70c1243c79ae5d2c65399f633ac46e7c90d3f9ad857b5bae6ccbcd117dd341212773a94afffd8a8f744d829845036caedafeef038d07107dac1cfb03d"
+  "content": "📄 Trinity Proof of Provenance: le-monde-est-complexe.html (rev 8)\n\n• SHA256: d9ff5ebf1155626e373a6a19a3ddc543f7fb8da5c6459d4ed4458095ea6e746c\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "54555d68df44e043a5a5fab73379035b4b7b5e223a71e78883e21f0b0d0219317bb1519e1aa1399c510643a1247a71b95ac61f40a321feaaafa517d8a15fe65f"
 }
