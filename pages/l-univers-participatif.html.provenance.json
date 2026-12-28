@@ -1,12 +1,12 @@
 {
-  "id": "2611b406cc35c925d20c9e3f4569537007ea0c1922d56569dc109675e5684d2f",
+  "id": "4ab156d80e7b807f9e0fb193c58edcd1bbb8ccb13619d76df4812eb0ddacc7c0",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798351750,
+  "created_at": 1798498780,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "bad7a5e46fe233cf35369f9555a662c2877d500c337eceab4a96037cdeb38d8f"
+      "a72b5fc3c8a7cea532424d2f0aca48911da7b1ae268a84a33a3b2148aa17a80f"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "9"
+      "10"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 9)\n\n• SHA256: bad7a5e46fe233cf35369f9555a662c2877d500c337eceab4a96037cdeb38d8f\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "cff386d8e0372472ce4bc436e650ddc3c8b61233658a75aa0e340da796e251c62e465a4e363f6128926c10657bb79a1147ddd584a38ae5377c1bc2ea4c6cac6e"
+  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 10)\n\n• SHA256: a72b5fc3c8a7cea532424d2f0aca48911da7b1ae268a84a33a3b2148aa17a80f\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "574acb3abaef8f2affa247609ba09f3eef4f3eb2a6c3c51cbb6efb52a79a7213a7658b0c2f80b7693a2c7edd7de5f7a7b18bac01fcd91119a38f01c065beadf4"
 }

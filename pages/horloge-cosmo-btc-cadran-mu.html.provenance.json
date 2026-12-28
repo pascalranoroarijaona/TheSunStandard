@@ -1,12 +1,12 @@
 {
-  "id": "b6350cef26e9355d86c1e519408f1bfb01606a910b60f32ffda378762797800a",
+  "id": "b8074683222ed147db9f9da4ab3f29c6cb50c07451ebc663234aaff43b228eb5",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798405829,
+  "created_at": 1798498772,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "a459dfb6c6a9843036043c8e888fa08bc49b139fde4023b63e0e4366fe9ccefe"
+      "100ce3e0824b86e00f3b3b4f813a76a500534637827dcaa532b881d0c0aafe9b"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "13"
+      "14"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horloge-cosmo-btc-cadran-mu.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: horloge-cosmo-btc-cadran-mu.html (rev 13)\n\n• SHA256: a459dfb6c6a9843036043c8e888fa08bc49b139fde4023b63e0e4366fe9ccefe\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horloge-cosmo-btc-cadran-mu.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horloge-cosmo-btc-cadran-mu.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "c1ce89682a1b9724ab9b6ac1b192157d7084472e8698e079afefddbe318cf1ce7d64d0d3be7d6a01baf21566cc78d8b3eab357dbe24234efefd394fdd9ab4965"
+  "content": "📄 Trinity Proof of Provenance: horloge-cosmo-btc-cadran-mu.html (rev 14)\n\n• SHA256: 100ce3e0824b86e00f3b3b4f813a76a500534637827dcaa532b881d0c0aafe9b\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horloge-cosmo-btc-cadran-mu.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horloge-cosmo-btc-cadran-mu.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "94ad6e27d615e3dbd8d5ec8e78efd47e8d48d8ec862bf30f1e26e12b8c3c8876f578246cbcd9425af2cec6d06d008c08f892ec3d521e241acdd9e17432069e77"
 }

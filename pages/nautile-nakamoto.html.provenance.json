@@ -1,12 +1,12 @@
 {
-  "id": "88c25b845921b99ac0ecfb32ae9e1045ec9f092402bfd885ac4080fd046a8693",
+  "id": "3435baa3b29c1b684137b2d9adc89022b986fb3be2a2591ee041b21f23d2accd",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798496431,
+  "created_at": 1798498814,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "00d12367fea9f3b7fd9527b81fc68f2e5eaa91825f5cb9030f25d9a21a1cd78a"
+      "ed6b69e0a01b138a717249235dbbfad41b1f6a32d52de63dd3c2d08f4c5f6b60"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "10"
+      "11"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/nautile-nakamoto.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: nautile-nakamoto.html (rev 10)\n\n• SHA256: 00d12367fea9f3b7fd9527b81fc68f2e5eaa91825f5cb9030f25d9a21a1cd78a\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/nautile-nakamoto.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/nautile-nakamoto.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "6fc1993a684a5b415c8898711ca7f90bdda38d5c00fa2effbfe4a272cd05210f99e1188514a62a1043f7005e86bbb5c7f7f02299a666f2f29224555757791c35"
+  "content": "📄 Trinity Proof of Provenance: nautile-nakamoto.html (rev 11)\n\n• SHA256: ed6b69e0a01b138a717249235dbbfad41b1f6a32d52de63dd3c2d08f4c5f6b60\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/nautile-nakamoto.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/nautile-nakamoto.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "e945a4b09d18a0738dee0d8a2375eba57afb86219656ece3e8e62a8b11f156fd71fdafaaab9ebd2dbecbcb5dfd431f93a03bdebd7b8a22de4e388a0365a96240"
 }

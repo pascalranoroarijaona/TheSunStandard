@@ -1,12 +1,12 @@
 {
-  "id": "1dcda80ec9dff0cd6f5125c404ffb11c00f78b9f137662bde8963f994830d4f6",
+  "id": "5e30a5a1b2b8ca9d21da0d1a81589a688a36d88db58698d5e6b23e0ac1175435",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798489778,
+  "created_at": 1798498789,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "112791b7317a51c4007256acc264026aa0e0e7106707abe598263c07176e05e0"
+      "95eed9e9380aca85ac2fe54c41b139d2cb60d7be66a10119bf14e068d2b4d4d1"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "9"
+      "10"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: le-monde-est-complexe.html (rev 9)\n\n• SHA256: 112791b7317a51c4007256acc264026aa0e0e7106707abe598263c07176e05e0\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "8ca9857726f120a582573bdcab179a66322b1ac6e436c9d96c0189766981ffa081478285d648a25eadfe9a8db712521f4db78fe6d2eceb3038664a3656205eea"
+  "content": "📄 Trinity Proof of Provenance: le-monde-est-complexe.html (rev 10)\n\n• SHA256: 95eed9e9380aca85ac2fe54c41b139d2cb60d7be66a10119bf14e068d2b4d4d1\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/le-monde-est-complexe.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "2ddbc05401a03b12614865a0bdd547379f851f40a0c4255aa026ad490913918149516d209758feae9c3e4354dbc2b09bf60b01347a11f2df55ea3b1e709d4000"
 }
