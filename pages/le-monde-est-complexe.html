@@ -2977,106 +2977,124 @@ function setLang(lang) {
    6. MODULE WEBGL THREE.JS : PONT 3D DU NAUTILE (#nautilus3DContainer)
    ========================================================================== */
 (function() {
-    const container = document.getElementById('nautilus3DContainer');
-    if (!container || typeof THREE === 'undefined') return;
+    function initNautilus3D() {
+        const container = document.getElementById('nautilus3DContainer');
+        if (!container || container.dataset.nautInit === '1') return;
+        if (typeof THREE === 'undefined') return;
+        container.dataset.nautInit = '1';
 
-    const extSl = document.getElementById('naut-ext-slider');
-    const phiSl = document.getElementById('naut-phi-slider');
+        const extSl = document.getElementById('naut-ext-slider');
+        const phiSl = document.getElementById('naut-phi-slider');
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 200);
-    camera.position.set(0, 5.5, 16.5);
-    camera.lookAt(0, 0, 0);
+        const w0 = Math.max(300, container.clientWidth || 800);
+        const h0 = Math.max(260, container.clientHeight || 400);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    container.appendChild(renderer.domElement);
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, w0 / h0, 0.1, 200);
+        camera.position.set(0, 6.2, 18.5);
+        camera.lookAt(0, 0, 0);
 
-    const group = new THREE.Group();
-    scene.add(group);
-
-    let lineZ, lineZBar, rungsLine;
-
-    function rebuildHelix() {
-        while (group.children.length) {
-            const ch = group.children.pop();
-            if (ch.geometry) ch.geometry.dispose();
-            if (ch.material) ch.material.dispose();
+        let renderer;
+        try {
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        } catch (e) {
+            container.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;font-family:monospace;padding:1rem;text-align:center;">WebGL indisponible sur ce navigateur.</div>';
+            return;
         }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w0, h0);
+        container.appendChild(renderer.domElement);
 
-        const ext = parseFloat(extSl.value) / 100;
-        const kPhi = parseFloat(phiSl.value) / 100;
-        document.getElementById('naut-ext-val').textContent = Math.round(ext * 100) + ' %';
-        document.getElementById('naut-phi-val').textContent = kPhi.toFixed(3);
+        const group = new THREE.Group();
+        scene.add(group);
 
-        const ptsZ = [], ptsZBar = [], rungPts = [];
-        const steps = 260;
-        for (let i = 0; i <= steps; i++) {
-            const u = i / steps;
-            const theta = -2.2 + u * (Math.PI * 3.6);
-            const r = 0.68 * Math.exp(kPhi * (u * 5.2));
-            const a = r * Math.cos(theta);
-            const b = r * Math.sin(theta);
-            const zTime = (u - 0.5) * 11.5 * ext;
-
-            const v1 = new THREE.Vector3(a, b, zTime);
-            const v2 = new THREE.Vector3(a, -b, zTime);
-            ptsZ.push(v1);
-            ptsZBar.push(v2);
-
-            if (i % 8 === 0) {
-                rungPts.push(v1, v2);
+        function rebuildHelix() {
+            while (group.children.length) {
+                const ch = group.children.pop();
+                if (ch.geometry) ch.geometry.dispose();
+                if (ch.material) ch.material.dispose();
             }
+
+            const ext = extSl ? parseFloat(extSl.value) / 100 : 0.85;
+            const kPhi = phiSl ? parseFloat(phiSl.value) / 100 : 0.31;
+            const extLbl = document.getElementById('naut-ext-val');
+            const phiLbl = document.getElementById('naut-phi-val');
+            if (extLbl) extLbl.textContent = Math.round(ext * 100) + ' %';
+            if (phiLbl) phiLbl.textContent = kPhi.toFixed(3);
+
+            const ptsZ = [], ptsZBar = [], rungPts = [];
+            const steps = 280;
+            for (let i = 0; i <= steps; i++) {
+                const u = i / steps;
+                const theta = -2.2 + u * (Math.PI * 3.6);
+                const r = Math.min(4.8, 0.52 * Math.exp(kPhi * (u * 4.6)));
+                const a = r * Math.cos(theta);
+                const b = r * Math.sin(theta);
+                const zTime = (u - 0.5) * 11.5 * ext;
+
+                const v1 = new THREE.Vector3(a, b, zTime);
+                const v2 = new THREE.Vector3(a, -b, zTime);
+                ptsZ.push(v1);
+                ptsZBar.push(v2);
+
+                if (i % 8 === 0) rungPts.push(v1, v2);
+            }
+
+            const geoZ = new THREE.BufferGeometry().setFromPoints(ptsZ);
+            group.add(new THREE.Line(geoZ, new THREE.LineBasicMaterial({ color: 0xffcc00 })));
+            group.add(new THREE.Points(geoZ, new THREE.PointsMaterial({ color: 0xffe066, size: 0.16, transparent: true, opacity: 0.85 })));
+
+            const geoZBar = new THREE.BufferGeometry().setFromPoints(ptsZBar);
+            group.add(new THREE.Line(geoZBar, new THREE.LineBasicMaterial({ color: 0x00e5ff })));
+
+            const geoRungs = new THREE.BufferGeometry().setFromPoints(rungPts);
+            group.add(new THREE.LineSegments(geoRungs, new THREE.LineBasicMaterial({ color: 0x44ee77, transparent: true, opacity: 0.48 })));
         }
 
-        const geoZ = new THREE.BufferGeometry().setFromPoints(ptsZ);
-        lineZ = new THREE.Line(geoZ, new THREE.LineBasicMaterial({ color: 0xffcc00 }));
-        group.add(lineZ);
+        if (extSl) extSl.addEventListener('input', rebuildHelix);
+        if (phiSl) phiSl.addEventListener('input', rebuildHelix);
 
-        const geoZBar = new THREE.BufferGeometry().setFromPoints(ptsZBar);
-        lineZBar = new THREE.Line(geoZBar, new THREE.LineBasicMaterial({ color: 0x00e5ff }));
-        group.add(lineZBar);
+        const btn2d = document.getElementById('naut-2d-btn');
+        const btn3d = document.getElementById('naut-3d-btn');
+        if (btn2d) btn2d.addEventListener('click', () => { if (extSl) extSl.value = 0; group.rotation.set(0, 0, 0); rebuildHelix(); });
+        if (btn3d) btn3d.addEventListener('click', () => { if (extSl) extSl.value = 92; group.rotation.set(-0.28, 0.65, 0); rebuildHelix(); });
 
-        const geoRungs = new THREE.BufferGeometry().setFromPoints(rungPts);
-        rungsLine = new THREE.LineSegments(geoRungs, new THREE.LineBasicMaterial({ color: 0x44ee77, transparent: true, opacity: 0.45 }));
-        group.add(rungsLine);
-    }
+        let isDown = false, px = 0, py = 0;
+        container.addEventListener('pointerdown', e => { isDown = true; px = e.clientX; py = e.clientY; });
+        window.addEventListener('pointerup', () => { isDown = false; });
+        window.addEventListener('pointermove', e => {
+            if (!isDown) return;
+            group.rotation.y += (e.clientX - px) * 0.008;
+            group.rotation.x += (e.clientY - py) * 0.008;
+            px = e.clientX; py = e.clientY;
+        });
 
-    extSl.addEventListener('input', rebuildHelix);
-    phiSl.addEventListener('input', rebuildHelix);
-    document.getElementById('naut-2d-btn').addEventListener('click', () => { extSl.value = 0; group.rotation.set(0, 0, 0); rebuildHelix(); });
-    document.getElementById('naut-3d-btn').addEventListener('click', () => { extSl.value = 92; group.rotation.set(-0.28, 0.65, 0); rebuildHelix(); });
+        new ResizeObserver(() => {
+            const w = container.clientWidth, h = container.clientHeight;
+            if (!w || !h) return;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        }).observe(container);
 
-    let isDown = false, px = 0, py = 0;
-    container.addEventListener('pointerdown', e => { isDown = true; px = e.clientX; py = e.clientY; });
-    window.addEventListener('pointerup', () => { isDown = false; });
-    window.addEventListener('pointermove', e => {
-        if (!isDown) return;
-        group.rotation.y += (e.clientX - px) * 0.008;
-        group.rotation.x += (e.clientY - py) * 0.008;
-        px = e.clientX; py = e.clientY;
-    });
+        group.rotation.set(-0.25, 0.55, 0);
+        rebuildHelix();
 
-    new ResizeObserver(() => {
-        const w = container.clientWidth, h = container.clientHeight;
-        if (!w || !h) return;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-    }).observe(container);
-
-    group.rotation.set(-0.25, 0.55, 0);
-    rebuildHelix();
-
-    function animate3D() {
-        requestAnimationFrame(animate3D);
-        if (!isDown && parseFloat(extSl.value) > 5) {
-            group.rotation.y += 0.0035;
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            if (!isDown && (!extSl || parseFloat(extSl.value) > 5)) {
+                group.rotation.y += 0.0035;
+            }
+            renderer.render(scene, camera);
         }
-        renderer.render(scene, camera);
+        animate3D();
     }
-    animate3D();
+
+    if (typeof THREE !== 'undefined') {
+        initNautilus3D();
+    }
+    window.addEventListener('DOMContentLoaded', initNautilus3D);
+    window.addEventListener('load', initNautilus3D);
 })();
 
 /* ==========================================================================
