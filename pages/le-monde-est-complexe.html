@@ -691,10 +691,26 @@
         </div>
     </div>
 
-    <!-- IMAGES HERO ORIGINALES EN/FR -->
-    <img src="../assets/images/ComplexWorld.webp" lang="en" alt="A Complex World" class="hero-img lqip-img" onerror="this.style.display='none'" width="1176" height="661" decoding="async" loading="eager" fetchpriority="high" style="background-image:url('data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAgCdASoYAA0APxl0slCspqSjsAgBkCMJaQAAeyAA/u/mvqt8UPqQAAA=');background-size:cover;background-position:center;">
-    <img src="../assets/images/ComplexWorldFR.webp" lang="fr" alt="Un Monde Complexe" class="hero-img lqip-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/images/ComplexWorld.png';}else{this.style.display='none';}" width="1172" height="656" decoding="async" loading="lazy" style="background-image:url('data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAgCdASoYAA0APxl0slCspqSjsAgBkCMJaQAAeyAA/u/mvqt8T7tAAAA=');background-size:cover;background-position:center;">
-
+    <!-- IFRAME INTERACTIF VITRUVE / CERCLE UNITÉ -->
+    <figure style="max-width: 980px; margin: 1.4rem auto 2.2rem; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 204, 0, 0.48); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78); background: #070502;">
+        <div style="position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 520px; background: #070502;">
+            <iframe
+                src="../assets/images/vitruve-complexe.html"
+                title="Le Monde est Complexe — Vitruve sur le cercle unité"
+                loading="lazy"
+                style="width: 100%; height: 100%; border: 0; display: block;"
+            ></iframe>
+        </div>
+        <figcaption style="padding: 0.75rem 1.1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 0.76rem; color: #fde68a; background: rgba(12, 10, 6, 0.96); border-top: 1px solid rgba(255, 204, 0, 0.25);">
+            <span>
+                <span lang="fr">📐 Planche interactive <code>assets/images/vitruve-complexe.html</code> · $z = a + ib = |z|e^{i\psi}$</span>
+                <span lang="en">📐 Interactive plate <code>assets/images/vitruve-complexe.html</code> · $z = a + ib = |z|e^{i\psi}$</span>
+            </span>
+            <a href="../assets/images/vitruve-complexe.html" target="_blank" rel="noopener" style="text-decoration: none;">
+                <span lang="fr">Plein écran ↗</span><span lang="en">Fullscreen ↗</span>
+            </a>
+        </figcaption>
+    </figure>
     <blockquote lang="en">
         “The shortest and best way between two truths of the real domain often passes through the imaginary one.”
         <span class="quote-author">— Jacques Hadamard, Mathematician (1945)</span>
@@ -1041,6 +1057,19 @@ uint256 OrthogonalProjection(CBlockHeader& header, uint64_t& joules_burned) {
             </div>
         </div>
     </div>
+
+    <aside class="research-note" style="margin: 2.2rem 0; border-left: 4px solid var(--cyan-glow);">
+        <h4 style="margin-top:0;">
+            <span lang="fr">Pont vers <em>L'Âge du dos droit</em> : Oscillateurs couplés & symétries</span>
+            <span lang="en">Bridge to <em>The Age of the Straight Back</em>: Coupled oscillators & symmetries</span>
+        </h4>
+        <p lang="fr" style="margin-bottom:0;">
+            Les symétries (bilatérale, rotative, de jauge) ne sont pas de simples motifs décoratifs : elles contraignent la façon dont des systèmes oscillants échangent de l'énergie et de l'information. Pour la lecture incarnée de cette triade (Soleil ↔ Terre ↔ Humain, posture et <em>Wu Wei</em>), voir <a href="age-du-dos-droit.html"><em>L'Âge du dos droit</em></a>.
+        </p>
+        <p lang="en" style="margin-bottom:0;">
+            Symmetries (bilateral, rotational, gauge) are more than ornament: they constrain how oscillating systems exchange energy and information. For the embodied reading of that triad (Sun ↔ Earth ↔ Human, posture, and <em>Wu Wei</em>), see <a href="age-du-dos-droit.html"><em>The Age of the Straight Back</em></a>.
+        </p>
+    </aside>
 
     <!-- SECTION 4 : L'ANGLE PSI ET LA SYNCHRONISATION DE KURAMOTO -->
     <h2 id="sec-kuramoto">

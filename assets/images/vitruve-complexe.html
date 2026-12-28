@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Monde est Complexe — L'Homme de Vitruve sur le Cercle Unité</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #1c1510;
+      --panel-bg: #261d16;
+      --ink-sepia: #3a2618;
+      --gold: #c48f2c;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #2e2219 0%, #16100b 100%);
+      color: #f4ead8;
+      min-height: 100vh;
+    }
+    .svg-frame {
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(196, 143, 44, 0.35),
+        inset 0 0 30px rgba(58, 38, 24, 0.4);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e3b34c;
+      border: 2px solid #3a2618;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(227, 179, 76, 0.6);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e3b34c;
+      border: 2px solid #3a2618;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-6">
+
+  <!-- Conteneur principal -->
+  <div class="w-full max-w-[1280px] flex flex-col gap-4">
+
+    <!-- Zone SVG exportable (100 % vectorielle, propre) -->
+    <div class="svg-frame rounded-xl overflow-hidden bg-[#efe2c4]">
+      <svg id="codex-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="100%" height="auto" class="block w-full h-auto" role="img" aria-label="Le Monde est Complexe — L'Homme de Vitruve sur le Cercle Unité">
+        <defs>
+          <!-- Texture de parchemin vieilli -->
+          <radialGradient id="parchmentBase" cx="50%" cy="48%" r="72%">
+            <stop offset="0%" stop-color="#f7eed8" />
+            <stop offset="55%" stop-color="#efe0be" />
+            <stop offset="85%" stop-color="#e1cca1" />
+            <stop offset="100%" stop-color="#cbb07c" />
+          </radialGradient>
+
+          <radialGradient id="vignette" cx="50%" cy="50%" r="68%">
+            <stop offset="65%" stop-color="#5a3d20" stop-opacity="0" />
+            <stop offset="100%" stop-color="#3c2612" stop-opacity="0.34" />
+          </radialGradient>
+
+          <filter id="paperNoise" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise" />
+            <feColorMatrix type="matrix" values="
+              0.35 0 0 0 0.45
+              0 0.28 0 0 0.35
+              0 0 0.18 0 0.22
+              0 0 0 0.09 0" in="noise" result="coloredNoise" />
+            <feComposite operator="over" in="coloredNoise" in2="SourceGraphic" />
+          </filter>
+
+          <!-- Dégradés or & sépia -->
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e8be5a" />
+            <stop offset="50%" stop-color="#c48a22" />
+            <stop offset="100%" stop-color="#8f5f12" />
+          </linearGradient>
+
+          <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fbf3df" />
+            <stop offset="50%" stop-color="#ecd8b0" />
+            <stop offset="100%" stop-color="#d8be8a" />
+          </linearGradient>
+
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4b8" />
+            <stop offset="45%" stop-color="#e3a92f" />
+            <stop offset="100%" stop-color="#b87616" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Motif de hachures fines Renaissance -->
+          <pattern id="hatching" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#4a311e" stroke-width="0.6" stroke-opacity="0.22" />
+          </pattern>
+
+          <!-- Flèches vectorielles -->
+          <marker id="arrowSepia" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 z" fill="#3a2618" />
+          </marker>
+          <marker id="arrowGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 9.5 5 L 0 9 L 2.2 5 z" fill="#b47b16" />
+          </marker>
+          <marker id="arrowConj" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 z" fill="#7d4a3a" />
+          </marker>
+          <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 z" fill="#2b546a" />
+          </marker>
+        </defs>
+
+        <!-- 1. FOND PARCHEMIN & CADRE DE CODEX -->
+        <rect x="0" y="0" width="1200" height="750" fill="url(#parchmentBase)" />
+        <rect x="0" y="0" width="1200" height="750" fill="url(#vignette)" />
+        <!-- Grain subtil -->
+        <rect x="0" y="0" width="1200" height="750" fill="#8c673e" opacity="0.045" filter="url(#paperNoise)" />
+
+        <!-- Double bordure fine de manuscrit -->
+        <rect x="18" y="18" width="1164" height="714" rx="4" fill="none" stroke="#4a311e" stroke-width="1.6" stroke-opacity="0.7" />
+        <rect x="25" y="25" width="1150" height="700" rx="2" fill="none" stroke="#9e7432" stroke-width="0.9" stroke-opacity="0.65" />
+        <!-- Coins ornementaux -->
+        <g stroke="#4a311e" stroke-width="1.1" fill="none" opacity="0.65">
+          <path d="M 18 46 L 46 18 M 18 36 L 36 18" />
+          <path d="M 1182 46 L 1154 18 M 1182 36 L 1164 18" />
+          <path d="M 18 704 L 46 732 M 18 714 L 36 732" />
+          <path d="M 1182 704 L 1154 732 M 1182 714 L 1164 732" />
+        </g>
+
+        <!-- 2. EN-TÊTE SUR RUBAN DE PARCHEMIN -->
+        <g id="header-ribbon">
+          <!-- Pans arrière du ruban -->
+          <path d="M 275 44 L 325 44 L 315 84 L 275 84 L 292 64 Z" fill="#cbb07c" stroke="#4a311e" stroke-width="1.3" />
+          <path d="M 925 44 L 875 44 L 885 84 L 925 84 L 908 64 Z" fill="#cbb07c" stroke="#4a311e" stroke-width="1.3" />
+          <!-- Ruban principal -->
+          <path d="M 310 34 Q 600 22 890 34 L 890 78 Q 600 66 310 78 Z" fill="url(#ribbonGrad)" stroke="#4a311e" stroke-width="1.6" />
+          <path d="M 318 40 Q 600 29 882 40" fill="none" stroke="#b4832c" stroke-width="0.9" opacity="0.8" />
+          <path d="M 318 72 Q 600 61 882 72" fill="none" stroke="#b4832c" stroke-width="0.9" opacity="0.8" />
+
+          <text id="svg-title" x="600" y="61" text-anchor="middle" font-family="'Cinzel', 'Georgia', serif" font-size="29" font-weight="800" letter-spacing="3.5" fill="#2d1c10">
+            LE MONDE EST COMPLEXE
+          </text>
+          <text id="svg-subtitle" x="600" y="102" text-anchor="middle" font-family="'EB Garamond', 'Georgia', serif" font-size="16.5" fill="#462e1c">
+            <tspan font-weight="600">L'Équation Primordiale : </tspan>
+            <tspan font-style="italic" font-weight="600" fill="#8f5a0d">z</tspan>
+            <tspan> = </tspan>
+            <tspan font-style="italic">a</tspan>
+            <tspan> + </tspan>
+            <tspan font-style="italic">ib</tspan>
+            <tspan> = |</tspan>
+            <tspan font-style="italic">z</tspan>
+            <tspan>|(cos </tspan>
+            <tspan font-style="italic">ψ</tspan>
+            <tspan> + </tspan>
+            <tspan font-style="italic">i</tspan>
+            <tspan> sin </tspan>
+            <tspan font-style="italic">ψ</tspan>
+            <tspan>) = |</tspan>
+            <tspan font-style="italic">z</tspan>
+            <tspan>|</tspan>
+            <tspan font-style="italic">e</tspan>
+            <tspan baseline-shift="super" font-size="11.5" font-style="italic">iψ</tspan>
+          </text>
+        </g>
+
+        <!-- Lignes de construction géométriques de fond -->
+        <g stroke="#6b4d32" stroke-width="0.6" opacity="0.2">
+          <line x1="600" y1="115" x2="600" y2="710" />
+          <line x1="250" y1="415" x2="950" y2="415" />
+          <circle cx="600" cy="415" r="245" fill="none" stroke-dasharray="3,4" />
+        </g>
+
+        <!-- ======================================================= -->
+        <!-- 3. CŒUR CENTRAL : HOMME DE VITRUVE & CERCLE UNITÉ       -->
+        <!-- ======================================================= -->
+        <g id="vitruvian-core">
+          <!-- Cercle extérieur décoratif fin -->
+          <circle cx="600" cy="415" r="218" fill="none" stroke="#9c7228" stroke-width="1" stroke-dasharray="6,4" opacity="0.55" />
+          <!-- Cercle unité principal -->
+          <circle cx="600" cy="415" r="210" fill="url(#hatching)" fill-opacity="0.18" stroke="#3a2618" stroke-width="2.2" />
+          <circle cx="600" cy="415" r="206" fill="none" stroke="#c48f2c" stroke-width="1.1" opacity="0.7" />
+
+          <!-- Carré vitruvien inscrit / centré bas (clin d'œil exact à Léonard) -->
+          <rect x="424" y="275" width="352" height="352" fill="none" stroke="#5a3b24" stroke-width="1.4" stroke-opacity="0.65" />
+
+          <!-- Graduations angulaires subtiles sur le cercle -->
+          <g id="degree-ticks" stroke="#4a311e" stroke-width="1" opacity="0.55"></g>
+
+          <!-- Silhouette humaine stylisée façon Léonard de Vinci -->
+          <g id="vitruvian-figure" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Posture secondaire (bras levés / jambes écartées — en transparence légère) -->
+            <g opacity="0.34" stroke="#4f3320" fill="none" stroke-width="2.1">
+              <!-- Bras levés (touchent le haut du cercle) -->
+              <path d="M 564 362 L 485 304 L 444 275" />
+              <path d="M 636 362 L 715 304 L 756 275" />
+              <!-- Mains -->
+              <path d="M 444 275 L 436 266 M 444 275 L 439 264 M 444 275 L 444 263 M 444 275 L 449 265" stroke-width="1.2" />
+              <path d="M 756 275 L 764 266 M 756 275 L 761 264 M 756 275 L 756 263 M 756 275 L 751 265" stroke-width="1.2" />
+              <!-- Jambes écartées (touchent le bas du cercle) -->
+              <path d="M 580 460 L 548 538 L 516 606 L 496 611" />
+              <path d="M 620 460 L 652 538 L 684 606 L 704 611" />
+            </g>
+
+            <!-- Posture principale (Dos Droit, bras horizontaux, jambes jointes) -->
+            <g stroke="#332014" fill="#ead4ab" fill-opacity="0.38" stroke-width="1.9">
+              <!-- Tête -->
+              <ellipse cx="600" cy="312" rx="22" ry="28" fill="#efe0be" fill-opacity="0.65" />
+              <!-- Traits minimalistes anatomiques (style esquisse sanguine/sépia) -->
+              <path d="M 588 308 Q 593 305 597 308 M 603 308 Q 607 305 612 308" fill="none" stroke-width="1.1" opacity="0.65" />
+              <path d="M 600 309 L 599 321 L 602 322" fill="none" stroke-width="1" opacity="0.55" />
+              <path d="M 593 329 Q 600 332 607 329" fill="none" stroke-width="1" opacity="0.55" />
+              <!-- Chevelure Renaissance esquissée -->
+              <path d="M 578 308 Q 573 288 588 282 Q 600 278 612 282 Q 627 288 622 308" fill="none" stroke-width="1.4" opacity="0.7" />
+              <path d="M 577 312 Q 571 328 577 340 M 623 312 Q 629 328 623 340" fill="none" stroke-width="1.2" opacity="0.6" />
+
+              <!-- Cou & épaules -->
+              <path d="M 589 338 L 588 354 L 552 362" fill="none" />
+              <path d="M 611 338 L 612 354 L 648 362" fill="none" />
+
+              <!-- Torse symétrique -->
+              <path d="M 556 362 C 562 396 568 424 574 456 C 584 472 616 472 626 456 C 632 424 638 396 644 362 Z" />
+
+              <!-- Ligne axiale du Dos Droit (rehaut or subtil) -->
+              <line x1="600" y1="340" x2="600" y2="466" stroke="#c48a22" stroke-width="1.6" stroke-dasharray="3,2.5" opacity="0.85" />
+
+              <!-- Bras horizontaux touchant les bords du carré -->
+              <path d="M 556 362 L 486 365 L 430 367" fill="none" stroke-width="2.1" />
+              <path d="M 558 378 L 486 379 L 430 378" fill="none" stroke-width="1.6" opacity="0.75" />
+              <path d="M 644 362 L 714 365 L 770 367" fill="none" stroke-width="2.1" />
+              <path d="M 642 378 L 714 379 L 770 378" fill="none" stroke-width="1.6" opacity="0.75" />
+              <!-- Mains -->
+              <path d="M 430 372 L 424 367 M 430 372 L 424 372 M 430 372 L 424 377" fill="none" stroke-width="1.2" />
+              <path d="M 770 372 L 776 367 M 770 372 L 776 372 M 770 372 L 776 377" fill="none" stroke-width="1.2" />
+
+              <!-- Jambes jointes verticales (posées sur le bas du carré) -->
+              <path d="M 576 458 L 579 540 L 583 620 L 569 625" fill="none" stroke-width="2.1" />
+              <path d="M 596 468 L 596 540 L 594 622" fill="none" stroke-width="1.6" opacity="0.8" />
+              <path d="M 624 458 L 621 540 L 617 620 L 631 625" fill="none" stroke-width="2.1" />
+              <path d="M 604 468 L 604 540 L 606 622" fill="none" stroke-width="1.6" opacity="0.8" />
+
+              <!-- Lignes de proportion anatomiques fines (Léonard) -->
+              <g stroke="#5a3b24" stroke-width="0.65" stroke-dasharray="2,3" opacity="0.45">
+                <line x1="560" y1="395" x2="640" y2="395" />
+                <line x1="568" y1="454" x2="632" y2="454" />
+                <line x1="572" y1="538" x2="628" y2="538" />
+              </g>
+            </g>
+          </g>
+
+          <!-- AXES PRINCIPAUX DU PLAN COMPLEXE -->
+          <!-- Axe Réel Re(z) = a -->
+          <line x1="342" y1="415" x2="862" y2="415" stroke="#3a2618" stroke-width="2.1" marker-end="url(#arrowSepia)" />
+          <!-- Axe Imaginaire Im(z) = ib -->
+          <line x1="600" y1="670" x2="600" y2="162" stroke="#2b546a" stroke-width="2.1" marker-end="url(#arrowBlue)" />
+
+          <!-- Labels des axes -->
+          <g font-family="'EB Garamond', 'Georgia', serif" fill="#2d1c10">
+            <!-- Haut : +ib -->
+            <text id="lbl-im-top" x="600" y="144" text-anchor="middle" font-size="14.5" font-weight="700" fill="#224558">
+              +ib = i |z| sin ψ
+            </text>
+            <!-- Bas : -ib -->
+            <text id="lbl-im-bot" x="600" y="692" text-anchor="middle" font-size="13.5" font-weight="700" fill="#224558">
+              AXE IMAGINAIRE : Im(z) = ib
+            </text>
+            <text id="lbl-im-bot-sub" x="600" y="710" text-anchor="middle" font-size="12" font-style="italic" fill="#4f3926">
+              (Information · Code · Néguentropie)
+            </text>
+
+            <!-- Droite : Axe Réel -->
+            <text id="lbl-re-right" x="874" y="410" text-anchor="start" font-size="13.5" font-weight="700" fill="#3a2618">
+              AXE RÉEL : Re(z) = a
+            </text>
+            <text id="lbl-re-right-sub" x="874" y="427" text-anchor="start" font-size="12" font-style="italic" fill="#5e4028">
+              (Émergie Solaire / Travail)
+            </text>
+          </g>
+
+          <!-- Symbole C du plan complexe à gauche -->
+          <text x="322" y="424" text-anchor="middle" font-family="'Cinzel', serif" font-size="30" font-weight="700" fill="#2b546a" opacity="0.85">ℂ</text>
+
+          <!-- Projections orthogonales dynamiques (mises à jour en JS) -->
+          <line id="proj-v" x1="748" y1="267" x2="748" y2="415" stroke="#5a3b24" stroke-width="1.3" stroke-dasharray="5,4" />
+          <line id="proj-h" x1="748" y1="267" x2="600" y2="267" stroke="#2b546a" stroke-width="1.3" stroke-dasharray="5,4" />
+          <!-- Projection du conjugué -->
+          <line id="proj-v-conj" x1="748" y1="415" x2="748" y2="563" stroke="#7d4a3a" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.78" />
+          <line id="proj-h-conj" x1="748" y1="563" x2="600" y2="563" stroke="#7d4a3a" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.78" />
+
+          <!-- Angle ψ (arc de cercle dynamique) -->
+          <path id="psi-arc" d="M 652 415 A 52 52 0 0 0 637 378" fill="#e3b34c" fill-opacity="0.22" stroke="#9e6d15" stroke-width="1.6" />
+          <text id="psi-label" x="664" y="399" font-family="'EB Garamond', serif" font-size="16" font-style="italic" font-weight="700" fill="#6b4408">ψ</text>
+
+          <!-- Vecteur conjugué hermitien z̄ = a - ib -->
+          <line id="vec-conj" x1="600" y1="415" x2="748" y2="563" stroke="#7d4a3a" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrowConj)" />
+          <circle id="pt-conj" cx="748" cy="563" r="5" fill="#d9b29c" stroke="#663526" stroke-width="1.8" />
+
+          <!-- Vecteur principal z = a + ib -->
+          <line id="vec-z" x1="600" y1="415" x2="748" y2="267" stroke="#b47b16" stroke-width="3.2" marker-end="url(#arrowGold)" />
+          <circle id="pt-z-glow" cx="748" cy="267" r="11" fill="url(#sunGlow)" />
+          <circle id="pt-z" cx="748" cy="267" r="5.5" fill="#fff0a6" stroke="#7d4f0a" stroke-width="1.8" />
+
+          <!-- Petit soleil doré à l'origine (nombril / centre) -->
+          <g id="origin-sun" transform="translate(600,415)">
+            <circle cx="0" cy="0" r="14" fill="url(#sunGlow)" />
+            <g stroke="#a86d10" stroke-width="1.2">
+              <line x1="-11" y1="0" x2="11" y2="0" />
+              <line x1="0" y1="-11" x2="0" y2="11" />
+              <line x1="-8" y1="-8" x2="8" y2="8" />
+              <line x1="-8" y1="8" x2="8" y2="-8" />
+            </g>
+            <circle cx="0" cy="0" r="5.2" fill="#fce48b" stroke="#6e460a" stroke-width="1.2" />
+          </g>
+
+          <!-- Étiquettes dynamiques des points z et z̄ -->
+          <g font-family="'EB Garamond', 'Georgia', serif">
+            <text id="lbl-vec-z" x="760" y="258" font-size="16" font-weight="700" fill="#5e3c06">
+              z = a + ib = |z|e^{iψ}
+            </text>
+            <text id="lbl-vec-z-val" x="760" y="276" font-size="12.5" font-style="italic" fill="#523721">
+              (a = 0,71 · b = 0,71 · ψ = 45°)
+            </text>
+
+            <text id="lbl-vec-conj" x="760" y="566" font-size="15" font-weight="700" fill="#6b382a">
+              z̄ = a − ib = |z|e^{−iψ}
+            </text>
+            <text id="lbl-hermitian" x="760" y="584" font-size="11.5" font-style="italic" fill="#6b382a">
+              SYMÉTRIE HERMITIENNE (Miroir de Phase)
+            </text>
+
+            <!-- Petites valeurs sur axes -->
+            <text id="lbl-a-tick" x="748" y="434" text-anchor="middle" font-size="13" font-style="italic" font-weight="700" fill="#4a311e">a = cos ψ</text>
+            <text id="lbl-b-tick" x="590" y="271" text-anchor="end" font-size="13" font-style="italic" font-weight="700" fill="#224558">ib</text>
+          </g>
+
+          <!-- Légendes discrètes à gauche du corps -->
+          <g font-family="'EB Garamond', 'Georgia', serif" fill="#3a2618">
+            <text id="lbl-straight-back-1" x="404" y="492" text-anchor="end" font-size="12" font-weight="700">L'ÂGE DU DOS DROIT</text>
+            <text id="lbl-straight-back-2" x="404" y="507" text-anchor="end" font-size="11" font-style="italic" fill="#5e4028">(Alignement &amp; Posture du Vivant)</text>
+
+            <text id="lbl-sym-1" x="404" y="542" text-anchor="end" font-size="12" font-weight="700">SYMÉTRIES OMNIPRÉSENTES</text>
+            <text id="lbl-sym-2" x="404" y="557" text-anchor="end" font-size="11" font-style="italic" fill="#5e4028">(Bilatérale, Rotative, Hermitienne)</text>
+          </g>
+        </g>
+
+        <!-- ======================================================= -->
+        <!-- 4. ENCARTS PÉRIPHÉRIQUES ÉPURÉS (ZÉRO ARTEFACT)         -->
+        <!-- ======================================================= -->
+
+        <!-- ENCART HAUT-GAUCHE : OSCILLATEURS COUPLÉS (KURAMOTO) -->
+        <g id="inset-kuramoto" transform="translate(52, 130)">
+          <rect x="0" y="0" width="248" height="225" rx="6" fill="#f6ebd0" fill-opacity="0.62" stroke="#6b4d32" stroke-width="1" stroke-opacity="0.55" />
+          <text id="lbl-kura-title" x="124" y="24" text-anchor="middle" font-family="'Cinzel', serif" font-size="11.5" font-weight="700" fill="#3a2618" letter-spacing="0.8">
+            OSCILLATEURS COUPLÉS
+          </text>
+          <text x="124" y="40" text-anchor="middle" font-family="'EB Garamond', serif" font-size="12.5" font-style="italic" fill="#6b4d32">
+            (Kuramoto)
+          </text>
+
+          <!-- Cercle de Kuramoto -->
+          <g transform="translate(124, 114)">
+            <circle cx="0" cy="0" r="54" fill="none" stroke="#4a311e" stroke-width="1.3" />
+            <circle cx="0" cy="0" r="51" fill="none" stroke="#c48f2c" stroke-width="0.6" opacity="0.5" />
+            <line x1="-62" y1="0" x2="62" y2="0" stroke="#6b4d32" stroke-width="0.6" stroke-dasharray="2,3" />
+            <line x1="0" y1="-62" x2="0" y2="62" stroke="#6b4d32" stroke-width="0.6" stroke-dasharray="2,3" />
+            <!-- Oscillateurs (points + petites flèches) -->
+            <g fill="#2b546a" stroke="#2b546a" stroke-width="1.1">
+              <circle cx="38" cy="-38" r="3.4" />
+              <circle cx="48" cy="-24" r="3.4" />
+              <circle cx="44" cy="-31" r="2.9" />
+              <circle cx="52" cy="-12" r="3.4" />
+              <circle cx="30" cy="-45" r="3.1" />
+              <circle cx="-12" cy="-52" r="3" opacity="0.7" />
+              <circle cx="15" cy="51" r="3" opacity="0.65" />
+              <circle cx="-40" cy="36" r="2.8" opacity="0.6" />
+            </g>
+            <!-- Vecteur d'ordre R -->
+            <line x1="0" y1="0" x2="36" y2="-26" stroke="#b47b16" stroke-width="2.4" marker-end="url(#arrowGold)" />
+            <text x="19" y="-22" font-family="'EB Garamond', serif" font-size="14" font-style="italic" font-weight="700" fill="#8f5a0d">R</text>
+            <circle cx="0" cy="0" r="2.8" fill="#3a2618" />
+          </g>
+
+          <!-- Formule propre de Kuramoto -->
+          <text x="124" y="192" text-anchor="middle" font-family="'EB Garamond', serif" font-size="13.5" font-style="italic" fill="#2d1c10">
+            dθ<tspan baseline-shift="sub" font-size="9.5">i</tspan>/dt = ω<tspan baseline-shift="sub" font-size="9.5">i</tspan> + (K/N) Σ sin(θ<tspan baseline-shift="sub" font-size="9.5">j</tspan> − θ<tspan baseline-shift="sub" font-size="9.5">i</tspan>)
+          </text>
+          <text id="lbl-kura-sub" x="124" y="211" text-anchor="middle" font-family="'EB Garamond', serif" font-size="11.5" font-style="italic" fill="#5e4028">
+            Synchronisation &amp; Cohérence de Phase
+          </text>
+        </g>
+
+        <!-- ENCART BAS-GAUCHE : SPIRALE D'OR / NAUTILE -->
+        <g id="inset-spiral" transform="translate(52, 412)">
+          <rect x="0" y="0" width="248" height="240" rx="6" fill="#f6ebd0" fill-opacity="0.62" stroke="#6b4d32" stroke-width="1" stroke-opacity="0.55" />
+          <text id="lbl-spiral-title" x="124" y="25" text-anchor="middle" font-family="'Cinzel', serif" font-size="11.5" font-weight="700" fill="#3a2618" letter-spacing="0.8">
+            SPIRALE D'OR &amp; NAUTILE
+          </text>
+
+          <!-- Rectangle d'or & spirale logarithmique (générée en JS pour précision exacte) -->
+          <g transform="translate(44, 48)">
+            <rect x="0" y="0" width="160" height="99" fill="none" stroke="#6b4d32" stroke-width="1" opacity="0.7" />
+            <line x1="99" y1="0" x2="99" y2="99" stroke="#6b4d32" stroke-width="0.9" opacity="0.65" />
+            <line x1="99" y1="61" x2="160" y2="61" stroke="#6b4d32" stroke-width="0.9" opacity="0.65" />
+            <line x1="122" y1="61" x2="122" y2="99" stroke="#6b4d32" stroke-width="0.9" opacity="0.65" />
+            <path id="golden-spiral-path" d="" fill="none" stroke="#b47b16" stroke-width="2.1" />
+            <path id="golden-spiral-inner" d="" fill="none" stroke="#3a2618" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+          </g>
+
+          <text id="lbl-spiral-eq" x="124" y="182" text-anchor="middle" font-family="'EB Garamond', serif" font-size="14" font-weight="700" fill="#8f5a0d">
+            φ = (1 + √5) / 2 ≈ 1,618
+          </text>
+          <text id="lbl-spiral-sub" x="124" y="203" text-anchor="middle" font-family="'EB Garamond', serif" font-size="11.5" font-style="italic" fill="#4f3926">
+            Croissance Logarithmique du Vivant
+          </text>
+          <text x="124" y="222" text-anchor="middle" font-family="'EB Garamond', serif" font-size="11" font-style="italic" fill="#6b4d32">
+            r(ψ) = r₀ · e^{b·ψ}
+          </text>
+        </g>
+
+        <!-- ENCART HAUT-DROITE : MODULE |z| & ENGRENAGES DE LÉONARD -->
+        <g id="inset-modulus" transform="translate(900, 130)">
+          <rect x="0" y="0" width="248" height="225" rx="6" fill="#f6ebd0" fill-opacity="0.62" stroke="#6b4d32" stroke-width="1" stroke-opacity="0.55" />
+          <text id="lbl-mod-title" x="124" y="24" text-anchor="middle" font-family="'Cinzel', serif" font-size="11.5" font-weight="700" fill="#3a2618" letter-spacing="0.8">
+            MÉCANIQUE DU MODULE
+          </text>
+
+          <!-- Engrenage de Léonard en filigrane -->
+          <g id="davinci-gear" transform="translate(185, 86)" opacity="0.28" fill="none" stroke="#4a311e" stroke-width="1.3"></g>
+
+          <!-- Petit triangle rectangle propre -->
+          <g transform="translate(36, 152)">
+            <line x1="0" y1="0" x2="128" y2="0" stroke="#3a2618" stroke-width="1.4" marker-end="url(#arrowSepia)" />
+            <line x1="0" y1="0" x2="0" y2="-88" stroke="#2b546a" stroke-width="1.4" marker-end="url(#arrowBlue)" />
+            <polygon points="0,0 100,0 100,-72" fill="#e3b34c" fill-opacity="0.16" stroke="#b47b16" stroke-width="1.6" />
+            <polyline points="90,0 90,-10 100,-10" fill="none" stroke="#4a311e" stroke-width="1" />
+            <text x="50" y="16" text-anchor="middle" font-family="'EB Garamond', serif" font-size="13" font-style="italic" fill="#3a2618">a = |z| cos ψ</text>
+            <text x="108" y="-34" font-family="'EB Garamond', serif" font-size="13" font-style="italic" fill="#224558">b</text>
+            <text x="42" y="-44" font-family="'EB Garamond', serif" font-size="14" font-weight="700" font-style="italic" fill="#8f5a0d">|z|</text>
+          </g>
+
+          <text x="124" y="192" text-anchor="middle" font-family="'EB Garamond', serif" font-size="14.5" font-weight="700" fill="#2d1c10">
+            |z| = √(a² + b²) = √(z · z̄)
+          </text>
+          <text id="lbl-mod-sub" x="124" y="211" text-anchor="middle" font-family="'EB Garamond', serif" font-size="11.5" font-style="italic" fill="#5e4028">
+            Richesse Intégrale d'Homo Biodiversitas
+          </text>
+        </g>
+
+        <!-- ENCART BAS-DROITE : TRIADE SOLEIL ↔ TERRE ↔ HUMAIN -->
+        <g id="inset-triad" transform="translate(900, 412)">
+          <rect x="0" y="0" width="248" height="240" rx="6" fill="#f6ebd0" fill-opacity="0.62" stroke="#6b4d32" stroke-width="1" stroke-opacity="0.55" />
+          <text id="lbl-triad-title" x="124" y="25" text-anchor="middle" font-family="'Cinzel', serif" font-size="11" font-weight="700" fill="#3a2618" letter-spacing="0.6">
+            SOLEIL ↔ TERRE ↔ HUMAIN
+          </text>
+          <text id="lbl-triad-sub" x="124" y="42" text-anchor="middle" font-family="'EB Garamond', serif" font-size="11.5" font-style="italic" fill="#6b4d32">
+            (Triade d'Oscillateurs Couplés)
+          </text>
+
+          <!-- Les trois nœuds -->
+          <g transform="translate(24, 62)">
+            <!-- Soleil -->
+            <circle cx="24" cy="24" r="14" fill="url(#sunGlow)" stroke="#9e6d15" stroke-width="1.3" />
+            <circle cx="24" cy="24" r="7" fill="#fce48b" />
+            <text id="lbl-sun" x="24" y="51" text-anchor="middle" font-family="'EB Garamond', serif" font-size="11.5" font-weight="700" fill="#6e460a">Soleil</text>
+
+            <!-- Terre -->
+            <circle cx="100" cy="24" r="12" fill="#c7d8dc" stroke="#2b546a" stroke-width="1.4" />
+            <path d="M 92 20 Q 98 15 104 22 Q 108 26 98 30 Z" fill="#6b8259" opacity="0.7" />
+            <text id="lbl-earth" x="100" y="51" text-anchor="middle" font-family="'EB Garamond', serif" font-size="11.5" font-weight="700" fill="#224558">Terre</text>
+
+            <!-- Humain -->
+            <circle cx="176" cy="24" r="12" fill="#f0dec0" stroke="#4a311e" stroke-width="1.4" />
+            <circle cx="176" cy="19" r="3.2" fill="#4a311e" />
+            <path d="M 169 30 Q 176 23 183 30" fill="none" stroke="#4a311e" stroke-width="1.8" stroke-linecap="round" />
+            <text id="lbl-human" x="176" y="51" text-anchor="middle" font-family="'EB Garamond', serif" font-size="11.5" font-weight="700" fill="#3a2618">Humain</text>
+
+            <!-- Flèches de couplage -->
+            <line x1="42" y1="24" x2="84" y2="24" stroke="#8f5a0d" stroke-width="1.2" marker-start="url(#arrowGold)" marker-end="url(#arrowGold)" />
+            <line x1="116" y1="24" x2="159" y2="24" stroke="#4a311e" stroke-width="1.2" marker-start="url(#arrowSepia)" marker-end="url(#arrowSepia)" />
+          </g>
+
+          <!-- Ondes sinusoïdales en phase et déphasage -->
+          <g transform="translate(24, 154)">
+            <line x1="0" y1="0" x2="200" y2="0" stroke="#6b4d32" stroke-width="0.7" opacity="0.55" />
+            <path id="wave-1" d="" fill="none" stroke="#b47b16" stroke-width="1.8" />
+            <path id="wave-2" d="" fill="none" stroke="#2b546a" stroke-width="1.5" opacity="0.88" />
+            <path id="wave-3" d="" fill="none" stroke="#7d4a3a" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.8" />
+          </g>
+
+          <text id="lbl-triad-foot" x="124" y="218" text-anchor="middle" font-family="'EB Garamond', serif" font-size="11.5" font-style="italic" fill="#5e4028">
+            Résonance &amp; Couplage Thermodynamique
+          </text>
+        </g>
+
+        <!-- Signature sobre de codex -->
+        <text x="1162" y="721" text-anchor="end" font-family="'EB Garamond', serif" font-size="10.5" font-style="italic" fill="#6b4d32" opacity="0.75">
+          Codex de l'Étalon Solaire · z = a + ib
+        </text>
+      </svg>
+    </div>
+
+    <!-- Barre de contrôles interactive (hors zone SVG exportée) -->
+    <div class="bg-[#241b14]/95 border border-[#c48f2c]/35 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+      <!-- Curseur de phase ψ -->
+      <div class="flex items-center gap-3 w-full md:w-auto md:flex-1 max-w-md">
+        <label for="psi-slider" class="text-sm font-medium text-[#e8d5b3] whitespace-nowrap">
+          <span id="ui-slider-lbl">Angle de phase ψ :</span>
+        </label>
+        <input id="psi-slider" type="range" min="0" max="90" value="45" step="1" class="w-full h-2 bg-[#3d2d20] rounded-lg appearance-none cursor-pointer" />
+        <span id="psi-readout" class="font-mono text-sm font-bold text-[#e8be5a] w-11 text-right">45°</span>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <button id="btn-lang" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold tracking-wide bg-[#3b2c20] hover:bg-[#4e3a2a] text-[#f4ead8] border border-[#c48f2c]/40 transition cursor-pointer">
+          FR / EN
+        </button>
+        <button id="btn-dl-svg" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold tracking-wide bg-[#c48f2c] hover:bg-[#d8a23d] text-[#1c140e] transition cursor-pointer shadow">
+          Télécharger SVG
+        </button>
+        <button id="btn-dl-png" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold tracking-wide bg-[#2b546a] hover:bg-[#366882] text-[#f7f1e3] border border-[#5f97b5]/40 transition cursor-pointer shadow">
+          Télécharger PNG (HD)
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const CX = 600, CY = 415, R = 210;
+      let currentLang = 'fr';
+      let currentDeg = 45;
+
+      // Éléments SVG dynamiques
+      const slider = document.getElementById('psi-slider');
+      const readout = document.getElementById('psi-readout');
+      const btnLang = document.getElementById('btn-lang');
+      const btnSvg = document.getElementById('btn-dl-svg');
+      const btnPng = document.getElementById('btn-dl-png');
+
+      // 1. Générer les graduations fines du cercle unité
+      const ticksGroup = document.getElementById('degree-ticks');
+      for (let d = 0; d < 360; d += 15) {
+        const rad = (d * Math.PI) / 180;
+        const r1 = d % 45 === 0 ? R - 7 : R - 4;
+        const r2 = R;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', (CX + r1 * Math.cos(rad)).toFixed(1));
+        line.setAttribute('y1', (CY - r1 * Math.sin(rad)).toFixed(1));
+        line.setAttribute('x2', (CX + r2 * Math.cos(rad)).toFixed(1));
+        line.setAttribute('y2', (CY - r2 * Math.sin(rad)).toFixed(1));
+        ticksGroup.appendChild(line);
+      }
+
+      // 2. Générer la spirale logarithmique d'or dans l'encart bas-gauche
+      function buildGoldenSpiral() {
+        const phi = (1 + Math.sqrt(5)) / 2;
+        const k = (2 * Math.log(phi)) / Math.PI;
+        let dMain = '';
+        let dInner = '';
+        const ox = 114, oy = 68;
+        for (let i = 0; i <= 180; i++) {
+          const theta = -3.8 + (i / 180) * 6.0;
+          const r = 4.2 * Math.exp(k * theta);
+          const x = ox + r * Math.cos(theta);
+          const y = oy + r * Math.sin(theta);
+          if (x < 0 || x > 160 || y < 0 || y > 99) continue;
+          dMain += (dMain === '' ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+        }
+        for (let i = 0; i <= 120; i++) {
+          const theta = -3.8 + (i / 120) * 4.5;
+          const r = 2.6 * Math.exp(k * theta);
+          const x = ox + r * Math.cos(theta);
+          const y = oy + r * Math.sin(theta);
+          dInner += (dInner === '' ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+        }
+        document.getElementById('golden-spiral-path').setAttribute('d', dMain.trim());
+        document.getElementById('golden-spiral-inner').setAttribute('d', dInner.trim());
+      }
+      buildGoldenSpiral();
+
+      // 3. Générer l'engrenage de Léonard de Vinci (encart haut-droite)
+      function buildGear() {
+        const gear = document.getElementById('davinci-gear');
+        const teeth = 12, rIn = 28, rOut = 37;
+        let d = '';
+        for (let i = 0; i < teeth; i++) {
+          const a0 = (i / teeth) * Math.PI * 2;
+          const a1 = a0 + 0.12;
+          const a2 = a0 + 0.24;
+          const a3 = a0 + 0.36;
+          const p0 = [rIn * Math.cos(a0), rIn * Math.sin(a0)];
+          const p1 = [rOut * Math.cos(a1), rOut * Math.sin(a1)];
+          const p2 = [rOut * Math.cos(a2), rOut * Math.sin(a2)];
+          const p3 = [rIn * Math.cos(a3), rIn * Math.sin(a3)];
+          d += (i === 0 ? 'M ' : 'L ') + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' ';
+          d += 'L ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' ';
+          d += 'L ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' ';
+          d += 'L ' + p3[0].toFixed(1) + ' ' + p3[1].toFixed(1) + ' ';
+        }
+        d += 'Z';
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        gear.appendChild(path);
+
+        const c1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c1.setAttribute('r', '18');
+        gear.appendChild(c1);
+        const c2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c2.setAttribute('r', '6');
+        gear.appendChild(c2);
+        for (let k = 0; k < 4; k++) {
+          const ang = (k * Math.PI) / 2;
+          const spoke = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          spoke.setAttribute('x1', (6 * Math.cos(ang)).toFixed(1));
+          spoke.setAttribute('y1', (6 * Math.sin(ang)).toFixed(1));
+          spoke.setAttribute('x2', (18 * Math.cos(ang)).toFixed(1));
+          spoke.setAttribute('y2', (18 * Math.sin(ang)).toFixed(1));
+          gear.appendChild(spoke);
+        }
+      }
+      buildGear();
+
+      // 4. Générer les 3 ondes sinusoïdales de la triade
+      function updateWaves(deg) {
+        const phase = (deg * Math.PI) / 180;
+        const makeWave = (amp, freq, shift) => {
+          let d = '';
+          for (let x = 0; x <= 200; x += 2) {
+            const y = -amp * Math.sin((x / 200) * Math.PI * 2 * freq + shift);
+            d += (x === 0 ? 'M ' : 'L ') + x + ' ' + y.toFixed(1) + ' ';
+          }
+          return d;
+        };
+        document.getElementById('wave-1').setAttribute('d', makeWave(22, 2, 0));
+        document.getElementById('wave-2').setAttribute('d', makeWave(19, 2, phase * 0.6));
+        document.getElementById('wave-3').setAttribute('d', makeWave(15, 2, -phase * 0.85));
+      }
+
+      // 5. Mettre à jour la géométrie dynamique selon l'angle ψ
+      function updateVector(deg) {
+        currentDeg = deg;
+        readout.textContent = deg + '°';
+        const rad = (deg * Math.PI) / 180;
+        const cosV = Math.cos(rad);
+        const sinV = Math.sin(rad);
+
+        const zx = CX + R * cosV;
+        const zy = CY - R * sinV;
+        const zConjY = CY + R * sinV;
+
+        // Vecteur z et point
+        document.getElementById('vec-z').setAttribute('x2', zx.toFixed(1));
+        document.getElementById('vec-z').setAttribute('y2', zy.toFixed(1));
+        document.getElementById('pt-z').setAttribute('cx', zx.toFixed(1));
+        document.getElementById('pt-z').setAttribute('cy', zy.toFixed(1));
+        document.getElementById('pt-z-glow').setAttribute('cx', zx.toFixed(1));
+        document.getElementById('pt-z-glow').setAttribute('cy', zy.toFixed(1));
+
+        // Vecteur conjugué z̄
+        document.getElementById('vec-conj').setAttribute('x2', zx.toFixed(1));
+        document.getElementById('vec-conj').setAttribute('y2', zConjY.toFixed(1));
+        document.getElementById('pt-conj').setAttribute('cx', zx.toFixed(1));
+        document.getElementById('pt-conj').setAttribute('cy', zConjY.toFixed(1));
+
+        // Projections orthogonales
+        document.getElementById('proj-v').setAttribute('x1', zx.toFixed(1));
+        document.getElementById('proj-v').setAttribute('y1', zy.toFixed(1));
+        document.getElementById('proj-v').setAttribute('x2', zx.toFixed(1));
+        document.getElementById('proj-v').setAttribute('y2', CY);
+
+        document.getElementById('proj-h').setAttribute('x1', zx.toFixed(1));
+        document.getElementById('proj-h').setAttribute('y1', zy.toFixed(1));
+        document.getElementById('proj-h').setAttribute('x2', CX);
+        document.getElementById('proj-h').setAttribute('y2', zy.toFixed(1));
+
+        document.getElementById('proj-v-conj').setAttribute('x1', zx.toFixed(1));
+        document.getElementById('proj-v-conj').setAttribute('y1', CY);
+        document.getElementById('proj-v-conj').setAttribute('x2', zx.toFixed(1));
+        document.getElementById('proj-v-conj').setAttribute('y2', zConjY.toFixed(1));
+
+        document.getElementById('proj-h-conj').setAttribute('x1', zx.toFixed(1));
+        document.getElementById('proj-h-conj').setAttribute('y1', zConjY.toFixed(1));
+        document.getElementById('proj-h-conj').setAttribute('x2', CX);
+        document.getElementById('proj-h-conj').setAttribute('y2', zConjY.toFixed(1));
+
+        // Arc de l'angle ψ
+        const arcR = 52;
+        const ax = CX + arcR * cosV;
+        const ay = CY - arcR * sinV;
+        const arcPath = deg === 0
+          ? `M ${CX + arcR} ${CY} L ${CX + arcR} ${CY}`
+          : `M ${CX + arcR} ${CY} A ${arcR} ${arcR} 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}`;
+        document.getElementById('psi-arc').setAttribute('d', arcPath);
+
+        const midRad = rad / 2;
+        document.getElementById('psi-label').setAttribute('x', (CX + 66 * Math.cos(midRad)).toFixed(1));
+        document.getElementById('psi-label').setAttribute('y', (CY - 66 * Math.sin(midRad) + 4).toFixed(1));
+
+        // Position des étiquettes z, z̄, a, ib
+        const sep = currentLang === 'fr' ? ',' : '.';
+        const fmt = (n) => n.toFixed(2).replace('.', sep);
+
+        const zLabelX = Math.min(880, zx + 12);
+        const zLabelY = Math.max(180, zy - 10);
+        document.getElementById('lbl-vec-z').setAttribute('x', zLabelX.toFixed(1));
+        document.getElementById('lbl-vec-z').setAttribute('y', zLabelY.toFixed(1));
+        document.getElementById('lbl-vec-z-val').setAttribute('x', zLabelX.toFixed(1));
+        document.getElementById('lbl-vec-z-val').setAttribute('y', (zLabelY + 17).toFixed(1));
+        document.getElementById('lbl-vec-z-val').textContent = `(a = ${fmt(cosV)} · b = ${fmt(sinV)} · ψ = ${deg}°)`;
+
+        const cLabelY = Math.min(640, zConjY + 6);
+        document.getElementById('lbl-vec-conj').setAttribute('x', zLabelX.toFixed(1));
+        document.getElementById('lbl-vec-conj').setAttribute('y', cLabelY.toFixed(1));
+        document.getElementById('lbl-hermitian').setAttribute('x', zLabelX.toFixed(1));
+        document.getElementById('lbl-hermitian').setAttribute('y', (cLabelY + 17).toFixed(1));
+
+        document.getElementById('lbl-a-tick').setAttribute('x', zx.toFixed(1));
+        document.getElementById('lbl-b-tick').setAttribute('y', (zy + 4).toFixed(1));
+
+        updateWaves(deg);
+      }
+
+      // 6. Traduction bilingue FR / EN
+      const i18n = {
+        fr: {
+          title: 'LE MONDE EST COMPLEXE',
+          subtitle: 'L\'Équation Primordiale : z = a + ib = |z|(cos ψ + i sin ψ) = |z|e^{iψ}',
+          imBot: 'AXE IMAGINAIRE : Im(z) = ib',
+          imBotSub: '(Information · Code · Néguentropie)',
+          reRight: 'AXE RÉEL : Re(z) = a',
+          reRightSub: '(Émergie Solaire / Travail)',
+          hermitian: 'SYMÉTRIE HERMITIENNE (Miroir de Phase)',
+          sb1: 'L\'ÂGE DU DOS DROIT',
+          sb2: '(Alignement & Posture du Vivant)',
+          sym1: 'SYMÉTRIES OMNIPRÉSENTES',
+          sym2: '(Bilatérale, Rotative, Hermitienne)',
+          kuraTitle: 'OSCILLATEURS COUPLÉS',
+          kuraSub: 'Synchronisation & Cohérence de Phase',
+          spiralTitle: 'SPIRALE D\'OR & NAUTILE',
+          spiralEq: 'φ = (1 + √5) / 2 ≈ 1,618',
+          spiralSub: 'Croissance Logarithmique du Vivant',
+          modTitle: 'MÉCANIQUE DU MODULE',
+          modSub: 'Richesse Intégrale d\'Homo Biodiversitas',
+          triadTitle: 'SOLEIL ↔ TERRE ↔ HUMAIN',
+          triadSub: '(Triade d\'Oscillateurs Couplés)',
+          sun: 'Soleil', earth: 'Terre', human: 'Humain',
+          triadFoot: 'Résonance & Couplage Thermodynamique',
+          uiSlider: 'Angle de phase ψ :',
+          dlSvg: 'Télécharger SVG',
+          dlPng: 'Télécharger PNG (HD)'
+        },
+        en: {
+          title: 'THE WORLD IS COMPLEX',
+          subtitle: 'The Primordial Equation: z = a + ib = |z|(cos ψ + i sin ψ) = |z|e^{iψ}',
+          imBot: 'IMAGINARY AXIS: Im(z) = ib',
+          imBotSub: '(Information · Code · Negentropy)',
+          reRight: 'REAL AXIS: Re(z) = a',
+          reRightSub: '(Solar Emergy / Work)',
+          hermitian: 'HERMITIAN SYMMETRY (Phase Mirror)',
+          sb1: 'AGE OF THE STRAIGHT BACK',
+          sb2: '(Alignment & Living Posture)',
+          sym1: 'UBIQUITOUS SYMMETRIES',
+          sym2: '(Bilateral, Rotational, Hermitian)',
+          kuraTitle: 'COUPLED OSCILLATORS',
+          kuraSub: 'Synchronization & Phase Coherence',
+          spiralTitle: 'GOLDEN SPIRAL & NAUTILUS',
+          spiralEq: 'φ = (1 + √5) / 2 ≈ 1.618',
+          spiralSub: 'Logarithmic Growth of Life',
+          modTitle: 'MODULUS MECHANICS',
+          modSub: 'Integral Wealth of Homo Biodiversitas',
+          triadTitle: 'SUN ↔ EARTH ↔ HUMAN',
+          triadSub: '(Coupled Oscillator Triad)',
+          sun: 'Sun', earth: 'Earth', human: 'Human',
+          triadFoot: 'Resonance & Thermodynamic Coupling',
+          uiSlider: 'Phase angle ψ:',
+          dlSvg: 'Download SVG',
+          dlPng: 'Download PNG (HD)'
+        }
+      };
+
+      function applyLang(lang) {
+        currentLang = lang;
+        const t = i18n[lang];
+        document.getElementById('svg-title').textContent = t.title;
+        document.getElementById('lbl-im-bot').textContent = t.imBot;
+        document.getElementById('lbl-im-bot-sub').textContent = t.imBotSub;
+        document.getElementById('lbl-re-right').textContent = t.reRight;
+        document.getElementById('lbl-re-right-sub').textContent = t.reRightSub;
+        document.getElementById('lbl-hermitian').textContent = t.hermitian;
+        document.getElementById('lbl-straight-back-1').textContent = t.sb1;
+        document.getElementById('lbl-straight-back-2').textContent = t.sb2;
+        document.getElementById('lbl-sym-1').textContent = t.sym1;
+        document.getElementById('lbl-sym-2').textContent = t.sym2;
+        document.getElementById('lbl-kura-title').textContent = t.kuraTitle;
+        document.getElementById('lbl-kura-sub').textContent = t.kuraSub;
+        document.getElementById('lbl-spiral-title').textContent = t.spiralTitle;
+        document.getElementById('lbl-spiral-eq').textContent = t.spiralEq;
+        document.getElementById('lbl-spiral-sub').textContent = t.spiralSub;
+        document.getElementById('lbl-mod-title').textContent = t.modTitle;
+        document.getElementById('lbl-mod-sub').textContent = t.modSub;
+        document.getElementById('lbl-triad-title').textContent = t.triadTitle;
+        document.getElementById('lbl-triad-sub').textContent = t.triadSub;
+        document.getElementById('lbl-sun').textContent = t.sun;
+        document.getElementById('lbl-earth').textContent = t.earth;
+        document.getElementById('lbl-human').textContent = t.human;
+        document.getElementById('lbl-triad-foot').textContent = t.triadFoot;
+        document.getElementById('ui-slider-lbl').textContent = t.uiSlider;
+        btnSvg.textContent = t.dlSvg;
+        btnPng.textContent = t.dlPng;
+
+        const sub = document.getElementById('svg-subtitle');
+        sub.innerHTML = lang === 'fr'
+          ? `<tspan font-weight="600">L'Équation Primordiale : </tspan><tspan font-style="italic" font-weight="600" fill="#8f5a0d">z</tspan><tspan> = </tspan><tspan font-style="italic">a</tspan><tspan> + </tspan><tspan font-style="italic">ib</tspan><tspan> = |</tspan><tspan font-style="italic">z</tspan><tspan>|(cos </tspan><tspan font-style="italic">ψ</tspan><tspan> + </tspan><tspan font-style="italic">i</tspan><tspan> sin </tspan><tspan font-style="italic">ψ</tspan><tspan>) = |</tspan><tspan font-style="italic">z</tspan><tspan>|</tspan><tspan font-style="italic">e</tspan><tspan baseline-shift="super" font-size="11.5" font-style="italic">iψ</tspan>`
+          : `<tspan font-weight="600">The Primordial Equation: </tspan><tspan font-style="italic" font-weight="600" fill="#8f5a0d">z</tspan><tspan> = </tspan><tspan font-style="italic">a</tspan><tspan> + </tspan><tspan font-style="italic">ib</tspan><tspan> = |</tspan><tspan font-style="italic">z</tspan><tspan>|(cos </tspan><tspan font-style="italic">ψ</tspan><tspan> + </tspan><tspan font-style="italic">i</tspan><tspan> sin </tspan><tspan font-style="italic">ψ</tspan><tspan>) = |</tspan><tspan font-style="italic">z</tspan><tspan>|</tspan><tspan font-style="italic">e</tspan><tspan baseline-shift="super" font-size="11.5" font-style="italic">iψ</tspan>`;
+
+        updateVector(currentDeg);
+      }
+
+      // 7. Export SVG
+      function downloadSVG() {
+        const svgEl = document.getElementById('codex-svg');
+        const serializer = new XMLSerializer();
+        let source = serializer.serializeToString(svgEl);
+        if (!source.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)) {
+          source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+        }
+        const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `vitruve-complexe-${currentLang}-${currentDeg}deg.svg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // 8. Export PNG HD (2400 x 1500)
+      function downloadPNG() {
+        const svgEl = document.getElementById('codex-svg');
+        const serializer = new XMLSerializer();
+        const source = serializer.serializeToString(svgEl);
+        const svgBlob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = 2400;
+          canvas.height = 1500;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 2400, 1500);
+          URL.revokeObjectURL(url);
+          const pngUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = `vitruve-complexe-${currentLang}-${currentDeg}deg.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        };
+        img.src = url;
+      }
+
+      // Événements
+      slider.addEventListener('input', (e) => updateVector(parseInt(e.target.value, 10)));
+      btnLang.addEventListener('click', () => applyLang(currentLang === 'fr' ? 'en' : 'fr'));
+      btnSvg.addEventListener('click', downloadSVG);
+      btnPng.addEventListener('click', downloadPNG);
+
+      // Initialisation
+      updateVector(45);
+    })();
+  </script>
+</body>
+</html>
