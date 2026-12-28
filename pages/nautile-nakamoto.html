@@ -41,12 +41,12 @@
     <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
     <!-- Three.js, D3, Plotly, Highlight.js & TikZJax (Chargement unique et propre) -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/dracula.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
-    <script src="https://d3js.org/d3.v7.min.js" defer></script>
-    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" defer></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
     <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css" />
     <script defer src="https://tikzjax.com/v1/tikzjax.js"></script>
 
@@ -20634,10 +20634,10 @@ the physical or biological metaphors should not be interpreted as literal identi
           drawTemperatureSurface("teff-surface-plot", activeLang);
           drawCrystallization("crystallization-plot-horizon-en", "en");
           drawCrystallization("crystallization-plot-horizon-fr", "fr");
-          drawBKTTransition("bkt-transition-en", "en");
-          drawBKTTransition("bkt-transition-fr", "fr");
-          drawHolography("holography-plot-en", "en");
-          drawHolography("holography-plot-fr", "fr");
+          // drawBKTTransition("bkt-transition-en", "en");
+          // drawBKTTransition("bkt-transition-fr", "fr");
+          // drawHolography("holography-plot-en", "en");
+          // drawHolography("holography-plot-fr", "fr");
           drawBetaFunction("beta-function-en", "en");
           drawBetaFunction("beta-function-fr", "fr");
           drawFreeEnergyLandscape("free-energy-plot-en", "en");
@@ -21046,9 +21046,6 @@ the physical or biological metaphors should not be interpreted as literal identi
           .text("BKT");
       }
 
-      drawBKTTransition("bkt-transition-en", "en");
-      drawBKTTransition("bkt-transition-fr", "fr");
-
       // ==========================================
       // GRAPHIQUE 4 : D3.js - Principe Holographique (AdS/CFT)
       // ==========================================
@@ -21197,8 +21194,6 @@ the physical or biological metaphors should not be interpreted as literal identi
           .text(t.bulk);
       }
 
-      drawHolography("holography-plot-en", "en");
-      drawHolography("holography-plot-fr", "fr");
       // ==========================================
       // GRAPHIQUE : Plotly.js - La Fonction Bêta de Nakamoto
       // ==========================================
