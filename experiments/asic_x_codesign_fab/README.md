@@ -136,3 +136,20 @@ python3 eda/asic_x_skidl_16ph_33dom.py        --out-dir ./eda
 * **Open PCB in KiCad 7/8:** `kicad eda/asic_x_blade_10l_rev1.kicad_pcb`
 * **Verify Formal Proofs:** Paste `formal/AsicXManufacturingInvariants.lean` into [live.lean-lang.org](https://live.lean-lang.org/)
 * **Launch 3D Digital Twin:** Open `web/lemuria_blade_x_3d_digital_twin_studio.html` in any WebGL browser.
+
+---
+
+## Citation & Attribution
+
+If you reference this co-design dossier, PCB stackup, manufacturing travelers, or formal invariants, please cite:
+
+* **Text:** Ranoroarijaona, P. (2026). *LEMURIA BLADE-X v1.0: Constrained Multi-Objective Co-Design, 10-Layer PCB Fabrication & Closed-Loop Ouroboros Dossier* (`experiments/asic_x_codesign_fab`, Rev. 1.0). *The Sun Standard / Lemuria Technologies*. https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/asic_x_codesign_fab
+* **BibTeX:**
+  ```bibtex
+  @misc{ranoroarijaona2026bladex,
+    author       = {Ranoroarijaona, Pascal},
+    title        = {{LEMURIA BLADE-X v1.0}: Constrained Multi-Objective Co-Design, 10-Layer PCB Fabrication \& Closed-Loop {Ouroboros} Dossier},
+    year         = {2026},
+    note         = {Rev. 1.0, \textit{The Sun Standard} / Lemuria Technologies},
+    url          = {[https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/asic_x_codesign_fab](https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/asic_x_codesign_fab)}
+  }
