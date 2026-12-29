@@ -738,7 +738,12 @@
             <div class="nom-card" style="border-left-color: var(--sun-yellow);">
                 <strong>Énoncé 3 · Non-Ergodicité de Peters ($-\frac{1}{2}\sigma^2$)</strong>
                 <p>
-                    <span lang="fr">Pour une croissance multiplicative $dx_t = x_t(\mu dt + \sigma dW_t)$, le lemme d'Itô implique $g_{\text{temps}} = \lim_{T\to\infty}\frac{1}{T}\ln(x_T/x_0) = \mu - \frac{1}{2}\sigma^2 < g_{\text{ens}} = \mu$. Le bruit monétaire prélève une pénalité médiane exacte $\Delta g_{\text{erg}} = \frac{1}{2}\sigma^2$ sur la trajectoire typique.</span>
+                    <span lang="fr">Pour une croissance multiplicative $dx_t = x_t(\mu dt + \sigma dW_t)$, le lemme d'Itô implique $$
+\begin{aligned}
+g_{\text{temps}} &= \lim_{T\to\infty}\frac{1}{T}\ln(x_T/x_0) \\
+&= \mu - \frac{1}{2}\sigma^2 < g_{\text{ens}} = \mu
+\end{aligned}
+$$. Le bruit monétaire prélève une pénalité médiane exacte $\Delta g_{\text{erg}} = \frac{1}{2}\sigma^2$ sur la trajectoire typique.</span>
                     <span lang="en">For multiplicative wealth $dx_t = x_t(\mu dt + \sigma dW_t)$, Itô's lemma yields $g_{\text{time}} = \lim_{T\to\infty}\frac{1}{T}\ln(x_T/x_0) = \mu - \frac{1}{2}\sigma^2 < g_{\text{ens}} = \mu$. Monetary variance levies an exact median volatility drag $\Delta g_{\text{erg}} = \frac{1}{2}\sigma^2$ on typical trajectories.</span>
                 </p>
             </div>
@@ -2760,7 +2765,9 @@ function drawFokkerPlot(sigma, J) {
         }
     ];
 
-    const yPeak = Math.max(...yCurve, ...histDensity);
+    const refVisible = sigma > 0.22;
+    const yPeak = Math.max(...yCurve, ...histDensity, ...(refVisible ? yLiouvilleRef : []));
+    const yMax = Math.min(Math.max(yPeak * 1.15, 2.2), 14);
     Plotly.react(plotDiv, tracesMain, {
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)',
@@ -2768,7 +2775,7 @@ function drawFokkerPlot(sigma, J) {
         bargap: 0.06,
         legend: { orientation: 'h', y: 1.12, x: 0.0, font: { color: '#cbd5e1', size: 11 } },
         xaxis: { title: fr ? 'Richesse Normalisée w / w̄ (Moyenne = 1)' : 'Normalized Wealth w / w̄ (Mean = 1)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)', range: [0, wMax] },
-        yaxis: { title: fr ? 'Densité Stationnaire p_st(w)' : 'Stationary Density p_st(w)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)', range: [0, yPeak * 1.15] },
+        yaxis: { title: fr ? 'Densité Stationnaire p_st(w)' : 'Stationary Density p_st(w)', color: '#94a3b8', gridcolor: 'rgba(255,255,255,0.07)', range: [0, yMax] },
         font: { family: 'Inter, sans-serif' }
     }, { displayModeBar: false, responsive: true });
 
