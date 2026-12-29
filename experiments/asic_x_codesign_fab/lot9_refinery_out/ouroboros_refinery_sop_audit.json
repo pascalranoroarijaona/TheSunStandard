@@ -1,0 +1,59 @@
+{
+  "stoichiometric_reagents_per_blade": {
+    "shredded_bare_pcb_kg_per_blade": 0.911,
+    "bioreactor_slurry_volume_l_per_blade": 9.11,
+    "cu_cathode_9999_deposited_g": 615.93,
+    "faraday_charge_ah_per_blade": 552.7,
+    "electrowinning_energy_kwh_per_blade": 1.133,
+    "o2_consumed_bio_g": 155.1,
+    "co2_autotrophic_feed_g": 28.5,
+    "h2so4_makeup_g_per_blade": 23.77,
+    "glycine_makeup_g_per_blade": 1.18,
+    "h2o2_eq_g_per_blade": 3.4,
+    "naoh_makeup_g_per_blade": 2.1,
+    "mof303_rinse_water_makeup_l_per_blade": 1.88,
+    "ethyl_acetate_loss_g_per_blade": 1.85,
+    "formic_acid_hcooh_g_per_blade": 0.42
+  },
+  "pilot_1mw_micro_refinery_sizing": {
+    "site_power_mw": 1.0,
+    "installed_blades": 200.0,
+    "eol_blades_per_year": 40.0,
+    "eol_blades_per_day": 0.13,
+    "sulfolobus_cstr_volume_l": 12.1,
+    "glycat_reactor_volume_l": 2.0,
+    "electrowinning_dc_current_a": 3.7,
+    "refinery_elec_load_kw": 0.014,
+    "waste_heat_90c_tapped_kw_th": 0.021,
+    "cu_ofhc_direct_reuse_kg_yr": 45.6,
+    "cu_cathode_9999_kg_yr": 24.6,
+    "indium_4n_recovered_kg_yr": 0.28,
+    "gold_9995_recovered_g_yr": 1.55,
+    "palladium_recovered_g_yr": 1.93,
+    "mine_shotcrete_produced_t_yr": 0.11
+  },
+  "mine_50mw_full_refinery_sizing": {
+    "site_power_mw": 50.0,
+    "installed_blades": 10000.0,
+    "eol_blades_per_year": 2000.0,
+    "eol_blades_per_day": 6.67,
+    "sulfolobus_cstr_volume_l": 162.0,
+    "glycat_reactor_volume_l": 8.0,
+    "electrowinning_dc_current_a": 184.2,
+    "refinery_elec_load_kw": 0.7,
+    "waste_heat_90c_tapped_kw_th": 1.056,
+    "cu_ofhc_direct_reuse_kg_yr": 2277.7,
+    "cu_cathode_9999_kg_yr": 1231.9,
+    "indium_4n_recovered_kg_yr": 13.91,
+    "gold_9995_recovered_g_yr": 77.4,
+    "palladium_recovered_g_yr": 96.6,
+    "mine_shotcrete_produced_t_yr": 5.73
+  },
+  "geopolymer_shotcrete_10wt_optimum": {
+    "pcb_nmf_loading_wt_pct": 10.0,
+    "compressive_strength_28d_mpa": 50.7,
+    "flexural_strength_28d_mpa": 6.0,
+    "shotcrete_slump_mm": 123.0
+  },
+  "closed_loop_purity_gates_all_pass": true
+}

@@ -1,0 +1,7 @@
+site_power_mw,installed_blades,eol_blades_per_year,eol_blades_per_day,sulfolobus_cstr_volume_l,glycat_reactor_volume_l,electrowinning_dc_current_a,refinery_elec_load_kw,waste_heat_90c_tapped_kw_th,cu_ofhc_direct_reuse_kg_yr,cu_cathode_9999_kg_yr,indium_4n_recovered_kg_yr,gold_9995_recovered_g_yr,palladium_recovered_g_yr,mine_shotcrete_produced_t_yr
+0.1,20,4.0,0.01,12.1,2.0,0.4,0.001,0.002,4.6,2.5,0.03,0.15,0.19,0.01
+1.0,200,40.0,0.13,12.1,2.0,3.7,0.014,0.021,45.6,24.6,0.28,1.55,1.93,0.11
+5.0,1000,200.0,0.67,16.2,2.0,18.4,0.07,0.106,227.8,123.2,1.39,7.74,9.66,0.57
+10.0,2000,400.0,1.33,32.4,2.0,36.8,0.14,0.211,455.5,246.4,2.78,15.48,19.32,1.15
+25.0,5000,1000.0,3.33,81.0,4.0,92.1,0.35,0.528,1138.9,615.9,6.96,38.7,48.3,2.86
+50.0,10000,2000.0,6.67,162.0,8.0,184.2,0.7,1.056,2277.7,1231.9,13.91,77.4,96.6,5.73

@@ -1,0 +1,44 @@
+{
+  "nominal_16ph_buck_at_522a": {
+    "i_stack_a": 520.0,
+    "i_per_phase_a": 32.5,
+    "p_out_w": 4890.6,
+    "p_loss_total_w": 74.68,
+    "eta_buck_pct": 98.496,
+    "t_j_gan_c": 78.21,
+    "di_phase_pp_a": 26.35,
+    "di_summed_pp_a": 19.53,
+    "p_cond_16ph_w": 30.48,
+    "p_sw_oss_dead_16ph_w": 31.63,
+    "p_inductor_16ph_w": 9.37
+  },
+  "domain_balancing_comparison": {
+    "unbalanced_vmin_v": 0.2764,
+    "unbalanced_vmax_v": 0.2943,
+    "unbalanced_spread_mv": 17.9,
+    "active_balanced_vmin_v": 0.2801,
+    "active_balanced_vmax_v": 0.2902,
+    "active_balanced_spread_mv": 10.1,
+    "max_balancer_current_nominal_a": 20.66,
+    "total_balancer_overhead_loss_w": 16.97,
+    "single_open_die_fault_d24_spread_mv": 34.8
+  },
+  "fcas_load_dump_transient": {
+    "c_out_effective_uf": 6163.2,
+    "l_eq_16ph_nh": 51.25,
+    "esr_combined_mohm": 0.0365,
+    "fcas_current_step_a": 426.6,
+    "v_stack_peak_v": 9.4827,
+    "v_stack_overshoot_mv": 77.66,
+    "per_domain_overshoot_mv": 2.353,
+    "safe_cmos_margin_ok": true
+  },
+  "bom_avl_cost_rollup": {
+    "total_unique_bom_lines": 20,
+    "total_placed_components_per_blade": 685,
+    "bom_material_cost_proto_5u_usd": 3841.47,
+    "bom_material_cost_pilot_200u_usd": 2211.72,
+    "ems_assembly_and_fat_200u_usd": 185.0,
+    "total_landed_blade_cost_200u_usd": 2396.72
+  }
+}

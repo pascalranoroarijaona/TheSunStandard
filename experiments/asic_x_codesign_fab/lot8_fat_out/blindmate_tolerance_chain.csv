@@ -1,0 +1,7 @@
+link_id,description,half_tol_x_mm,half_tol_y_mm,distribution
+T1_PIN_BUSHING,Jeu radial goupille conique Inox 316L Ø10mm h6 / canon H7,0.022,0.022,uniform_clearance
+T2_MANIFOLD_CNC,Entraxe alésages CNC collecteur PEEK 450G lame (20°C -> 90°C compensé),0.045,0.04,normal_3sigma
+T3_POD_BACKPLANE,Usinage référentiel fond de cuve POD-125 Inox 316L après détensionnement,0.065,0.065,normal_3sigma
+T4_PCB_TO_PEEK,Indexage pion PCB Isola P95 dans châssis PEEK,0.04,0.05,normal_3sigma
+T5_CONN_MOUNT,Pose SMT Barklip / Jeu flottant bride Stäubli SPT08,0.075,0.07,normal_3sigma
+T6_THERMAL_DIFF,Différentiel dilatation résiduel ΔT=22K (PEEK 47 ppm/K compensé vs 316L 16.5 ppm/K),0.055,0.035,uniform_clearance

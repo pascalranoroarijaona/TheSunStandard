@@ -1,0 +1,43 @@
+{
+  "porous_ofhc_copper_hydraulics": {
+    "mass_flow_kg_s": 0.1109,
+    "volumetric_flow_l_min": 7.27,
+    "darcy_velocity_m_s": 0.129,
+    "reynolds_ligament": 9.78,
+    "prandtl_ester": 54.3,
+    "permeability_k_m2": 2.719e-09,
+    "dp_foam_core_kpa": 29.53,
+    "dp_spt08_connectors_kpa": 4.2,
+    "dp_total_blade_kpa": 33.73,
+    "pumping_power_per_5kw_blade_w": 5.68,
+    "h_interstitial_wm2k": 4925.3,
+    "specific_area_m2_m3": 6200.0,
+    "wetted_area_per_die_cm2": 91.58,
+    "foam_fin_efficiency_pct": 40.9,
+    "r_sink_to_fluid_kw": 0.0727
+  },
+  "nominal_indium_100um_interface": {
+    "clamp_pressure_kpa": 375.0,
+    "belleville_force_per_die_n": 24.0,
+    "theta_jc_kw": 0.0355,
+    "theta_ja_kw": 0.1082,
+    "delta_t_jf_at_38w_k": 4.09,
+    "creep_status_85kh": "LOW_SAFE"
+  },
+  "thermal_map_132dies_summary": {
+    "t_fluid_in_c": 68.0,
+    "t_fluid_after_gan_buck_c": 68.43,
+    "t_fluid_out_mixed_c": 90.0,
+    "tj_min_bottom_center_c": 72.28,
+    "tj_mean_132dies_c": 82.1,
+    "tj_max_top_edge_c": 92.64,
+    "max_delta_t_jf_k": 3.12,
+    "transverse_tj_uniformity_top_row_k": 0.93,
+    "all_132_dies_below_95c": true
+  },
+  "csam_rejection_thresholds": {
+    "max_total_void_pct": 3.0,
+    "max_single_contiguous_void_pct": 1.5,
+    "tj_at_3pct_contiguous_void_c": 94.25
+  }
+}

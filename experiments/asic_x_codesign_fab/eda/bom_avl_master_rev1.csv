@@ -1,0 +1,21 @@
+item,subsystem,ref_des,description,manufacturer,mpn_avl,max_rated_temp_c,dfb_ouroboros_check,qty_per_blade,unit_cost_proto_usd,unit_cost_200x_usd,ext_cost_proto_usd,ext_cost_200x_usd
+01,PCB_10L,PCB1,"PCB Nu 10 Couches 220x480x2.40mm Isola P95 HF, 4x4oz Cu, VIPPO, ENEPIG Cl.3",Isola / Circuitwise Partner,LEM-PCB-10L-P95-R1,210,"Br+Cl<310ppm, 0% Encre",1,460.0,148.0,460.0,148.0
+02,ASIC_DIE,U001..U132,"Bare-Die SHA-256 3nm GAA Flip-Chip (0.285V near-threshold, 3.24 TH/s)",Foundry MPW / Re-balled COTS,LEM-SHA3N-BD-R1,125,0g Epoxy Mold Compound,132,11.5,7.8,1518.0,1029.6
+03,TIM_INDIUM,TIM001..132,Préforme Indium Pur 99.99% Laminée 8.5x8.5mm x 100 µm (Sans flux),Indium Corporation,IN-PREFORM-9999-100U,156,Drain Liquide 99.8% @165C,132,0.95,0.52,125.4,68.64
+04,HEATSINK,HS001..132,"Dissipateur Mousse Cuivre OFHC Fritté Poreux (Porosité 68%, 12x12x4.5mm)",ERG / Custom Sinter NSW,LEM-CU-OFHC-POR-01,400,Réemploi Direct 99.9%,132,3.1,1.45,409.2,191.4
+05,GAN_HS,Q_HS01..16,FET GaN eMode 100V 3.2mOhm WLCSP (High-Side Buck 16 phases),Efficient Power Conversion,EPC2053,150,WLCSP Nu Sans Boîtier,16,4.35,2.65,69.6,42.4
+06,GAN_LS,Q_LS01..32,FET GaN eMode 100V 3.2mOhm WLCSP (2x // Low-Side Sync Buck),Efficient Power Conversion,EPC2053,150,WLCSP Nu Sans Boîtier,32,4.35,2.65,139.2,84.8
+07,GATE_DRV,U_DRV01..16,Driver Demi-Pont GaN Haute Vitesse 5V UVLO + Bootstrap Sync 125-150°C,Texas Instruments / Allegro,LMG1210Q1 / AHV85110,150,QFN Sans Halogène,16,3.4,2.05,54.4,32.8
+08,INDUCTOR,L01..L16,"Inductance Puissance Ferrite MnZn HT 820 nH, 48 A sat, DCR 0.26 mOhm",Würth / Vishay Custom,IHLP-5050FD-HT155-R82,155,Cuivre + Ferrite Sans Br,16,4.8,2.9,76.8,46.4
+09,CAP_IN_48V,C_IN01..48,MLCC 4.7 µF / 100 V X8R 150°C 1210 Terminaison Souple (Anti-flexion),Murata / TDK,GCM32ER92A475KA49,150,Céramique BaTiO3 Pure,48,0.85,0.44,40.8,21.12
+10,CAP_OUT_MLCC,C_OUT01..64,MLCC 22 µF / 25 V X8R 150°C 1210 (Découplage HF 9.6 MHz & Domaines),TDK / Murata,CNA6P1X8R1E226M250AE,150,Céramique BaTiO3 Pure,64,0.78,0.39,49.92,24.96
+11,CAP_OUT_TA,C_TA01..16,Condensateur Tantale Polymère Solide HT 330 µF / 16 V ESR 9 mOhm (AEC-Q200),KEMET (Yageo),T598D337M016ATE009 / T541,150,0% Électrolyte Liquide,16,5.6,3.4,89.6,54.4
+12,DOM_BAL,U_BAL01..32,Régulateur Équilibrage Actif Inter-Domaine ±24A (Switched-Cap + Active Bypass),ADI / Custom Discrete Array,LTC7820-HT / LEM-CLAMP33,150,Sans Halogène,32,3.9,2.15,124.8,68.8
+13,SPI_ISO,U_ISO01..33,Isolateur Numérique Capacitif SiO2 4 Canaux 150 Mbps CMTI 100kV/µs (150°C),Texas Instruments / Skyworks,ISO7741F-Q1,150,Barrière SiO2 Sans Br,33,2.35,1.38,77.55,45.54
+14,FPGA_CTRL,U_FPGA1,"FPGA Basse Conso CertusPro-NX (Servo 90°C, 16-ph PWM 22.5°, FCAS 10ns)",Lattice Semiconductor,LFCPNX-50-9BBG256A (Auto),125,BGA Sans Halogène,1,58.0,39.5,58.0,39.5
+15,TEMP_SENS,RT01..RT08,Sonde Platine Couche Mince PT1000 Classe A (±0.15°C @ 90°C) SMD 0805,Heraeus / Vishay,PTS080501B100RP100,175,Platine sur Alumine,8,1.65,0.92,13.2,7.36
+16,CONN_PWR,J_PWR1,Connecteur Blind-Mate Flottant 48V / 150A + Broche Courte First-Break Kill,Stäubli Electrical,BARKLIP-BK150-BM-HT,150,Cuivre Argenté/Doré Déposable,1,64.0,42.0,64.0,42.0
+17,CONN_FLUID,J_HYD1..2,Raccord Hydraulique Dry-Break Anti-Goutte DN08 Joints FKM/FFKM Ester 150°C,Stäubli Fluid Connectors,SPT08-FV-316L-BM,180,Inox 316L Réemploi 99.9%,2,118.0,76.0,236.0,152.0
+18,MECHA_PEEK,MECH01,Glissières Latérales CNC PEEK 450G + Collecteur Interne + Œillet ISO Ø22mm,Victrex PEEK / Sydney CNC,LEM-PEEK-MANIFOLD-R1,250,PEEK Pur Sans Halogène,1,165.0,78.0,165.0,78.0
+19,FASTENERS,HW001,Kit Visserie Inox A4-80 + Rondelles Belleville Calibrées + Nord-Lock (0 Colle),Nord-Lock / Bossard,LEM-HW-BELLEVILLE-132,300,100% Mécanique Zéro Colle,1,52.0,24.5,52.0,24.5
+20,SOLDER_SN100C,CONS01,"Pâte à Braser Sans Plomb Sans Argent SN100C (SnCuNi+Ge, Type 4, Flux ROL0 HF)",Nihon Superior / AIM,SN100C-HF-T4-38G,227,"0% Ag (Zéro Biocide), 0% Pb",1,18.0,9.5,18.0,9.5

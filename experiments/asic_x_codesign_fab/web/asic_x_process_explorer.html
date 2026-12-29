@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEMURIA BLADE-X REV 1.0 — Explorateur Industriel 10 Couches, Fiches Process & PFMEA AS9100D</title>
+<style>
+  :root {
+    --bg: #05080d; --card: #0b111d; --border: #1e293b;
+    --txt: #e2e8f0; --muted: #94a3b8;
+    --green: #44ee77; --yellow: #ffcc00; --cyan: #00e5ff; --orange: #f97316; --red: #ef4444; --purple: #c084fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--txt); font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; padding: 1.5rem; }
+  .container { max-width: 1240px; margin: 0 auto; }
+  header { padding: 1.6rem 2rem; background: linear-gradient(145deg, #0d1524, #070a12); border: 1px solid rgba(255,204,0,0.35); border-top: 4px solid var(--yellow); border-radius: 12px; margin-bottom: 1.5rem; }
+  h1 { font-size: 1.55rem; color: #fff; letter-spacing: 0.5px; text-transform: uppercase; }
+  .sub { color: var(--green); font-family: monospace; font-size: 0.85rem; margin-top: 0.3rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.3rem; }
+  .tab-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.83rem; cursor: pointer; transition: 0.2s; }
+  .tab-btn.active, .tab-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(0,229,255,0.12); }
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .panel.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .ctrl { margin-bottom: 1rem; background: rgba(255,255,255,0.02); padding: 0.9rem 1rem; border-radius: 8px; border: 1px solid var(--border); }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .ctrl input[type=range] { width: 100%; accent-color: var(--yellow); cursor: pointer; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+  .kpi { background: #070b13; border: 1px solid var(--border); border-left: 3px solid var(--green); padding: 0.85rem 1rem; border-radius: 8px; }
+  .kpi .val { font-family: monospace; font-size: 1.3rem; font-weight: 800; color: #fff; display: block; }
+  .kpi .lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+  .layer-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; margin-bottom: 4px; border-radius: 6px; font-family: monospace; font-size: 0.78rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); }
+  .layer-row:hover { transform: translateX(4px); border-color: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.80rem; }
+  th { background: #131c2e; color: var(--yellow); text-align: left; padding: 8px 10px; position: sticky; top: 0; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: monospace; font-size: 0.72rem; font-weight: 700; }
+  .b-ok { background: rgba(68,238,119,0.15); color: var(--green); border: 1px solid var(--green); }
+  .b-warn { background: rgba(255,204,0,0.15); color: var(--yellow); border: 1px solid var(--yellow); }
+  .sop-card { border: 1px solid var(--border); border-left: 4px solid var(--cyan); background: #070b13; border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 0.9rem; }
+  .sop-card h3 { font-size: 0.98rem; color: var(--yellow); margin-bottom: 0.35rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🔬 LEMURIA BLADE-X REV 1.0 — Cockpit Industriel de Co-Design & Fabrication</h1>
+    <div class="sub">// 10 Couches Isola P95 (2.400 mm · 4× 4oz Cu) · 132 Bare-Die 3nm · Indium 100µm · 16-Ph GaN · Boucle Ouroboros 99.58% · Lean 4 Verified</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('t-sim', this)">🎛️ 1. Simulateur Tri-Objectif (C1 × O2 × O3)</button>
+    <button class="tab-btn" onclick="openTab('t-stack', this)">📐 2. Inspecteur 10 Couches (21 Strates CAM)</button>
+    <button class="tab-btn" onclick="openTab('t-sop', this)">🏭 3. Gammes Process (DFB-00 & FP-01 à FP-06)</button>
+    <button class="tab-btn" onclick="openTab('t-pfmea', this)">🛡️ 4. AMDEC Process AS9100D (25 Modes PFMEA)</button>
+  </div>
+
+  <!-- TAB 1: SIMULATEUR TRI-OBJECTIF -->
+  <section id="t-sim" class="panel active">
+    <div class="grid-2">
+      <div>
+        <div class="ctrl">
+          <label><span>Température Sortie Bain Ester T_out (°C)</span><span id="v-tout" style="color:var(--yellow)">90.0 °C</span></label>
+          <input type="range" id="s-tout" min="55" max="112" step="0.5" value="90.0" oninput="runSim()">
+        </div>
+        <div class="ctrl">
+          <label><span>Tension Cœur Domaine Série V_dd (V)</span><span id="v-vdd" style="color:var(--cyan)">0.285 V</span></label>
+          <input type="range" id="s-vdd" min="0.245" max="0.330" step="0.005" value="0.285" oninput="runSim()">
+        </div>
+        <div class="ctrl">
+          <label><span>Taux de Cavités C-SAM Joint Indium (%)</span><span id="v-void" style="color:var(--green)">1.2 %</span></label>
+          <input type="range" id="s-void" min="0.0" max="15.0" step="0.2" value="1.2" oninput="runSim()">
+        </div>
+        <div class="ctrl">
+          <label><span>Course Levée Portique Z (Test Zéro-Arc mm)</span><span id="v-zlift" style="color:var(--purple)">0.0 mm</span></label>
+          <input type="range" id="s-zlift" min="0.0" max="20.0" step="0.5" value="0.0" oninput="runSim()">
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="val" id="k-carnot">20.65 %</span><span class="lbl">Exergie Carnot (Puits 15°C)</span></div>
+          <div class="kpi"><span class="val" id="k-water">3 699 L/j</span><span class="lbl">Eau Distillée MOF-303 / MW</span></div>
+          <div class="kpi"><span class="val" id="k-jth">11.69 J/TH</span><span class="lbl">Efficacité SHA-256 Prise</span></div>
+          <div class="kpi"><span class="val" id="k-tj">92.64 °C</span><span class="lbl">Jonction Pic R11 (Tj,max)</span></div>
+          <div class="kpi"><span class="val" id="k-istack">521.6 A</span><span class="lbl">Courant Pile 33 Domaines</span></div>
+          <div class="kpi"><span class="val" id="k-zarc" style="color:var(--green)">RUN (5.0 kW)</span><span class="lbl">Statut Zéro-Arc Portique</span></div>
+        </div>
+        <div id="sim-verdict" style="margin-top:1rem; padding:0.95rem; border-radius:8px; background:rgba(68,238,119,0.08); border-left:4px solid var(--green); font-size:0.86rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: INSPECTEUR 10 COUCHES -->
+  <section id="t-stack" class="panel">
+    <div class="grid-2">
+      <div id="stack-visual"></div>
+      <div id="stack-detail" style="background:#070b13; padding:1.3rem; border-radius:10px; border:1px solid var(--border);">
+        <h3 style="color:var(--yellow); margin-bottom:0.6rem;">Sélectionnez une strate à gauche</h3>
+        <p style="color:var(--muted); font-size:0.9rem;">Cliquez sur l'une des 21 strates physiques (10 couches de cuivre, 9 diélectriques Isola P95, 2 vernis Taiyo sans halogène) pour inspecter son épaisseur, son matériau, sa constante diélectrique et ses règles CAM.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: GAMMES PROCESS INDUSTRIELLES -->
+  <section id="t-sop" class="panel">
+    <div class="sop-card"><h3>DFB-00 · Règles Chimiques & Métallurgiques « Design-for-Bioleaching »</h3><p>0 ppm Brome/Chlore ajouté (&lt;310 ppm), 0 g boîtier époxy moulé, 0 g underfill permanent, 0 % Argent biocide (`SN100C` 227°C vs `SAC305` banni), étagement franc Indium 156.6°C (Palier 1 @ 165°C) &rarr; SN100C 227°C (Palier 2 centrifuge @ 235°C) &rarr; Biolixiviation <em>Sulfolobus</em> 65°C (99.6% Cu en 48 h) &rarr; <em>GlyCat</em> 55°C (99.2% Au) &rarr; Shotcrete géopolymère E-glass (50.7 MPa).</p></div>
+    <div class="sop-card"><h3>FP-01 · Fabrication PCB Nu 10 Couches (`Isola P95`, 220×480×2.400 mm, IPC-6012 Cl.3)</h3><p>16 opérations fondeur : compensation gravure +56.9 µm sur les 4 plans 4 oz (`L4-L7`), Copper Thieving &le; 3%, presse sous vide 15 mbar (Kiss Pressure 8 bar &rarr; Cure 26 bar / 195°C / 75 min), 4 752 vias puissance Ø0.35mm (Cu fût &ge; 35 µm, &Delta;T = 7.3 K @ 522 A), VIPPO bouchés/planarisés (&le; 12 µm), finition ENEPIG IPC-4556, 0 encre sérigraphique.</p></div>
+    <div class="sop-card"><h3>FP-02 · Train de Puissance GaN 16 Phases & Équilibrage Actif des 33 Domaines Série</h3><p>16 phases `EPC2053` (1×HS + 2×LS, 350 kHz/ph = 5.60 MHz, &eta; = 98.50% @ 522 A), filtrage 100% solide 150°C (112× MLCC X8R + 16× Tantale Polymère 330 µF = 6 163 µF, overshoot FCAS +2.35 mV/domaine), clamp bidirectionnel &plusmn;24 A compensant le gradient de fuite 68&rarr;90°C + survie à un die ouvert, 33 isolateurs capacitifs SiO2 `ISO7741F-Q1`.</p></div>
+    <div class="sop-card"><h3>FP-03 · Assemblage EMS Double-Face SMT & Flip-Chip Bare-Die (`AS9100D`)</h3><p>14 postes : étuvage sous vide 115°C/6h, pochoirs étagés nano-coated (Face B 120/150 µm Type 4 ; Face A Step-Down 75 µm Type 5 pour 19 008 micro-pads Ø220 µm, AR = 0.733), pose Flip-Chip &plusmn;12 µm sur piliers Cu 145 µm, four 10 zones N2 &lt; 20 ppm O2 (rampe 1.81 K/s, TAL 61 s, pic 245.2°C), défluxage aqueux (&lt;0.75 µg/cm2), 4 Corner-Dots clivables 200°C, Rayons X 3D AXI (voids &le; 8%).</p></div>
+    <div class="sop-card"><h3>FP-04 · Sous-Ensemble Thermohydraulique (Indium Pur 100 µm, Cu Poreux OFHC & Belleville)</h3><p>12 postes : 132 blocs Cu OFHC frittés sous H2 à 960°C (14.5×20×6 mm, porosité 58%, 91.6 cm2 mouillés/die, barrière flash Ni/Au), serrage ressorts Belleville calibré 380 kPa (24.3 N/die, Nord-Lock sans colle), diffusion superplastique solide sous vide à 151.0°C (BLT 78 µm, &theta;_jc = 0.0355 K/W), contrôle C-SAM 100 MHz (voids &le; 3%), capot guidé PEEK (&Delta;P = 33.7 kPa @ 7.27 L/min, P_pompe = 5.68 W).</p></div>
+    <div class="sop-card"><h3>FP-05 & FP-06 · Accostage Blind-Mate Zéro-Arc, FAT 90°C, FCAS &lt; 2 ms & Raffinerie Ouroboros</h3><p>Usinage PEEK compensé à chaud (Cpk = 6.82 sur `SPT08`), broche courte `STRATUM_KILL_N` (-3.50 mm, 70 ms de marge morte zéro-arc vérifiée sous arrachement 104 A), Burn-In 24 h @ 90.0°C, égouttage Jeffreys 90 s (13.2 g à 3.8 cSt), et micro-raffinerie souterraine (cuve CSTR de seulement 12.1 L pour 1 MW / 162 L pour 50 MW, bouclant 99.58% de la masse).</p></div>
+  </section>
+
+  <!-- TAB 4: PFMEA AS9100D -->
+  <section id="t-pfmea" class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0.9rem;">
+      <div style="font-size:0.86rem;"><strong>25 Modes Critiques Analysés :</strong> RPN Initial Moyen = <span style="color:var(--orange)">148.4</span> (Max 270) &rarr; RPN Résiduel Moyen = <span style="color:var(--green)">15.0</span> (Max 32, <strong>-89.9 %</strong>)</div>
+      <input type="text" id="pfmea-search" placeholder="Filtrer par mot-clé (ex: Indium, GaN, VIPPO, Sulfolobus...)" oninput="renderPfmea()" style="background:#070b13; border:1px solid var(--border); color:#fff; padding:6px 12px; border-radius:6px; width:310px; font-size:0.82rem;">
+    </div>
+    <div style="max-height:520px; overflow:auto; border:1px solid var(--border); border-radius:8px;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Lot / Poste</th><th>Mode de Défaillance & Effet</th><th>RPN Init</th><th>Prévention Co-Design & Détection En Ligne</th><th>RPN Rés.</th><th>Critère</th>
+          </tr>
+        </thead>
+        <tbody id="pfmea-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const STACK_DATA = [{"idx":0,"cam_name":"SM_TOP","category":"Mask","material_spec":"Taiyo PSR-4000 GP01 HF","cu_oz_nominal":0.0,"thickness_um":22.0,"cu_fill_ratio":0.0,"dk_1ghz":3.6,"df_1ghz":0.022,"e_modulus_gpa":3.5,"cte_xy_ppm_k":55.0,"cte_z_ppm_k":60.0,"role_summary":"Vernis LPI sans halogène (<150 ppm Br\/Cl), ouvertures NSMD Flip-Chip"},{"idx":1,"cam_name":"L1_TOP","category":"Copper","material_spec":"ED Cu 1oz + Plating + ENEPIG","cu_oz_nominal":2.0,"thickness_um":70.0,"cu_fill_ratio":0.68,"dk_1ghz":1.0,"df_1ghz":0.0,"e_modulus_gpa":117.0,"cte_xy_ppm_k":16.8,"cte_z_ppm_k":16.8,"role_summary":"132x Bare-Die 3nm Flip-Chip, 16x demi-ponts GaN EPC2053, Barklip 48V"},{"idx":2,"cam_name":"PP_1_2","category":"Prepreg","material_spec":"Isola P95 HF (2x 1080, RC65%)","cu_oz_nominal":0.0,"thickness_um":130.0,"cu_fill_ratio":0.0,"dk_1ghz":3.78,"df_1ghz":0.014,"e_modulus_gpa":21.0,"cte_xy_ppm_k":14.2,"cte_z_ppm_k":42.0,"role_summary":"Diélectrique RF externe contrôlé 50Ω \/ isolation GaN dV\/dt"},{"idx":3,"cam_name":"L2_GND1","category":"Copper","material_spec":"Isola HTE Cu 2oz","cu_oz_nominal":2.0,"thickness_um":70.0,"cu_fill_ratio":0.88,"dk_1ghz":1.0,"df_1ghz":0.0,"e_modulus_gpa":117.0,"cte_xy_ppm_k":16.8,"cte_z_ppm_k":16.8,"role_summary":"Plan de masse continu RF & bouclier courant de Foucault sous boucles GaN"},{"idx":4,"cam_name":"CORE_2_3","category":"Core","material_spec":"Isola P95 HF Core (0.150mm)","cu_oz_nominal":0.0,"thickness_um":150.0,"cu_fill_ratio":0.0,"dk_1ghz":3.92,"df_1ghz":0.013,"e_modulus_gpa":24.5,"cte_xy_ppm_k":13.0,"cte_z_ppm_k":38.0,"role_summary":"Âme rigide haute Tg (210°C), barrière mécanique supérieure"},{"idx":5,"cam_name":"L3_SIG1","category":"Copper","material_spec":"Isola HTE Cu 1oz","cu_oz_nominal":1.0,"thickness_um":35.0,"cu_fill_ratio":0.52,"dk_1ghz":1.0,"df_1ghz":0.0,"e_modulus_gpa":117.0,"cte_xy_ppm_k":16.8,"cte_z_ppm_k":16.8,"role_summary":"Stripline 95Ω Diff SPI\/Clk (33 domaines) + Paires Kelvin V_dom[0..32]"},{"idx":6,"cam_name":"PP_3_4","category":"Prepreg","material_spec":"Isola P95 HF (2x 2116 HR60%)","cu_oz_nominal":0.0,"thickness_um":150.0,"cu_fill_ratio":0.0,"dk_1ghz":3.84,"df_1ghz":0.014,"e_modulus_gpa":22.0,"cte_xy_ppm_k":13.8,"cte_z_ppm_k":41.0,"role_summary":"Prepreg haute résine comblant les sillons de gravure 140µm de L4"},{"idx":7,"cam_name":"L4_PWR1","category":"Copper","material_spec":"Heavy Cu 4oz Very-Low-Profile","cu_oz_nominal":4.0,"thickness_um":140.0,"cu_fill_ratio":0.84,"dk_1ghz":1.0,"df_1ghz":0.0,"e_modulus_gpa":117.0,"cte_xy_ppm_k":16.8,"cte_z_ppm_k":16.8,"role_summary":"Polygones Escalier Domaines PAIRS (D0->D2..D32, 522A) + Bus 48V Nord"},{"idx":8,"cam_name":"CORE_4_5","category":"Core","material_spec":"Isola P95 HF Core (0.180mm)","cu_oz_nominal":0.0,"thickness_um":180.0,"cu_fill_ratio":0.0,"dk_1ghz":3.95,"df_1ghz":0.013,"e_modulus_gpa":25.0,"cte_xy_ppm_k":12.8,"cte_z_ppm_k":38.0,"role_summary":"Âme centrale d'isolation puissance (>3.2 kV tenue diélectrique)"},{"idx":9,"cam_name":"L5_PWR2","category":"Copper","material_spec":"Heavy Cu 4oz Very-Low-Profile","cu_oz_nominal":4.0,"thickness_um":140.0,"cu_fill_ratio":0.86,"dk_1ghz":1.0,"df_1ghz":0.0,"e_modulus_gpa":117.0,"cte_xy_ppm_k":16.8,"cte_z_ppm_k":16.8,"role_summary":"Plan massif Retour GND_PWR & VHASH_RET (couplage planaire faible L avec L6)"},{"idx":10,"cam_name":"PP_5_6","category":"Prepreg","material_spec":"Isola P95 HF (2x 2116 + 1080)","cu_oz_nominal":0.0,"thickness_um":226.0,"cu_fill_ratio":0.0,"dk_1ghz":3.86,"df_1ghz":0.014,"e_modulus_gpa":22.5,"cte_xy_ppm_k":13.6,"cte_z_ppm_k":40.0,"role_summary":"PLAN DE SYMÉTRIE MIROIR EXACT (Z_neutre = 1200.0 µm)"},{"idx":11,"cam_name":"L6_PWR3","category":"Copper","material_spec":"Heavy Cu 4oz Very-Low-Profile","cu_oz_nominal":4.0,"thickness_um":140.0,"cu_fill_ratio":0.86,"dk_1ghz":1.0,"df_1ghz":0.0,"e_modulus_gpa":117.0,"cte_xy_ppm_k":16.8,"cte_z_ppm_k":16.8,"role_summary":"Plan massif Rail VHASH_9V4 (sortie sommée des 16 phases GaN, 522A)"},{"idx":12,"cam_name":"CORE_6_7","category":"Core","material_spec":"Isola P95 HF Core (0.180mm)","cu_oz_nominal":0.0,"thickness_um":180.0,"cu_fill_ratio":0.0,"dk_1ghz":3.95,"df_1ghz":0.013,"e_modulus_gpa":25.0,"cte_xy_ppm_k":12.8,"cte_z_ppm_k":38.0,"role_summary":"Âme centrale d'isolation puissance (Miroir exact de CORE_4_5)"},{"idx":13,"cam_name":"L7_PWR4","category":"Copper","material_spec":"Heavy Cu 4oz Very-Low-Profile","cu_oz_nominal":4.0,"thickness_um":140.0,"cu_fill_ratio":0.84,"dk_1ghz":1.0,"df_1ghz":0.0,"e_modulus_gpa":117.0,"cte_xy_ppm_k":16.8,"cte_z_ppm_k":16.8,"role_summary":"Polygones Escalier Domaines IMPAIRS (D1->D3..D33, 522A) + Bus 48V Sud"},{"idx":14,"cam_name":"PP_7_8","category":"Prepreg","material_spec":"Isola P95 HF (2x 2116 HR60%)","cu_oz_nominal":0.0,"thickness_um":150.0,"cu_fill_ratio":0.0,"dk_1ghz":3.84,"df_1ghz":0.014,"e_modulus_gpa":22.0,"cte_xy_ppm_k":13.8,"cte_z_ppm_k":41.0,"role_summary":"Prepreg haute résine sur gravures 140µm de L7 (Miroir de PP_3_4)"},{"idx":15,"cam_name":"L8_SIG2","category":"Copper","material_spec":"Isola HTE Cu 1oz","cu_oz_nominal":1.0,"thickness_um":35.0,"cu_fill_ratio":0.52,"dk_1ghz":1.0,"df_1ghz":0.0,"e_modulus_gpa":117.0,"cte_xy_ppm_k":16.8,"cte_z_ppm_k":16.8,"role_summary":"PMBus, 16x PWM GaN, PT1000 Ester, Boucle Zéro-Arc STRATUM_KILL_N"},{"idx":16,"cam_name":"CORE_8_9","category":"Core","material_spec":"Isola P95 HF Core (0.150mm)","cu_oz_nominal":0.0,"thickness_um":150.0,"cu_fill_ratio":0.0,"dk_1ghz":3.92,"df_1ghz":0.013,"e_modulus_gpa":24.5,"cte_xy_ppm_k":13.0,"cte_z_ppm_k":38.0,"role_summary":"Âme rigide haute Tg (Miroir exact de CORE_2_3)"},{"idx":17,"cam_name":"L9_GND2","category":"Copper","material_spec":"Isola HTE Cu 2oz","cu_oz_nominal":2.0,"thickness_um":70.0,"cu_fill_ratio":0.88,"dk_1ghz":1.0,"df_1ghz":0.0,"e_modulus_gpa":117.0,"cte_xy_ppm_k":16.8,"cte_z_ppm_k":16.8,"role_summary":"Plan de masse continu secondaire & drainage thermique face B (Miroir L2)"},{"idx":18,"cam_name":"PP_9_10","category":"Prepreg","material_spec":"Isola P95 HF (2x 1080, RC65%)","cu_oz_nominal":0.0,"thickness_um":130.0,"cu_fill_ratio":0.0,"dk_1ghz":3.78,"df_1ghz":0.014,"e_modulus_gpa":21.0,"cte_xy_ppm_k":14.2,"cte_z_ppm_k":42.0,"role_summary":"Diélectrique externe contrôlé face B (Miroir exact de PP_1_2)"},{"idx":19,"cam_name":"L10_BOT","category":"Copper","material_spec":"ED Cu 1oz + Plating + ENEPIG","cu_oz_nominal":2.0,"thickness_um":70.0,"cu_fill_ratio":0.68,"dk_1ghz":1.0,"df_1ghz":0.0,"e_modulus_gpa":117.0,"cte_xy_ppm_k":16.8,"cte_z_ppm_k":16.8,"role_summary":"Banque Caps X8R\/Ta 150°C, Inductances planaires, FPGA CertusPro-NX"},{"idx":20,"cam_name":"SM_BOT","category":"Mask","material_spec":"Taiyo PSR-4000 GP01 HF","cu_oz_nominal":0.0,"thickness_um":22.0,"cu_fill_ratio":0.0,"dk_1ghz":3.6,"df_1ghz":0.022,"e_modulus_gpa":3.5,"cte_xy_ppm_k":55.0,"cte_z_ppm_k":60.0,"role_summary":"Vernis LPI sans halogène + gravure matricielle laser QR traçabilité"}];
+const PFMEA_DATA = [{"pfmea_id":"FM-01","lot_process_ref":"Lot 2 \/ DFB-00","process_step":"Approvisionnement Stratifié & Vernis","failure_mode":"Contamination halogénée (lot FR-4 bromé TBBPA > 900 ppm livré par erreur)","failure_effect":"Inhibition de Sulfolobus metallicus au Palier 3A (rendement Cu chute sous 5%)","S_init":9,"O_init":4,"D_init":6,"RPN_init":216,"preventive_codesign_control":"Verrou AVL Isola P95 + Taiyo PSR-4000 HF + Certificat CoC IEC 61249-2-21","inline_detection_gate":"XRF réception + Chromatographie ionique coupon panneau (Br+Cl < 900 ppm)","S_res":9,"O_res":1,"D_res":2,"RPN_res":18,"acceptance_criteria":"Br < 600 ppm, Cl < 600 ppm, Br+Cl < 900 ppm","rpn_reduction_pct":91.7},{"pfmea_id":"FM-02","lot_process_ref":"Lot 2 \/ DFB-00","process_step":"Approvisionnement Pâte à Braser","failure_mode":"Substitution accidentelle SN100C par SAC305 (3.0% Ag)","failure_effect":"Relargage ions Ag+ biocides en milieu H2SO4 ralentissant la biolixiviation Cu à ~65%","S_init":8,"O_init":4,"D_init":5,"RPN_init":160,"preventive_codesign_control":"Code-barres MES bloquant toute pâte contenant Ag ou Pb sur la ligne","inline_detection_gate":"Spectrométrie XRF sur 1er dépôt SPI de chaque pot (Ag < 100 ppm)","S_res":8,"O_res":1,"D_res":1,"RPN_res":8,"acceptance_criteria":"Ag < 100 ppm, Pb < 100 ppm (IPC-J-STD-006C)","rpn_reduction_pct":95.0},{"pfmea_id":"FM-03","lot_process_ref":"Lot 3 \/ OP-01","process_step":"Gravure Chimique Cuivre Lourd 4 oz (L4-L7)","failure_mode":"Sous-cavage latéral excessif (undercut > 55 µm) réduisant la section utile","failure_effect":"Hausse de la chute ohmique IR sous 521.6 A et point chaud local inter-domaine","S_init":7,"O_init":5,"D_init":5,"RPN_init":175,"preventive_codesign_control":"Compensation trapézoïdale CAM +56.9 µm + buses gravure différentielles 2.4\/2.0 bar","inline_detection_gate":"Profilométrie laser 3D sur 5 zones internes avant pressage (OP-05)","S_res":7,"O_res":2,"D_res":2,"RPN_res":28,"acceptance_criteria":"Largeur pied >= 90% cible, isolement >= 250 µm","rpn_reduction_pct":84.0},{"pfmea_id":"FM-04","lot_process_ref":"Lot 3 \/ OP-07","process_step":"Pressage Multicouche 10L Isola P95","failure_mode":"Famine de résine (resin starvation) ou micro-bulles dans les canyons 140 µm de L4\/L7","failure_effect":"Claquage diélectrique inter-couches ou délaminage en refusion 245°C","S_init":9,"O_init":5,"D_init":6,"RPN_init":270,"preventive_codesign_control":"Prepregs haute résine 2x2116 HR 60% + Vide 15 mbar + Palier Kiss Pressure 8 bar","inline_detection_gate":"Coupe micrographique + 3 chocs soudure 288°C + Hi-Pot 500 VDC (OP-15\/16)","S_res":9,"O_res":1,"D_res":2,"RPN_res":18,"acceptance_criteria":"0 void résine, tenue > 3.2 kV, 0 délaminage","rpn_reduction_pct":93.3},{"pfmea_id":"FM-05","lot_process_ref":"Lot 3 \/ OP-07","process_step":"Refroidissement Post-Pressage 220x480 mm","failure_mode":"Cintrage \/ tuilage (Bow & Twist > 0.45%) bloquant l'insertion dans les rails PEEK","failure_effect":"Grippage mécanique lors de l'accostage aveugle sous portique robotisé","S_init":8,"O_init":4,"D_init":4,"RPN_init":128,"preventive_codesign_control":"Stackup symétrique miroir exact (Z_neutre = 1200 µm) + Thieving <= 3% écart L1\/L10","inline_detection_gate":"Marbre optique laser 100% des panneaux détourés (OP-16)","S_res":8,"O_res":1,"D_res":1,"RPN_res":8,"acceptance_criteria":"Bow & Twist <= 0.40% (rejet > 0.45%)","rpn_reduction_pct":93.8},{"pfmea_id":"FM-06","lot_process_ref":"Lot 3 \/ OP-10","process_step":"Bouchage & Planarisation VIPPO Ø0.20 mm","failure_mode":"Creux résiduel (dimple > 15 µm) ou dégazage solvant sous micro-pad Flip-Chip","failure_effect":"Macro-void ou non-mouillage (NWO) sur pilier cuivre d'un Bare-Die 3nm","S_init":8,"O_init":5,"D_init":5,"RPN_init":200,"preventive_codesign_control":"Résine époxy sans solvant ni halogène Taiyo THP-100 HF sous vide + brossage céramique","inline_detection_gate":"Interférométrie blanche sur têtes VIPPO + Coupe métallographique","S_res":8,"O_res":2,"D_res":2,"RPN_res":32,"acceptance_criteria":"Dimple <= 12 µm, recouvrement cap Cu >= 25 µm","rpn_reduction_pct":84.0},{"pfmea_id":"FM-07","lot_process_ref":"Lot 3 \/ OP-10","process_step":"Cuivrage Électrolytique Fûts Vias Puissance","failure_mode":"Épaisseur cuivre paroi insuffisante (< 25 µm) sur les 4 752 vias Ø0.35 mm","failure_effect":"Échauffement fût > 15 K sous 3.62 A\/via et fissuration en tonneau (barrel crack)","S_init":8,"O_init":4,"D_init":5,"RPN_init":160,"preventive_codesign_control":"Électrodéposition pulsée inverse (PPR) haute pénétration + matrice 144 vias\/domaine","inline_detection_gate":"Mesure Kelvin 4-fils + Test IST 500 cycles 25<->150°C (OP-16)","S_res":8,"O_res":1,"D_res":2,"RPN_res":16,"acceptance_criteria":"Cu paroi >= 35 µm nominal, ΔR IST < 5%","rpn_reduction_pct":90.0},{"pfmea_id":"FM-08","lot_process_ref":"Lot 3 \/ OP-13","process_step":"Ligne de Finition Chimique ENEPIG","failure_mode":"Corrosion galvanique du nickel (Black Pad) ou Or trop épais (> 0.15 µm)","failure_effect":"Rupture fragile d'interface fragile AuSn4 sous sollicitation thermique","S_init":9,"O_init":3,"D_init":6,"RPN_init":162,"preventive_codesign_control":"Barrière Palladium chimique pur 0.08-0.15 µm + Or immersion auto-limité 0.04-0.08 µm","inline_detection_gate":"Fluorescence X (XRF) 9 points par lame (OP-13)","S_res":9,"O_res":1,"D_res":2,"RPN_res":18,"acceptance_criteria":"Ni 4.5-6 µm, Pd 0.08-0.15 µm, Au 0.04-0.08 µm","rpn_reduction_pct":88.9},{"pfmea_id":"FM-09","lot_process_ref":"Lot 4 \/ FP-02","process_step":"Découpage Buck Synchrone GaN 16 Phases","failure_mode":"Surtension grille (> 6.0 V) ou conduction croisée (shoot-through) sur EPC2053","failure_effect":"Destruction court-circuit d'une cellule GaN 48V et arrêt de la lame","S_init":9,"O_init":4,"D_init":4,"RPN_init":144,"preventive_codesign_control":"Driver LMG1210Q1 clampé 5.0V + Temps mort matériel 9.9 ns + Boucle RF blindée par L2","inline_detection_gate":"Test fonctionnel impulsionnel double-pulse & thermique IR en FAT","S_res":9,"O_res":1,"D_res":2,"RPN_res":18,"acceptance_criteria":"V_gs = 5.0 ± 0.15 V, overshoot SW < 62 V","rpn_reduction_pct":87.5},{"pfmea_id":"FM-10","lot_process_ref":"Lot 4 \/ FP-02","process_step":"Chaîne Série des 33 Domaines (521.6 A)","failure_mode":"Emballement tension sur domaine froid ou suite à 1 die ouvert (> 330 mV)","failure_effect":"Claquage oxyde grille CMOS 3nm en cascade sur les 3 dies restants du domaine","S_init":10,"O_init":4,"D_init":4,"RPN_init":160,"preventive_codesign_control":"Équilibreur actif bidirectionnel ±24 A + Shunt Bypass commandé par FPGA (< 1 µs)","inline_detection_gate":"Surveillance continue 33 ADC Kelvin + Test injection défaut ouvert FAT","S_res":10,"O_res":1,"D_res":1,"RPN_res":10,"acceptance_criteria":"V_dom verrouillé 285 ± 10 mV, clamp < 328 mV","rpn_reduction_pct":93.8},{"pfmea_id":"FM-11","lot_process_ref":"Lot 4 \/ FP-02","process_step":"Délestage Brutal Réseau AEMO FCAS (-427 A)","failure_mode":"Surtension de Load-Dump sur le rail VHASH_9V4 lors du blocage horloge en 150 ns","failure_effect":"Dépassement de V_dd_max sur les 132 dies SHA-256","S_init":9,"O_init":4,"D_init":3,"RPN_init":108,"preventive_codesign_control":"Inductance équivalente ultra-basse 51.3 nH (16 ph) + 6 163 µF solides (X8R + Ta 150°C)","inline_detection_gate":"Capture oscilloscope sur échelon réel -4.1 kW au poste FAT-05","S_res":9,"O_res":1,"D_res":1,"RPN_res":9,"acceptance_criteria":"Overshoot pile <= +90 mV (+2.7 mV\/domaine)","rpn_reduction_pct":91.7},{"pfmea_id":"FM-12","lot_process_ref":"Lot 6 \/ EMS-07","process_step":"Sérigraphie Pâte SN100C Type 5 (19 008 pads)","failure_mode":"Colmatage partiel d'ouverture Ø220 µm sur pochoir 75 µm","failure_effect":"Joint Flip-Chip ouvert ou maigre augmentant la densité de courant locale","S_init":8,"O_init":5,"D_init":4,"RPN_init":160,"preventive_codesign_control":"Pochoir inox grain fin électropoli nano-coated (AR = 0.733) + essuyage à sec chaque carte","inline_detection_gate":"Inspection SPI 3D résolution 5 µm à 100% avec verrouillage ligne (EMS-07)","S_res":8,"O_res":2,"D_res":1,"RPN_res":16,"acceptance_criteria":"Volume 2.62 nL ± 20%, décalage XY <= 18 µm","rpn_reduction_pct":90.0},{"pfmea_id":"FM-13","lot_process_ref":"Lot 6 \/ EMS-05","process_step":"Refusion Convective 10 Zones N2 (Carte 910 g)","failure_mode":"Pente thermique d'entrée trop raide (> 2.0 K\/s) sur condensateurs MLCC 1210 X8R","failure_effect":"Micro-fissure de flexion\/choc céramique dérivant en court-circuit sur bus 48V","S_init":8,"O_init":4,"D_init":5,"RPN_init":160,"preventive_codesign_control":"Terminaisons polymères souples (Soft-Term) + Entrée four étagée 63->110°C (1.81 K\/s)","inline_detection_gate":"Profilage thermocouple KIC + Test isolement & courant de fuite 48V","S_res":8,"O_res":1,"D_res":2,"RPN_res":16,"acceptance_criteria":"Rampe <= 1.90 K\/s, TAL 55-62 s, Pic 244-246°C","rpn_reduction_pct":90.0},{"pfmea_id":"FM-14","lot_process_ref":"Lot 6 \/ EMS-10","process_step":"Nettoyage Post-Refusion avant Immersion","failure_mode":"Résidus ioniques ou acides de flux piégés sous les 132 Bare-Die (stand-off 145 µm)","failure_effect":"Hydrolyse acide dégradant l'ester polyol (hausse TAN) et électromigration","S_init":8,"O_init":4,"D_init":5,"RPN_init":160,"preventive_codesign_control":"Zéro underfill capillaire + Lavage aspersion aqueux neutre 55°C + rinçage DI 18 MOhm","inline_detection_gate":"Test contamination ionique ROSE \/ IC par lot (< 0.75 µg\/cm2 NaCl)","S_res":8,"O_res":1,"D_res":2,"RPN_res":16,"acceptance_criteria":"Ionique < 0.75 µg\/cm2, TAN ester < 0.03","rpn_reduction_pct":90.0},{"pfmea_id":"FM-15","lot_process_ref":"Lot 6 \/ EMS-11","process_step":"Fatigue Thermomécanique Flip-Chip sans Underfill","failure_mode":"Fissuration par cisaillement CTE des billes d'angle sur 10 ans (85 000 h)","failure_effect":"Perte de connexion d'un die en exploitation minière profonde","S_init":8,"O_init":4,"D_init":4,"RPN_init":128,"preventive_codesign_control":"Piliers Cu 85µm (h_s=145µm) + 4 Corner-Dots clivables 200°C + Pression Belleville + Servo 90°C","inline_detection_gate":"Tomographie Rayons X 3D AXI 100% (voids <= 8%, tilt <= 15 µm) + Qualification cyclage","S_res":8,"O_res":2,"D_res":2,"RPN_res":32,"acceptance_criteria":"Dommage Miner 10 ans = 0.254 < 0.50","rpn_reduction_pct":75.0},{"pfmea_id":"FM-16","lot_process_ref":"Lot 7 \/ THM-02","process_step":"Préparation des 132 Dissipateurs Cu OFHC Poreux","failure_mode":"Poussière métallique libre de cuivre issue du frittage relarguée dans l'ester","failure_effect":"Court-circuit franc sur les barres 48V ou les micro-billes exposées","S_init":9,"O_init":4,"D_init":5,"RPN_init":180,"preventive_codesign_control":"Frittage H2 à 960°C (cols solides) + Triple lavage ultrasonique 40\/80\/120 kHz + contre-soufflage N2","inline_detection_gate":"Comptage laser particulaire en ligne sur banc de flush 12 L\/min (THM-11)","S_res":9,"O_res":1,"D_res":2,"RPN_res":18,"acceptance_criteria":"0 particule > 5 µm, ISO 4406 <= 14\/12\/9","rpn_reduction_pct":90.0},{"pfmea_id":"FM-17","lot_process_ref":"Lot 7 \/ THM-06","process_step":"Serrage Mécanique sur Silicium Nu 3nm","failure_mode":"Surtension mécanique locale fissurant le die nu ou sous-serrage dégradant θ_jc","failure_effect":"Destruction mécanique d'un ASIC ou surchauffe locale > 98°C","S_init":9,"O_init":4,"D_init":4,"RPN_init":144,"preventive_codesign_control":"Palonnier auto-alignant + Pile ressorts Belleville 17-7 PH (course plate 380 ± 60 kPa) + Backplate","inline_detection_gate":"Visseuse asservie angle\/couple + Contrôle profilométrique laser hauteur pile (THM-09)","S_res":9,"O_res":1,"D_res":2,"RPN_res":18,"acceptance_criteria":"Force = 24.3 ± 3.8 N\/die (320-440 kPa)","rpn_reduction_pct":87.5},{"pfmea_id":"FM-18","lot_process_ref":"Lot 7 \/ THM-07","process_step":"Mouillage de la Préforme d'Indium Pur 100 µm","failure_mode":"Poche de gaz ou film d'oxyde In2O3 créant une cavité sèche (void > 3%)","failure_effect":"Point chaud local sur die R11 dépassant la consigne de 95.0°C","S_init":8,"O_init":5,"D_init":4,"RPN_init":160,"preventive_codesign_control":"Décapage citrique sous N2 + Diffusion superplastique solide sous vide 10 mbar à 151.0°C","inline_detection_gate":"Microscopie acoustique C-SAM 100 MHz \/ Flash-IR à 100% des 132 dies (THM-08)","S_res":8,"O_res":2,"D_res":1,"RPN_res":16,"acceptance_criteria":"Total voids <= 3.0%, void contigu <= 1.5%","rpn_reduction_pct":90.0},{"pfmea_id":"FM-19","lot_process_ref":"Lot 7 \/ THM-01","process_step":"Interface Cuivre OFHC \/ Indium sur 85 000 h","failure_mode":"Interdiffusion solide Cu-In formant un intermétallique Cu11In9 collant le dissipateur","failure_effect":"Arrachement du die ou perte d'indium lors du démontage Palier 1 à 165°C","S_init":7,"O_init":4,"D_init":5,"RPN_init":140,"preventive_codesign_control":"Barrière flash Nickel chimique 2.0 µm + Or 0.05 µm sur l'épaulement 8.6x8.6 mm du dissipateur","inline_detection_gate":"XRF épaisseur barrière Ni\/Au sur lot dissipateurs (THM-01)","S_res":7,"O_res":1,"D_res":2,"RPN_res":14,"acceptance_criteria":"Ni 1.8-2.5 µm, séparation libre @ 165°C","rpn_reduction_pct":90.0},{"pfmea_id":"FM-20","lot_process_ref":"Lot 7 \/ THM-10","process_step":"Écoulement Ester sous Capot-Collecteur PEEK","failure_mode":"By-pass hydraulique au-dessus de la mousse poreuse ou obstruction partielle","failure_effect":"Surchauffe des colonnes de rive et déclenchement throttling FPGA","S_init":8,"O_init":3,"D_init":4,"RPN_init":96,"preventive_codesign_control":"Nervures inter-colonnes usinées CNC dans le capot PEEK 450G épousant les dômes de 5.0 mm","inline_detection_gate":"Signature hydraulique ΔP(Q) obligatoire à 7.27 L\/min \/ 80°C (THM-12)","S_res":8,"O_res":1,"D_res":1,"RPN_res":8,"acceptance_criteria":"ΔP = 33.7 ± 2.5 kPa @ 7.27 L\/min","rpn_reduction_pct":91.7},{"pfmea_id":"FM-21","lot_process_ref":"Lot 8 \/ MEC-01","process_step":"Accostage Robotisé Blind-Mate à Chaud (85-90°C)","failure_mode":"Dilatation différentielle PEEK vs Inox 316L désalignant les 2 raccords SPT08","failure_effect":"Refus d'accostage portique ou usure prématurée des joints FKM\/FFKM","S_init":8,"O_init":4,"D_init":4,"RPN_init":128,"preventive_codesign_control":"Compensation thermique FAO (entraxe 119.77mm @20°C) + Goupilles Ø10mm + Monture flottante ±0.7mm","inline_detection_gate":"Contrôle MMT 3D + Gabarit maître instrumenté effort [65..95 N] (MEC-04)","S_res":8,"O_res":1,"D_res":1,"RPN_res":8,"acceptance_criteria":"Désalignement RSS = 0.18 mm (Cpk = 6.82)","rpn_reduction_pct":93.8},{"pfmea_id":"FM-22","lot_process_ref":"Lot 8 \/ FAT-06","process_step":"Extraction Robotisée d'Urgence sous Charge (104 A)","failure_mode":"Panne du capteur de loquet portique lors d'une levée sous pleine puissance 5 kW","failure_effect":"Arc électrique destructeur à l'ouverture des mâchoires 48V dans les vapeurs d'ester","S_init":10,"O_init":3,"D_init":4,"RPN_init":120,"preventive_codesign_control":"Broche physique courte STRATUM_KILL_N reculée de -3.50 mm coupant matériellement les drivers GaN","inline_detection_gate":"Essai réel d'arrachement sous 104.2 A avec capteur Niveau 1 inhibé sur chaque lame (FAT-06)","S_res":10,"O_res":1,"D_res":1,"RPN_res":10,"acceptance_criteria":"I_48V = 0.000 A à z=3.5mm (marge 70 ms)","rpn_reduction_pct":91.7},{"pfmea_id":"FM-23","lot_process_ref":"Lot 8 \/ MEC-05","process_step":"Étanchéité Raccords Dry-Break Stäubli SPT08","failure_mode":"Suintement d'ester chaud à l'accouplement ou vieillissement joint élastomère","failure_effect":"Perte de fluide caloporteur ou pollution externe lors de la manutention","S_init":7,"O_init":3,"D_init":4,"RPN_init":84,"preventive_codesign_control":"Joints perfluorés FFKM\/FKM qualifiés ester polyol 180°C + freinage Nord-Lock A4","inline_detection_gate":"Épreuve sous pression 4.5 bar + Reniflage spectromètre Hélium (MEC-05)","S_res":7,"O_res":1,"D_res":1,"RPN_res":7,"acceptance_criteria":"Fuite He < 1e-6 mbar.L\/s, goutte < 0.02 mL","rpn_reduction_pct":91.7},{"pfmea_id":"FM-24","lot_process_ref":"Lot 9 \/ OUR-04","process_step":"Démantèlement Thermique Palier 1 (Drain Indium)","failure_mode":"Dérive haute température étuve (> 215°C) ramollissant prématurément SN100C","failure_effect":"Pollution croisée de l'indium 4N par de l'étain (> 100 ppm Sn)","S_init":7,"O_init":3,"D_init":4,"RPN_init":84,"preventive_codesign_control":"Écart eutectique franc de +70.4 K (156.6°C vs 227.0°C) + Régulation étuve N2 165.0 ± 2.5°C","inline_detection_gate":"Double thermocouple sécurité indépendant + Analyse ICP-MS lingotin In (OUR-11)","S_res":7,"O_res":1,"D_res":1,"RPN_res":7,"acceptance_criteria":"T_palier1 <= 170°C, Pureté In >= 99.990%","rpn_reduction_pct":91.7},{"pfmea_id":"FM-25","lot_process_ref":"Lot 9 \/ OUR-08","process_step":"Bioréacteur Thermophile Sulfolobus metallicus","failure_mode":"Excursion thermique > 73°C ou film d'ester résiduel hydrophobant la poudre PCB","failure_effect":"Chute d'activité bactérienne et ralentissement de la lixiviation du cuivre > 72 h","S_init":7,"O_init":4,"D_init":3,"RPN_init":84,"preventive_codesign_control":"Dégraissage fermé Palier 0 + Échangeur régulé 65.0 ± 1.0°C avec vanne bypass sécurité","inline_detection_gate":"Suivi continu potentiel Redox ORP (> 480 mV Ag\/AgCl), pH 1.70 et DO","S_res":7,"O_res":1,"D_res":1,"RPN_res":7,"acceptance_criteria":"Extraction Cu >= 99.5% en <= 48 h","rpn_reduction_pct":91.7}];
+
+function openTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function runSim() {
+  const tout = parseFloat(document.getElementById('s-tout').value);
+  const vdd  = parseFloat(document.getElementById('s-vdd').value);
+  const voidPct = parseFloat(document.getElementById('s-void').value);
+  const zlift = parseFloat(document.getElementById('s-zlift').value);
+
+  document.getElementById('v-tout').textContent = tout.toFixed(1) + ' °C';
+  document.getElementById('v-vdd').textContent  = vdd.toFixed(3) + ' V';
+  document.getElementById('v-void').textContent = voidPct.toFixed(1) + ' %';
+  document.getElementById('v-zlift').textContent = zlift.toFixed(1) + ' mm';
+
+  const carnot = (1.0 - 288.15 / (tout + 273.15)) * 100.0;
+  const mofAct = 1.0 / (1.0 + Math.exp(-(tout - 68.0) / 5.5));
+  const water  = Math.round((0.18 * 0.70 * 86400.0 * mofAct) / 2.89);
+
+  const vf = voidPct / 100.0;
+  const thetaJc = (0.0349 / Math.max(0.25, 1.0 - 1.45 * vf)) + 0.36 * Math.pow(vf, 1.35);
+  const thetaJa = thetaJc + 0.0727;
+
+  const fGhz = 0.58 * Math.pow((vdd - 0.195) / (0.285 - 0.195), 1.35);
+  const eDyn = 120.65 * vdd * vdd;
+  const thsDie = 3.30 * (fGhz / 0.58);
+  const pDyn = thsDie * eDyn;
+  let tj = tout + 3.2;
+  for (let i = 0; i < 8; i++) {
+    const pLeak = 2.55 * Math.exp(2.4 * (vdd - 0.285)) * Math.pow(2.0, (tj - 68.5) / 22.5);
+    tj = tout + (pDyn + pLeak) * thetaJa;
+  }
+  const pLeakFinal = 2.55 * Math.exp(2.4 * (vdd - 0.285)) * Math.pow(2.0, (tj - 68.5) / 22.5);
+  const pRaw = (pDyn + pLeakFinal) * 132.0 / 0.985;
+  const scale = Math.min(1.0, 5000.0 / pRaw);
+  const pIn = pRaw * scale;
+  const thsTot = thsDie * 132.0 * scale;
+  const jTh = pIn / thsTot;
+  const iStack = (pIn * 0.985) / (33.0 * vdd);
+
+  document.getElementById('k-carnot').textContent = carnot.toFixed(2) + ' %';
+  document.getElementById('k-water').textContent  = water.toLocaleString('fr-FR') + ' L/j';
+  document.getElementById('k-jth').textContent    = jTh.toFixed(2) + ' J/TH';
+  document.getElementById('k-tj').textContent     = tj.toFixed(2) + ' °C';
+  document.getElementById('k-istack').textContent = (zlift >= 0.4 ? '0.0 A' : iStack.toFixed(1) + ' A');
+
+  const zEl = document.getElementById('k-zarc');
+  let zMsg = '';
+  if (zlift === 0) {
+    zEl.textContent = 'RUN (' + (pIn/1000).toFixed(2) + ' kW)';
+    zEl.style.color = 'var(--green)';
+    zMsg = 'Lame verrouillée (Z = 0.0 mm) · Boucle Ouroboros C1 valide.';
+  } else if (zlift < 3.5) {
+    zEl.textContent = 'NIV.1 LATCH CUT';
+    zEl.style.color = 'var(--yellow)';
+    zMsg = 'Z >= 0.4 mm : Capteur loquet ouvert -> Buck GaN déjà coupé (Niveau 1).';
+  } else if (zlift < 7.0) {
+    zEl.textContent = 'NIV.2 KILL_N CUT';
+    zEl.style.color = 'var(--orange)';
+    zMsg = 'Z >= 3.5 mm : Broche courte STRATUM_KILL_N ouverte -> Coupure matérielle drivers GaN avant séparation 48V !';
+  } else if (zlift < 11.5) {
+    zEl.textContent = '48V OPEN (0.0 J ARC)';
+    zEl.style.color = 'var(--cyan)';
+    zMsg = 'Z >= 7.0 mm : Mâchoires 48V séparées sous 0.000 A (Zéro-Arc prouvé Lean 4).';
+  } else {
+    zEl.textContent = 'SPT08 DRY-SEALED';
+    zEl.style.color = 'var(--purple)';
+    zMsg = 'Z >= 11.5 mm : Clapets hydrauliques Stäubli SPT08 fermés sans goutte -> Égouttage 90 s (13.2 g).';
+  }
+
+  const vBox = document.getElementById('sim-verdict');
+  const voidWarn = voidPct > 3.0 ? ' ⚠️ REJET C-SAM : Voids Indium > 3.0 % (FP-04 THM-08) !' : ' ✅ C-SAM Indium conforme (<= 3.0 %).';
+  const tjWarn   = tj > 105.0 ? ' ⚠️ ALERTE THERMIQUE : Tj > 105 °C !' : ' ✅ Marge thermique silicium nominale.';
+  vBox.innerHTML = '<strong>Diagnostic Temps Réel :</strong> ' + zMsg + '<br>' + voidWarn + tjWarn +
+                   ' Hashrate lame = <strong>' + thsTot.toFixed(1) + ' TH/s</strong>.';
+}
+
+function initStack() {
+  const box = document.getElementById('stack-visual');
+  const cols = { 'Mask': '#065f46', 'Copper': '#b45309', 'Prepreg': '#1e3a8a', 'Core': '#312e81' };
+  STACK_DATA.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'layer-row';
+    const bg = (s.category === 'Copper' && s.cu_oz_nominal >= 4) ? '#991b1b' : cols[s.category];
+    div.style.background = bg;
+    div.innerHTML = `<span><strong>#${String(s.idx).padStart(2,'0')} ${s.cam_name}</strong> (${s.category})</span><span>${s.thickness_um} µm${s.cu_oz_nominal ? ' · '+s.cu_oz_nominal+' oz' : ''}</span>`;
+    div.onclick = () => {
+      document.getElementById('stack-detail').innerHTML = `
+        <h3 style="color:var(--yellow); margin-bottom:0.5rem;">Strate #${s.idx} — ${s.cam_name} (${s.thickness_um} µm)</h3>
+        <p style="margin-bottom:0.5rem;"><strong>Matériau qualifié :</strong> ${s.material_spec}</p>
+        <p style="margin-bottom:0.5rem;"><strong>Poids Cuivre / Remplissage :</strong> ${s.cu_oz_nominal} oz (Taux Cu cible : ${(s.cu_fill_ratio*100).toFixed(0)} %)</p>
+        <p style="margin-bottom:0.5rem;"><strong>Diélectrique & Thermomécanique :</strong> Dk = ${s.dk_1ghz} · Df = ${s.df_1ghz} · E = ${s.e_modulus_gpa} GPa · CTE_xy = ${s.cte_xy_ppm_k} ppm/K · CTE_z = ${s.cte_z_ppm_k} ppm/K</p>
+        <p style="padding:0.8rem; background:rgba(0,229,255,0.08); border-left:3px solid var(--cyan); border-radius:6px; margin-top:0.8rem;"><strong>Fonction & Règle CAM :</strong> ${s.role_summary}</p>
+      `;
+    };
+    box.appendChild(div);
+  });
+}
+
+function renderPfmea() {
+  const q = (document.getElementById('pfmea-search').value || '').toLowerCase();
+  const tb = document.getElementById('pfmea-tbody');
+  tb.innerHTML = PFMEA_DATA.filter(r => JSON.stringify(r).toLowerCase().includes(q)).map(r => `
+    <tr>
+      <td><strong>${r.pfmea_id}</strong></td>
+      <td><span style="color:var(--cyan)">${r.lot_process_ref}</span><br>${r.process_step}</td>
+      <td><strong>${r.failure_mode}</strong><br><span style="color:var(--muted)">Effet : ${r.failure_effect}</span></td>
+      <td><span class="badge b-warn">${r.RPN_init}</span><br><small>(${r.S_init}×${r.O_init}×${r.D_init})</small></td>
+      <td><strong>Prév. :</strong> ${r.preventive_codesign_control}<br><strong>Dét. :</strong> <span style="color:var(--green)">${r.inline_detection_gate}</span></td>
+      <td><span class="badge b-ok">${r.RPN_res}</span><br><small>(-${r.rpn_reduction_pct}%)</small></td>
+      <td style="font-family:monospace; font-size:0.75rem;">${r.acceptance_criteria}</td>
+    </tr>
+  `).join('');
+}
+
+initStack();
+renderPfmea();
+runSim();
+</script>
+</body>
+</html>

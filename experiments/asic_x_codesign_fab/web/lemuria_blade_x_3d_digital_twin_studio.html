@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEMURIA BLADE-X REV 1.0 — 3D WebGL Digital Twin & Ouroboros Lifecycle Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fira Code -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Three.js r128 + OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <style>
+        :root {
+            --bg-deep: #04070d;
+            --sun-yellow: #ffcc00;
+            --bio-green: #44ee77;
+            --cyan-tech: #00e5ff;
+            --orange-gan: #f97316;
+            --purple-ouro: #c084fc;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-deep);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+        .font-mono-tech { font-family: 'Fira Code', monospace; }
+
+        /* Bilingual Toggle CSS */
+        body.lang-fr [data-lang="en"] { display: none !important; }
+        body.lang-en [data-lang="fr"] { display: none !important; }
+
+        /* Custom Glassmorphism Panels */
+        .hud-panel {
+            background: rgba(7, 11, 20, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+        }
+        .hud-panel-gold {
+            border-color: rgba(255, 204, 0, 0.35);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.78), 0 0 22px rgba(255, 204, 0, 0.08);
+        }
+        .hud-panel-cyan {
+            border-color: rgba(0, 229, 255, 0.32);
+        }
+
+        /* Custom Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: #1e293b;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--sun-yellow);
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.75);
+        }
+        input[type="range"].slider-cyan::-webkit-slider-thumb {
+            background: var(--cyan-tech);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.75);
+        }
+        input[type="range"].slider-green::-webkit-slider-thumb {
+            background: var(--bio-green);
+            box-shadow: 0 0 10px rgba(68, 238, 119, 0.75);
+        }
+        input[type="range"].slider-purple::-webkit-slider-thumb {
+            background: var(--purple-ouro);
+            box-shadow: 0 0 10px rgba(192, 132, 252, 0.75);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.35); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 204, 0, 0.65); }
+
+        .mode-tab {
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .mode-tab.active {
+            background: linear-gradient(135deg, rgba(255,204,0,0.22), rgba(0,229,255,0.12));
+            border-color: var(--sun-yellow);
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(255, 204, 0, 0.25);
+        }
+        .quick-chip {
+            transition: all 0.16s ease;
+        }
+        .quick-chip:hover {
+            border-color: var(--cyan-tech);
+            background: rgba(0, 229, 255, 0.16);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .quick-chip.selected {
+            border-color: var(--sun-yellow);
+            background: rgba(255, 204, 0, 0.2);
+            color: var(--sun-yellow);
+        }
+        #webgl-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="lang-fr">
+
+    <!-- FULLSCREEN 3D WEBGL VIEWPORT -->
+    <div id="webgl-container" class="fixed inset-0 z-0 cursor-grab active:cursor-grabbing"></div>
+
+    <!-- TOP HEADER BAR : TITLE, TELEMETRY KPIs & LANG TOGGLE -->
+    <header class="fixed top-2.5 left-2.5 right-2.5 z-20 hud-panel hud-panel-gold rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-400/50 flex items-center justify-center text-amber-300 font-bold text-lg shadow-inner">
+                ⚡
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-xs sm:text-sm md:text-base font-extrabold tracking-wider uppercase text-white">
+                        LEMURIA BLADE-X <span class="text-amber-400">REV 1.0</span>
+                    </h1>
+                    <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono-tech font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">
+                        AS9100D · IPC-6012 CL.3 · LEAN 4
+                    </span>
+                </div>
+                <p class="text-[10px] sm:text-xs font-mono-tech text-slate-400">
+                    <span data-lang="fr">220×480×2.400 mm · 10 Couches Isola P95 (4×4oz Cu) · 132 Bare-Die 3nm · Indium 100µm · Ouroboros 99.58%</span>
+                    <span data-lang="en">220×480×2.400 mm · 10-Layer Isola P95 (4×4oz Cu) · 132 Bare-Die 3nm · 100µm Indium · 99.58% Ouroboros</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Live Telemetry Strip -->
+        <div class="hidden xl:flex items-center gap-2.5 font-mono-tech text-xs">
+            <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/70">
+                <span class="text-slate-400 text-[10px] block">POWER / HASH</span>
+                <span id="hud-kpi-power" class="text-amber-300 font-bold">5.00 kW · 427.8 TH/s</span>
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/70">
+                <span class="text-slate-400 text-[10px] block">ESTER / CARNOT</span>
+                <span id="hud-kpi-temp" class="text-emerald-400 font-bold">90.0°C · η=20.65%</span>
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/70">
+                <span class="text-slate-400 text-[10px] block">STACK / ZERO-ARC</span>
+                <span id="hud-kpi-arc" class="text-cyan-300 font-bold">521.6 A · LOCKED</span>
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/70">
+                <span class="text-slate-400 text-[10px] block">CIRCULARITY</span>
+                <span id="hud-kpi-ouro" class="text-purple-300 font-bold">2 701.7 / 2 713 g</span>
+            </div>
+        </div>
+
+        <!-- Camera Reset, Panel Toggle & FR/EN Switch -->
+        <div class="flex items-center gap-1.5">
+            <button id="btn-reset-cam" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-600/60 text-xs font-mono-tech text-slate-200 transition" title="Reset 3D Camera">
+                🎯 <span class="hidden sm:inline" data-lang="fr">Caméra</span><span class="hidden sm:inline" data-lang="en">Reset Cam</span>
+            </button>
+            <button id="btn-toggle-inspector" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-400/50 text-xs font-mono-tech text-cyan-300">
+                🔍 HUD
+            </button>
+            <div class="flex rounded-lg overflow-hidden border border-slate-600/70 font-mono-tech text-xs">
+                <button id="btn-lang-fr" type="button" onclick="setLanguage('fr')" class="px-2.5 py-1 bg-amber-500/25 text-amber-300 font-bold">FR</button>
+                <button id="btn-lang-en" type="button" onclick="setLanguage('en')" class="px-2.5 py-1 bg-slate-900/80 text-slate-400 hover:text-white">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MODE SWITCHER BAR (4 INTERACTIVE WORKFLOWS) -->
+    <nav class="fixed top-[74px] sm:top-[76px] left-2.5 right-2.5 lg:right-[380px] z-20 flex flex-wrap gap-1.5">
+        <button type="button" onclick="switchStudioMode('explode')" id="tab-mode-explode" class="mode-tab active flex-1 min-w-[140px] hud-panel rounded-xl px-3 py-2 text-left">
+            <div class="text-[10px] font-mono-tech text-amber-400 uppercase tracking-wider">Mode 01 · CAD 10L</div>
+            <div class="text-xs font-bold text-white truncate">
+                <span data-lang="fr">💥 Vue Éclatée & 10 Couches</span>
+                <span data-lang="en">💥 Exploded 10L Inspector</span>
+            </div>
+        </button>
+        <button type="button" onclick="switchStudioMode('assembly')" id="tab-mode-assembly" class="mode-tab flex-1 min-w-[140px] hud-panel rounded-xl px-3 py-2 text-left">
+            <div class="text-[10px] font-mono-tech text-cyan-400 uppercase tracking-wider">Mode 02 · FP-01..05</div>
+            <div class="text-xs font-bold text-white truncate">
+                <span data-lang="fr">🏭 Assemblage Usine (8 Étapes)</span>
+                <span data-lang="en">🏭 Factory Assembly (8 Stages)</span>
+            </div>
+        </button>
+        <button type="button" onclick="switchStudioMode('operation')" id="tab-mode-operation" class="mode-tab flex-1 min-w-[140px] hud-panel rounded-xl px-3 py-2 text-left">
+            <div class="text-[10px] font-mono-tech text-emerald-400 uppercase tracking-wider">Mode 03 · 90°C & FCAS</div>
+            <div class="text-xs font-bold text-white truncate">
+                <span data-lang="fr">🔥 Immersion 90°C & Zéro-Arc</span>
+                <span data-lang="en">🔥 90°C Flow & Zero-Arc Test</span>
+            </div>
+        </button>
+        <button type="button" onclick="switchStudioMode('ouroboros')" id="tab-mode-ouroboros" class="mode-tab flex-1 min-w-[140px] hud-panel rounded-xl px-3 py-2 text-left">
+            <div class="text-[10px] font-mono-tech text-purple-400 uppercase tracking-wider">Mode 04 · FP-06 EOL</div>
+            <div class="text-xs font-bold text-white truncate">
+                <span data-lang="fr">♻️ Dé-Fabrication Ouroboros</span>
+                <span data-lang="en">♻️ Ouroboros De-Manufacturing</span>
+            </div>
+        </button>
+    </nav>
+
+    <!-- LEFT FLOATING SUBSYSTEM QUICK-SELECT PALETTE -->
+    <aside class="hidden md:flex fixed top-[142px] left-2.5 bottom-[154px] w-56 z-20 hud-panel rounded-xl p-3 flex-col">
+        <div class="text-[10px] font-mono-tech uppercase tracking-wider text-cyan-300 font-bold mb-1.5 flex items-center justify-between">
+            <span>
+                <span data-lang="fr">Sélection Rapide 3D</span>
+                <span data-lang="en">3D Quick-Select</span>
+            </span>
+            <span class="text-slate-400">685 pts</span>
+        </div>
+        <div id="quick-select-list" class="flex-1 overflow-y-auto space-y-1 pr-1 text-[11px]">
+            <!-- Populated dynamically by JS -->
+        </div>
+        <div class="mt-2 pt-2 border-t border-slate-800 text-[10px] text-slate-400 leading-tight">
+            <span data-lang="fr">💡 Cliquez directement sur n'importe quelle pièce ou couche 3D pour l'inspecter.</span>
+            <span data-lang="en">💡 Click any 3D part or copper layer in the scene to inspect its specs.</span>
+        </div>
+    </aside>
+
+    <!-- RIGHT FLOATING COMPONENT & LAYER INSPECTOR HUD -->
+    <aside id="inspector-drawer" class="hidden lg:flex fixed top-[76px] right-2.5 bottom-[154px] w-[362px] z-20 hud-panel hud-panel-cyan rounded-xl p-3.5 flex-col overflow-hidden">
+        <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-700/70">
+            <div>
+                <span class="text-[10px] font-mono-tech uppercase tracking-widest text-amber-400 block">
+                    <span data-lang="fr">Inspecteur Métrologique & BOM</span>
+                    <span data-lang="en">BOM & Process Sheet Inspector</span>
+                </span>
+                <h2 id="insp-title" class="text-sm font-extrabold text-white leading-snug">
+                    LEMURIA BLADE-X (Vue Globale)
+                </h2>
+            </div>
+            <button type="button" onclick="isolateSelectedGroup()" id="btn-isolate" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/50 text-[11px] font-mono-tech text-cyan-200 transition">
+                <span data-lang="fr">Isoler</span><span data-lang="en">Isolate</span>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto pr-1 space-y-2.5 text-xs">
+            <!-- Badges Row -->
+            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[10px]">
+                <span id="insp-ref" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold">ASSY-BLADEX-R1</span>
+                <span id="insp-fp" class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/40">FP-01..FP-06</span>
+                <span id="insp-temp" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">90.0 °C Op</span>
+            </div>
+
+            <!-- Key Specs Grid -->
+            <div class="grid grid-cols-2 gap-1.5 font-mono-tech text-[11px]">
+                <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800">
+                    <span class="text-[9px] text-slate-400 block uppercase">AVL MPN</span>
+                    <span id="insp-mpn" class="text-white font-semibold break-all">LEM-BLADEX-5KW-R1</span>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800">
+                    <span class="text-[9px] text-slate-400 block uppercase">
+                        <span data-lang="fr">Masse & Qté</span><span data-lang="en">Mass & Qty</span>
+                    </span>
+                    <span id="insp-mass" class="text-amber-300 font-semibold">2 713.04 g (1x)</span>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800">
+                    <span class="text-[9px] text-slate-400 block uppercase">BOM Cost (200u)</span>
+                    <span id="insp-cost" class="text-emerald-300 font-semibold">$2,211.72 BOM</span>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800">
+                    <span class="text-[9px] text-slate-400 block uppercase">Ouroboros EOL</span>
+                    <span id="insp-eol" class="text-purple-300 font-semibold">99.58% ($430.21)</span>
+                </div>
+            </div>
+
+            <!-- Engineering Description -->
+            <div class="p-2.5 rounded-lg bg-slate-900/75 border border-slate-800/90 leading-relaxed text-slate-200 text-[11.5px]" id="insp-desc">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Process Gate & PFMEA Box -->
+            <div class="p-2.5 rounded-lg bg-cyan-950/30 border-l-2 border-cyan-400">
+                <div class="text-[10px] font-mono-tech uppercase text-cyan-300 font-bold mb-0.5">
+                    <span data-lang="fr">Porte Qualité AS9100D & PFMEA</span>
+                    <span data-lang="en">AS9100D Quality Gate & PFMEA</span>
+                </div>
+                <p id="insp-pfmea" class="text-[11px] text-slate-300 leading-snug"></p>
+            </div>
+
+            <!-- Formal Lean 4 Invariant Box -->
+            <div class="p-2.5 rounded-lg bg-purple-950/30 border-l-2 border-purple-400">
+                <div class="text-[10px] font-mono-tech uppercase text-purple-300 font-bold mb-0.5">
+                    🛡️ Lean 4 Formal Invariant (0 sorry)
+                </div>
+                <p id="insp-lean" class="text-[11px] font-mono-tech text-purple-200 leading-snug"></p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- BOTTOM TIMELINE & INTERACTIVE CONTROLS DOCK -->
+    <footer class="fixed bottom-2.5 left-2.5 right-2.5 z-20 hud-panel rounded-xl px-4 py-3">
+        <!-- MODE 1 CONTROLS: EXPLODED VIEW & VISUAL OVERLAYS -->
+        <div id="ctrl-mode-explode" class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex-1 min-w-[240px]">
+                <div class="flex justify-between text-xs font-mono-tech mb-1">
+                    <span class="text-amber-300 font-bold">
+                        <span data-lang="fr">💥 Éclatement Axial Z (10 Couches Cu + Indium + OFHC + PEEK)</span>
+                        <span data-lang="en">💥 Z-Axis Explosion (10 Cu Layers + Indium + OFHC + PEEK)</span>
+                    </span>
+                    <span id="lbl-explode-pct" class="text-white font-bold">28 %</span>
+                </div>
+                <input id="slider-explode" type="range" min="0" max="100" value="28" class="w-full">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-heatmap" onclick="toggleThermalHeatmap()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-mono-tech text-slate-200 transition">
+                    🌡️ <span data-lang="fr">Carte Thermique 72→92.6°C</span><span data-lang="en">72→92.6°C Heatmap</span>
+                </button>
+                <button type="button" id="btn-xray" onclick="toggleXrayMode()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-mono-tech text-slate-200 transition">
+                    🩻 <span data-lang="fr">Rayons X (Vias/Pistes)</span><span data-lang="en">X-Ray Wireframe</span>
+                </button>
+                <button type="button" onclick="setExplodePreset(0)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono-tech text-slate-300 hover:text-white">
+                    0%
+                </button>
+                <button type="button" onclick="setExplodePreset(65)" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-xs font-mono-tech text-amber-300 hover:text-white">
+                    65%
+                </button>
+                <button type="button" onclick="setExplodePreset(100)" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-xs font-mono-tech text-cyan-300 hover:text-white">
+                    100%
+                </button>
+            </div>
+        </div>
+
+        <!-- MODE 2 CONTROLS: 8-STAGE INDUSTRIAL ASSEMBLY -->
+        <div id="ctrl-mode-assembly" class="hidden">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-play-assy" onclick="togglePlayTimeline()" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400 text-xs font-mono-tech font-bold text-white">
+                        ▶ PLAY
+                    </button>
+                    <span id="assy-stage-badge" class="px-2.5 py-1 rounded bg-amber-500/20 border border-amber-400/40 font-mono-tech text-xs text-amber-300 font-bold">
+                        STAGE 1 / 8
+                    </span>
+                    <span id="assy-stage-title" class="text-xs sm:text-sm font-bold text-white"></span>
+                </div>
+                <span id="assy-stage-sub" class="text-[11px] font-mono-tech text-cyan-300"></span>
+            </div>
+            <input id="slider-assembly" type="range" min="0" max="1000" value="0" class="w-full slider-cyan">
+        </div>
+
+        <!-- MODE 3 CONTROLS: 90°C OPERATION, ZERO-ARC EXTRACTION & AEMO FCAS -->
+        <div id="ctrl-mode-operation" class="hidden flex flex-wrap items-center justify-between gap-4">
+            <div class="flex-1 min-w-[240px]">
+                <div class="flex justify-between text-xs font-mono-tech mb-1">
+                    <span class="text-emerald-300 font-bold">
+                        <span data-lang="fr">🏗️ Course Extraction Portique Robotisé Z (Test Live Zéro-Arc 104.2 A)</span>
+                        <span data-lang="en">🏗️ Robotic Gantry Extraction Lift Z (Live 104.2 A Zero-Arc Test)</span>
+                    </span>
+                    <span id="lbl-zlift-mm" class="text-white font-bold">0.0 mm · RUN 5.00 kW</span>
+                </div>
+                <input id="slider-zlift" type="range" min="0" max="200" value="0" class="w-full slider-green">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-auto-extract" onclick="triggerAutoExtractionDemo()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400 text-xs font-mono-tech text-emerald-200 font-bold">
+                    🤖 <span data-lang="fr">Simuler Arrachement Live</span><span data-lang="en">Simulate Hot-Unlatch</span>
+                </button>
+                <button type="button" id="btn-fcas" onclick="toggleFcasCurtail()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400 text-xs font-mono-tech text-amber-200 font-bold">
+                    ⚡ <span data-lang="fr">Choc AEMO Fast-FCAS (-4.1 kW)</span><span data-lang="en">AEMO Fast-FCAS Shed (-4.1 kW)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MODE 4 CONTROLS: OUROBOROS END-OF-LIFE DE-MANUFACTURING -->
+        <div id="ctrl-mode-ouroboros" class="hidden">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-play-ouro" onclick="togglePlayTimeline()" class="px-3.5 py-1.5 rounded-lg bg-purple-500/25 hover:bg-purple-500/40 border border-purple-400 text-xs font-mono-tech font-bold text-white">
+                        ▶ PLAY OUROBOROS
+                    </button>
+                    <span id="ouro-stage-badge" class="px-2.5 py-1 rounded bg-purple-500/20 border border-purple-400/50 font-mono-tech text-xs text-purple-200 font-bold">
+                        PALIER 0 / 5
+                    </span>
+                    <span id="ouro-stage-title" class="text-xs sm:text-sm font-bold text-white"></span>
+                </div>
+                <span id="ouro-stage-sub" class="text-[11px] font-mono-tech text-emerald-300"></span>
+            </div>
+            <input id="slider-ouroboros" type="range" min="0" max="1000" value="0" class="w-full slider-purple">
+        </div>
+    </footer>
+
+    <!-- ======================================================================= -->
+    <!-- GIGANTIC 3D WEBGL DIGITAL TWIN & LIFECYCLE ENGINE                       -->
+    <!-- ======================================================================= -->
+    <script>
+    // =========================================================================
+    // 1. ENGINEERING METADATA DATABASE (ALL 10 COPPER LAYERS + ALL SUBSYSTEMS)
+    // =========================================================================
+    let currentLang = 'fr';
+    let studioMode = 'explode'; // 'explode' | 'assembly' | 'operation' | 'ouroboros'
+    let isPlaying = false;
+    let timelineProgress = 0; // 0.0 to 1.0 for assembly or ouroboros
+    let heatmapEnabled = false;
+    let xrayEnabled = false;
+    let fcasActive = false;
+    let isolatedGroupKey = null;
+    let autoExtractAnim = false;
+
+    const COMPONENT_DB = {
+        GLOBAL_BLADE: {
+            ref: 'LEMURIA-BLADEX-R1',
+            fp: 'FP-01 → FP-08',
+            temp: '68.0 → 90.0 °C Ester',
+            mpn: 'LEM-BLADEX-TERRA-5KW',
+            mass: '2 713.04 g (1 Lame)',
+            cost: '$2,211.72 BOM ($2,397 FAT)',
+            eol: '99.58% Mass ($430.21 Net)',
+            titleFr: 'Lame Complète LEMURIA BLADE-X (5.0 kW)',
+            titleEn: 'Complete LEMURIA BLADE-X Blade (5.0 kW)',
+            descFr: 'Co-design tri-objectif : (C1) 0 ppm halogène ajouté, 0 g boîtier époxy moulé et 0% Ag biocide pour biolixiviation Sulfolobus à 99.6% ; (O2) sortie ester à 90.0°C offrant 20.65% de rendement de Carnot (3 699 L/j/MW eau MOF-303) ; (O3) 132 Bare-Die 3nm délivrant 427.8 TH/s à 11.69 J/TH.',
+            descEn: 'Tri-objective co-design: (C1) halogen-free, zero epoxy mold compound & zero Ag biocide enabling 99.6% Sulfolobus bioleaching; (O2) 90.0°C ester outlet yielding 20.65% Carnot exergy (3,699 L/d/MW MOF-303 water); (O3) 132 bare 3nm dies delivering 427.8 TH/s at 11.69 J/TH.',
+            pfmeaFr: '25 modes PFMEA AS9100D couverts : RPN moyen réduit de 148.4 à 15.0 (-89.9%) via XRF, SPI 3D 5µm, AXI 3D, C-SAM 100 MHz et FAT 24h.',
+            pfmeaEn: '25 AS9100D PFMEA modes covered: mean RPN reduced from 148.4 to 15.0 (-89.9%) via XRF, 5µm 3D SPI, 3D AXI, 100 MHz C-SAM, and 24h FAT.',
+            lean: 'theorem ouroboros_thermal_hierarchy : 90.0 < 105.0 < 151.0 < 156.6 < 165.0 < 210.0 < 227.0 < 235.0 < 390.0'
+        },
+        L1_TOP: {
+            ref: 'LAYER L1 (F.Cu)', fp: 'FP-01 OP-10/13', temp: '70 µm (2 oz) + ENEPIG',
+            mpn: 'ISOLA-P95-L1-ENEPIG', mass: '~78.4 g Cu + Ni/Pd/Au', cost: 'Inclus PCB ($148)', eol: '99.6% Cu + 99.2% Au GlyCat',
+            titleFr: 'Couche L1_TOP (2 oz + ENEPIG · Flip-Chip & GaN)',
+            titleEn: 'Layer L1_TOP (2 oz + ENEPIG · Flip-Chip & GaN)',
+            descFr: 'Feuille ED 1 oz remontée à 70 µm (2 oz) par cuivrage pulsé PPR avec finition ENEPIG (Ni 5µm / Pd 0.12µm / Au 0.06µm). Porte les 19 008 micro-pads NSMD Ø210 µm (pas 400 µm) avec vias VIPPO bouchés/planarisés (creux ≤ 12 µm), les 48 GaN WLCSP et le connecteur Barklip.',
+            descEn: '1 oz ED foil plated up to 70 µm (2 oz) via PPR with ENEPIG finish (5µm Ni / 0.12µm Pd / 0.06µm Au). Hosts 19,008 Ø210 µm NSMD flip-chip micro-pads (400 µm pitch) over planarized VIPPO vias (dimple ≤ 12 µm), 48 GaN WLCSPs, and Barklip pads.',
+            pfmeaFr: 'FM-06 & FM-08 (RPN 200→32 & 162→18) : Interférométrie blanche VIPPO ≤ 12 µm + contrôle XRF 9 points ENEPIG.',
+            pfmeaEn: 'FM-06 & FM-08 (RPN 200→32 & 162→18): White-light interferometry VIPPO ≤ 12 µm + 9-point XRF ENEPIG thickness gate.',
+            lean: 'stackup_10l_exact_2400um : L1(70µm) symmetric with L10(70µm)'
+        },
+        L2_GND1: {
+            ref: 'LAYER L2 (In1.Cu)', fp: 'FP-01 OP-03/07', temp: '70 µm (2 oz HTE)',
+            mpn: 'ISOLA-P95-CORE23-TOP', mass: '~66.5 g Cu HTE', cost: 'Inclus PCB ($148)', eol: '99.6% Bioleach 65°C',
+            titleFr: 'Couche L2_GND1 (2 oz · Bouclier RF & Foucault GaN)',
+            titleEn: 'Layer L2_GND1 (2 oz · RF Reference & GaN Shield)',
+            descFr: 'Plan de masse continu situé à seulement 130 µm (Prepreg 2×1080) sous L1_TOP. Referme par effet de proximité les courants de commutation ultra-rapides (2.2 ns, >20 V/ns) des 16 demi-ponts GaN, abaissant l’inductance de boucle HF sous 0.4 nH.',
+            descEn: 'Solid ground reference plane spaced just 130 µm (2×1080 prepreg) beneath L1_TOP. Closes high-di/dt eddy currents from the 16 GaN half-bridges (2.2 ns switching), keeping HF loop inductance below 0.4 nH.',
+            pfmeaFr: 'FM-09 (RPN 144→18) : Élimine les rebonds de masse et protège la grille 5.0 V des transistors EPC2053.',
+            pfmeaEn: 'FM-09 (RPN 144→18): Suppresses ground bounce and protects the 5.0 V gate of EPC2053 GaN FETs.',
+            lean: 'Microstrip Z0(L1/L2, W=196µm, h=130µm) = 50.7 Ω ± 10%'
+        },
+        L3_SIG1: {
+            ref: 'LAYER L3 (In2.Cu)', fp: 'FP-01 OP-03/15', temp: '35 µm (1 oz Stripline)',
+            mpn: 'ISOLA-P95-CORE23-BOT', mass: '~19.8 g Cu HTE', cost: 'Inclus PCB ($148)', eol: '99.6% Bioleach 65°C',
+            titleFr: 'Couche L3_SIG1 (1 oz · Stripline 96Ω Diff SPI & Kelvin)',
+            titleEn: 'Layer L3_SIG1 (1 oz · 96Ω Diff SPI Stripline & Kelvin)',
+            descFr: 'Couche fine 1 oz (35 µm) prise en sandwich stripline entre L2_GND1 et L4_PWR1. Permet de graver les paires différentielles fines W/S = 90/220 µm (95.9 Ω) de l’horloge/SPI des 33 domaines et les 33 prises de mesure différentielle Kelvin V_dom.',
+            descEn: 'Fine 1 oz (35 µm) stripline layer shielded between L2_GND1 and L4_PWR1. Enables crisp etching of W/S = 90/220 µm (95.9 Ω) differential SPI/clock buses and 33 differential Kelvin domain sense pairs.',
+            pfmeaFr: 'Contrôle TDR 100% sur coupons panneau (95.9 Ω ± 7%) + continuité Kelvin 4-fils (OP-15).',
+            pfmeaEn: '100% TDR coupon test (95.9 Ω ± 7%) + 4-wire Kelvin net verification (OP-15).',
+            lean: 'Stripline_Diff_Z(W=90µm, S=220µm, h=150µm) = 95.88 Ω'
+        },
+        L4_PWR1: {
+            ref: 'LAYER L4 (In3.Cu · 4 oz)', fp: 'FP-01 OP-01/04', temp: '140 µm (4 oz VLP Cu)',
+            mpn: 'ISOLA-P95-CORE45-TOP', mass: '~118.5 g Heavy Cu', cost: 'Inclus PCB ($148)', eol: '99.6% Cathode Cu 99.992%',
+            titleFr: 'Couche L4_PWR1 (4 oz · Escalier Domaines PAIRS 522 A)',
+            titleEn: 'Layer L4_PWR1 (4 oz · EVEN Domains 522 A Staircase)',
+            descFr: 'Premier plan de cuivre lourd 140 µm (4 oz Very-Low-Profile). Porte les 16 marches paires (VDOM_02, 04..32) du serpentin boustrophédon des 33 domaines série ainsi que le rail primaire +48V Sud. Compensation CAM +56.9 µm contre le sous-cavage chimique.',
+            descEn: 'First 140 µm (4 oz VLP) heavy copper plane. Carries the 16 even-numbered staircase polygons (VDOM_02, 04..32) of the 33-domain boustrophedon chain plus the +48V input bus. +56.9 µm CAM etch compensation.',
+            pfmeaFr: 'FM-03 & FM-04 (RPN 175→28 & 270→18) : Prepreg haute résine 2×2116 HR 60% + Kiss Pressure 8 bar sous vide 15 mbar.',
+            pfmeaEn: 'FM-03 & FM-04 (RPN 175→28 & 270→18): High-resin 2×2116 HR 60% prepreg + 8-bar Kiss Pressure under 15 mbar vacuum.',
+            lean: 'Even/Odd staircase alternation -> 0 coplanar high-current slot bottleneck'
+        },
+        L5_PWR2: {
+            ref: 'LAYER L5 (In4.Cu · 4 oz)', fp: 'FP-01 OP-07', temp: '140 µm (4 oz VLP Cu)',
+            mpn: 'ISOLA-P95-CORE45-BOT', mass: '~121.3 g Heavy Cu', cost: 'Inclus PCB ($148)', eol: '99.6% Cathode Cu 99.992%',
+            titleFr: 'Couche L5_PWR2 (4 oz · Plan Massif Retour GND_PWR)',
+            titleEn: 'Layer L5_PWR2 (4 oz · Solid 522 A GND_PWR Return)',
+            descFr: 'Plan massif continu de retour de courant (521.6 A) situé juste au-dessus du plan de symétrie miroir PP_5_6 (226 µm). Couplé magnétiquement face-à-face avec L6_PWR3 pour annuler l’inductance mutuelle du bus continu.',
+            descEn: 'Solid 521.6 A power return plane positioned immediately above the central mirror prepreg PP_5_6 (226 µm). Broadside-coupled with L6_PWR3 to cancel DC bus inductance.',
+            pfmeaFr: 'Maintient la chute ohmique totale de boucle de la lame à seulement 74.7 mV (38.96 W sur 5 000 W = 0.78%).',
+            pfmeaEn: 'Keeps total blade loop IR drop to just 74.7 mV (38.96 W out of 5,000 W = 0.78%).',
+            lean: 'Neutral mirror plane Z_mid = 1200.0 µm between L5 and L6'
+        },
+        L6_PWR3: {
+            ref: 'LAYER L6 (In5.Cu · 4 oz)', fp: 'FP-01 OP-07', temp: '140 µm (4 oz VLP Cu)',
+            mpn: 'ISOLA-P95-CORE67-TOP', mass: '~121.3 g Heavy Cu', cost: 'Inclus PCB ($148)', eol: '99.6% Cathode Cu 99.992%',
+            titleFr: 'Couche L6_PWR3 (4 oz · Collecteur 9.405 V / 522 A)',
+            titleEn: 'Layer L6_PWR3 (4 oz · 9.405 V / 522 A VHASH Collector)',
+            descFr: 'Sommateur planaire basse impédance des 16 inductances du Buck GaN entrelacé (ondulation à 5.60 MHz) distribuant 9.405 V / 521.6 A vers le sommet de la pile série D33 en haut de lame.',
+            descEn: 'Low-impedance planar current collector summing all 16 interleaved GaN buck phases (5.60 MHz effective ripple) and feeding 9.405 V / 521.6 A to top series domain D33.',
+            pfmeaFr: 'Hi-Pot 500 VDC testé à 100% entre L5 (GND_PWR) et L6 (VHASH_9V4) à travers les 226 µm d’Isola P95.',
+            pfmeaEn: '100% 500 VDC Hi-Pot tested between L5 (GND_PWR) and L6 (VHASH_9V4) across the 226 µm mirror prepreg.',
+            lean: 'stackup_10l_mirror_symmetry : Stratum[11] == Stratum[9] (140 µm 4oz)'
+        },
+        L7_PWR4: {
+            ref: 'LAYER L7 (In6.Cu · 4 oz)', fp: 'FP-01 OP-01/04', temp: '140 µm (4 oz VLP Cu)',
+            mpn: 'ISOLA-P95-CORE67-BOT', mass: '~118.5 g Heavy Cu', cost: 'Inclus PCB ($148)', eol: '99.6% Cathode Cu 99.992%',
+            titleFr: 'Couche L7_PWR4 (4 oz · Escalier Domaines IMPAIRS 522 A)',
+            titleEn: 'Layer L7_PWR4 (4 oz · ODD Domains 522 A Staircase)',
+            descFr: 'Quatrième plan de cuivre lourd 4 oz (miroir mécanique exact de L4_PWR1). Porte les 16 marches impaires (VDOM_01, 03..31) + l’arrivée VHASH sur D33 et le bus +48V redondant.',
+            descEn: 'Fourth 4 oz heavy copper plane (exact mechanical mirror of L4_PWR1). Routes the 16 odd staircase polygons (VDOM_01, 03..31), D33 feed, and redundant +48V busbar.',
+            pfmeaFr: 'Zéro chevauchement coplanaire entre marches consécutives grâce au croisement vertical L4 <-> L7.',
+            pfmeaEn: 'Zero coplanar overlap between consecutive domain steps thanks to vertical L4 <-> L7 alternation.',
+            lean: 'CLT Coupling Matrix B_ij = 0 -> Nominal Bow = 0.000%'
+        },
+        L8_SIG2: {
+            ref: 'LAYER L8 (In7.Cu)', fp: 'FP-01 & FP-05', temp: '35 µm (1 oz Stripline)',
+            mpn: 'ISOLA-P95-CORE89-TOP', mass: '~19.8 g Cu HTE', cost: 'Inclus PCB ($148)', eol: '99.6% Bioleach 65°C',
+            titleFr: 'Couche L8_SIG2 (1 oz · 16× PWM 22.5° & Boucle Zéro-Arc)',
+            titleEn: 'Layer L8_SIG2 (1 oz · 16× 22.5° PWM & Zero-Arc Kill Loop)',
+            descFr: 'Stripline blindée inférieure transportant les 16 commandes PWM déphasées de 22.5° (50.5 Ω, W=108 µm), le bus PMBus, les 8 sondes platine PT1000 et la ligne matérielle vitale STRATUM_KILL_N reliant le patin court (-3.5 mm) aux 16 drivers GaN.',
+            descEn: 'Lower shielded stripline routing the 16 phase-shifted PWM lines (22.5°, 50.5 Ω, W=108 µm), PMBus, 8 PT1000 sensors, and the hardwired STRATUM_KILL_N zero-arc trace from the -3.5 mm short pad.',
+            pfmeaFr: 'FM-22 (RPN 120→10) : Piste directe sans via fragile, coupant les drivers GaN en 2.4 µs avant ouverture 48V.',
+            pfmeaEn: 'FM-22 (RPN 120→10): Direct shielded trace shutting down all 16 GaN drivers in 2.4 µs prior to 48V separation.',
+            lean: 'gan_16phase_360deg_orthogonality : 16 * 18 ticks = 288 ticks (350 kHz)'
+        },
+        L9_GND2: {
+            ref: 'LAYER L9 (In8.Cu)', fp: 'FP-01 OP-07', temp: '70 µm (2 oz HTE)',
+            mpn: 'ISOLA-P95-CORE89-BOT', mass: '~66.5 g Cu HTE', cost: 'Inclus PCB ($148)', eol: '99.6% Bioleach 65°C',
+            titleFr: 'Couche L9_GND2 (2 oz · Blindage Face B & Drainage)',
+            titleEn: 'Layer L9_GND2 (2 oz · Bottom Shield & Thermal Spread)',
+            descFr: 'Miroir exact de L2_GND1 à 130 µm au-dessus de L10_BOT. Blinde le FPGA CertusPro-NX contre le champ magnétique des 16 inductances de puissance et draine la chaleur des condensateurs vers l’ester.',
+            descEn: 'Exact mirror of L2_GND1 spaced 130 µm above L10_BOT. Shields the CertusPro-NX FPGA from inductor stray flux and spreads capacitor heat into the ester flow.',
+            pfmeaFr: 'Équilibre thermo-mécanique rigoureux avec L2_GND1 (Bow ≤ 0.008% à 3% d’écart Cu).',
+            pfmeaEn: 'Strict thermo-mechanical mirror of L2_GND1 (Bow ≤ 0.008% at 3% Cu mismatch).',
+            lean: 'stackup_10l_mirror_symmetry : Stratum[17] == Stratum[3] (70 µm)'
+        },
+        L10_BOT: {
+            ref: 'LAYER L10 (B.Cu)', fp: 'FP-03 EMS-03/05', temp: '70 µm (2 oz) + ENEPIG',
+            mpn: 'ISOLA-P95-L10-ENEPIG', mass: '~78.4 g Cu + Laser UID', cost: 'Inclus PCB ($148)', eol: '0% Encre · 99.6% Cu',
+            titleFr: 'Couche L10_BOT (2 oz + ENEPIG · Passifs HT 150°C & FPGA)',
+            titleEn: 'Layer L10_BOT (2 oz + ENEPIG · 150°C Passives & FPGA)',
+            descFr: 'Face inférieure assemblée en Passe 1 SMT (SN100C Type 4, pochoir étagé 120/150 µm) : reçoit les 16 inductances 820 nH, 112 MLCC X8R 150°C, 16 Tantales Polymères 330 µF 150°C, 32 Clamps ±24A, 33 Isolateurs SiO2 et le FPGA. Marquage UID gravé laser (0 g d’encre).',
+            descEn: 'Bottom outer layer assembled in Pass 1 SMT (Type 4 SN100C, 120/150 µm step-stencil): hosts 16× 820 nH inductors, 112× 150°C X8R MLCCs, 16× 330 µF polymer tantalums, 32× ±24A clamps, 33× SiO2 isolators, and FPGA. Laser-etched UID (0 g ink).',
+            pfmeaFr: 'FM-13 (RPN 160→16) : Rampe four ≤ 1.81 K/s protégeant 100% des céramiques 1210 X8R.',
+            pfmeaEn: 'FM-13 (RPN 160→16): Oven ramp ≤ 1.81 K/s protecting 100% of 1210 X8R MLCCs.',
+            lean: 'Zero silkscreen ink enforced (DFB-00 C1 compliance)'
+        },
+        VIAS_4752: {
+            ref: '4 752× POWER VIAS', fp: 'FP-01 OP-08/10', temp: 'ΔT_via = 7.32 K @ 522A',
+            mpn: 'PTH-035MM-35UM-VIPPO', mass: 'Inclus dans 618.4 g Cu', cost: 'Inclus perçage CNC', eol: 'Dissous Sulfolobus 48h',
+            titleFr: 'Matrice de 4 752 Vias Puissance (36/die · Cu Fût ≥ 35 µm)',
+            titleEn: '4,752 Power Via Matrix (36/die · ≥35 µm Barrel Cu)',
+            descFr: '36 vias Ø0.35 mm par die (144 vias par domaine série de 4 dies), cuivrés à 35 µm en paroi par procédé PPR (IPC-6012 Classe 3). Abaisse le courant à 3.62 A/via et l’échauffement local à 7.32 K (contre 46.2 K si on n’avait mis que 64 vias/domaine !).',
+            descEn: '36× Ø0.35 mm vias per die (144 vias per 4-die series domain) with ≥35 µm PPR barrel copper (IPC-6012 Class 3). Cuts per-via current to 3.62 A and local temperature rise to 7.32 K (vs. 46.2 K with 64 vias/domain).',
+            pfmeaFr: 'FM-07 (RPN 160→16) : Test IST 500 cycles 25↔150°C (ΔR < 5%) + coupe métallographique.',
+            pfmeaEn: 'FM-07 (RPN 160→16): 500-cycle 25↔150°C IST coupon test (ΔR < 5%) + microsection.',
+            lean: 'Z-axis expansion (25->245°C) = 0.996% < 2.5% IPC Class 3 limit'
+        },
+        ASIC_DIES: {
+            ref: 'U001..U132 (132×)', fp: 'FP-03 EMS-07/12', temp: 'Tj = 72.3 → 92.64 °C',
+            mpn: 'LEM-SHA3N-BD-R1', mass: '15.80 g (132 Bare-Dies)', cost: '$1,029.60 ($7.80/u)', eol: '99.5% Éjectés Intacts 235°C',
+            titleFr: '132× Bare-Die SHA-256 3nm GAA Flip-Chip (33 Domaines)',
+            titleEn: '132× Bare-Die 3nm GAA SHA-256 Flip-Chips (33 Domains)',
+            descFr: 'Puces nues 8.0×8.0×0.55 mm sans aucun boîtier époxy moulé (0 g EMC !), équipées de piliers cuivre 85 µm + calotte SN100C (0% Ag, h_s = 145 µm). Organisées en 33 domaines série × 4 dies parallèles (0.285 V/domaine, 580 MHz, 427.8 TH/s). Ancrées par 4 micro-points d’angle clivables à 200°C.',
+            descEn: 'Unpackaged 8.0×8.0×0.55 mm bare dies (0 g epoxy mold compound!) on 85 µm Cu-pillars + Ag-free SN100C caps (h_s = 145 µm). Arranged in 33 series domains × 4 parallel dies (0.285 V/domain, 580 MHz, 427.8 TH/s) with 4 cleavable 200°C corner-dots.',
+            pfmeaFr: 'FM-12 & FM-15 (RPN 160→16 & 128→32) : SPI 3D 5µm + Rayons X 3D AXI 100% (voids ≤ 8%, dommage Miner 10 ans = 0.254 < 0.50).',
+            pfmeaEn: 'FM-12 & FM-15 (RPN 160→16 & 128→32): 5µm 3D SPI + 100% 3D AXI X-ray (voids ≤ 8%, 10-yr Miner fatigue = 0.254 < 0.50).',
+            lean: 'passesDfbOuroborosC1 : nonCleavableEpoxyMg = 0 ∧ solderSilverPpm = 0'
+        },
+        INDIUM_TIM: {
+            ref: 'TIM001..132 (132×)', fp: 'FP-04 THM-03/08', temp: 'Tf = 156.6 °C (BLT 78µm)',
+            mpn: 'IN-PREFORM-9999-100U', mass: '6.97 g Indium 4N', cost: '$68.64 ($0.52/u)', eol: '99.8% Drain Liquide 165°C',
+            titleFr: '132× Préformes TIM Indium Pur 99.99% (100 µm → 78 µm)',
+            titleEn: '132× Pure 4N Indium TIM Preforms (100 µm → 78 µm BLT)',
+            descFr: 'Remplace toute pâte silicone polluante : feuille d’indium 4N (81.8 W/m·K) mouillée par diffusion superplastique solide sous vide (10 mbar + 0.3% HCOOH) à 151.0°C (5.6 K sous fusion !), donnant θ_jc = 0.0355 K/W. Fond proprement à 165.0°C au Palier 1 Ouroboros (62 K sous SN100C !).',
+            descEn: 'Eliminates silicone grease: 4N pure Indium foil (81.8 W/m·K) solid-state vacuum-wetted at 151.0°C (5.6 K below melting!), achieving θ_jc = 0.0355 K/W. Melts cleanly at 165.0°C in Ouroboros Stage 1 (62 K below SN100C!).',
+            pfmeaFr: 'FM-18 (RPN 160→16) : Contrôle ultrasonore C-SAM 100 MHz à 100% (rejet si voids totaux > 3.0% ou bulle contiguë > 1.5%).',
+            pfmeaEn: 'FM-18 (RPN 160→16): 100% 100 MHz C-SAM acoustic scan (reject if total voids > 3.0% or contiguous void > 1.5%).',
+            lean: 'stage1_indium_preserves_sn100c : T=165°C -> In liquid ∧ SN100C solid'
+        },
+        OFHC_HEATSINKS: {
+            ref: 'HS001..132 (132×)', fp: 'FP-04 THM-01/02', temp: 'R_sink = 0.0727 K/W',
+            mpn: 'LEM-CU-OFHC-POR-01', mass: '1 140.0 g Cu OFHC', cost: '$191.40 ($1.45/u)', eol: '99.9% Réemploi Direct ($168)',
+            titleFr: '132× Dissipateurs Mousse Cuivre OFHC Frittée (14.5×20×6 mm)',
+            titleEn: '132× Sintered Porous OFHC Copper Heatsinks (14.5×20×6 mm)',
+            descFr: 'Blocs monolithiques en cuivre OFHC C10100 frittés sous H2 à 960°C (semelle 1.0 mm à barrière flash Ni/Au anti-collage + dôme poreux 5.0 mm à 58% de porosité ouverte, 91.6 cm² mouillés/die, soit 1.21 m² d’échange interne !). Maintient ΔT_jf ≤ 3.12 K avec seulement 5.68 W de puissance de pompage.',
+            descEn: 'Monolithic C10100 OFHC copper blocks H2-sintered at 960°C (1.0 mm base with Ni/Au anti-intermetallic flash + 5.0 mm 58%-porosity foam dome, 91.6 cm² wetted area/die = 1.21 m² total!). Holds ΔT_jf ≤ 3.12 K with just 5.68 W pumping power.',
+            pfmeaFr: 'FM-16 & FM-19 (RPN 180→18 & 140→14) : Triple lavage ultrasonique (ISO 4406 ≤ 14/12/9) + flash Ni 2µm.',
+            pfmeaEn: 'FM-16 & FM-19 (RPN 180→18 & 140→14): Triple-frequency ultrasonic purge (ISO 4406 ≤ 14/12/9) + 2µm Ni barrier.',
+            lean: 'Darcy-Forchheimer ΔP(7.27 L/min @ 80°C) = 33.73 kPa (0.11% pump aux)'
+        },
+        BELLEVILLE_CLAMPS: {
+            ref: 'HW001 (66 Pontets)', fp: 'FP-04 THM-06/09', temp: '380 ± 60 kPa (24.3 N/die)',
+            mpn: 'LEM-HW-BELLEVILLE-132', mass: 'Inclus 410 g Méca', cost: '$24.50 / lame', eol: '99.9% Dévissé Sans Colle',
+            titleFr: '66× Pontets Auto-Alignants & Piles Ressorts Belleville 17-7 PH',
+            titleEn: '66× Self-Aligning Bridges & 17-7 PH Belleville Spring Stacks',
+            descFr: 'Applique une force élastique constante de 24.3 ± 3.8 N par die (380 kPa) compensant la réduction d’épaisseur de l’indium (100 → 78 µm) sans jamais fissurer le silicium nu. Sécurisé par rondelles Nord-Lock Inox A4 (0.0 g de frein-filet liquide !).',
+            descEn: 'Applies a constant 24.3 ± 3.8 N elastic preload per die (380 kPa), tracking Indium creep (100 → 78 µm) without cracking bare silicon. Locked mechanically via A4 stainless Nord-Lock washers (0.0 g threadlocker!).',
+            pfmeaFr: 'FM-17 (RPN 144→18) : Serrage asservi à déflexion Δs = 240 ± 15 µm + audit laser post-diffusion.',
+            pfmeaEn: 'FM-17 (RPN 144→18): Angle/torque controlled seating Δs = 240 ± 15 µm + laser height audit.',
+            lean: 'Mechanical disassembly time at Stage 1 = 90 s (zero adhesive residue)'
+        },
+        GAN_BUCK_16PH: {
+            ref: 'Q_HS/LS + L01..16', fp: 'FP-02 (Lot 4)', temp: 'Tj_GaN = 78.2 °C (Zone 68°C)',
+            mpn: 'EPC2053 + IHLP-820NH-HT', mass: '~176 g (GaN+L+X8R+Ta)', cost: '$307.96 (GaN+Drv+L+Caps)', eol: '98.5–99% Dépopulé 235°C',
+            titleFr: 'Buck Synchrone GaN 16 Phases (48V → 9.405V / 522A · η=98.50%)',
+            titleEn: '16-Phase Interleaved GaN Sync Buck (48V → 9.405V / 522A · 98.50%)',
+            descFr: 'Implanté en pied de lame dans l’ester entrant frais (68–72°C) : 16× High-Side + 32× Low-Side FETs GaN eMode EPC2053 WLCSP cadencés à 350 kHz/phase (déphasage 22.5° = 5.60 MHz effectifs), 16× inductances MnZn 820 nH et 6 163 µF solides 150°C (112 MLCC X8R + 16 Tantales Polymères KEMET T598, zéro électrolytique liquide !).',
+            descEn: 'Located at the cool 68–72°C ester inlet: 16× HS + 32× LS EPC2053 WLCSP GaN FETs switching at 350 kHz/phase (22.5° interleaving = 5.60 MHz ripple), 16× 820 nH MnZn inductors, and 6,163 µF solid 150°C capacitance (112 X8R MLCC + 16 T598 polymer tantalums, zero wet electrolytics!).',
+            pfmeaFr: 'FM-11 (RPN 108→9) : Surtension Load-Dump lors d’un délestage FCAS de -427 A en 150 ns plafonnée à +77.7 mV (+2.35 mV/domaine).',
+            pfmeaEn: 'FM-11 (RPN 108→9): Load-dump overshoot under a -427 A / 150 ns FCAS shed capped at +77.7 mV (+2.35 mV/domain).',
+            lean: 'gan_16phase_360deg_orthogonality : 16 phases × 18 ticks = 288 ticks'
+        },
+        BALANCERS_FPGA: {
+            ref: 'U_FPGA1 + 32×BAL + 33×ISO', fp: 'FP-02 & FP-05', temp: 'Qualifié 125–150 °C',
+            mpn: 'LFCPNX-50 + ISO7741F-Q1', mass: '~18.5 g Face B', cost: '$153.84 (FPGA+Iso+Bal)', eol: '98.5% Tri Optique Palier 2',
+            titleFr: 'FPGA CertusPro-NX, 32× Équilibreurs ±24A & 33× Isolateurs SiO2',
+            titleEn: 'CertusPro-NX FPGA, 32× ±24A Domain Balancers & 33× SiO2 Isolators',
+            descFr: 'Résout le piège thermique des colonnes série : compense l’écart de courant de fuite CMOS entre le bas à 68°C et le haut à 90°C (verrouillant les 33 domaines à 285 ± 5 mV), survit à un die ouvert via Active Shunt Bypass, isole le bus SPI à 100 kV/µs et pilote le servo Carnot 90.0°C + Fast-FCAS < 2 ms.',
+            descEn: 'Solves series-stack thermal drift: compensates CMOS subthreshold leakage gradient from 68°C bottom to 90°C top (locking all 33 domains within 285 ± 5 mV), survives single-die open faults, isolates SPI across SiO2 barriers, and runs 90.0°C Carnot servo + <2 ms Fast-FCAS.',
+            pfmeaFr: 'FM-10 (RPN 160→10) : Protection matérielle instantanée contre la surtension en cascade (>330 mV).',
+            pfmeaEn: 'FM-10 (RPN 160→10): Instantaneous hardware clamp preventing cascade overvoltage (>330 mV).',
+            lean: 'Verilog RTL : domain_bypass_mask[32:0] & 12.0s zero-inrush soft-start'
+        },
+        PEEK_MANIFOLD: {
+            ref: 'MECH01 (Capot + Rails)', fp: 'FP-04 THM-10 & FP-05', temp: 'Victrex PEEK 450G (250°C)',
+            mpn: 'LEM-PEEK-MANIFOLD-R1', mass: '~295 g PEEK + Bague 316L', cost: '$78.00 CNC Série', eol: '99.9% Réemploi Direct ($87)',
+            titleFr: 'Capot-Collecteur Guidé Victrex PEEK 450G & Œillet Portique Ø22 mm',
+            titleEn: 'Victrex PEEK 450G Guided-Flow Manifold & ISO Ø22 mm Gantry Eye',
+            descFr: 'Usiné CNC avec compensation thermique FAO (119.77 mm @ 20°C → 120.00 mm @ 85°C) et chicanes inter-colonnes forçant 100% des 7.27 L/min d’ester à travers la mousse de cuivre (uniformité transversale ±4.2%, écart T_j < 0.93 K). Intègre en tête la bague Inox 316L Ø22 mm qualifiée à 1 500 N.',
+            descEn: 'CNC-machined with thermal expansion compensation (119.77 mm @ 20°C → 120.00 mm @ 85°C) and inter-column baffles forcing 100% of the 7.27 L/min ester stream through the copper foam (±4.2% flow uniformity). Topped with a 1,500 N rated Ø22 mm 316L gantry eye.',
+            pfmeaFr: 'FM-20 & FM-21 (RPN 96→8 & 128→8) : Signature ΔP = 33.7 kPa obligatoire + MMT 3D.',
+            pfmeaEn: 'FM-20 & FM-21 (RPN 96→8 & 128→8): Mandatory ΔP = 33.7 kPa flow test + 3D CMM check.',
+            lean: 'Jeffreys viscous drainage @ 90°C (3.8 cSt, 90 s) = 13.22 g residual film'
+        },
+        BLINDMATE_ZEROARC: {
+            ref: 'J_PWR1 + 2× J_HYD', fp: 'FP-05 MEC-03 & FAT-06', temp: 'Cpk = 6.82 · 0.00 J Arc',
+            mpn: 'BARKLIP-BK150 + 2× SPT08', mass: '~115 g Inox 316L / Cu', cost: '$194.00 ($42 + $152)', eol: '99.9% Réemploi ($158 Net)',
+            titleFr: 'Pied Blind-Mate Zéro-Arc : Barklip 150A (Pin -3.5mm) & 2× Stäubli SPT08',
+            titleEn: 'Zero-Arc Blind-Mate Foot: Barklip 150A (-3.5mm Pin) & 2× Stäubli SPT08',
+            descFr: 'Double sécurité physique Make-First / Break-Last : lors d’une levée portique, la broche courte centrale STRATUM_KILL_N (reculée de -3.50 mm) rompt à Z = 3.5 mm et coupe les drivers GaN en 2.4 µs, laissant 70.0 ms de bus mort (0.000 A) avant l’ouverture des mâchoires 48V à Z = 7.0 mm, puis la fermeture sans goutte (<0.02 mL) des clapets FFKM SPT08 à Z = 11.5 mm.',
+            descEn: 'Dual physical Make-First / Break-Last interlock: during gantry lift, the -3.50 mm recessed STRATUM_KILL_N pin breaks at Z = 3.5 mm and shuts off GaN drivers in 2.4 µs, guaranteeing 70.0 ms of dead bus (0.000 A) before 48V jaw separation at Z = 7.0 mm and dry-break SPT08 closure at Z = 11.5 mm.',
+            pfmeaFr: 'FM-22 & FM-23 (RPN 120→10 & 84→7) : Arrachement réel sous 104.2 A (capteur Niv.1 inhibé) + test Hélium 4.5 bar.',
+            pfmeaEn: 'FM-22 & FM-23 (RPN 120→10 & 84→7): Live 104.2 A hot-unlatch test (Lvl-1 sensor bypassed) + 4.5 bar Helium leak test.',
+            lean: 'theorem zero_arc_make_first_break_last : ∀ z ≥ 7.0mm, ganEnabled z = false'
+        }
+    };
+
+    const QUICK_SELECT_ITEMS = [
+        { key: 'GLOBAL_BLADE', icon: '⚡', labelFr: 'Vue Globale Blade-X', labelEn: 'Full Blade-X Overview' },
+        { key: 'PEEK_MANIFOLD', icon: '🛡️', labelFr: 'Capot PEEK & Œillet ISO', labelEn: 'PEEK Manifold & ISO Eye' },
+        { key: 'BELLEVILLE_CLAMPS', icon: '🔩', labelFr: '66× Ressorts Belleville', labelEn: '66× Belleville Clamps' },
+        { key: 'OFHC_HEATSINKS', icon: '🧱', labelFr: '132× Cuivre Poreux OFHC', labelEn: '132× Porous OFHC Sinks' },
+        { key: 'INDIUM_TIM', icon: '🥈', labelFr: '132× Indium Pur 100 µm', labelEn: '132× Pure Indium 100 µm' },
+        { key: 'ASIC_DIES', icon: '💎', labelFr: '132× Bare-Die 3nm SHA256', labelEn: '132× 3nm Bare-Die ASICs' },
+        { key: 'GAN_BUCK_16PH', icon: '🔥', labelFr: 'Buck GaN 16-Ph & X8R/Ta', labelEn: '16-Ph GaN Buck & X8R/Ta' },
+        { key: 'BALANCERS_FPGA', icon: '🧠', labelFr: 'FPGA, 32 Clamps & 33 Iso', labelEn: 'FPGA, 32 Clamps & 33 Iso' },
+        { key: 'BLINDMATE_ZEROARC', icon: '🔌', labelFr: 'Barklip Zéro-Arc & SPT08', labelEn: 'Zero-Arc Barklip & SPT08' },
+        { key: 'VIAS_4752', icon: '⋮', labelFr: '4 752× Vias Ø0.35 mm', labelEn: '4,752× Ø0.35 mm Power Vias' },
+        { key: 'L1_TOP', icon: '1️⃣', labelFr: 'L1_TOP (2oz + ENEPIG)', labelEn: 'L1_TOP (2oz + ENEPIG)' },
+        { key: 'L2_GND1', icon: '2️⃣', labelFr: 'L2_GND1 (2oz Bouclier RF)', labelEn: 'L2_GND1 (2oz RF Shield)' },
+        { key: 'L3_SIG1', icon: '3️⃣', labelFr: 'L3_SIG1 (1oz Diff SPI 96Ω)', labelEn: 'L3_SIG1 (1oz 96Ω Diff SPI)' },
+        { key: 'L4_PWR1', icon: '4️⃣', labelFr: 'L4_PWR1 (4oz Escalier Pair)', labelEn: 'L4_PWR1 (4oz Even Stairs)' },
+        { key: 'L5_PWR2', icon: '5️⃣', labelFr: 'L5_PWR2 (4oz GND_PWR)', labelEn: 'L5_PWR2 (4oz GND_PWR)' },
+        { key: 'L6_PWR3', icon: '6️⃣', labelFr: 'L6_PWR3 (4oz VHASH 9.4V)', labelEn: 'L6_PWR3 (4oz VHASH 9.4V)' },
+        { key: 'L7_PWR4', icon: '7️⃣', labelFr: 'L7_PWR4 (4oz Escalier Imp.)', labelEn: 'L7_PWR4 (4oz Odd Stairs)' },
+        { key: 'L8_SIG2', icon: '8️⃣', labelFr: 'L8_SIG2 (1oz PWM & Kill)', labelEn: 'L8_SIG2 (1oz PWM & Kill)' },
+        { key: 'L9_GND2', icon: '9️⃣', labelFr: 'L9_GND2 (2oz Masse Inf.)', labelEn: 'L9_GND2 (2oz Bot Shield)' },
+        { key: 'L10_BOT', icon: '🔟', labelFr: 'L10_BOT (2oz + Laser UID)', labelEn: 'L10_BOT (2oz + Laser UID)' }
+    ];
+
+    // =========================================================================
+    // 2. THREE.JS SCENE, CAMERA, LIGHTING & MATERIALS SETUP
+    // =========================================================================
+    const container = document.getElementById('webgl-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x04070d);
+    scene.fog = new THREE.FogExp2(0x04070d, 0.0085);
+
+    // Coordinate mapping: 1 Three.js unit = 10 mm (Blade = 22.0 wide X, 48.0 tall Y, thickness along Z)
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 400);
+    camera.position.set(34, 6, 48);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, -1, 0);
+    controls.minDistance = 12;
+    controls.maxDistance = 135;
+
+    // Lighting Studio (Aerospace cleanroom + golden warm rim + cyan subterranean glow)
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.55));
+
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.25);
+    keyLight.position.set(35, 45, 50);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.75);
+    fillLight.position.set(-40, 10, -35);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.PointLight(0xffcc00, 0.9, 120);
+    rimLight.position.set(0, 32, 25);
+    scene.add(rimLight);
+
+    const bioPointLight = new THREE.PointLight(0x44ee77, 0.0, 85);
+    bioPointLight.position.set(0, -12, 0);
+    scene.add(bioPointLight);
+
+    // Subtle reference floor grid (POD-125 subterranean vault floor)
+    const gridHelper = new THREE.GridHelper(110, 44, 0x1e3a5f, 0x0f172a);
+    gridHelper.position.y = -30;
+    scene.add(gridHelper);
+
+    // Master Groups
+    const bladeRoot = new THREE.Group();
+    scene.add(bladeRoot);
+
+    const podDockGroup = new THREE.Group(); // Stationary POD-125 bottom blind-mate dock & ester flow
+    scene.add(podDockGroup);
+
+    const ouroborosLabGroup = new THREE.Group(); // Stage 1..4 recycling vats, centrifuge & cathode
+    ouroborosLabGroup.visible = false;
+    scene.add(ouroborosLabGroup);
+
+    // Registry for raycasting & group isolation
+    const pickableObjects = [];
+    const groupRegistry = {}; // key -> array of Object3D
+
+    function registerSelectable(obj, dbKey, instanceLabel) {
+        obj.userData.dbKey = dbKey;
+        obj.userData.instanceLabel = instanceLabel || null;
+        pickableObjects.push(obj);
+        if (!groupRegistry[dbKey]) groupRegistry[dbKey] = [];
+        groupRegistry[dbKey].push(obj);
+    }
+
+    // =========================================================================
+    // 3. PROCEDURAL TEXTURES & INDUSTRIAL PBR MATERIALS
+    // =========================================================================
+    function createPorousFoamTexture() {
+        const c = document.createElement('canvas');
+        c.width = 128; c.height = 128;
+        const g = c.getContext('2d');
+        g.fillStyle = '#b45309';
+        g.fillRect(0, 0, 128, 128);
+        for (let i = 0; i < 420; i++) {
+            const x = Math.random() * 128;
+            const y = Math.random() * 128;
+            const r = 1.4 + Math.random() * 3.0;
+            g.fillStyle = Math.random() > 0.45 ? '#451a03' : '#f59e0b';
+            g.beginPath();
+            g.arc(x, y, r, 0, Math.PI * 2);
+            g.fill();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 2);
+        return tex;
+    }
+
+    const porousTex = createPorousFoamTexture();
+
+    const MATS = {
+        enepigOuter: new THREE.MeshStandardMaterial({ color: 0x065f46, metalness: 0.45, roughness: 0.35, transparent: true, opacity: 0.96 }),
+        gndCopper2oz: new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.85, roughness: 0.28, transparent: true, opacity: 0.92 }),
+        sigStripline1oz: new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.55, roughness: 0.35, transparent: true, opacity: 0.88 }),
+        heavyCu4ozEven: new THREE.MeshStandardMaterial({ color: 0xea580c, metalness: 0.90, roughness: 0.22, transparent: true, opacity: 0.95 }),
+        heavyCu4ozOdd: new THREE.MeshStandardMaterial({ color: 0xdc2626, metalness: 0.90, roughness: 0.22, transparent: true, opacity: 0.95 }),
+        heavyCuPlane: new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.92, roughness: 0.20, transparent: true, opacity: 0.94 }),
+        isolaDielectric: new THREE.MeshPhysicalMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.05, transparent: true, opacity: 0.34 }),
+        viaGold: new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.92, roughness: 0.22 }),
+        siliconDie: new THREE.MeshStandardMaterial({ color: 0x1e1b4b, metalness: 0.82, roughness: 0.12 }),
+        indiumFoil: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.96, roughness: 0.16 }),
+        porousCopper: new THREE.MeshStandardMaterial({ color: 0xd97706, map: porousTex, bumpMap: porousTex, bumpScale: 0.08, metalness: 0.78, roughness: 0.52 }),
+        bellevilleSteel: new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.88, roughness: 0.24 }),
+        ganChip: new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.85, roughness: 0.18 }),
+        inductorMnZn: new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.45, roughness: 0.55 }),
+        capX8R: new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.35, roughness: 0.4 }),
+        capTantalum: new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.3, roughness: 0.42 }),
+        icPackage: new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.3, roughness: 0.45 }),
+        fpgaChip: new THREE.MeshStandardMaterial({ color: 0x06b6d4, metalness: 0.6, roughness: 0.25 }),
+        peekCover: new THREE.MeshPhysicalMaterial({ color: 0xd6c7b2, roughness: 0.32, metalness: 0.05, transparent: true, opacity: 0.46 }),
+        peekRail: new THREE.MeshStandardMaterial({ color: 0xa89984, roughness: 0.42, metalness: 0.08, transparent: true, opacity: 0.88 }),
+        stainless316L: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.92, roughness: 0.20 }),
+        killPinRed: new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x7f1d1d, emissiveIntensity: 0.5, metalness: 0.7, roughness: 0.25 }),
+        barklipGold: new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.95, roughness: 0.18 })
+    };
+
+    // =========================================================================
+    // 4. BUILDING THE EXACT GEOMETRY OF LEMURIA BLADE-X (22.0 x 48.0 UNITS)
+    // =========================================================================
+    const W_BLADE = 22.0; // 220 mm
+    const H_BLADE = 48.0; // 480 mm
+
+    // 4.1 Ten Copper Layers (L1_TOP -> L10_BOT) with realistic staircase & plane carvings
+    const COPPER_LAYERS_SPEC = [
+        { key: 'L1_TOP',  zBase:  0.115, t: 0.022, mat: MATS.enepigOuter,    mode: 'outer_top' },
+        { key: 'L2_GND1', zBase:  0.090, t: 0.020, mat: MATS.gndCopper2oz,   mode: 'plane' },
+        { key: 'L3_SIG1', zBase:  0.066, t: 0.012, mat: MATS.sigStripline1oz,mode: 'stripline_sig' },
+        { key: 'L4_PWR1', zBase:  0.042, t: 0.032, mat: MATS.heavyCu4ozEven, mode: 'stairs_even' },
+        { key: 'L5_PWR2', zBase:  0.014, t: 0.032, mat: MATS.heavyCuPlane,   mode: 'plane' },
+        { key: 'L6_PWR3', zBase: -0.014, t: 0.032, mat: MATS.heavyCuPlane,   mode: 'plane' },
+        { key: 'L7_PWR4', zBase: -0.042, t: 0.032, mat: MATS.heavyCu4ozOdd,  mode: 'stairs_odd' },
+        { key: 'L8_SIG2', zBase: -0.066, t: 0.012, mat: MATS.sigStripline1oz,mode: 'stripline_pwm' },
+        { key: 'L9_GND2', zBase: -0.090, t: 0.020, mat: MATS.gndCopper2oz,   mode: 'plane' },
+        { key: 'L10_BOT', zBase: -0.115, t: 0.022, mat: MATS.enepigOuter,    mode: 'outer_bot' }
+    ];
+
+    const copperLayerGroups = [];
+
+    // Helper to build board slab with top gantry hole cutout visual
+    function buildLayerGroup(spec, idx) {
+        const grp = new THREE.Group();
+        grp.userData.baseZ = spec.zBase;
+        grp.userData.explodeFactor = (4.5 - idx) * 1.15; // Symmetric fan-out from mirror center!
+
+        if (spec.mode === 'stairs_even' || spec.mode === 'stairs_odd') {
+            // Translucent Isola P95 core backing
+            const coreBacking = new THREE.Mesh(
+                new THREE.BoxGeometry(W_BLADE - 2.0, H_BLADE - 2.4, spec.t * 0.6),
+                MATS.isolaDielectric
+            );
+            grp.add(coreBacking);
+            registerSelectable(coreBacking, spec.key, `${spec.key} (Isola P95 Core)`);
+
+            // 16 Heavy 4oz Boustrophedon Staircase Polygons!
+            const isEven = (spec.mode === 'stairs_even');
+            for (let r = 0; r < 11; r++) {
+                const yRow = -9.5 + r * 2.65;
+                for (let gIdx = 0; gIdx < 3; gIdx++) {
+                    const domId = r * 3 + gIdx + 1;
+                    if ((domId % 2 === 0) === isEven && domId <= 32) {
+                        const grpCol = (r % 2 === 0) ? gIdx : (2 - gIdx);
+                        const xCenter = -6.2 + grpCol * 6.2;
+                        const stairMesh = new THREE.Mesh(
+                            new THREE.BoxGeometry(5.7, 2.35, spec.t),
+                            spec.mat
+                        );
+                        stairMesh.position.set(xCenter, yRow, 0);
+                        grp.add(stairMesh);
+                        registerSelectable(stairMesh, spec.key, `${spec.key} · Step VDOM_${String(domId).padStart(2,'0')} (4 oz)`);
+                    }
+                }
+            }
+            // Bottom 48V Heavy Copper Busbar on L4 & L7
+            const bus48 = new THREE.Mesh(new THREE.BoxGeometry(19.2, 5.2, spec.t), spec.mat);
+            bus48.position.set(0, -17.5, 0);
+            grp.add(bus48);
+            registerSelectable(bus48, spec.key, `${spec.key} · VBUS_48V Heavy Busbar (4 oz)`);
+        } else if (spec.mode === 'stripline_sig' || spec.mode === 'stripline_pwm') {
+            const sub = new THREE.Mesh(new THREE.BoxGeometry(W_BLADE - 2.0, H_BLADE - 2.4, spec.t * 0.5), MATS.isolaDielectric);
+            grp.add(sub);
+            registerSelectable(sub, spec.key, `${spec.key} Dielectric`);
+
+            // High-speed differential trace ribbons
+            const nTraces = spec.mode === 'stripline_sig' ? 12 : 16;
+            for (let tIdx = 0; tIdx < nTraces; tIdx++) {
+                const xTr = -8.2 + (tIdx / (nTraces - 1)) * 16.4;
+                const trLen = spec.mode === 'stripline_sig' ? 31.0 : 8.5;
+                const yTr = spec.mode === 'stripline_sig' ? 3.5 : -17.5;
+                const tr = new THREE.Mesh(new THREE.BoxGeometry(0.16, trLen, spec.t), spec.mat);
+                tr.position.set(xTr, yTr, 0);
+                grp.add(tr);
+                registerSelectable(tr, spec.key, `${spec.key} · Controlled Impedance Stripline #${tIdx+1}`);
+            }
+        } else {
+            // Full plane or outer copper layer
+            const wUse = (spec.mode.startsWith('outer')) ? W_BLADE : (W_BLADE - 2.2);
+            const hUse = (spec.mode.startsWith('outer')) ? H_BLADE : (H_BLADE - 5.5);
+            const yOff = (spec.mode.startsWith('outer')) ? 0 : -1.8;
+            const slab = new THREE.Mesh(new THREE.BoxGeometry(wUse, hUse, spec.t), spec.mat);
+            slab.position.y = yOff;
+            grp.add(slab);
+            registerSelectable(slab, spec.key, `${spec.key} (${DB_TITLE_SHORT(spec.key)})`);
+        }
+
+        grp.position.z = spec.zBase;
+        bladeRoot.add(grp);
+        copperLayerGroups.push(grp);
+    }
+
+    function DB_TITLE_SHORT(k) {
+        return COMPONENT_DB[k] ? COMPONENT_DB[k].ref : k;
+    }
+
+    COPPER_LAYERS_SPEC.forEach((s, i) => buildLayerGroup(s, i));
+
+    // 4.2 Representative Power Via Matrix (InstancedMesh representing the 4,752 Ø0.35mm PTH/VIPPO vias)
+    // 4 vias rendered per die site * 132 dies = 528 crisp golden barrels traversing L1..L10
+    const viaGroup = new THREE.Group();
+    viaGroup.userData.baseZ = 0.0;
+    viaGroup.userData.explodeFactor = 0.0;
+    const viaGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.26, 8);
+    viaGeo.rotateX(Math.PI / 2);
+    const viaInst = new THREE.InstancedMesh(viaGeo, MATS.viaGold, 132 * 4);
+    const dummy = new THREE.Object3D();
+
+    // Die coordinates cache (11 rows x 12 cols = 132 dies)
+    const dieSites = [];
+    let vCounter = 0;
+    for (let r = 0; r < 11; r++) {
+        const yRow = -9.5 + r * 2.65; // Bottom R01 (-9.5) = 68°C inlet -> Top R11 (+17.0) = 90°C outlet
+        for (let c = 0; c < 12; c++) {
+            const xCol = -8.58 + c * 1.56;
+            const grpIdx = Math.floor(c / 4);
+            const seqInRow = (r % 2 === 0) ? grpIdx : (2 - grpIdx);
+            const domainId = r * 3 + seqInRow + 1;
+            // Exact Tj from Lot 7 2D CFD (72.28°C bottom center -> 92.64°C top edge)
+            const edgePenalty = 0.93 * Math.pow(Math.abs(c - 5.5) / 5.5, 1.6);
+            const tjExact = 72.28 + (19.43 * (r / 10.0)) + edgePenalty;
+
+            dieSites.push({
+                dieIdx: dieSites.length + 1,
+                row: r + 1,
+                col: c + 1,
+                domainId,
+                x: xCol,
+                y: yRow,
+                tj: tjExact
+            });
+
+            for (const [ox, oy] of [[-0.26, -0.26], [0.26, -0.26], [-0.26, 0.26], [0.26, 0.26]]) {
+                dummy.position.set(xCol + ox, yRow + oy, 0);
+                dummy.scale.set(1, 1, 1);
+                dummy.updateMatrix();
+                viaInst.setMatrixAt(vCounter++, dummy.matrix);
+            }
+        }
+    }
+    viaGroup.add(viaInst);
+    registerSelectable(viaInst, 'VIAS_4752', '4 752× Power Vias Ø0.35mm (36/die · Cu ≥35µm)');
+    bladeRoot.add(viaGroup);
+
+    // 4.3 Face A Stacks: 132 Bare-Die 3nm + 132 Indium 100µm Foils + 132 Porous OFHC Copper Blocks + 66 Belleville Bridges
+    const diesGroup = new THREE.Group();
+    diesGroup.userData.baseZ = 0.165;
+    diesGroup.userData.explodeFactor = 6.8;
+
+    const indiumGroup = new THREE.Group();
+    indiumGroup.userData.baseZ = 0.205;
+    indiumGroup.userData.explodeFactor = 9.2;
+
+    const heatsinksGroup = new THREE.Group();
+    heatsinksGroup.userData.baseZ = 0.52;
+    heatsinksGroup.userData.explodeFactor = 12.2;
+
+    const bellevilleGroup = new THREE.Group();
+    bellevilleGroup.userData.baseZ = 0.88;
+    bellevilleGroup.userData.explodeFactor = 15.2;
+
+    const dieGeo = new THREE.BoxGeometry(0.80, 0.80, 0.055);
+    const indiumGeo = new THREE.BoxGeometry(0.85, 0.85, 0.018);
+    const sinkBaseGeo = new THREE.BoxGeometry(1.42, 1.98, 0.10);
+    const sinkFoamGeo = new THREE.BoxGeometry(1.40, 1.96, 0.50);
+
+    const dieMeshes = [];
+    const sinkMeshes = [];
+    const indiumMeshes = [];
+
+    dieSites.forEach((site, idx) => {
+        // Bare-Die 3nm (individually clickable with exact Domain & CFD Tj!)
+        const dMat = MATS.siliconDie.clone();
+        const dMesh = new THREE.Mesh(dieGeo, dMat);
+        dMesh.position.set(site.x, site.y, 0);
+        dMesh.userData.homePos = dMesh.position.clone();
+        dMesh.userData.site = site;
+        // Radial ejection vector for Ouroboros Stage 2 Centrifuge!
+        const radAngle = Math.atan2(site.y, site.x) + (Math.random() - 0.5) * 0.25;
+        dMesh.userData.ejectVec = new THREE.Vector3(Math.cos(radAngle) * 26, Math.sin(radAngle) * 26, 4 + Math.random() * 6);
+        diesGroup.add(dMesh);
+        dieMeshes.push(dMesh);
+        registerSelectable(
+            dMesh,
+            'ASIC_DIES',
+            `U${String(site.dieIdx).padStart(3,'0')} · Bare-Die 3nm (Dom D${String(site.domainId).padStart(2,'0')} · R${site.row}C${site.col} · Tj=${site.tj.toFixed(2)}°C)`
+        );
+
+        // Pure 4N Indium 100µm Preform
+        const inMesh = new THREE.Mesh(indiumGeo, MATS.indiumFoil);
+        inMesh.position.set(site.x, site.y, 0);
+        indiumGroup.add(inMesh);
+        indiumMeshes.push(inMesh);
+        registerSelectable(
+            inMesh,
+            'INDIUM_TIM',
+            `TIM${String(site.dieIdx).padStart(3,'0')} · 4N Indium 100µm (BLT 78µm · Tf=156.6°C)`
+        );
+
+        // Sintered Porous OFHC Copper Heatsink (14.5 x 20.0 x 6.0 mm)
+        const hsUnit = new THREE.Group();
+        hsUnit.position.set(site.x, site.y, 0);
+        const sb = new THREE.Mesh(sinkBaseGeo, MATS.heavyCuPlane);
+        sb.position.z = -0.25;
+        const sfMat = MATS.porousCopper.clone();
+        const sf = new THREE.Mesh(sinkFoamGeo, sfMat);
+        sf.position.z = 0.05;
+        hsUnit.add(sb);
+        hsUnit.add(sf);
+        hsUnit.userData.foamMat = sfMat;
+        hsUnit.userData.site = site;
+        heatsinksGroup.add(hsUnit);
+        sinkMeshes.push(hsUnit);
+        registerSelectable(sb, 'OFHC_HEATSINKS', `HS${String(site.dieIdx).padStart(3,'0')} · Semelle OFHC Flash Ni/Au`);
+        registerSelectable(sf, 'OFHC_HEATSINKS', `HS${String(site.dieIdx).padStart(3,'0')} · Mousse Cu OFHC 58% (91.6 cm²)`);
+
+        // 66 Belleville Spring Clamps (1 bridge spanning every pair of adjacent dies!)
+        if (idx % 2 === 0 && dieSites[idx + 1] && dieSites[idx + 1].row === site.row) {
+            const nextSite = dieSites[idx + 1];
+            const midX = 0.5 * (site.x + nextSite.x);
+            const brGrp = new THREE.Group();
+            brGrp.position.set(midX, site.y, 0);
+
+            const bar = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.36, 0.12), MATS.bellevilleSteel);
+            const washerL = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.16, 16), MATS.stainless316L);
+            washerL.rotation.x = Math.PI / 2;
+            washerL.position.set(-0.78, 0, 0.08);
+            const washerR = washerL.clone();
+            washerR.position.set(0.78, 0, 0.08);
+
+            brGrp.add(bar, washerL, washerR);
+            bellevilleGroup.add(brGrp);
+            const brNum = Math.floor(idx / 2) + 1;
+            [bar, washerL, washerR].forEach(m =>
+                registerSelectable(m, 'BELLEVILLE_CLAMPS', `CLAMP-${String(brNum).padStart(2,'0')} · Pile Belleville 17-7 PH (380 kPa · Nord-Lock)`)
+            );
+        }
+    });
+
+    bladeRoot.add(diesGroup, indiumGroup, heatsinksGroup, bellevilleGroup);
+
+    // 4.4 16-Phase Interleaved GaN Buck Converter (Face A FETs/Drivers + Face B Inductors & 150°C Solid Caps)
+    const ganTopGroup = new THREE.Group();
+    ganTopGroup.userData.baseZ = 0.17;
+    ganTopGroup.userData.explodeFactor = 6.2;
+
+    const passivesBotGroup = new THREE.Group();
+    passivesBotGroup.userData.baseZ = -0.35;
+    passivesBotGroup.userData.explodeFactor = -8.5;
+
+    const ejectableBotMeshes = [];
+
+    for (let ph = 1; ph <= 16; ph++) {
+        const xPh = -8.85 + (ph - 1) * 1.18;
+        // Face A: 1x HS + 2x LS EPC2053 GaN WLCSP + Gate Driver
+        const qHs = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.24, 0.07), MATS.ganChip);
+        qHs.position.set(xPh, -14.8, 0);
+        const qLs1 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.24, 0.07), MATS.ganChip);
+        qLs1.position.set(xPh - 0.23, -15.4, 0);
+        const qLs2 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.24, 0.07), MATS.ganChip);
+        qLs2.position.set(xPh + 0.23, -15.4, 0);
+        const drv = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.09), MATS.icPackage);
+        drv.position.set(xPh, -16.1, 0);
+
+        ganTopGroup.add(qHs, qLs1, qLs2, drv);
+        registerSelectable(qHs, 'GAN_BUCK_16PH', `Q_HS${String(ph).padStart(2,'0')} · EPC2053 GaN High-Side (Phase ${ph}, ${(ph-1)*22.5}°)`);
+        registerSelectable(qLs1, 'GAN_BUCK_16PH', `Q_LS${String(2*ph-1).padStart(2,'0')} · EPC2053 GaN Low-Side A (Phase ${ph})`);
+        registerSelectable(qLs2, 'GAN_BUCK_16PH', `Q_LS${String(2*ph).padStart(2,'0')} · EPC2053 GaN Low-Side B (Phase ${ph})`);
+        registerSelectable(drv, 'GAN_BUCK_16PH', `U_DRV${String(ph).padStart(2,'0')} · LMG1210Q1 150°C Half-Bridge Driver`);
+
+        // Face B: 820nH MnZn Inductor + 330µF Polymer Tantalum + X8R 150°C MLCCs
+        const ind = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.96, 0.42), MATS.inductorMnZn);
+        ind.position.set(xPh, -14.2, 0);
+        ind.userData.homePos = ind.position.clone();
+        ind.userData.ejectVec = new THREE.Vector3((xPh >= 0 ? 1 : -1) * 22, -16, -8);
+
+        const cTa = new THREE.Mesh(new THREE.BoxGeometry(0.73, 0.43, 0.28), MATS.capTantalum);
+        cTa.position.set(xPh, -12.9, 0.06);
+        cTa.userData.homePos = cTa.position.clone();
+        cTa.userData.ejectVec = new THREE.Vector3((xPh >= 0 ? 1 : -1) * 19, -12, -10);
+
+        passivesBotGroup.add(ind, cTa);
+        ejectableBotMeshes.push(ind, cTa);
+        registerSelectable(ind, 'GAN_BUCK_16PH', `L${String(ph).padStart(2,'0')} · Inductance Ferrite MnZn 820 nH (48 A sat · 0.26 mΩ)`);
+        registerSelectable(cTa, 'GAN_BUCK_16PH', `C_TA${String(ph).padStart(2,'0')} · KEMET T598 Tantale Polymère 330 µF / 16V 150°C`);
+
+        for (let cSub = 0; cSub < 3; cSub++) {
+            const mlcc = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.25, 0.18), MATS.capX8R);
+            mlcc.position.set(xPh, -15.6 - cSub * 0.42, 0.10);
+            mlcc.userData.homePos = mlcc.position.clone();
+            mlcc.userData.ejectVec = new THREE.Vector3(xPh * 2.2, -20, -7);
+            passivesBotGroup.add(mlcc);
+            ejectableBotMeshes.push(mlcc);
+            registerSelectable(mlcc, 'GAN_BUCK_16PH', `C_IN · Murata 4.7 µF / 100V X8R 150°C Soft-Term`);
+        }
+    }
+
+    // 4.5 Face B Control & Active Domain Balancing: Lattice CertusPro-NX FPGA + 32 Clamps + 33 SiO2 Isolators + 64 Domain MLCCs
+    const controlBotGroup = new THREE.Group();
+    controlBotGroup.userData.baseZ = -0.26;
+    controlBotGroup.userData.explodeFactor = -11.5;
+
+    const fpgaMesh = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.45, 0.18), MATS.fpgaChip);
+    fpgaMesh.position.set(0, -18.8, 0);
+    controlBotGroup.add(fpgaMesh);
+    registerSelectable(fpgaMesh, 'BALANCERS_FPGA', 'U_FPGA1 · Lattice CertusPro-NX (Servo 90.0°C · 16-Ph PWM · FCAS <2ms)');
+
+    for (let d = 1; d <= 33; d++) {
+        const domSites = dieSites.filter(s => s.domainId === d);
+        const mx = domSites.reduce((a, b) => a + b.x, 0) / domSites.length;
+        const my = domSites.reduce((a, b) => a + b.y, 0) / domSites.length;
+
+        const iso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.38, 0.14), MATS.icPackage);
+        iso.position.set(mx, my - 0.65, 0);
+        controlBotGroup.add(iso);
+        registerSelectable(iso, 'BALANCERS_FPGA', `U_ISO${String(d).padStart(2,'0')} · TI ISO7741F-Q1 Isolateur Capacitif SiO2 (Dom D${String(d).padStart(2,'0')})`);
+
+        if (d <= 32) {
+            const bal = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.15), MATS.fpgaChip);
+            bal.position.set(mx + 0.95, my, 0);
+            controlBotGroup.add(bal);
+            registerSelectable(bal, 'BALANCERS_FPGA', `U_BAL${String(d).padStart(2,'0')} · Clamp Équilibreur Actif ±24 A (Noeud VDOM_${String(d).padStart(2,'0')})`);
+        }
+
+        const cDom = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.25, 0.15), MATS.capX8R);
+        cDom.position.set(mx - 0.95, my, 0);
+        controlBotGroup.add(cDom);
+        registerSelectable(cDom, 'GAN_BUCK_16PH', `C_OUT · TDK 22 µF / 25V X8R 150°C (Découplage D${String(d).padStart(2,'0')})`);
+    }
+
+    bladeRoot.add(ganTopGroup, passivesBotGroup, controlBotGroup);
+
+    // 4.6 Victrex PEEK 450G Guided-Flow Manifold Cover, Lateral PEEK Rails, Dorsal Backplate & Top ISO Ø22mm Gantry Eye
+    const peekManifoldGroup = new THREE.Group();
+    peekManifoldGroup.userData.baseZ = 0.72;
+    peekManifoldGroup.userData.explodeFactor = 18.8;
+
+    const coverHood = new THREE.Mesh(new THREE.BoxGeometry(19.6, 30.2, 0.75), MATS.peekCover);
+    coverHood.position.set(0, 3.8, 0.15);
+    peekManifoldGroup.add(coverHood);
+    registerSelectable(coverHood, 'PEEK_MANIFOLD', 'Capot-Collecteur Transparent Victrex PEEK 450G (250°C · Canal Guidé)');
+
+    // Internal inter-column flow baffles
+    for (let b = 0; b < 11; b++) {
+        const xBaf = -7.8 + b * 1.56;
+        const baf = new THREE.Mesh(new THREE.BoxGeometry(0.10, 28.6, 0.52), MATS.peekRail);
+        baf.position.set(xBaf, 3.8, 0.0);
+        peekManifoldGroup.add(baf);
+        registerSelectable(baf, 'PEEK_MANIFOLD', `Chicane PEEK Inter-Colonne #${b+1} (Uniformité débit ±4.2%)`);
+    }
+
+    // Left & Right CNC PEEK 450G Guide Rails + Top Header with ISO Ø22mm Gantry Eye
+    const peekFrameGroup = new THREE.Group();
+    peekFrameGroup.userData.baseZ = 0.0;
+    peekFrameGroup.userData.explodeFactor = 2.0;
+
+    const railL = new THREE.Mesh(new THREE.BoxGeometry(1.05, H_BLADE, 0.55), MATS.peekRail);
+    railL.position.set(-W_BLADE / 2 + 0.52, 0, 0);
+    const railR = railL.clone();
+    railR.position.set(W_BLADE / 2 - 0.52, 0, 0);
+
+    const topBar = new THREE.Mesh(new THREE.BoxGeometry(W_BLADE, 2.2, 0.55), MATS.peekRail);
+    topBar.position.set(0, H_BLADE / 2 - 1.1, 0);
+
+    // ISO Ø22mm Stainless 316L Robotic Gantry Eye Ring (Y = +21.4)
+    const isoEyeTorus = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.24, 16, 36), MATS.stainless316L);
+    isoEyeTorus.position.set(0, H_BLADE / 2 - 2.6, 0);
+
+    peekFrameGroup.add(railL, railR, topBar, isoEyeTorus);
+    [railL, railR, topBar].forEach(m => registerSelectable(m, 'PEEK_MANIFOLD', 'Glissière Latérale CNC Victrex PEEK 450G (Compensation FAO 90°C)'));
+    registerSelectable(isoEyeTorus, 'PEEK_MANIFOLD', 'Œillet Portique Robotisé ISO Ø22.0 mm Inox 316L (Qualifié 1 500 N)');
+
+    // Dorsal Backplate stiffener (Face B)
+    const backplateGroup = new THREE.Group();
+    backplateGroup.userData.baseZ = -0.58;
+    backplateGroup.userData.explodeFactor = -14.8;
+    const backGrid = new THREE.Mesh(new THREE.BoxGeometry(19.2, 29.5, 0.14), MATS.peekCover);
+    backGrid.position.set(0, 3.8, 0);
+    backplateGroup.add(backGrid);
+    registerSelectable(backGrid, 'BELLEVILLE_CLAMPS', 'Plaque Dorsale Raidisseuse Isolée PEEK/316L (Réaction 3 208 N)');
+
+    bladeRoot.add(peekManifoldGroup, peekFrameGroup, backplateGroup);
+
+    // 4.7 Blind-Mate Zero-Arc Foot: Stäubli Barklip 48V/150A (-3.50mm Short Kill Pin) + 2x Stäubli SPT08 Couplings + Guide Pins
+    const blindMateGroup = new THREE.Group();
+    blindMateGroup.userData.baseZ = 0.0;
+    blindMateGroup.userData.explodeFactor = -1.5;
+
+    // Power blades (+48V left, GND_PWR right, length 2.2 units = 22 mm)
+    const pad48V = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.20, 0.34), MATS.barklipGold);
+    pad48V.position.set(-1.40, -H_BLADE / 2 + 1.1, 0);
+    const padGnd = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.20, 0.34), MATS.barklipGold);
+    padGnd.position.set(1.40, -H_BLADE / 2 + 1.1, 0);
+
+    // Recessed First-Break STRATUM_KILL_N short pin (recessed upward by +0.35 units = 3.50 mm!)
+    const padKillShort = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.50, 0.36), MATS.killPinRed);
+    padKillShort.position.set(0.0, -H_BLADE / 2 + 1.45, 0);
+
+    // 2x Stäubli SPT08 Dry-Break Fluid Couplings (X = -6.0 Inlet 68°C, X = +6.0 Outlet/Bypass)
+    function createSpt08Coupling(xPos, label) {
+        const g = new THREE.Group();
+        g.position.set(xPos, -H_BLADE / 2 + 1.2, 0);
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.15, 2.5, 24), MATS.stainless316L);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.12, 12, 24), MATS.viaGold);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = -0.9;
+        g.add(body, ring);
+        registerSelectable(body, 'BLINDMATE_ZEROARC', label);
+        registerSelectable(ring, 'BLINDMATE_ZEROARC', `${label} · Joint Perfluoré FFKM 180°C`);
+        return g;
+    }
+
+    const sptLeft = createSpt08Coupling(-6.0, 'J_HYD1 · Stäubli SPT08 Dry-Break Inox 316L (Admission Ester 68.0°C)');
+    const sptRight = createSpt08Coupling(6.0, 'J_HYD2 · Stäubli SPT08 Dry-Break Inox 316L (Boucle Retour / Test)');
+
+    // 2x Tapered Ø10mm Guide Pins extending downward
+    const pinGeo = new THREE.CylinderGeometry(0.45, 0.18, 2.6, 16);
+    const guidePinL = new THREE.Mesh(pinGeo, MATS.stainless316L);
+    guidePinL.position.set(-9.2, -H_BLADE / 2 - 0.8, 0);
+    const guidePinR = guidePinL.clone();
+    guidePinR.position.set(9.2, -H_BLADE / 2 - 0.8, 0);
+
+    blindMateGroup.add(pad48V, padGnd, padKillShort, sptLeft, sptRight, guidePinL, guidePinR);
+    registerSelectable(pad48V, 'BLINDMATE_ZEROARC', 'J_PWR1 (+48V) · Lame Puissance Barklip 150A (Course 7.0 mm)');
+    registerSelectable(padGnd, 'BLINDMATE_ZEROARC', 'J_PWR1 (GND_PWR) · Lame Retour Barklip 150A (Make-First / Break-Last)');
+    registerSelectable(padKillShort, 'BLINDMATE_ZEROARC', 'STRATUM_KILL_N · Broche Courte Zéro-Arc (-3.50 mm · Coupe GaN en 2.4 µs !)');
+    registerSelectable(guidePinL, 'BLINDMATE_ZEROARC', 'Goupille Conique Centrage Inox 316L Ø10mm h6/H7 (Cpk = 6.82)');
+    registerSelectable(guidePinR, 'BLINDMATE_ZEROARC', 'Goupille Conique Centrage Inox 316L Ø10mm h6/H7 (Cpk = 6.82)');
+    bladeRoot.add(blindMateGroup);
+
+    // 4.8 Stationary POD-125 Bottom Dock Receptacle & Laminar Polyol Ester Particle Stream (68°C -> 90°C)
+    const dockBase = new THREE.Mesh(
+        new THREE.BoxGeometry(25.0, 3.2, 5.5),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.3 })
+    );
+    dockBase.position.set(0, -H_BLADE / 2 - 2.2, 0);
+    podDockGroup.add(dockBase);
+
+    // Laminar Polyol Ester Flow Particles (420 particles rising from Y=-23 at 68°C cyan-blue to Y=+23 at 90°C amber-orange!)
+    const FLOW_COUNT = 420;
+    const flowGeo = new THREE.BufferGeometry();
+    const flowPos = new Float32Array(FLOW_COUNT * 3);
+    const flowCol = new Float32Array(FLOW_COUNT * 3);
+    for (let i = 0; i < FLOW_COUNT; i++) {
+        flowPos[i * 3] = (Math.random() - 0.5) * 18.5;
+        flowPos[i * 3 + 1] = -23.0 + Math.random() * 46.0;
+        flowPos[i * 3 + 2] = 0.25 + Math.random() * 0.65;
+        flowCol[i * 3] = 0.0; flowCol[i * 3 + 1] = 0.85; flowCol[i * 3 + 2] = 1.0;
+    }
+    flowGeo.setAttribute('position', new THREE.BufferAttribute(flowPos, 3));
+    flowGeo.setAttribute('color', new THREE.BufferAttribute(flowCol, 3));
+    const flowPoints = new THREE.Points(
+        flowGeo,
+        new THREE.PointsMaterial({ size: 0.34, vertexColors: true, transparent: true, opacity: 0.85 })
+    );
+    flowPoints.visible = false;
+    scene.add(flowPoints);
+
+    // 4.9 Ouroboros End-of-Life De-Manufacturing Apparatus (Mode 4 Visual Props)
+    // - Molten Indium droplets (165°C)
+    // - Sulfolobus 65°C glowing green CSTR bioleaching cylinder + Electrowinning 99.992% Copper Cathode
+    // - GlyCat Gold sponge + 50.7 MPa Geopolymer Mine Shotcrete block
+    const vatCyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(13.5, 13.5, 16.0, 36, 1, true),
+        new THREE.MeshPhysicalMaterial({ color: 0x10b981, transparent: true, opacity: 0.24, side: THREE.DoubleSide, roughness: 0.15 })
+    );
+    vatCyl.position.set(0, -14.0, 0);
+
+    const cuCathodePlate = new THREE.Mesh(
+        new THREE.BoxGeometry(7.5, 11.0, 0.35),
+        new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.96, roughness: 0.14 })
+    );
+    cuCathodePlate.position.set(-16.5, -12.0, 0);
+
+    const goldIngot = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.4, 1.7, 0.9, 24),
+        new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.98, roughness: 0.10 })
+    );
+    goldIngot.position.set(16.5, -9.0, 0);
+
+    const shotcreteBlock = new THREE.Mesh(
+        new THREE.BoxGeometry(6.2, 6.2, 6.2),
+        new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85, metalness: 0.08 })
+    );
+    shotcreteBlock.position.set(16.5, -16.5, 0);
+
+    // Indium molten droplets stream (Stage 1 @ 165°C)
+    const DROP_COUNT = 120;
+    const dropGeo = new THREE.BufferGeometry();
+    const dropPos = new Float32Array(DROP_COUNT * 3);
+    for (let i = 0; i < DROP_COUNT; i++) {
+        dropPos[i * 3] = (Math.random() - 0.5) * 16.0;
+        dropPos[i * 3 + 1] = -22.0 + Math.random() * 38.0;
+        dropPos[i * 3 + 2] = 0.25;
+    }
+    dropGeo.setAttribute('position', new THREE.BufferAttribute(dropPos, 3));
+    const indiumDrops = new THREE.Points(
+        dropGeo,
+        new THREE.PointsMaterial({ color: 0xe2e8f0, size: 0.42, transparent: true, opacity: 0.95 })
+    );
+
+    ouroborosLabGroup.add(vatCyl, cuCathodePlate, goldIngot, shotcreteBlock, indiumDrops);
+
+    // =========================================================================
+    // 5. RAYCASTING CLICK-TO-SELECT & INSPECTOR HUD LOGIC
+    // =========================================================================
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+    let selectedDbKey = 'GLOBAL_BLADE';
+    let highlightedMesh = null;
+    let savedEmissive = null;
+
+    function buildQuickSelectList() {
+        const list = document.getElementById('quick-select-list');
+        list.innerHTML = QUICK_SELECT_ITEMS.map(item => `
+            <button type="button" data-qkey="${item.key}" onclick="selectSubsystem('${item.key}')"
+                class="quick-chip w-full text-left px-2 py-1.5 rounded-lg border border-slate-800 bg-slate-900/70 text-slate-300 flex items-center gap-2 font-mono-tech ${item.key === selectedDbKey ? 'selected' : ''}">
+                <span>${item.icon}</span>
+                <span class="truncate" data-lang="fr">${item.labelFr}</span>
+                <span class="truncate" data-lang="en">${item.labelEn}</span>
+            </button>
+        `).join('');
+    }
+
+    function clearMeshHighlight() {
+        if (highlightedMesh && highlightedMesh.material && savedEmissive !== null) {
+            if (highlightedMesh.material.emissive) {
+                highlightedMesh.material.emissive.setHex(savedEmissive);
+            }
+        }
+        highlightedMesh = null;
+        savedEmissive = null;
+    }
+
+    function updateInspectorHUD(dbKey, specificLabel) {
+        selectedDbKey = dbKey;
+        const info = COMPONENT_DB[dbKey] || COMPONENT_DB.GLOBAL_BLADE;
+        const isFr = (currentLang === 'fr');
+
+        document.getElementById('insp-title').textContent = specificLabel || (isFr ? info.titleFr : info.titleEn);
+        document.getElementById('insp-ref').textContent = info.ref;
+        document.getElementById('insp-fp').textContent = info.fp;
+        document.getElementById('insp-temp').textContent = info.temp;
+        document.getElementById('insp-mpn').textContent = info.mpn;
+        document.getElementById('insp-mass').textContent = info.mass;
+        document.getElementById('insp-cost').textContent = info.cost;
+        document.getElementById('insp-eol').textContent = info.eol;
+        document.getElementById('insp-desc').textContent = isFr ? info.descFr : info.descEn;
+        document.getElementById('insp-pfmea').textContent = isFr ? info.pfmeaFr : info.pfmeaEn;
+        document.getElementById('insp-lean').textContent = info.lean;
+
+        document.querySelectorAll('#quick-select-list .quick-chip').forEach(btn => {
+            btn.classList.toggle('selected', btn.getAttribute('data-qkey') === dbKey);
+        });
+    }
+
+    window.selectSubsystem = function(dbKey) {
+        clearMeshHighlight();
+        if (isolatedGroupKey && isolatedGroupKey !== dbKey) {
+            isolatedGroupKey = null;
+            restoreAllVisibility();
+        }
+        updateInspectorHUD(dbKey, null);
+        // Flash-highlight first mesh in group if non-global
+        if (dbKey !== 'GLOBAL_BLADE' && groupRegistry[dbKey] && groupRegistry[dbKey].length > 0) {
+            const m = groupRegistry[dbKey][0];
+            if (m.material && m.material.emissive) {
+                highlightedMesh = m;
+                savedEmissive = m.material.emissive.getHex();
+                m.material.emissive.setHex(0x3b82f6);
+            }
+        }
+    };
+
+    function restoreAllVisibility() {
+        Object.keys(groupRegistry).forEach(k => {
+            groupRegistry[k].forEach(obj => { obj.visible = true; });
+        });
+        document.getElementById('btn-isolate').classList.remove('bg-amber-500/30', 'border-amber-400');
+    }
+
+    window.isolateSelectedGroup = function() {
+        if (selectedDbKey === 'GLOBAL_BLADE') return;
+        if (isolatedGroupKey === selectedDbKey) {
+            isolatedGroupKey = null;
+            restoreAllVisibility();
+        } else {
+            isolatedGroupKey = selectedDbKey;
+            Object.keys(groupRegistry).forEach(k => {
+                const vis = (k === selectedDbKey);
+                groupRegistry[k].forEach(obj => { obj.visible = vis; });
+            });
+            document.getElementById('btn-isolate').classList.add('bg-amber-500/30', 'border-amber-400');
+        }
+    };
+
+    renderer.domElement.addEventListener('pointerdown', e => {
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', e => {
+        const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+        if (dist > 6) return; // Ignore orbit drag
+
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(pickableObjects, false);
+        clearMeshHighlight();
+
+        if (hits.length > 0) {
+            const hitObj = hits[0].object;
+            const dbKey = hitObj.userData.dbKey || 'GLOBAL_BLADE';
+            let label = hitObj.userData.instanceLabel;
+            if (hitObj.isInstancedMesh && hits[0].instanceId !== undefined) {
+                const dieNum = Math.floor(hits[0].instanceId / 4) + 1;
+                label = `VIA-PTH #${hits[0].instanceId + 1} (Sous Bare-Die U${String(dieNum).padStart(3,'0')} · Ø0.35mm · 3.62 A)`;
+            }
+            if (hitObj.material && hitObj.material.emissive) {
+                highlightedMesh = hitObj;
+                savedEmissive = hitObj.material.emissive.getHex();
+                hitObj.material.emissive.setHex(0xca8a04);
+            }
+            updateInspectorHUD(dbKey, label);
+        } else {
+            updateInspectorHUD('GLOBAL_BLADE', null);
+        }
+    });
+
+    // =========================================================================
+    // 6. MODE CONTROLLERS: EXPLODE, ASSEMBLY (8 STAGES), OPERATION, OUROBOROS
+    // =========================================================================
+    const explodableGroups = [
+        ...copperLayerGroups,
+        viaGroup,
+        diesGroup,
+        indiumGroup,
+        heatsinksGroup,
+        bellevilleGroup,
+        ganTopGroup,
+        passivesBotGroup,
+        controlBotGroup,
+        peekManifoldGroup,
+        peekFrameGroup,
+        backplateGroup,
+        blindMateGroup
+    ];
+
+    function applyExplosionFactor(pct0to1) {
+        explodableGroups.forEach(g => {
+            g.position.z = g.userData.baseZ + (g.userData.explodeFactor || 0) * pct0to1;
+        });
+        viaInst.scale.z = 1.0 + pct0to1 * 38.0;
+    }
+
+    window.setExplodePreset = function(valPct) {
+        const sl = document.getElementById('slider-explode');
+        sl.value = valPct;
+        document.getElementById('lbl-explode-pct').textContent = `${valPct} %`;
+        applyExplosionFactor(valPct / 100.0);
+    };
+
+    document.getElementById('slider-explode').addEventListener('input', e => {
+        const v = parseInt(e.target.value, 10);
+        document.getElementById('lbl-explode-pct').textContent = `${v} %`;
+        applyExplosionFactor(v / 100.0);
+    });
+
+    // Thermal Heatmap (72.28°C blue-violet -> 92.64°C bright yellow-red from Lot 7 2D CFD)
+    window.toggleThermalHeatmap = function() {
+        heatmapEnabled = !heatmapEnabled;
+        document.getElementById('btn-heatmap').classList.toggle('border-amber-400', heatmapEnabled);
+        document.getElementById('btn-heatmap').classList.toggle('text-amber-300', heatmapEnabled);
+
+        dieMeshes.forEach((m, idx) => {
+            const norm = (dieSites[idx].tj - 72.0) / 21.0; // 0..1
+            if (heatmapEnabled) {
+                const col = new THREE.Color().setHSL(0.62 * (1.0 - norm), 0.95, 0.50);
+                m.material.color.copy(col);
+                m.material.emissive.copy(col).multiplyScalar(0.45);
+                sinkMeshes[idx].userData.foamMat.color.copy(col);
+            } else {
+                m.material.color.setHex(0x1e1b4b);
+                m.material.emissive.setHex(0x000000);
+                sinkMeshes[idx].userData.foamMat.color.setHex(0xd97706);
+            }
+        });
+    };
+
+    window.toggleXrayMode = function() {
+        xrayEnabled = !xrayEnabled;
+        document.getElementById('btn-xray').classList.toggle('border-cyan-400', xrayEnabled);
+        document.getElementById('btn-xray').classList.toggle('text-cyan-300', xrayEnabled);
+        [MATS.enepigOuter, MATS.gndCopper2oz, MATS.heavyCuPlane, MATS.peekCover, MATS.peekRail].forEach(mat => {
+            mat.wireframe = xrayEnabled;
+        });
+    };
+
+    // Reset blade transforms between modes
+    function resetAllTransforms() {
+        bladeRoot.position.set(0, 0, 0);
+        bladeRoot.rotation.set(0, 0, 0);
+        bladeRoot.scale.set(1, 1, 1);
+        restoreAllVisibility();
+        applyExplosionFactor(0);
+        flowPoints.visible = false;
+        ouroborosLabGroup.visible = false;
+        bioPointLight.intensity = 0.0;
+
+        dieMeshes.forEach(m => {
+            m.position.copy(m.userData.homePos);
+            m.rotation.set(0, 0, 0);
+        });
+        ejectableBotMeshes.forEach(m => {
+            m.position.copy(m.userData.homePos);
+            m.rotation.set(0, 0, 0);
+        });
+        indiumGroup.scale.set(1, 1, 1);
+        heatsinksGroup.position.set(0, 0, heatsinksGroup.userData.baseZ);
+        copperLayerGroups.forEach(g => { g.scale.set(1, 1, 1); g.visible = true; });
+    }
+
+    // 8-STAGE FACTORY ASSEMBLY DESCRIPTIONS
+    const ASSEMBLY_STAGES = [
+        { badge: 'OP 1/8 · FP-01', fr: 'Pressage sous Vide (15 mbar · 195°C) des 10 Couches Isola P95 & 4× 4oz Cu', en: '10-Layer Isola P95 & 4× 4oz Heavy Cu Vacuum Lamination (15 mbar · 195°C)' },
+        { badge: 'OP 2/8 · FP-01', fr: 'Perçage CNC des 4 752 Vias Ø0.35mm, Planarisation VIPPO & Finition ENEPIG', en: '4,752× Ø0.35mm Power Vias Drilling, VIPPO Planarization & ENEPIG Finish' },
+        { badge: 'OP 3/8 · FP-03', fr: 'Passe 1 SMT Face B (SN100C Type 4) : 16 Inductances, X8R/Ta 150°C, FPGA & Clamps', en: 'Pass 1 Bottom SMT (Type 4 SN100C): 16 Inductors, 150°C X8R/Ta, FPGA & Clamps' },
+        { badge: 'OP 4/8 · FP-03', fr: 'Passe 2 Flip-Chip Face A (Step-Stencil 75µm Type 5) : 132 Bare-Die 3nm & 48 GaN', en: 'Pass 2 Top Flip-Chip (75µm Step-Stencil): 132× 3nm Bare Dies & 48× GaN WLCSPs' },
+        { badge: 'OP 5/8 · FP-04', fr: 'Dépose Boîte à Gants N2 des 132 Préformes d’Indium Pur 99.99% (100 µm)', en: 'N2 Glovebox Placement of 132× Pure 4N Indium 100 µm TIM Preforms' },
+        { badge: 'OP 6/8 · FP-04', fr: 'Pose des 132 Dissipateurs Cuivre Poreux OFHC (58% Porosité · Flash Ni/Au)', en: 'Placement of 132× H2-Sintered Porous OFHC Copper Heatsinks (91.6 cm²/die)' },
+        { badge: 'OP 7/8 · FP-04', fr: 'Serrage Ressorts Belleville (380 kPa · Nord-Lock) & Diffusion Vide 151.0°C (C-SAM ≤3%)', en: 'Belleville Spring Clamping (380 kPa) & 151.0°C Solid-State Vacuum Wetting' },
+        { badge: 'OP 8/8 · FP-05', fr: 'Fermeture Capot Guidé PEEK 450G, Pied Zéro-Arc Barklip/SPT08 & Accostage POD-125', en: 'PEEK 450G Manifold Sealing, Zero-Arc Barklip/SPT08 Foot & POD-125 Docking' }
+    ];
+
+    function updateAssemblyAnimation(p) {
+        // p in [0, 1] mapped across 8 stages
+        const stFloat = p * 8.0;
+        const stIdx = Math.min(7, Math.floor(stFloat));
+        const loc = Math.min(1.0, stFloat - stIdx);
+        const stInfo = ASSEMBLY_STAGES[stIdx];
+
+        document.getElementById('assy-stage-badge').textContent = stInfo.badge;
+        document.getElementById('assy-stage-title').textContent = (currentLang === 'fr') ? stInfo.fr : stInfo.en;
+        document.getElementById('assy-stage-sub').textContent = `${Math.round(p * 100)}% Completed`;
+
+        // Stage 0: 10 layers press together from exploded state
+        const pressSpread = (stIdx === 0) ? (1.0 - loc) * 0.75 : 0.0;
+        copperLayerGroups.forEach(g => {
+            g.visible = true;
+            g.position.z = g.userData.baseZ + g.userData.explodeFactor * pressSpread;
+        });
+
+        // Stage 1: 4,752 Vias appear
+        viaGroup.visible = (stIdx >= 1);
+        viaInst.scale.z = (stIdx === 1) ? Math.max(0.05, loc) : 1.0;
+
+        // Stage 2: Face B SMT components fly onto L10_BOT
+        passivesBotGroup.visible = controlBotGroup.visible = (stIdx >= 2);
+        const botOffset = (stIdx === 2) ? (1.0 - loc) * -9.0 : 0.0;
+        passivesBotGroup.position.z = passivesBotGroup.userData.baseZ + botOffset;
+        controlBotGroup.position.z = controlBotGroup.userData.baseZ + botOffset;
+
+        // Stage 3: Face A 132 Bare-Dies & 16-Ph GaN land onto L1_TOP
+        diesGroup.visible = ganTopGroup.visible = (stIdx >= 3);
+        const dieOffset = (stIdx === 3) ? (1.0 - loc) * 9.0 : 0.0;
+        diesGroup.position.z = diesGroup.userData.baseZ + dieOffset;
+        ganTopGroup.position.z = ganTopGroup.userData.baseZ + dieOffset;
+
+        // Stage 4: 132 Pure Indium 100µm preforms descend
+        indiumGroup.visible = (stIdx >= 4);
+        indiumGroup.position.z = indiumGroup.userData.baseZ + ((stIdx === 4) ? (1.0 - loc) * 8.0 : 0.0);
+
+        // Stage 5: 132 Porous OFHC Copper blocks descend
+        heatsinksGroup.visible = (stIdx >= 5);
+        heatsinksGroup.position.z = heatsinksGroup.userData.baseZ + ((stIdx === 5) ? (1.0 - loc) * 10.0 : 0.0);
+
+        // Stage 6: 66 Belleville spring clamps + Dorsal Backplate clamp down
+        bellevilleGroup.visible = backplateGroup.visible = (stIdx >= 6);
+        const clampOff = (stIdx === 6) ? (1.0 - loc) * 8.0 : 0.0;
+        bellevilleGroup.position.z = bellevilleGroup.userData.baseZ + clampOff;
+        backplateGroup.position.z = backplateGroup.userData.baseZ - clampOff;
+
+        // Stage 7: PEEK Manifold, Frame, Blind-Mate Foot & lowering into POD-125 dock
+        peekManifoldGroup.visible = peekFrameGroup.visible = blindMateGroup.visible = (stIdx >= 7);
+        const hoodOff = (stIdx === 7) ? (1.0 - loc) * 11.0 : 0.0;
+        peekManifoldGroup.position.z = peekManifoldGroup.userData.baseZ + hoodOff;
+        bladeRoot.position.y = (stIdx === 7) ? (1.0 - loc) * 3.5 : 0.0;
+    }
+
+    // OUROBOROS 5-STAGE END-OF-LIFE DE-MANUFACTURING DESCRIPTIONS
+    const OUROBOROS_STAGES = [
+        { badge: 'PALIER 0 · 80°C', fr: 'Égouttage Gravitaire Jeffreys 90 s (13.2 g à 3.8 cSt) & Régénération Ester sur Biochar', en: 'Stage 0: 90s Jeffreys Viscous Drip-Off (13.2 g @ 3.8 cSt) & Biochar Ester Regeneration' },
+        { badge: 'PALIER 1 · 165°C', fr: 'Dévissage PEEK/Belleville & Drain Capillaire N2/HCOOH de l’Indium Pur 4N (99.8% · SN100C Intact)', en: 'Stage 1 (165°C N2/HCOOH): Mechanical Unclamping, 99.8% Liquid 4N Indium Drain & Intact OFHC Lift' },
+        { badge: 'PALIER 2 · 235°C', fr: 'Tambour Centrifuge 450 tr/min (45 g) : Éjection Radiale SN100C (0% Ag) & des 132 Bare-Dies Intacts', en: 'Stage 2 (235°C · 450 RPM Centrifuge): Radial Ejection of SN100C & 132 Intact Bare-Die ASICs' },
+        { badge: 'PALIER 3A · 65°C', fr: 'Bioréacteur Thermophile Sulfolobus metallicus (48 h, ×9.38) & Électrodéposition Cathode Cu 99.992%', en: 'Stage 3A (65°C Sulfolobus CSTR, 48h): 99.6% PCB Copper Bioleaching & 99.992% Electrowinning' },
+        { badge: 'PALIERS 3B & 4', fr: 'Lixiviation Douce GlyCat Sans Cyanure (99.2% Or/Pd) & Shotcrete Géopolymère E-Glass (50.7 MPa)', en: 'Stages 3B & 4: Cyanide-Free GlyCat Gold Elution (99.2%) & 50.7 MPa E-Glass Mine Shotcrete' }
+    ];
+
+    function updateOuroborosAnimation(p, timeSec) {
+        ouroborosLabGroup.visible = true;
+        const stFloat = p * 5.0;
+        const stIdx = Math.min(4, Math.floor(stFloat));
+        const loc = Math.min(1.0, stFloat - stIdx);
+        const info = OUROBOROS_STAGES[stIdx];
+
+        document.getElementById('ouro-stage-badge').textContent = info.badge;
+        document.getElementById('ouro-stage-title').textContent = (currentLang === 'fr') ? info.fr : info.en;
+        document.getElementById('ouro-stage-sub').textContent = `Bouclage Matière : ${(57.4 + 42.18 * p).toFixed(2)}% / 99.58%`;
+
+        // Default visibility resets
+        vatCyl.visible = (stIdx >= 3);
+        cuCathodePlate.visible = (stIdx >= 3);
+        goldIngot.visible = shotcreteBlock.visible = (stIdx >= 4);
+        indiumDrops.visible = (stIdx === 0 || stIdx === 1);
+
+        if (stIdx === 0) {
+            // Stage 0: Blade lifted + dripping ester droplets downward
+            bladeRoot.position.y = 4.0 * loc;
+            bladeRoot.rotation.set(0, 0, 0);
+            peekManifoldGroup.visible = bellevilleGroup.visible = heatsinksGroup.visible = true;
+            indiumDrops.material.color.setHex(0x38bdf8);
+        } else if (stIdx === 1) {
+            // Stage 1 (165°C): PEEK cover, Belleville clamps & 132 Porous OFHC Copper blocks lift cleanly off intact; molten silvery Indium drains!
+            bladeRoot.position.y = 4.0;
+            peekManifoldGroup.position.z = peekManifoldGroup.userData.baseZ + loc * 22.0;
+            bellevilleGroup.position.z = bellevilleGroup.userData.baseZ + loc * 18.0;
+            backplateGroup.position.z = backplateGroup.userData.baseZ - loc * 16.0;
+            heatsinksGroup.position.y = loc * 16.0;
+            heatsinksGroup.position.z = heatsinksGroup.userData.baseZ + loc * 9.0;
+            peekManifoldGroup.visible = bellevilleGroup.visible = backplateGroup.visible = (loc < 0.92);
+            heatsinksGroup.visible = (loc < 0.96);
+            indiumGroup.scale.set(1, Math.max(0.02, 1.0 - loc), 1);
+            indiumDrops.material.color.setHex(0xf8fafc); // Molten silvery 4N Indium!
+        } else if (stIdx === 2) {
+            // Stage 2 (235°C Centrifuge @ 450 RPM): Bare PCB spins around Y axis while 132 Bare-Dies & passives eject radially!
+            peekManifoldGroup.visible = bellevilleGroup.visible = backplateGroup.visible = heatsinksGroup.visible = indiumGroup.visible = false;
+            blindMateGroup.visible = peekFrameGroup.visible = false;
+            bladeRoot.position.y = 3.0;
+            bladeRoot.rotation.y = timeSec * 11.0; // Fast centrifugal spin!
+
+            dieMeshes.forEach(m => {
+                m.position.copy(m.userData.homePos).addScaledVector(m.userData.ejectVec, loc);
+                m.rotation.x = loc * 6.0;
+            });
+            ejectableBotMeshes.forEach(m => {
+                m.position.copy(m.userData.homePos).addScaledVector(m.userData.ejectVec, loc);
+            });
+            ganTopGroup.visible = controlBotGroup.visible = (loc < 0.65);
+        } else if (stIdx === 3) {
+            // Stage 3A (65°C Sulfolobus Bioleaching): Bare 10L Isola P95 descends into glowing green CSTR vat; copper dissolves & 99.992% Cu cathode grows!
+            peekManifoldGroup.visible = bellevilleGroup.visible = backplateGroup.visible = heatsinksGroup.visible = indiumGroup.visible = false;
+            diesGroup.visible = ganTopGroup.visible = passivesBotGroup.visible = controlBotGroup.visible = blindMateGroup.visible = peekFrameGroup.visible = false;
+            bladeRoot.rotation.y = timeSec * 1.2;
+            bladeRoot.position.y = 3.0 - loc * 15.0;
+            bioPointLight.intensity = 2.2;
+
+            // Copper layers dissolve progressively while pure electrowon Copper cathode grows
+            const remainScale = Math.max(0.12, 1.0 - loc * 0.85);
+            copperLayerGroups.forEach(g => g.scale.set(remainScale, remainScale, 1));
+            cuCathodePlate.scale.set(1, Math.max(0.1, loc), Math.max(0.2, loc));
+        } else {
+            // Stage 3B & 4: GlyCat Gold/Pd recovery + 50.7 MPa E-Glass Geopolymer Shotcrete cube crystallizes!
+            peekManifoldGroup.visible = bellevilleGroup.visible = backplateGroup.visible = heatsinksGroup.visible = indiumGroup.visible = false;
+            diesGroup.visible = ganTopGroup.visible = passivesBotGroup.visible = controlBotGroup.visible = blindMateGroup.visible = peekFrameGroup.visible = false;
+            copperLayerGroups.forEach(g => { g.visible = false; });
+            viaGroup.visible = false;
+            bioPointLight.intensity = 1.4;
+            cuCathodePlate.scale.set(1, 1, 1);
+            goldIngot.scale.setScalar(Math.max(0.1, loc));
+            shotcreteBlock.scale.setScalar(Math.max(0.1, loc));
+            goldIngot.rotation.y = timeSec * 1.5;
+            shotcreteBlock.rotation.y = -timeSec * 0.8;
+        }
+    }
+
+    // MODE 3: 90.0°C IMMERSION & ZERO-ARC ROBOTIC EXTRACTION (Z = 0 -> 20.0 mm)
+    function updateZeroArcOperation(zLiftMm) {
+        // 10 mm = 1.0 Three.js unit
+        bladeRoot.position.y = zLiftMm / 10.0;
+        const lbl = document.getElementById('lbl-zlift-mm');
+        const kpiArc = document.getElementById('hud-kpi-arc');
+        const kpiPwr = document.getElementById('hud-kpi-power');
+
+        if (zLiftMm === 0) {
+            const pKw = fcasActive ? '0.92 kW (FCAS)' : '5.00 kW · 427.8 TH/s';
+            lbl.textContent = `0.0 mm · ${pKw}`;
+            kpiArc.textContent = fcasActive ? '95.0 A · FCAS SHED' : '521.6 A · LOCKED';
+            kpiArc.className = 'text-emerald-400 font-bold';
+            kpiPwr.textContent = pKw;
+        } else if (zLiftMm < 3.5) {
+            lbl.textContent = `${zLiftMm.toFixed(1)} mm · NIV.1 LATCH CUT (0.0 A)`;
+            kpiArc.textContent = '0.000 A · LATCH CUT';
+            kpiArc.className = 'text-amber-300 font-bold';
+            kpiPwr.textContent = '0.00 kW · SAFE';
+        } else if (zLiftMm < 7.0) {
+            lbl.textContent = `${zLiftMm.toFixed(1)} mm · NIV.2 SHORT-PIN KILL_N OPEN (2.4 µs Cut!)`;
+            kpiArc.textContent = '0.000 A · KILL_N OPEN';
+            kpiArc.className = 'text-orange-400 font-bold';
+            kpiPwr.textContent = '0.00 kW · DEAD BUS';
+        } else if (zLiftMm < 11.5) {
+            lbl.textContent = `${zLiftMm.toFixed(1)} mm · 48V JAWS OPEN AT 0.000 A (0.00 J ARC!)`;
+            kpiArc.textContent = '0.00 J ARC · 48V OPEN';
+            kpiArc.className = 'text-cyan-300 font-bold';
+            kpiPwr.textContent = '0.00 kW · ZERO-ARC';
+        } else {
+            lbl.textContent = `${zLiftMm.toFixed(1)} mm · SPT08 DRY-BREAK SEALED (<0.02 mL)`;
+            kpiArc.textContent = 'SPT08 DRY-SEALED';
+            kpiArc.className = 'text-purple-300 font-bold';
+            kpiPwr.textContent = 'DRIP-OFF 90s (13.2g)';
+        }
+    }
+
+    document.getElementById('slider-zlift').addEventListener('input', e => {
+        autoExtractAnim = false;
+        const zMm = parseInt(e.target.value, 10) / 10.0;
+        updateZeroArcOperation(zMm);
+    });
+
+    window.triggerAutoExtractionDemo = function() {
+        autoExtractAnim = true;
+        document.getElementById('slider-zlift').value = 0;
+        selectSubsystem('BLINDMATE_ZEROARC');
+    };
+
+    window.toggleFcasCurtail = function() {
+        fcasActive = !fcasActive;
+        document.getElementById('btn-fcas').classList.toggle('bg-red-500/30', fcasActive);
+        const zMm = parseInt(document.getElementById('slider-zlift').value, 10) / 10.0;
+        updateZeroArcOperation(zMm);
+    };
+
+    // TIMELINE SCRUBBERS & MODE SWITCHER
+    document.getElementById('slider-assembly').addEventListener('input', e => {
+        isPlaying = false;
+        updatePlayButtonsUI();
+        timelineProgress = parseInt(e.target.value, 10) / 1000.0;
+        updateAssemblyAnimation(timelineProgress);
+    });
+
+    document.getElementById('slider-ouroboros').addEventListener('input', e => {
+        isPlaying = false;
+        updatePlayButtonsUI();
+        timelineProgress = parseInt(e.target.value, 10) / 1000.0;
+        resetAllTransforms();
+        updateOuroborosAnimation(timelineProgress, performance.now() * 0.001);
+    });
+
+    function updatePlayButtonsUI() {
+        const txt = isPlaying ? '⏸ PAUSE' : '▶ PLAY';
+        document.getElementById('btn-play-assy').textContent = txt;
+        document.getElementById('btn-play-ouro').textContent = isPlaying ? '⏸ PAUSE' : '▶ PLAY OUROBOROS';
+    }
+
+    window.togglePlayTimeline = function() {
+        isPlaying = !isPlaying;
+        if (isPlaying && timelineProgress >= 0.995) {
+            timelineProgress = 0.0;
+            resetAllTransforms();
+        }
+        updatePlayButtonsUI();
+    };
+
+    window.switchStudioMode = function(newMode) {
+        studioMode = newMode;
+        isPlaying = false;
+        autoExtractAnim = false;
+        updatePlayButtonsUI();
+        resetAllTransforms();
+
+        ['explode', 'assembly', 'operation', 'ouroboros'].forEach(m => {
+            document.getElementById(`tab-mode-${m}`).classList.toggle('active', m === newMode);
+            document.getElementById(`ctrl-mode-${m}`).classList.toggle('hidden', m !== newMode);
+        });
+
+        if (newMode === 'explode') {
+            const pct = parseInt(document.getElementById('slider-explode').value, 10);
+            applyExplosionFactor(pct / 100.0);
+        } else if (newMode === 'assembly') {
+            timelineProgress = 0.0;
+            document.getElementById('slider-assembly').value = 0;
+            isPlaying = true;
+            updatePlayButtonsUI();
+            updateAssemblyAnimation(0.0);
+        } else if (newMode === 'operation') {
+            flowPoints.visible = true;
+            if (!heatmapEnabled) toggleThermalHeatmap();
+            document.getElementById('slider-zlift').value = 0;
+            updateZeroArcOperation(0.0);
+        } else if (newMode === 'ouroboros') {
+            if (heatmapEnabled) toggleThermalHeatmap();
+            timelineProgress = 0.0;
+            document.getElementById('slider-ouroboros').value = 0;
+            isPlaying = true;
+            updatePlayButtonsUI();
+            updateOuroborosAnimation(0.0, 0);
+        }
+    };
+
+    // Language & Responsive HUD Controls
+    window.setLanguage = function(lang) {
+        currentLang = lang;
+        document.body.className = `lang-${lang}`;
+        document.getElementById('btn-lang-fr').className = lang === 'fr'
+            ? 'px-2.5 py-1 bg-amber-500/25 text-amber-300 font-bold'
+            : 'px-2.5 py-1 bg-slate-900/80 text-slate-400 hover:text-white';
+        document.getElementById('btn-lang-en').className = lang === 'en'
+            ? 'px-2.5 py-1 bg-amber-500/25 text-amber-300 font-bold'
+            : 'px-2.5 py-1 bg-slate-900/80 text-slate-400 hover:text-white';
+        updateInspectorHUD(selectedDbKey, null);
+        if (studioMode === 'assembly') updateAssemblyAnimation(timelineProgress);
+        if (studioMode === 'ouroboros') updateOuroborosAnimation(timelineProgress, performance.now() * 0.001);
+    };
+
+    document.getElementById('btn-reset-cam').addEventListener('click', () => {
+        camera.position.set(34, 6, 48);
+        controls.target.set(0, -1, 0);
+        controls.update();
+    });
+
+    document.getElementById('btn-toggle-inspector').addEventListener('click', () => {
+        const dr = document.getElementById('inspector-drawer');
+        dr.classList.toggle('hidden');
+        dr.classList.toggle('flex');
+    });
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // =========================================================================
+    // 7. MAIN 60-FPS ANIMATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+
+    function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.getElapsedTime();
+
+        // 1. Timeline Progression (Mode 2 Assembly or Mode 4 Ouroboros)
+        if (isPlaying && (studioMode === 'assembly' || studioMode === 'ouroboros')) {
+            const speed = (studioMode === 'assembly') ? 0.055 : 0.048;
+            timelineProgress = Math.min(1.0, timelineProgress + dt * speed);
+
+            if (studioMode === 'assembly') {
+                document.getElementById('slider-assembly').value = Math.round(timelineProgress * 1000);
+                updateAssemblyAnimation(timelineProgress);
+            } else {
+                document.getElementById('slider-ouroboros').value = Math.round(timelineProgress * 1000);
+                updateOuroborosAnimation(timelineProgress, elapsed);
+            }
+
+            if (timelineProgress >= 1.0) {
+                isPlaying = false;
+                updatePlayButtonsUI();
+            }
+        } else if (studioMode === 'ouroboros') {
+            // Keep centrifuge / ingots gently animating when paused on a stage
+            updateOuroborosAnimation(timelineProgress, elapsed);
+        }
+
+        // 2. Mode 3: Laminar Polyol Ester Particle Flow (68.0°C -> 90.0°C) & Auto Hot-Unlatch Demo
+        if (studioMode === 'operation') {
+            const zSlider = document.getElementById('slider-zlift');
+            let zMm = parseInt(zSlider.value, 10) / 10.0;
+
+            if (autoExtractAnim) {
+                zMm = Math.min(20.0, zMm + dt * 4.5); // Smooth slow-motion lift to observe 0.4 -> 3.5 -> 7.0 -> 11.5 mm gates
+                zSlider.value = Math.round(zMm * 10);
+                updateZeroArcOperation(zMm);
+                if (zMm >= 20.0) autoExtractAnim = false;
+            }
+
+            // Flow stops once Stäubli SPT08 dry-break valves seal at Z >= 11.5 mm
+            const flowSpeed = (zMm >= 11.5) ? 0.0 : (fcasActive ? 5.5 : 13.5);
+            const posArr = flowGeo.attributes.position.array;
+            const colArr = flowGeo.attributes.color.array;
+            const cTmp = new THREE.Color();
+
+            for (let i = 0; i < FLOW_COUNT; i++) {
+                let y = posArr[i * 3 + 1] + dt * flowSpeed;
+                if (y > 23.0) y = -23.0;
+                posArr[i * 3 + 1] = y;
+                // Color gradient from 68°C cool cyan-blue at bottom (-23) to 90.0°C golden-amber at top (+23)
+                const frac = (y + 23.0) / 46.0;
+                cTmp.setHSL(0.54 * (1.0 - frac) + 0.07 * frac, 0.96, 0.54);
+                colArr[i * 3] = cTmp.r;
+                colArr[i * 3 + 1] = cTmp.g;
+                colArr[i * 3 + 2] = cTmp.b;
+            }
+            flowGeo.attributes.position.needsUpdate = true;
+            flowGeo.attributes.color.needsUpdate = true;
+        }
+
+        // 3. Mode 4: Falling droplets animation (Stage 0 Ester drip-off & Stage 1 165°C molten Indium drain)
+        if (studioMode === 'ouroboros' && indiumDrops.visible) {
+            const dArr = dropGeo.attributes.position.array;
+            for (let i = 0; i < DROP_COUNT; i++) {
+                dArr[i * 3 + 1] -= dt * 14.0;
+                if (dArr[i * 3 + 1] < -24.0) dArr[i * 3 + 1] = 16.0;
+            }
+            dropGeo.attributes.position.needsUpdate = true;
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+    }
+
+    // Boot Studio on Window Load
+    window.onload = function() {
+        buildQuickSelectList();
+        updateInspectorHUD('GLOBAL_BLADE', null);
+        applyExplosionFactor(0.28);
+        animate();
+    };
+    </script>
+</body>
+</html>

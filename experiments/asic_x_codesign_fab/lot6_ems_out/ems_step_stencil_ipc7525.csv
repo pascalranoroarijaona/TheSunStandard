@@ -1,0 +1,11 @@
+pass_side,component_family,powder_type,stencil_t_um,aperture_um,area_ratio_ipc7525,five_ball_ratio,wet_vol_per_pad_nl,pads_per_blade,sn100c_alloy_mass_g,ipc7525_pass
+Pass1_Bot_L10,FPGA CertusPro-NX BGA256 (0.8mm pitch),Type 4 (20-38µm),120.0,Ø400,0.833,10.53,13.873,256,0.01,True
+Pass1_Bot_L10,33x Isolateurs SiO2 + 32x Clamps Actifs,Type 4 (20-38µm),120.0,280x650,0.815,7.37,20.093,580,0.04,True
+Pass1_Bot_L10,112x MLCC X8R 1210 (Ouverture Home-Plate anti-tombstone),Type 4 (20-38µm),120.0,950x2200,2.765,25.0,230.736,224,0.19,True
+Pass1_Bot_L10,16x Tantale Polymère HT 150°C (7343),Type 4 (20-38µm),120.0,2200x2400,4.783,57.89,582.912,32,0.07,True
+Pass1_Bot_L10,16x Inductances 820nH 48A (Step-Up 150µm Fenêtré),Type 4 (20-38µm),150.0,3200x4200,6.054,84.21,1854.72,32,0.22,True
+Pass2_Top_L1,"132x Bare-Die 3nm Flip-Chip (0.40mm pitch, 144 bumps/die)",Type 5 (15-25µm),75.0,Ø220,0.733,8.8,2.623,19008,0.19,True
+Pass2_Top_L1,48x FETs GaN WLCSP EPC2053 (Barres LGA fractionnées),Type 5 (15-25µm),90.0,240x1050,1.085,9.6,20.866,192,0.01,True
+Pass2_Top_L1,16x Gate Drivers GaN QFN (LMG1210Q1),Type 5 (15-25µm),90.0,230x550,0.901,9.2,10.474,192,0.01,True
+Pass2_Top_L1,Connecteur Blind-Mate Barklip 48V (Step-Up 140µm Grille 65%),Type 5 (15-25µm),140.0,2600x4800,6.023,104.0,1607.424,12,0.07,True
+Pass2_Preforms,Préformes SN100C (Barklip 150A + Busbars + Calottes Wafer SN100C),Preform 100% Metal,250.0,8500x12000,9.951,340.0,23460.0,224,38.89,True

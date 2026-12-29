@@ -1,0 +1,41 @@
+{
+  "blindmate_iso_gps_tolerance_audit": {
+    "monte_carlo_trials": 50000,
+    "worst_case_x_mm": 0.302,
+    "worst_case_y_mm": 0.282,
+    "worst_case_radial_mm": 0.413,
+    "rss_3sigma_radial_mm": 0.179,
+    "mc_99p99_percentile_radial_mm": 0.206,
+    "mc_max_observed_radial_mm": 0.218,
+    "spt08_allowable_float_mm": 0.7,
+    "barklip_allowable_float_mm": 1.0,
+    "process_capability_cpk_spt08": 6.82,
+    "process_capability_cpk_barklip": 10.01,
+    "zero_jam_guaranteed_worst_case": true
+  },
+  "zero_arc_extraction_kinematics_audit": {
+    "nominal_gantry_speed_mm_s": 50.0,
+    "z_unlatch_sensor_mm": 0.4,
+    "z_first_break_kill_pin_mm": 3.5,
+    "z_power_48v_separation_mm": 7.0,
+    "z_spt08_drybreak_seal_mm": 11.5,
+    "z_guide_pin_release_mm": 24.0,
+    "gan_turnoff_and_decay_time_us": 2.4,
+    "dead_bus_margin_at_50mm_s_ms": 70.0,
+    "dead_bus_margin_at_150mm_s_worst_case_ms": 23.33,
+    "current_at_48v_contact_open_a": 0.0,
+    "arc_energy_joules": 0.0
+  },
+  "fat_burnin_fcas_and_drip_audit": {
+    "soft_start_ramp_duration_s": 12.0,
+    "steady_state_t_out_c": 90.04,
+    "steady_state_power_kw": 5.023,
+    "fcas_power_drop_kw": 4.103,
+    "fcas_hardware_response_ms": 0.0024,
+    "fcas_end_to_end_scada_response_ms": 1.85,
+    "aemo_fast_fcas_requirement_ms": 1000.0,
+    "lemuria_internal_fcas_spec_ms": 10.0,
+    "drip_off_90s_ester_90c_g": 13.22,
+    "drip_off_90s_mineral_40c_g": 27.45
+  }
+}

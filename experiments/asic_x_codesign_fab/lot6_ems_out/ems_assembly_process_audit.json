@@ -1,0 +1,31 @@
+{
+  "stencil_ipc7525_audit": {
+    "all_apertures_pass_ipc7525": true,
+    "min_area_ratio_observed": 0.733,
+    "min_five_ball_ratio_observed": 7.37,
+    "calculated_sn100c_metal_mass_g": 39.71,
+    "target_lot2_sn100c_budget_g": 38.5
+  },
+  "reflow_10zone_n2_sn100c_audit": {
+    "solder_eutectic_c": 227.0,
+    "atmosphere_o2_ppm_max": 30,
+    "conveyor_speed_m_min": 0.83,
+    "max_heating_ramp_k_s": 1.81,
+    "soak_duration_155_195c_s": 62.0,
+    "tal_bare_die_above_227c_s": 61.0,
+    "tal_heavy_4oz_above_227c_s": 59.0,
+    "peak_bare_die_temp_c": 245.22,
+    "peak_heavy_4oz_temp_c": 244.0,
+    "max_delta_t_across_board_at_peak_k": 1.23,
+    "max_cooling_rate_k_s": -2.16,
+    "ipc_jstd020_and_sn100c_window_ok": true
+  },
+  "flipchip_cleavable_fatigue_audit": {
+    "die_dnp_mm": 4.95,
+    "effective_pcb_cte_xy_ppm_k": 13.4,
+    "n50_deep_cycles_68k_blade_x": 1273,
+    "n50_daily_vre_cycles_15k_blade_x": 22848,
+    "cumulative_miner_damage_10yr_85kh": 0.254,
+    "miner_reliability_pass_lt_0p5": true
+  }
+}

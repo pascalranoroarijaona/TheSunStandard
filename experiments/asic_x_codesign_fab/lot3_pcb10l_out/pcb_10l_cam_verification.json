@@ -1,0 +1,68 @@
+{
+  "board_outline_mm": "220.0 x 480.0 x 2.400 (±0.18 mm IPC Classe 3)",
+  "symmetry_and_warpage_clt": {
+    "total_thickness_um": 2400.0,
+    "total_thickness_mm": 2.4,
+    "total_copper_thickness_um": 910.0,
+    "is_exact_geometric_mirror": true,
+    "neutral_axis_z_um": 1200.0,
+    "nominal_bow_pct": 0.0,
+    "worst_case_3pct_cu_mismatch_bow_pct": 0.008,
+    "ipc_6012_class3_bow_limit_pct": 0.75,
+    "lemuria_blindmate_bow_limit_pct": 0.45,
+    "z_axis_expansion_25_to_245c_pct": 0.996
+  },
+  "controlled_impedances": [
+    {
+      "layer": "L1_TOP / L10_BOT (Microstrip enduit LPI)",
+      "reference_planes": "L2_GND1 / L9_GND2",
+      "signal_class": "50 Ω Single-Ended (Horloge réf / Télémétrie RF)",
+      "trace_width_um": 196.0,
+      "trace_spacing_um": 0.0,
+      "dielectric_h_um": 130.0,
+      "copper_t_um": 70.0,
+      "calculated_z_ohm": 50.7,
+      "tolerance_ohm": "±5.0 Ω (10%)"
+    },
+    {
+      "layer": "L3_SIG1 / L8_SIG2 (Stripline interne)",
+      "reference_planes": "L2_GND1 + L4_PWR1 (AC-GND)",
+      "signal_class": "50 Ω Single-Ended (PWM 16 phases GaN, Kill-Loop)",
+      "trace_width_um": 108.0,
+      "trace_spacing_um": 0.0,
+      "dielectric_h_um": 150.0,
+      "copper_t_um": 35.0,
+      "calculated_z_ohm": 50.47,
+      "tolerance_ohm": "±4.0 Ω (8%)"
+    },
+    {
+      "layer": "L3_SIG1 / L8_SIG2 (Stripline Différentielle)",
+      "reference_planes": "L2_GND1 + L4_PWR1 / L7_PWR4 + L9_GND2",
+      "signal_class": "95–100 Ω Différentiel (Chaîne SPI/Clk 33 domaines)",
+      "trace_width_um": 90.0,
+      "trace_spacing_um": 220.0,
+      "dielectric_h_um": 150.0,
+      "copper_t_um": 35.0,
+      "calculated_z_ohm": 95.88,
+      "tolerance_ohm": "±7.0 Ω (7%)"
+    }
+  ],
+  "heavy_copper_4oz_and_vias": {
+    "operating_current_a": 521.6,
+    "copper_temp_c": 95.0,
+    "etch_factor_4oz": 3.2,
+    "undercut_per_flank_um": 43.8,
+    "cam_artwork_width_compensation_um": 56.9,
+    "min_trace_space_4oz_um": "250 / 275 µm (finished)",
+    "via_drill_power_mm": 0.35,
+    "via_barrel_cu_um": 35.0,
+    "single_via_resistance_mohm": 0.741,
+    "power_vias_per_domain": 144,
+    "current_per_power_via_a": 3.62,
+    "via_temp_rise_immersed_4oz_k": 7.32,
+    "total_pcb_loop_resistance_mohm": 0.1432,
+    "total_ir_voltage_drop_mv": 74.7,
+    "ir_drop_pct_of_9v4_stack": 0.794,
+    "total_pcb_conduction_loss_w": 38.96
+  }
+}

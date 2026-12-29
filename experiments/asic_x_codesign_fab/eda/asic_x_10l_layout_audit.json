@@ -1,0 +1,21 @@
+{
+  "kicad_pcb_file": "asic_x_blade_10l_rev1.kicad_pcb",
+  "file_size_kb": 837.0,
+  "total_sexpr_lines": 9723,
+  "sexpr_parentheses_balanced": true,
+  "copper_layers_declared": 10,
+  "total_nets_declared": 168,
+  "total_bom_items_placed": 684,
+  "electrical_footprints_emitted": 415,
+  "power_vias_035mm_emitted": 4752,
+  "heavy_copper_4oz_staircase_zones": 34,
+  "thieving_balance_squares": 324,
+  "zero_arc_first_break_recess_mm": 3.5,
+  "drc_checks": {
+    "min_4oz_zone_clearance_mm": 0.275,
+    "even_odd_staircase_coplanar_overlap": false,
+    "peek_rail_keepout_10mm_clear": true,
+    "gantry_iso_eye_22mm_clear": true,
+    "zero_silkscreen_ink_enforced": true
+  }
+}

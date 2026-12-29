@@ -1,0 +1,13 @@
+{
+  "erc_passed": true,
+  "total_electrical_components": 415,
+  "total_active_nets": 281,
+  "total_pin_connections": 2081,
+  "single_pin_floating_nets": [],
+  "min_inter_domain_node_fanout": 14,
+  "gnd_pwr_pin_count": 196,
+  "vbus_48v_pin_count": 67,
+  "vhash_9v4_pin_count": 40,
+  "kicad_netlist_file": "asic_x_blade_10l_rev1.net",
+  "netlist_size_kb": 174.0
+}

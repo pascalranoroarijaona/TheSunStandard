@@ -1,0 +1,22 @@
+idx,cam_name,category,material_spec,cu_oz_nominal,thickness_um,cu_fill_ratio,dk_1ghz,df_1ghz,e_modulus_gpa,cte_xy_ppm_k,cte_z_ppm_k,role_summary
+0,SM_TOP,Mask,Taiyo PSR-4000 GP01 HF,0.0,22.0,0.0,3.6,0.022,3.5,55.0,60.0,"Vernis LPI sans halogène (<150 ppm Br/Cl), ouvertures NSMD Flip-Chip"
+1,L1_TOP,Copper,ED Cu 1oz + Plating + ENEPIG,2.0,70.0,0.68,1.0,0.0,117.0,16.8,16.8,"132x Bare-Die 3nm Flip-Chip, 16x demi-ponts GaN EPC2053, Barklip 48V"
+2,PP_1_2,Prepreg,"Isola P95 HF (2x 1080, RC65%)",0.0,130.0,0.0,3.78,0.014,21.0,14.2,42.0,Diélectrique RF externe contrôlé 50Ω / isolation GaN dV/dt
+3,L2_GND1,Copper,Isola HTE Cu 2oz,2.0,70.0,0.88,1.0,0.0,117.0,16.8,16.8,Plan de masse continu RF & bouclier courant de Foucault sous boucles GaN
+4,CORE_2_3,Core,Isola P95 HF Core (0.150mm),0.0,150.0,0.0,3.92,0.013,24.5,13.0,38.0,"Âme rigide haute Tg (210°C), barrière mécanique supérieure"
+5,L3_SIG1,Copper,Isola HTE Cu 1oz,1.0,35.0,0.52,1.0,0.0,117.0,16.8,16.8,Stripline 95Ω Diff SPI/Clk (33 domaines) + Paires Kelvin V_dom[0..32]
+6,PP_3_4,Prepreg,Isola P95 HF (2x 2116 HR60%),0.0,150.0,0.0,3.84,0.014,22.0,13.8,41.0,Prepreg haute résine comblant les sillons de gravure 140µm de L4
+7,L4_PWR1,Copper,Heavy Cu 4oz Very-Low-Profile,4.0,140.0,0.84,1.0,0.0,117.0,16.8,16.8,"Polygones Escalier Domaines PAIRS (D0->D2..D32, 522A) + Bus 48V Nord"
+8,CORE_4_5,Core,Isola P95 HF Core (0.180mm),0.0,180.0,0.0,3.95,0.013,25.0,12.8,38.0,Âme centrale d'isolation puissance (>3.2 kV tenue diélectrique)
+9,L5_PWR2,Copper,Heavy Cu 4oz Very-Low-Profile,4.0,140.0,0.86,1.0,0.0,117.0,16.8,16.8,Plan massif Retour GND_PWR & VHASH_RET (couplage planaire faible L avec L6)
+10,PP_5_6,Prepreg,Isola P95 HF (2x 2116 + 1080),0.0,226.0,0.0,3.86,0.014,22.5,13.6,40.0,PLAN DE SYMÉTRIE MIROIR EXACT (Z_neutre = 1200.0 µm)
+11,L6_PWR3,Copper,Heavy Cu 4oz Very-Low-Profile,4.0,140.0,0.86,1.0,0.0,117.0,16.8,16.8,"Plan massif Rail VHASH_9V4 (sortie sommée des 16 phases GaN, 522A)"
+12,CORE_6_7,Core,Isola P95 HF Core (0.180mm),0.0,180.0,0.0,3.95,0.013,25.0,12.8,38.0,Âme centrale d'isolation puissance (Miroir exact de CORE_4_5)
+13,L7_PWR4,Copper,Heavy Cu 4oz Very-Low-Profile,4.0,140.0,0.84,1.0,0.0,117.0,16.8,16.8,"Polygones Escalier Domaines IMPAIRS (D1->D3..D33, 522A) + Bus 48V Sud"
+14,PP_7_8,Prepreg,Isola P95 HF (2x 2116 HR60%),0.0,150.0,0.0,3.84,0.014,22.0,13.8,41.0,Prepreg haute résine sur gravures 140µm de L7 (Miroir de PP_3_4)
+15,L8_SIG2,Copper,Isola HTE Cu 1oz,1.0,35.0,0.52,1.0,0.0,117.0,16.8,16.8,"PMBus, 16x PWM GaN, PT1000 Ester, Boucle Zéro-Arc STRATUM_KILL_N"
+16,CORE_8_9,Core,Isola P95 HF Core (0.150mm),0.0,150.0,0.0,3.92,0.013,24.5,13.0,38.0,Âme rigide haute Tg (Miroir exact de CORE_2_3)
+17,L9_GND2,Copper,Isola HTE Cu 2oz,2.0,70.0,0.88,1.0,0.0,117.0,16.8,16.8,Plan de masse continu secondaire & drainage thermique face B (Miroir L2)
+18,PP_9_10,Prepreg,"Isola P95 HF (2x 1080, RC65%)",0.0,130.0,0.0,3.78,0.014,21.0,14.2,42.0,Diélectrique externe contrôlé face B (Miroir exact de PP_1_2)
+19,L10_BOT,Copper,ED Cu 1oz + Plating + ENEPIG,2.0,70.0,0.68,1.0,0.0,117.0,16.8,16.8,"Banque Caps X8R/Ta 150°C, Inductances planaires, FPGA CertusPro-NX"
+20,SM_BOT,Mask,Taiyo PSR-4000 GP01 HF,0.0,22.0,0.0,3.6,0.022,3.5,55.0,60.0,Vernis LPI sans halogène + gravure matricielle laser QR traçabilité

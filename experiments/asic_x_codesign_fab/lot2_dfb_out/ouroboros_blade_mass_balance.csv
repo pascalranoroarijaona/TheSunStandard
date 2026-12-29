@@ -1,0 +1,15 @@
+fraction_materielle,palier_ouroboros,masse_initiale_g,taux_recuperation_pct,masse_valorisee_g,perte_residuelle_g,exutoire_boucle_fermee
+Ester Polyol (Film résiduel),Palier 0 : Égouttage 80°C + Filtration Biochar,14.5,99.2,14.384,0.116,Réinjecté cuve POD-125
+Cuivre OFHC Poreux (132 Dissipateurs),Palier 1 : Dépose mécanique à 165°C,1140.0,99.9,1138.86,1.14,Réemploi direct Gen-2 après décapage citrique
+Indium Pur 99.99% (132 TIM 100µm),Palier 1 : Refusion capillaire N2 165°C,6.97,99.8,6.956,0.014,Relaminé en feuilles TIM 100µm
+Glissières PEEK + Inox 316L/A4 + SPT08,Palier 1 : Démontage mécanique sans colle,410.0,99.9,409.59,0.41,Réemploi direct châssis Blade-X
+"Brasure Eutectique SN100C (0% Pb, 0% Ag)",Palier 2 : Tambour centrifuge N2 235°C,38.5,98.8,38.038,0.462,Refondue en pâte SMT Type 4
+132x Bare-Die Silicium 3nm SHA-256,Palier 2 : Tri optique post-centrifugation,15.8,99.5,15.721,0.079,Re-binning secondaire ou raffinage Si
+Puces GaN EPC2053 + FPGA + Régulateurs,Palier 2 : Dépopulement intact 235°C,14.2,98.5,13.987,0.213,Test & réemploi secondaire / filière métaux
+Condensateurs X8R / Tantale 150°C,Palier 2 : Dépopulement intact 235°C,162.0,99.0,160.38,1.62,Récupération Ta / BaTiO3 / Cu
+Cuivre PCB 10 Couches (4x 4oz + 6L),Palier 3A : Biolixiviation Sulfolobus 65°C (48h),618.4,99.6,615.926,2.474,Électrodéposition cathode Cu 99.99%
+Nickel Chimique ENEPIG (Ni-P),Palier 3A : Co-lixiviation acide + précipitation,1.38,97.5,1.345,0.034,Sulfate de nickel industriel
+Or Immersion ENEPIG (Au),Palier 3B : Lixiviation alcaline GlyCat 55°C (24h),0.039,99.2,0.039,0.0,Adsorption charbon actif -> Or 99.95%
+Palladium Chimique ENEPIG (Pd),Palier 3B : Lixiviation alcaline GlyCat 55°C (24h),0.049,98.6,0.048,0.001,Précipitation sélective Pd
+Fibre de Verre E-Glass (Silice/Alumine),Palier 4 : Broyat lavé -> Béton Géopolymère,180.5,99.5,179.597,0.903,Renfort Shotcrete galeries minières (-25m)
+Résine Isola P95 Sans Halogène (Inerte),Palier 4 : Charge organique inerte encapsulée,110.7,96.5,106.826,3.874,Charge inerte Shotcrete / Pyrolyse propre

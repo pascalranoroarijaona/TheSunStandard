@@ -1,0 +1,20 @@
+{
+  "blade_total_mass_g": 2713.04,
+  "blade_recovered_valorized_mass_g": 2701.7,
+  "overall_circularity_yield_pct": 99.58,
+  "strategic_metals_input_g": 1805.34,
+  "strategic_metals_recovered_g": 1801.21,
+  "strategic_metals_recovery_pct": 99.77,
+  "direct_reuse_without_chemistry_g": 1556.96,
+  "electrical_energy_per_blade_recycled_kwh": 2.62,
+  "free_90c_waste_heat_used_per_blade_kwh_th": 3.8,
+  "smelter_co2_avoided_vs_pyrometallurgy_kg": 14.8,
+  "kinetics_checkpoints": {
+    "cu_48h_blade_x_65c_pct": 99.65,
+    "cu_48h_mesophile_30c_pct": 59.346,
+    "cu_48h_sac305_ag_inhibited_pct": 64.833,
+    "cu_48h_fr4_brominated_pct": 0.348,
+    "au_24h_glycat_55c_pct": 99.2,
+    "pd_24h_glycat_55c_pct": 98.6
+  }
+}
