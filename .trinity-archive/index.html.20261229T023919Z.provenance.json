@@ -1,0 +1,66 @@
+{
+  "id": "03c9f56f2f3cdf68d659d4161e5d7c213c3a85eeb9257c43e30969367b70c26f",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798498756,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "f23025b29fb472698fe1a8ed5a2fa9c3a314dda769e363fbd2d156494e16f851"
+    ],
+    [
+      "filename",
+      "index.html"
+    ],
+    [
+      "path",
+      "index.html"
+    ],
+    [
+      "revision",
+      "13"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/index.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/index.html.ots"
+    ],
+    [
+      "title",
+      "index.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for index.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/index.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: index.html (rev 13)\n\n• SHA256: f23025b29fb472698fe1a8ed5a2fa9c3a314dda769e363fbd2d156494e16f851\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/index.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/index.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "5d3bf2882d8042780869c995eece88d15bdc8f38b1307f4bad5fb3551620c363c7285d168155242ca086dd9b812b5a08aadd435cefd7968724db9e723adc5629"
+}
