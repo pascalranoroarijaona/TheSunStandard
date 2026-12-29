@@ -1115,20 +1115,20 @@ uint256 OrthogonalProjection(CBlockHeader& header, uint64_t& joules_burned) {
                 <label>
                     <span lang="en">PoW Coupling Constant ($K$)</span>
                     <span lang="fr">Constante de Couplage PoW ($K$)</span>
-                    <strong id="kura-k-val" style="color:var(--cyan-glow);">2.80</strong>
+                    <strong id="kura-k-val" style="color:var(--cyan-glow);">0.35</strong>
                 </label>
-                <input type="range" id="kura-k-slider" min="0" max="500" value="280">
+                <input type="range" id="kura-k-slider" min="0" max="500" value="35">
             </div>
             <div class="sim-ctrl">
                 <label>
                     <span lang="en">Synthetic / Fiat Noise ($D$)</span>
                     <span lang="fr">Bruit Synthétique / Fiat ($D$)</span>
-                    <strong id="kura-d-val" style="color:var(--sun-orange);">0.35</strong>
+                    <strong id="kura-d-val" style="color:var(--sun-orange);">1.85</strong>
                 </label>
-                <input type="range" id="kura-d-slider" min="0" max="250" value="35">
+                <input type="range" id="kura-d-slider" min="0" max="250" value="185">
             </div>
             <div style="display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap;">
-                <button type="button" class="ui-btn" id="kura-shock-btn" style="border-color:var(--danger-red); color:#fca5a5;">
+                <button type="button" class="ui-btn active" id="kura-shock-btn" style="border-color:var(--danger-red); color:#fca5a5;">
                     💥 <span lang="fr">Choc de Bruit Fiat</span><span lang="en">Fiat Noise Shock</span>
                 </button>
                 <button type="button" class="ui-btn green-cta" id="kura-sync-btn">
@@ -2584,12 +2584,16 @@ function setLang(lang) {
         omegas[i] = 0.55 + 0.65 * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
     }
 
-    document.getElementById('kura-shock-btn').addEventListener('click', () => {
+    function triggerFiatShock(notify = true) {
         kSl.value = 35;
         dSl.value = 185;
         for (let i = 0; i < N; i++) thetas[i] = Math.random() * Math.PI * 2;
-        showToast('💥 Choc d\'entropie Fiat : décohérence des phases ψ_k !', '💥 Fiat Noise Shock: cognitive phase decoherence!');
-    });
+        if (notify) {
+            showToast('💥 Choc d\'entropie Fiat : décohérence des phases ψ_k !', '💥 Fiat Noise Shock: cognitive phase decoherence!');
+        }
+    }
+    document.getElementById('kura-shock-btn').addEventListener('click', () => triggerFiatShock(true));
+    window.addEventListener('DOMContentLoaded', () => triggerFiatShock(false), { once: true });
 
     document.getElementById('kura-sync-btn').addEventListener('click', () => {
         kSl.value = 420;
