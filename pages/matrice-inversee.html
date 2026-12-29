@@ -4005,7 +4005,10 @@ end LemuriaAsicX</pre>
                     <span lang="fr">Équation de Revenu Hybride &amp; Écrêtage de Cannibalisation (Modèle CLR)</span>
                     <span lang="en">Hybrid VRE Revenue &amp; Cannibalization Floor Equation (CLR Model)</span>
                 </div>
-                $$ R_{\text{hybride}} = \int_{0}^{T} \Big[ P_{\text{réseau}}(t) \cdot \max\!\big(\pi_{\text{spot}}(t),\, \pi_{\text{minage}}(t)\big) + \dot{Q}_{\text{th}}(t) \cdot \pi_{\text{exergie}} + \dot{m}_{\text{CH}_4}(t) \cdot \Delta\text{PRG}_{20} \cdot \pi_{\text{carbone}} \Big] dt $$
+                \begin{aligned}
+R_{\text{hybride}} = \int_{0}^{T} \Big[ & P_{\text{réseau}}(t) \cdot \max\big(\pi_{\text{spot}}(t), \pi_{\text{minage}}(t)\big) \\
+& + \dot{Q}_{\text{th}}(t) \cdot \pi_{\text{exergie}} + \dot{m}_{\text{CH}_4}(t) \cdot \Delta \text{PRG}_{20} \cdot \pi_{\text{carbone}} \Big] \, dt
+\end{aligned}
                 <p style="font-size: 0.85rem; color: #9ca3af; margin-top: 0.8rem; font-family: var(--font-main); text-align: justify; margin-bottom: 0;">
                     <span lang="fr">Lorsque le prix spot du réseau $\pi_{\text{spot}}(t)$ s'effondre sous le prix plancher de monétisation du hachage $\pi_{\text{minage}}(t)$ (cannibalisation solaire/éolienne), le commutateur Stratum dérive instantanément l'excédent électrique vers les cuves d'immersion souterraines. Ce plancher de revenu élimine la « Vallée de la Mort » financière, faisant passer le ROI solaire de $8,1\text{ ans}$ à $3,5\text{ ans}$ [18] tout en coproduisant l'eau distillée via la régénération des roues MOF-303.</span>
                     <span lang="en">Whenever wholesale grid price $\pi_{\text{spot}}(t)$ drops below the hash-monetization floor $\pi_{\text{minage}}(t)$ during VRE solar/wind peaks, the Stratum switch instantaneously routes surplus power to the subterranean immersion tanks. This revenue floor eliminates the financial "Valley of Death", compressing solar ROI from $8.1\text{ years}$ to $3.5\text{ years}$ [18] while co-producing distilled water via MOF-303 regeneration.</span>
