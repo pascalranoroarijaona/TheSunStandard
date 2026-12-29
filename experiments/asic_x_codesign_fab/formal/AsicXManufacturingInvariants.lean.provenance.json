@@ -1,0 +1,66 @@
+{
+  "id": "fb91759301b36c72f215923c3121b81950b603776ebd93676a7eebdd3e1f66e8",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798546356,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "db0104022a0a4fb73d0fedd0300c5e51e5626e6e54cc63b41b86f6887e37f796"
+    ],
+    [
+      "filename",
+      "AsicXManufacturingInvariants.lean"
+    ],
+    [
+      "path",
+      "experiments/asic_x_codesign_fab/formal/AsicXManufacturingInvariants.lean"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/experiments/asic_x_codesign_fab/formal/AsicXManufacturingInvariants.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/experiments/asic_x_codesign_fab/formal/AsicXManufacturingInvariants.lean.ots"
+    ],
+    [
+      "title",
+      "AsicXManufacturingInvariants.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for AsicXManufacturingInvariants.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/experiments/asic_x_codesign_fab/formal/AsicXManufacturingInvariants.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: AsicXManufacturingInvariants.lean (rev 1)\n\n• SHA256: db0104022a0a4fb73d0fedd0300c5e51e5626e6e54cc63b41b86f6887e37f796\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/experiments/asic_x_codesign_fab/formal/AsicXManufacturingInvariants.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/experiments/asic_x_codesign_fab/formal/AsicXManufacturingInvariants.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "c8e06c37fb6155963428656523a385a18832a9a6aa78b7708079fe3e27e63a7f068c8c4f899b53617206f75ad0834642581324f74e7c41b0c666616a3b0e6c21"
+}
