@@ -1986,7 +1986,53 @@ python3 hailmary_gnome_screener.py --top-k 12 --cache-dir ./gnome_cache --out-di
         </ol>
     </section>
 
+    <div style="margin: 3.5rem auto; padding: 1.8rem 2rem; background: rgba(255, 204, 0, 0.02); border: 1px solid rgba(255, 204, 0, 0.25); border-left: 4px solid var(--sun-yellow); border-radius: 10px; font-family: var(--font-ui); box-shadow: 0 8px 25px rgba(0,0,0,0.4);">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem;">
+        <h4 style="color: var(--sun-yellow); margin: 0; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 8px;">
+            <span>📌</span>
+            <span lang="fr">Citer ces travaux de recherche</span>
+            <span lang="en">Cite This Research Work</span>
+        </h4>
+        <button type="button" onclick="copyBibtexBlock(this, 'bibtex-hailmary-block')" style="background: rgba(255, 204, 0, 0.1); border: 1px solid rgba(255, 204, 0, 0.4); color: var(--sun-yellow); padding: 6px 14px; border-radius: 20px; font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer; transition: all 0.25s ease;">
+            <span lang="fr">📋 Copier le BibTeX</span>
+            <span lang="en">📋 Copy BibTeX</span>
+        </button>
+    </div>
 
+    <p style="font-family: var(--font-main); font-size: 0.95rem; color: #d4d4d4; margin-bottom: 1rem; line-height: 1.6;">
+        Ranoroarijaona, P. (2026). <em>Project Hail Mary: The Sun Standard from Earth to Mars — Immersion ASIC Cogeneration, Crystalline Saucer &amp; GNoME Screening</em>. The Sun Standard / GitHub Repository. <a href="https://www.thesunstandard.net/pages/HailMary.html" target="_blank" rel="noopener noreferrer" style="color: var(--sun-yellow); text-decoration: none;">https://www.thesunstandard.net/pages/HailMary.html</a>
+    </p>
+
+    <pre id="bibtex-hailmary-block" style="background: #050709; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 6px; padding: 1rem 1.2rem; color: #44ee77; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.5; overflow-x: auto; margin: 0; text-align: left;">@misc{Ranoroarijaona2026HailMary,
+  author = {Ranoroarijaona, Pascal},
+  title = {Project Hail Mary: The Sun Standard from Earth to Mars},
+  year = {2026},
+  publisher = {GitHub},
+  journal = {GitHub Repository},
+  howpublished = {\url{https://www.thesunstandard.net/pages/HailMary.html}}
+}</pre>
+</div>
+
+<script>
+function copyBibtexBlock(btn, blockId) {
+    const el = document.getElementById(blockId);
+    if (!el || !navigator.clipboard) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+        const isFr = document.body.classList.contains('lang-fr');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = isFr ? '✅ Copié !' : '✅ Copied!';
+        btn.style.background = 'rgba(68, 238, 119, 0.2)';
+        btn.style.borderColor = '#44ee77';
+        btn.style.color = '#44ee77';
+        setTimeout(() => {
+            btn.innerHTML = originalHTML;
+            btn.style.background = 'rgba(255, 204, 0, 0.1)';
+            btn.style.borderColor = 'rgba(255, 204, 0, 0.4)';
+            btn.style.color = 'var(--sun-yellow)';
+        }, 2000);
+    });
+}
+</script>
 
     <!-- FORMULAIRE FEEDBACK FORMSPREE UNIFIÉ -->
     <div style="margin: 4.5rem auto 3.5rem; padding: 2.3rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(247, 147, 26, 0.25); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); max-width: 720px; text-align: center; font-family: var(--font-ui);">
