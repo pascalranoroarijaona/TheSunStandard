@@ -1507,38 +1507,34 @@
                     Unlike pipelines requiring a private GPU cluster, <code>hailmary_gnome_screener.py</code> runs in <strong>under 5 seconds in RAM</strong> (after a one-time ~165 MB download from DeepMind's public cloud bucket) on any Linux, macOS, or Windows desktop. It automatically sanitizes the <strong>14,565 raw <code>inf</code> sentinel entries</strong> in GNoME's <code>Bandgap</code> column, excludes 27 radioactive, volatile, or toxic elements ($		\text{U, Pu, Th, Hg, Pb, Cd, As, Cl, Br, I\dots}$), checks inversion-center absence across all 130 piezo-active space groups, and emits strict RFC 8259 JSON.
                 </p>
 
+                <p lang="fr">
+                    Le cache GitHub ne contient que <code>stable_materials_r2scan.csv</code> (le fichier PBE de 144 Mo étant trop lourd pour le dépôt). Lancez directement le criblage avec le cache local :
+                </p>
+                <p lang="en">
+                    Only <code>stable_materials_r2scan.csv</code> is stored in the GitHub cache (the 144 MB PBE CSV exceeds repo limits). Run the screener directly against the local cache:
+                </p>
+
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:0.6rem;">
                     <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--sun-yellow); font-weight:700;">
-                        💻 <span lang="fr">Commandes exactes pour reproduire les résultats depuis le dépôt public :</span><span lang="en">Exact commands to reproduce all results from the public repository:</span>
+                        💻 <span lang="fr">Commande :</span><span lang="en">Command:</span>
                     </span>
                     <button type="button" class="gnome-inject-btn" onclick="copyGnomeReproCmds()">
-                        📋 <span lang="fr">Copier les commandes</span><span lang="en">Copy commands</span>
+                        📋 <span lang="fr">Copier la commande</span><span lang="en">Copy command</span>
                     </button>
                 </div>
-                <pre class="gnome-code-block" id="gnome-repro-pre">git clone https://github.com/pascalranoroarijaona/TheSunStandard.git
+<pre class="gnome-code-block" id="gnome-repro-pre">git clone https://github.com/pascalranoroarijaona/TheSunStandard.git
 cd TheSunStandard/experiments/hailmary_materials
 
-# 1. Créer un environnement Python isolé et installer les dépendances minimales
-python3 -m venv .venv_gnome
-source .venv_gnome/bin/activate   # Windows PowerShell : .\.venv_gnome\Scripts\Activate.ps1
-pip install "numpy&gt;=1.24" "pandas&gt;=2.0"
+python3 -m venv .venv_gnome &amp;&amp; source .venv_gnome/bin/activate
+pip install mp-api
+python hailmary_gnome_screener.py --top-k 12 --cache-dir ./gnome_cache --out-dir ./hailmary_gnome_out</pre>
 
-# 2. Lancer le criblage complet (télécharge ~165 Mo GNoME PBE + r2SCAN au 1er run, puis lit ./gnome_cache)
-python3 hailmary_gnome_screener.py --top-k 12 --cache-dir ./gnome_cache --out-dir ./hailmary_gnome_out
-
-# (Optionnel) Enrichir avec les modules élastiques K_VRH / G_VRH des 7 étalons Materials Project :
-# pip install "mp-api&gt;=0.41" &amp;&amp; MP_API_KEY="votre_cle" python3 hailmary_gnome_screener.py --with-mp-baselines</pre>
-
-                <p lang="fr" style="font-size:0.84rem; color:#94a3b8; margin-bottom:0;">
-                    <strong>Empreintes cryptographiques d'audit (<code>SHA-256</code> vérifiées le 2026-12-29) :</strong><br>
-                    • <code>stable_materials_summary.csv</code> (554 054 lignes, 144,4 Mo) : <code>c37bffb9dd6c51d38d259a2d340ecf796194729f656d474828512390db1ff0c9</code><br>
-                    • <code>stable_materials_r2scan.csv</code> (21,0 Mo, 105 963 confirmés $\le 5		\text{ meV/at.}$) : <code>6a811395b065f43ae7911597405eec0ecfa88251e918f4c0ba8e4e99a75656fd</code>
-                </p>
-                <p lang="en" style="font-size:0.84rem; color:#94a3b8; margin-bottom:0;">
-                    <strong>Cryptographic Audit Checksums (verified <code>SHA-256</code> on 2026-12-29):</strong><br>
-                    • <code>stable_materials_summary.csv</code> (554,054 rows, 144.4 MB): <code>c37bffb9dd6c51d38d259a2d340ecf796194729f656d474828512390db1ff0c9</code><br>
-                    • <code>stable_materials_r2scan.csv</code> (21.0 MB, 105,963 confirmed $\le 5		\text{ meV/at.}$): <code>6a811395b065f43ae7911597405eec0ecfa88251e918f4c0ba8e4e99a75656fd</code>
-                </p>
+<p lang="fr" style="font-size:0.84rem; color:#94a3b8; margin-bottom:0;">
+    <strong>Cache présent :</strong> <code>./gnome_cache/stable_materials_r2scan.csv</code> (SHA-256 : <code>6a811395b065f43ae7911597405eec0ecfa88251e918f4c0ba8e4e99a75656fd</code>).
+</p>
+<p lang="en" style="font-size:0.84rem; color:#94a3b8; margin-bottom:0;">
+    <strong>Included cache:</strong> <code>./gnome_cache/stable_materials_r2scan.csv</code> (SHA-256: <code>6a811395b065f43ae7911597405eec0ecfa88251e918f4c0ba8e4e99a75656fd</code>).
+</p>
             </div>
         </details>
 
