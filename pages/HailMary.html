@@ -137,7 +137,7 @@
             max-width: 1040px; margin: 6.8rem auto 5.5rem; padding: 0 1.8rem;
             font-size: 1.12rem; color: #d4dce6;
         }
-        #starship-hero-box, #echelons-mars, #det-l0, #det-l1, #det-l2, #det-l3, #det-l4, #det-l5, #det-l6, #thorium-propulsion-lab, #crystalline-saucer-sim, #cybernetic-simulator, #lean4-hailmary, #enclave-vulgarisation, #references-hm {
+        #starship-hero-box, #echelons-mars, #det-l0, #det-l1, #det-l2, #det-l3, #det-l4, #det-l5, #det-l6, #thorium-propulsion-lab, #crystalline-saucer-sim, #hailmary-gnome-materials-bench, #cybernetic-simulator, #lean4-hailmary, #enclave-vulgarisation, #references-hm {
             scroll-margin-top: 5.5rem;
         }
 
@@ -467,6 +467,40 @@
         @media (max-width: 860px) {
             .starship-hero-stage { height: 390px; }
         }
+
+        /* --- BANC D'ESSAI MATÉRIAUX GNoME (STYLE CADRAN DE MU) --- */
+        .epistemic-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin: 1.2rem 0 1.8rem; }
+        .epistemic-badge {
+            display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.28rem 0.72rem;
+            border: 1px solid currentColor; border-radius: 999px; font-family: var(--font-mono);
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap;
+        }
+        .status-a { color: #44ee77; background: rgba(68,238,119,0.08); }
+        .status-b { color: #00e5ff; background: rgba(0,229,255,0.08); }
+        .status-c { color: #ffcc00; background: rgba(255,204,0,0.08); }
+        .status-d { color: #f7931a; background: rgba(247,147,26,0.08); }
+        .gnome-tab-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 1.3rem 0 1.1rem; }
+        .gnome-tab-btn {
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(0,229,255,0.32); color: #cbd5e1;
+            border-radius: 999px; padding: 7px 14px; font-family: var(--font-mono); font-size: 0.74rem;
+            font-weight: 600; cursor: pointer; transition: 0.2s;
+        }
+        .gnome-tab-btn:hover, .gnome-tab-btn.active {
+            background: rgba(0,229,255,0.18); border-color: var(--cyan-l2); color: #fff;
+            box-shadow: 0 0 16px rgba(0,229,255,0.26);
+        }
+        .gnome-code-block {
+            background: #04060c; border: 1px solid rgba(0, 229, 255, 0.26); border-left: 3px solid var(--cyan-l2);
+            border-radius: 10px; padding: 1rem 1.2rem; font-family: var(--font-mono); font-size: 0.78rem;
+            color: #e2e8f0; overflow-x: auto; line-height: 1.62; margin: 0.85rem 0 1.1rem; position: relative;
+        }
+        .gnome-inject-btn {
+            background: rgba(247,147,26,0.16); border: 1px solid rgba(247,147,26,0.55); color: #ffd280;
+            border-radius: 6px; padding: 3px 9px; font-family: var(--font-mono); font-size: 0.70rem;
+            font-weight: 600; cursor: pointer; transition: 0.18s; white-space: nowrap;
+        }
+        .gnome-inject-btn:hover { background: rgba(247,147,26,0.34); color: #fff; }
+
         @media (max-width: 860px) {
             .nav-center { display: none; }
             .article-navigation { flex-direction: column; }
@@ -509,9 +543,10 @@
         <a href="#echelons-mars"><span lang="fr">2. Échelons L0–L6</span><span lang="en">2. L0–L6 Tiers</span></a>
         <a href="#det-l6"><span lang="fr">3. Soucoupe Thorium</span><span lang="en">3. Thorium Saucer</span></a>
         <a href="#thorium-propulsion-lab"><span lang="fr">4. Labo MSR/NEP</span><span lang="en">4. MSR/NEP Lab</span></a>
-        <a href="#cybernetic-simulator"><span lang="fr">5. Sim ECLSS</span><span lang="en">5. ECLSS Sim</span></a>
-        <a href="#lean4-hailmary"><span lang="fr">6. Lean 4</span><span lang="en">6. Lean 4</span></a>
-        <a href="#references-hm"><span lang="fr">7. Références</span><span lang="en">7. References</span></a>
+        <a href="#hailmary-gnome-materials-bench"><span lang="fr">5. Cristaux GNoME</span><span lang="en">5. GNoME Crystals</span></a>
+        <a href="#cybernetic-simulator"><span lang="fr">6. Sim ECLSS</span><span lang="en">6. ECLSS Sim</span></a>
+        <a href="#lean4-hailmary"><span lang="fr">7. Lean 4</span><span lang="en">7. Lean 4</span></a>
+        <a href="#references-hm"><span lang="fr">8. Références</span><span lang="en">8. References</span></a>
     </div>
     <div class="nav-right-tools">
         <button type="button" class="nav-dl-btn" onclick="downloadHailMaryHTML()" title="Télécharger HailMary.html">⬇️ .HTML</button>
@@ -554,8 +589,8 @@
     <!-- BOÎTE D'EXPORT AUTONOME UNIFIÉE -->
     <div class="export-toolkit-bar" style="margin: -1.5rem 0 2.5rem; padding: 1.15rem 1.4rem; background: linear-gradient(90deg, rgba(247, 147, 26, 0.08) 0%, rgba(68, 238, 119, 0.07) 52%, rgba(0, 229, 255, 0.07) 100%); border: 1px solid rgba(247, 147, 26, 0.34); border-left: 4px solid var(--orange-l1); border-radius: 12px; font-family: var(--font-ui); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; box-shadow: 0 12px 32px rgba(0,0,0,0.5);">
         <div style="font-size: 0.88rem; color: #e2e8f0; max-width: 620px;">
-            <span lang="fr">🚀 <strong>Étude Thermodynamique Spatiale Open-Source :</strong> Téléchargez le code source complet (<code>HailMary.html</code> — Animation Arche Starship $0,38\,g$, Architecture L0–L6 Soucoupe Cristalline &amp; Thorium MSR, Simulateur ECLSS NASA BVAD et 11 théorèmes Lean 4).</span>
-            <span lang="en">🚀 <strong>Open-Source Space Thermodynamics Study:</strong> Download the complete standalone source (<code>HailMary.html</code>—$0.38\,g$ Starship Ark Animation, L0–L6 Crystalline &amp; Thorium MSR Architecture, NASA BVAD ECLSS Simulator, and 11 Lean 4 theorems).</span>
+            <span lang="fr">🚀 <strong>Étude Thermodynamique Spatiale Open-Source :</strong> Téléchargez le code source complet (<code>HailMary.html</code> — Animation Arche Starship $0,38\,g$, Architecture L0–L6 Soucoupe Cristalline &amp; Thorium MSR, Banc d'Essai Matériaux IA GNoME sur 554 054 cristaux, Simulateur ECLSS NASA BVAD et 11 théorèmes Lean 4).</span>
+            <span lang="en">🚀 <strong>Open-Source Space Thermodynamics Study:</strong> Download the complete standalone source (<code>HailMary.html</code>—$0.38\,g$ Starship Ark Animation, L0–L6 Crystalline &amp; Thorium MSR Architecture, 554,054-Crystal GNoME AI Materials Testbench, NASA BVAD ECLSS Simulator, and 11 Lean 4 theorems).</span>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" onclick="downloadHailMaryHTML()" style="background: rgba(247, 147, 26, 0.16); border: 1px solid #f7931a; color: #ffd280; border-radius: 999px; padding: 7px 14px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; cursor: pointer;">
@@ -1421,6 +1456,207 @@
     </section>
 
 
+
+    <!-- =====================================================================
+         CAMPAGNE EXPÉRIMENTALE MATÉRIAUX IA GNoME (554 054 CRISTAUX + r²SCAN)
+         ===================================================================== -->
+    <section class="modelling-section" id="hailmary-gnome-materials-bench" style="border-color: rgba(0, 229, 255, 0.36); background: linear-gradient(145deg, rgba(8, 18, 32, 0.82), rgba(4, 6, 12, 0.96));">
+        <h3 style="color: var(--cyan-l2);">
+            <span lang="fr">💎 Banc d'Essai Matériaux IA GNoME : Criblage de 554 054 Cristaux, Validation r²SCAN &amp; Soucoupe L5–L6</span>
+            <span lang="en">💎 GNoME AI Materials Testbench: 554,054-Crystal Screening, r²SCAN Validation &amp; L5–L6 Saucer</span>
+        </h3>
+        <p class="modelling-lead">
+            <span lang="fr">
+                Pour identifier de nouveaux cristaux inorganiques ultra-résistants candidats aux cinq zones critiques de la Soucoupe Cristalline (L5) et au Thorium (L6), une campagne de criblage reproductible a été exécutée sur l'intégralité du catalogue public <strong>Google DeepMind GNoME</strong> (<strong>554 054 structures DFT-PBE</strong> croisées avec <strong>105 963 confirmations méta-GGA <code>r²SCAN</code></strong>). Ces calculs évaluent la <em>stabilité thermodynamique sur l'enveloppe convexe à $0		\text{ K}$</em> et la symétrie d'espace cristallographique — constituant un premier filtre computationnel avant synthèse et essais d'irradiation. Le script Python autonome, les empreintes <code>SHA-256</code> et les résultats JSON/CSV sont publiés sur <a href="https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/hailmary_materials" target="_blank" rel="noopener" style="color:var(--sun-yellow);"><code>TheSunStandard/tree/main/experiments/hailmary_materials</code></a>.
+            </span>
+            <span lang="en">
+                To identify candidate ultra-resilient inorganic crystals across five critical zones of the Crystalline (L5) and Thorium (L6) Saucer, a reproducible high-throughput screening campaign was executed across the public <strong>Google DeepMind GNoME</strong> catalog (<strong>554,054 DFT-PBE crystal structures</strong> cross-checked against <strong>105,963 meta-GGA <code>r²SCAN</code> confirmations</strong>). These computations evaluate <em>$0		\text{ K}$ convex-hull thermodynamic stability</em> and space-group symmetry as a first-stage computational filter prior to synthesis and radiation testing. The standalone Python pipeline, <code>SHA-256</code> checksums, and JSON/CSV outputs are published at <a href="https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/hailmary_materials" target="_blank" rel="noopener" style="color:var(--sun-yellow);"><code>TheSunStandard/tree/main/experiments/hailmary_materials</code></a>.
+            </span>
+        </p>
+
+        <div class="epistemic-legend">
+            <span class="epistemic-badge status-a">
+                A · <span lang="fr">554 054 Cristaux DFT-PBE &amp; Symétrie</span><span lang="en">554,054 DFT-PBE Crystals &amp; Symmetry</span>
+            </span>
+            <span class="epistemic-badge status-b">
+                B · <span lang="fr">105 963 Confirmés r²SCAN (46/60 Top-12)</span><span lang="en">105,963 r²SCAN Confirmed (46/60 Top-12)</span>
+            </span>
+            <span class="epistemic-badge status-c">
+                C · <span lang="fr">369 291 Sûrs → 846 Qualifiés → Top 60</span><span lang="en">369,291 Safe → 846 Qualified → Top 60</span>
+            </span>
+            <span class="epistemic-badge status-d">
+                D · <span lang="fr">Proxys Bain $T_H$ / Gap Exp. (À vérifier exp.)</span><span lang="en">Bath $T_H$ / Exp. Gap Proxies (To verify exp.)</span>
+            </span>
+        </div>
+
+        <div class="math-block" style="color: var(--cyan-l2);">
+            $$ E_{\text{decomp}}^{\text{PBE}} \le +5\text{ meV/at.} \;\land\; E_{\text{decomp}}^{\text{r}^2\text{SCAN}} \le +5\text{ meV/at.}, \qquad \text{SG}_{\text{piézo}} \in \{1..230\} \setminus \big(\mathcal{G}_{\text{Laue}} \cup \mathcal{G}_{432}\big) \;\; (130\text{ groupes}), \qquad \widehat{E}_{g,\text{exp}} \approx 1,42\,E_{g,\text{PBE}} + 0,12\text{ eV} $$
+        </div>
+
+        <!-- TIROIR 1 : PROTOCOLE DE REPRODUCTIBILITÉ PIP INSTALL & SHA-256 -->
+        <details class="layer-1" open style="margin-bottom: 1.6rem !important;">
+            <summary>
+                <span lang="fr">🐍 Architecture &amp; Protocole Reproductible : Rejouer le Criblage GNoME chez soi (<code>pip install</code>)</span>
+                <span lang="en">🐍 Architecture &amp; Reproducibility Protocol: Replay the GNoME Screening Locally (<code>pip install</code>)</span>
+            </summary>
+            <div class="drawer-content">
+                <p lang="fr">
+                    Contrairement aux pipelines nécessitant un cluster GPU privé, <code>hailmary_gnome_screener.py</code> s'exécute en <strong>moins de 5 secondes en mémoire vive</strong> (après mise en cache unique des ~165 Mo de tables publiques DeepMind) sur n'importe quel ordinateur portable Linux, macOS ou Windows. Il nettoie automatiquement les <strong>14 565 valeurs sentinelles <code>inf</code></strong> présentes dans la colonne <code>Bandgap</code> du CSV brut GNoME, exclut 27 éléments radioactifs, volatils ou toxiques ($		\text{U, Pu, Th, Hg, Pb, Cd, As, Cl, Br, I\dots}$), vérifie l'absence de centre d'inversion sur les 130 groupes d'espace piézo-actifs et génère un JSON strict conforme RFC 8259.
+                </p>
+                <p lang="en">
+                    Unlike pipelines requiring a private GPU cluster, <code>hailmary_gnome_screener.py</code> runs in <strong>under 5 seconds in RAM</strong> (after a one-time ~165 MB download from DeepMind's public cloud bucket) on any Linux, macOS, or Windows desktop. It automatically sanitizes the <strong>14,565 raw <code>inf</code> sentinel entries</strong> in GNoME's <code>Bandgap</code> column, excludes 27 radioactive, volatile, or toxic elements ($		\text{U, Pu, Th, Hg, Pb, Cd, As, Cl, Br, I\dots}$), checks inversion-center absence across all 130 piezo-active space groups, and emits strict RFC 8259 JSON.
+                </p>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:0.6rem;">
+                    <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--sun-yellow); font-weight:700;">
+                        💻 <span lang="fr">Commandes exactes pour reproduire les résultats depuis le dépôt public :</span><span lang="en">Exact commands to reproduce all results from the public repository:</span>
+                    </span>
+                    <button type="button" class="gnome-inject-btn" onclick="copyGnomeReproCmds()">
+                        📋 <span lang="fr">Copier les commandes</span><span lang="en">Copy commands</span>
+                    </button>
+                </div>
+                <pre class="gnome-code-block" id="gnome-repro-pre">git clone https://github.com/pascalranoroarijaona/TheSunStandard.git
+cd TheSunStandard/experiments/hailmary_materials
+
+# 1. Créer un environnement Python isolé et installer les dépendances minimales
+python3 -m venv .venv_gnome
+source .venv_gnome/bin/activate   # Windows PowerShell : .\.venv_gnome\Scripts\Activate.ps1
+pip install "numpy&gt;=1.24" "pandas&gt;=2.0"
+
+# 2. Lancer le criblage complet (télécharge ~165 Mo GNoME PBE + r2SCAN au 1er run, puis lit ./gnome_cache)
+python3 hailmary_gnome_screener.py --top-k 12 --cache-dir ./gnome_cache --out-dir ./hailmary_gnome_out
+
+# (Optionnel) Enrichir avec les modules élastiques K_VRH / G_VRH des 7 étalons Materials Project :
+# pip install "mp-api&gt;=0.41" &amp;&amp; MP_API_KEY="votre_cle" python3 hailmary_gnome_screener.py --with-mp-baselines</pre>
+
+                <p lang="fr" style="font-size:0.84rem; color:#94a3b8; margin-bottom:0;">
+                    <strong>Empreintes cryptographiques d'audit (<code>SHA-256</code> vérifiées le 2026-12-29) :</strong><br>
+                    • <code>stable_materials_summary.csv</code> (554 054 lignes, 144,4 Mo) : <code>c37bffb9dd6c51d38d259a2d340ecf796194729f656d474828512390db1ff0c9</code><br>
+                    • <code>stable_materials_r2scan.csv</code> (21,0 Mo, 105 963 confirmés $\le 5		\text{ meV/at.}$) : <code>6a811395b065f43ae7911597405eec0ecfa88251e918f4c0ba8e4e99a75656fd</code>
+                </p>
+                <p lang="en" style="font-size:0.84rem; color:#94a3b8; margin-bottom:0;">
+                    <strong>Cryptographic Audit Checksums (verified <code>SHA-256</code> on 2026-12-29):</strong><br>
+                    • <code>stable_materials_summary.csv</code> (554,054 rows, 144.4 MB): <code>c37bffb9dd6c51d38d259a2d340ecf796194729f656d474828512390db1ff0c9</code><br>
+                    • <code>stable_materials_r2scan.csv</code> (21.0 MB, 105,963 confirmed $\le 5		\text{ meV/at.}$): <code>6a811395b065f43ae7911597405eec0ecfa88251e918f4c0ba8e4e99a75656fd</code>
+                </p>
+            </div>
+        </details>
+
+        <!-- TIROIR 2 : VULGARISATION EN LANGAGE HUMAIN -->
+        <details class="layer-2" open style="margin-bottom: 1.8rem !important;">
+            <summary>
+                <span lang="fr">🧭 Vulgarisation : Comment l'IA GNoME découvre des cristaux spatiaux (et ce qu'est vraiment un « cristal 5D »)</span>
+                <span lang="en">🧭 Plain-Language Guide: How GNoME AI Discovers Space Crystals (and What a "5D Crystal" Really Is)</span>
+            </summary>
+            <div class="drawer-content">
+                <p lang="fr">
+                    Imaginez un jeu de construction atomique comptant plus de combinaisons que d'étoiles dans l'Univers : tester chaque recette au four prendrait des millénaires. Le réseau de neurones en graphe <strong>GNoME</strong> agit comme un éclaireur : il repère mathématiquement les assemblages d'atomes qui s'emboîtent dans un puits d'énergie minimal (l'<em>enveloppe convexe</em>) sans se décomposer spontanément. Précision essentielle : <strong>un « cristal 5D » n'est pas un matériau exotique venu d'une cinquième dimension spatiale</strong>, mais un cristal transparent et biréfringent (comme le quartz $		\text{SiO}_2$ ou les candidats $		\text{Sc}_3		\text{AlO}_6$ et $		\text{LiLuSiO}_4$ ci-dessous) dans lequel un laser femtoseconde grave des nano-lamelles encodant 5 paramètres par point $(x, y, z, \Delta_{		\text{ret}}, 	heta_s)$. GNoME ne remplace pas l'expérience en laboratoire : il réduit 554 054 candidats théoriques à une poignée de pépites prêtes à être synthétisées et testées sous flux de radiations.
+                </p>
+                <p lang="en">
+                    Picture an atomic Lego set with more combinations than stars in the cosmos: baking every recipe in a furnace would take millennia. DeepMind's <strong>GNoME</strong> graph neural network acts as a scout, identifying crystal lattices that settle onto the thermodynamic <em>convex hull</em> rather than decomposing into competing phases. One crucial distinction: <strong>a "5D crystal" is not exotic matter from a fifth spatial dimension</strong>—it is a wide-bandgap, optically anisotropic crystal (like fused quartz $		\text{SiO}_2$, or candidates $		\text{Sc}_3		\text{AlO}_6$ and $		\text{LiLuSiO}_4$ below) inside which femtosecond laser pulses self-assemble birefringent nanogratings encoding 5 coordinates per voxel $(x, y, z, \Delta_{		\text{ret}}, 	heta_s)$. GNoME does not replace laboratory synthesis; it narrows 554,054 theoretical structures down to a focused shortlist ready for furnace growth and beamline testing.
+                </p>
+            </div>
+        </details>
+
+        <!-- GRILLE SYNTHÉTIQUE DES 5 MISSIONS MATÉRIAUX -->
+        <div class="modelling-grid" style="margin-top: 1.6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center;">
+            <article class="model-card" style="border-top: 2px solid var(--orange-l1); width: 100%;">
+                <span class="epistemic-badge status-a">Zone Z4 · 16 Qualifiés (9/12 r²SCAN)</span>
+                <h4><span lang="fr">1. Semi-Conducteurs &amp; Substrats Rad-Hard</span><span lang="en">1. Rad-Hard Wide-Gap Semiconductors &amp; Substrates</span></h4>
+                <p lang="fr"><strong>Cible :</strong> dépasser le silicium ($1,12\text{ eV}$) en immersion haute température. <strong>Découvertes GNoME :</strong> série de nitrures-phosphures légers <code>Mg₃ScP₆N₁₃</code> ($E_{g,\text{PBE}} = 3,89\text{ eV}$, $2,93\text{ g/cm}^3$, $E_{\text{decomp,r2}} = -138\text{ meV/at.}$), <code>Mg₃GaP₆N₁₃</code> ($3,79\text{ eV}$) et borocarbure ultra-léger <code>B₁₃CN</code> ($2,71\text{ eV}$, $2,51\text{ g/cm}^3$, masse atomique moyenne $11,1\text{ u}$ favorisant une haute conductivité phononique), aux côtés de diélectriques isolants comme <code>Y₂(CO₃)₃</code> ($4,51\text{ eV}$).</p>
+                <p lang="en"><strong>Target:</strong> surpass silicon ($1.12\text{ eV}$) in high-temperature immersion. <strong>GNoME Hits:</strong> covalent phosphide-nitrides <code>Mg₃ScP₆N₁₃</code> ($E_{g,\text{PBE}} = 3.89\text{ eV}$, $2.93\text{ g/cm}^3$, $E_{\text{decomp,r2}} = -138\text{ meV/at.}$), <code>Mg₃GaP₆N₁₃</code> ($3.79\text{ eV}$), and ultra-light icosahedral <code>B₁₃CN</code> ($2.71\text{ eV}$, $2.51\text{ g/cm}^3$, mean mass $11.1\text{ amu}$ supporting high phonon velocity), alongside wide-gap dielectrics such as <code>Y₂(CO₃)₃</code> ($4.51\text{ eV}$).</p>
+            </article>
+
+            <article class="model-card" style="border-top: 2px solid var(--cyan-l2); width: 100%;">
+                <span class="epistemic-badge status-a">Zone Z8 · 602 Qualifiés (12/12 r²SCAN)</span>
+                <h4><span lang="fr">2. Jante UHTC d'Aérocapture Hypersonique MHD</span><span lang="en">2. UHTC Leading-Edge Rim for MHD Aerocapture</span></h4>
+                <p lang="fr"><strong>Cible :</strong> céramiques réfractaires conductrices résistant au plasma d'entrée martien ($6\text{–}11\text{ km/s}$). <strong>Découvertes GNoME :</strong> 100 % du Top 12 validé en <code>r²SCAN</code>, dominé par des carbonitrures et borures d'hafnium-tantale-tungstène très denses ($12,05\text{ g/cm}^3$ en moyenne) : <code>Hf₁₀BN₈</code> ($E_f = -1,74\text{ eV/at.}$), <code>Hf₄Ta₅WN₁₂</code> (groupe polaire $Amm2$, $-1,58\text{ eV/at.}$) et <code>Hf₆CN₄</code> ($13,32\text{ g/cm}^3$).</p>
+                <p lang="en"><strong>Target:</strong> conductive ultra-high-temperature ceramics withstanding $6\text{–}11\text{ km/s}$ MHD shock sheaths. <strong>GNoME Hits:</strong> 12/12 confirmed in <code>r²SCAN</code>, led by dense hafnium-tantalum-tungsten boride-nitrides (mean $12.05\text{ g/cm}^3$): <code>Hf₁₀BN₈</code> ($E_f = -1.74\text{ eV/at.}$), <code>Hf₄Ta₅WN₁₂</code> ($Amm2$, $-1.58\text{ eV/at.}$), and <code>Hf₆CN₄</code> ($13.32\text{ g/cm}^3$).</p>
+            </article>
+
+            <article class="model-card" style="border-top: 2px solid var(--magenta-l3); width: 100%;">
+                <span class="epistemic-badge status-b">Zone Z6 · 13 Qualifiés (7/12 r²SCAN)</span>
+                <h4><span lang="fr">3. Cristaux Optiques Anisotropes 5D &amp; Dômes</span><span lang="en">3. Anisotropic 5D Optical &amp; Viewport Crystals</span></h4>
+                <p lang="fr"><strong>Cible :</strong> oxydes/nitrures non-cubiques à grand gap ($E_{g,\text{PBE}} \ge 3,8\text{ eV}$) et forte cohésion ($E_f$ moyen $-2,67\text{ eV/at.}$) pour mémoire optique biréfringente 5D et hublots anti-abrasion. <strong>Découvertes GNoME :</strong> <code>Sc₃AlO₆</code> (trigonal $\bar{R}3$, $E_f = -3,84\text{ eV/at.}$, gap estimé $\sim 6,3\text{ eV}$), <code>HfPO₄F</code> et <code>LiLuSiO₄</code> (orthorhombiques $Pnma$, gaps PBE $4,85\text{ eV} \to \sim 7,0\text{ eV}$ exp.), ainsi que le niobate-tantalate <code>Li₁₂TaNb₃O₁₆</code> ($R3m$).</p>
+                <p lang="en"><strong>Target:</strong> non-cubic wide-gap oxides/nitrides ($E_{g,\text{PBE}} \ge 3.8\text{ eV}$, mean $E_f = -2.67\text{ eV/at.}$) for birefringent 5D laser storage and dust-hardened viewports. <strong>GNoME Hits:</strong> <code>Sc₃AlO₆</code> (trigonal $\bar{R}3$, $E_f = -3.84\text{ eV/at.}$, est. gap $\sim 6.3\text{ eV}$), <code>HfPO₄F</code> and <code>LiLuSiO₄</code> (orthorhombic $Pnma$, PBE $4.85\text{ eV} \to \sim 7.0\text{ eV}$ est.), plus electro-optic candidate <code>Li₁₂TaNb₃O₁₆</code> ($R3m$).</p>
+            </article>
+
+            <article class="model-card" style="border-top: 2px solid var(--bio-green); width: 100%;">
+                <span class="epistemic-badge status-b">Zone Z6 · 25 Qualifiés (Symétrie Piézo)</span>
+                <h4><span lang="fr">4. Peau Piézoélectrique &amp; Capteurs d'Ondes de Lamb</span><span lang="en">4. Piezoelectric Hull Skin &amp; Lamb-Wave Sensors</span></h4>
+                <p lang="fr"><strong>Cible :</strong> isolants sans centre d'inversion (groupes polaires/chiraux $P1, R3m, Amm2, R3$) pour amortir les modes de coque et trianguler les micrométéorites. <strong>Découvertes GNoME :</strong> l'oxyde réfractaire <code>Y₄Hf₂ZrO₁₂</code> ($P1$, $E_f = -3,99\text{ eV/at.}$, confirmé <code>r²SCAN</code>), le cristal polaire <code>Li₁₂TaNb₃O₁₆</code> ($R3m$, analogue structural du $\text{LiNbO}_3$ de l'Échelon L5) et <code>La₆AlGa₅O₁₈</code> ($Amm2$).</p>
+                <p lang="en"><strong>Target:</strong> non-centrosymmetric insulators (polar/chiral space groups $P1, R3m, Amm2, R3$) for active vibration damping and micrometeoroid Lamb-wave triangulation. <strong>GNoME Hits:</strong> ultra-cohesive refractory oxide <code>Y₄Hf₂ZrO₁₂</code> ($P1$, $E_f = -3.99\text{ eV/at.}$, <code>r²SCAN</code> confirmed), polar <code>Li₁₂TaNb₃O₁₆</code> ($R3m$, direct cousin of $\text{LiNbO}_3$ in Tier L5), and <code>La₆AlGa₅O₁₈</code> ($Amm2$).</p>
+            </article>
+
+            <article class="model-card" style="border-top: 2px solid var(--sun-yellow); grid-column: 1 / -1; width: calc(50% - 0.55rem); min-width: min(100%, 340px);">
+                <span class="epistemic-badge status-a">Zone Z2 · 190 Qualifiés (12/12 r²SCAN)</span>
+                <h4><span lang="fr">5. Bouclier d'Ombre Neutronique &amp; Gamma du Cœur Thorium MSR ($\text{B/Li} + \text{Ta/W/Hf}$)</span><span lang="en">5. Thorium MSR Neutron &amp; Gamma Shadow Shield ($\text{B/Li} + \text{Ta/W/Hf}$)</span></h4>
+                <p lang="fr"><strong>Cible :</strong> réunir dans un même réseau cristallin réfractaire des atomes légers à forte section efficace neutronique ($\text{B}, \text{Li}$) et des noyaux lourds atténuateurs de rayons $\gamma$ ($\text{Ta}, \text{W}, \text{Hf}$), remplaçant avantageusement les empilements mécaniques $\text{B}_4\text{C} + \text{W}$. <strong>Découvertes GNoME (12/12 confirmés <code>r²SCAN</code>) :</strong> les borures riches <code>Li₃Ta₇B₂₀</code> ($9,24\text{ g/cm}^3$, $76,7\,\%$ atomique de $\text{B+Li}$ !), <code>LiTa₉B₂₀</code> ($11,20\text{ g/cm}^3$), <code>LiHf(Ta₂B₅)₄</code> ($11,11\text{ g/cm}^3$) et <code>Y₄B₁₆Mo₃W</code> ($6,50\text{ g/cm}^3$).</p>
+                <p lang="en"><strong>Target:</strong> combine high-cross-section light neutron absorbers ($\text{B}, \text{Li}$) with high-$Z$ gamma-attenuating refractory metals ($\text{Ta}, \text{W}, \text{Hf}$) inside a single crystal lattice, upgrading multi-slab $\text{B}_4\text{C} + \text{W}$ stacks. <strong>GNoME Hits (12/12 <code>r²SCAN</code> confirmed):</strong> boron-rich heavy borides <code>Li₃Ta₇B₂₀</code> ($9.24\text{ g/cm}^3$, $76.7\text{ at.\% B+Li}$!), <code>LiTa₉B₂₀</code> ($11.20\text{ g/cm}^3$), <code>LiHf(Ta₂B₅)₄</code> ($11.11\text{ g/cm}^3$), and <code>Y₄B₁₆Mo₃W</code> ($6.50\text{ g/cm}^3$).</p>
+            </article>
+        </div>
+
+        <!-- EXPLORATEUR INTERACTIF DES 60 CRISTAUX GNoME + CARTE DE PHASE -->
+        <div style="margin-top: 2rem; padding: 1.4rem; background: rgba(3, 5, 11, 0.9); border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0.6rem;">
+                <h4 style="margin:0; color:#fff; font-family:var(--font-ui); font-size:1.05rem;">
+                    🔬 <span lang="fr">Explorateur Interactif des 60 Cristaux GNoME Sélectionnés (Cliquez sur une zone ou injectez un cristal Z4 dans le Labo Soucoupe)</span>
+                    <span lang="en">Interactive Explorer of the 60 Selected GNoME Crystals (Filter by zone or inject a Z4 crystal into the Saucer Lab)</span>
+                </h4>
+                <label style="font-family:var(--font-mono); font-size:0.75rem; color:var(--bio-green); display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                    <input type="checkbox" id="gnome-only-r2scan" style="accent-color:var(--bio-green); cursor:pointer;">
+                    <span lang="fr">Uniquement confirmés r²SCAN (46/60)</span><span lang="en">r²SCAN-confirmed only (46/60)</span>
+                </label>
+            </div>
+
+            <div class="gnome-tab-bar" role="tablist" aria-label="Zones matériaux GNoME">
+                <button type="button" class="gnome-tab-btn active" data-grole="Z4_RAD_HARD_COMPUTE">🔥 Z4 · Rad-Hard (12)</button>
+                <button type="button" class="gnome-tab-btn" data-grole="Z8_UHTC_MHD_RIM">🛡️ Z8 · UHTC MHD (12)</button>
+                <button type="button" class="gnome-tab-btn" data-grole="Z6_OPTICAL_5D_SAPPHIRE">💎 Z6 · Optique 5D (12)</button>
+                <button type="button" class="gnome-tab-btn" data-grole="Z6_PIEZO_LAMB_SKIN">〰️ Z6 · Peau Piézo (12)</button>
+                <button type="button" class="gnome-tab-btn" data-grole="Z2_MSR_SHADOW_SHIELD">⚛️ Z2 · Bouclier MSR (12)</button>
+            </div>
+
+            <!-- Canvas de projection interactive Gap vs Energie de formation -->
+            <div style="background:#050811; border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:8px; margin-bottom:1.1rem;">
+                <canvas id="gnomeScatterCanvas" style="width:100%; height:220px; display:block;" aria-label="Diagramme de phase interactif Énergie de formation vs Bande interdite des 60 cristaux GNoME"></canvas>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="glossary-table" style="margin:0; font-size:0.83rem;">
+                    <thead>
+                        <tr>
+                            <th>ID GNoME</th>
+                            <th><span lang="fr">Formule</span><span lang="en">Formula</span></th>
+                            <th><span lang="fr">Symétrie / SG</span><span lang="en">Symmetry / SG</span></th>
+                            <th>$E_{		\text{form}}$ (PBE)</th>
+                            <th>$E_{		\text{decomp}}$ (PBE / r²SCAN)</th>
+                            <th>Gap (PBE $	o$ Est.)</th>
+                            <th><span lang="fr">Densité</span><span lang="en">Density</span></th>
+                            <th><span lang="fr">Action / Statut</span><span lang="en">Action / Status</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="gnome-explorer-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="scenario-diagnosis" style="margin-top: 1.4rem; border-left-color: var(--cyan-l2);">
+            <strong style="color:var(--cyan-l2);">
+                <span lang="fr">🔎 NOTE MÉTHODOLOGIQUE &amp; LIMITES DU CRIBLAGE COMPUTATIONNEL :</span>
+                <span lang="en">🔎 METHODOLOGICAL NOTE &amp; COMPUTATIONAL SCREENING LIMITS:</span>
+            </strong>
+            <p lang="fr" style="margin-top: 0.45rem; margin-bottom: 0;">
+                <strong>1. Stabilité à $0		\text{ K}$ vs synthétisabilité réelle :</strong> une énergie de décomposition négative en PBE et <code>r²SCAN</code> indique la stabilité enthalpique par rapport aux phases concurrentes connues à $0		\text{ K}$, mais ne garantit pas l'absence de barrières cinétiques de synthèse ni la tenue à haute température en présence de sels fondus ou d'oxygène atomique.<br>
+                <strong>2. Proxys électroniques et mécaniques :</strong> le gap expérimental estimé ($\approx 1,42\,E_{g,		\text{PBE}} + 0,12		\text{ eV}$) et la température maximale de bain ($T_H$ bornée à $380\,^\circ		\text{C}$, sachant que le simulateur ci-dessus couvre $55		\text{–}240\,^\circ		\text{C}$) sont des <em>ordres de grandeur indicatifs</em> ; en Zone Z4, des oxydes/carbonates très isolants comme <code>Y₂(CO₃)₃</code> relèvent plutôt de substrats diélectriques passifs, tandis que les phosphures-nitrures covalents (<code>Mg₃ScP₆N₁₃</code>, <code>Mg₃GaP₆N₁₃</code>) et <code>B₁₃CN</code> constituent les candidats semi-conducteurs à grand gap à qualifier par calcul de phonons (DFPT), mobilité électronique et tenseur élastique complet ($K_{		\text{VRH}}, G_{		\text{VRH}}$).
+            </p>
+            <p lang="en" style="margin-top: 0.45rem; margin-bottom: 0;">
+                <strong>1. $0		\text{ K}$ convex-hull stability vs. synthesizability:</strong> negative PBE and <code>r²SCAN</code> decomposition energies indicate ground-state enthalpic stability against known competing phases at $0		\text{ K}$, but do not by themselves establish kinetic synthesizability, defect tolerance, or high-temperature chemical compatibility.<br>
+                <strong>2. Electronic &amp; thermal proxies:</strong> estimated experimental bandgaps ($\approx 1.42\,E_{g,		\text{PBE}} + 0.12		\text{ eV}$) and maximum bath temperatures ($T_H$ capped at $380\,^\circ		\text{C}$, while the interactive Saucer Lab slider spans $55		\text{–}240\,^\circ		\text{C}$) serve as <em>first-order screening proxies</em>; within Zone Z4, wide-gap oxy-carbonates like <code>Y₂(CO₃)₃</code> suit passive dielectric substrates, whereas covalent phosphide-nitrides (<code>Mg₃ScP₆N₁₃</code>, <code>Mg₃GaP₆N₁₃</code>) and <code>B₁₃CN</code> represent wide-bandgap semiconductor candidates requiring follow-up DFPT phonon, carrier-mobility, and full elastic-tensor ($K_{		\text{VRH}}, G_{		\text{VRH}}$) verification.
+            </p>
+        </div>
+    </section>
+
     <!-- =====================================================================
          SIMULATEUR INTERACTIF : BILAN CYBERNÉTIQUE & MÉTABOLIQUE EN CROISIÈRE
          ===================================================================== -->
@@ -1730,8 +1966,8 @@
     <!-- RÉFÉRENCES SCIENTIFIQUES, NUCLÉAIRES & AÉROSPATIALES -->
     <section class="references-hm-box" id="references-hm">
         <h3>
-            <span lang="fr">📚 Bibliographie Scientifique, Nucléaire &amp; Aérospatiale (12 Références)</span>
-            <span lang="en">📚 Scientific, Nuclear &amp; Aerospace References (12 Citations)</span>
+            <span lang="fr">📚 Bibliographie Scientifique, Nucléaire &amp; Aérospatiale (13 Références)</span>
+            <span lang="en">📚 Scientific, Nuclear &amp; Aerospace References (13 Citations)</span>
         </h3>
         <ol>
             <li>Haubenreich, P. N., &amp; Engel, J. R. (1970). <em>Experience with the Molten-Salt Reactor Experiment (MSRE)</em>. Nuclear Applications and Technology, 8(2), 118–136 (Oak Ridge National Laboratory).</li>
@@ -1746,6 +1982,7 @@
             <li>Kimoto, T., &amp; Cooper, J. A. (2014). <em>Fundamentals of Silicon Carbide ($4H\text{-SiC}$) Technology: High-Temperature &amp; Radiation-Hardened Electronics</em>. Wiley-IEEE Press.</li>
             <li>Biswas, A., et al. (2024). <em>Deep Space Optical Communications (DSOC) Demonstration on NASA's Psyche Mission</em>. JPL / NASA Optical Link Report ($267\text{ Mbps}$ coherent $\text{Nd:YAG}$ downlink).</li>
             <li>Zhang, J., Gecevičius, M., &amp; Kazansky, P. G. (2016). <em>Seemingly Unlimited Lifetime Data Storage in Nanostructured Fused Quartz (5D Optical Memory)</em>. Optica / University of Southampton.</li>
+            <li>Merchant, A., Batzner, S., Schoenholz, S. S., Aykol, M., Cheon, G., &amp; Cubuk, E. D. (2023). <em>Scaling deep learning for materials discovery (GNoME)</em>. Nature, 624(7990), 80–85. <a href="https://doi.org/10.1038/s41586-023-06735-9" target="_blank" rel="noopener">doi:10.1038/s41586-023-06735-9</a> · Code &amp; criblage Hail Mary : <a href="https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/hailmary_materials" target="_blank" rel="noopener"><code>experiments/hailmary_materials</code></a>.</li>
         </ol>
     </section>
 
@@ -3086,6 +3323,8 @@
         clone.querySelectorAll('mjx-container, style#MJX-SVG-styles, style#MJX-CHTML-styles').forEach(el => el.remove());
         const leanBox = clone.querySelector('#hm-lean4-container');
         if (leanBox) leanBox.innerHTML = '';
+        const gnomeTb = clone.querySelector('#gnome-explorer-tbody');
+        if (gnomeTb) gnomeTb.innerHTML = '';
         const toast = clone.querySelector('#sun-toast');
         if (toast) toast.style.opacity = '0';
         return "<!doctype html>\n" + clone.outerHTML;
@@ -3811,6 +4050,205 @@ end HailMaryCrystallineArk`;
     }
 })();
 </script>
+
+<script>
+(function() {
+    const HAILMARY_GNOME_DATA = {"generated_at_utc": "2026-12-29T05:28:41Z", "source_dataset": "Google DeepMind GNoME (stable_materials_summary + r2SCAN)", "dataset_sha256": {"stable_materials_summary_sha256": "c37bffb9dd6c51d38d259a2d340ecf796194729f656d474828512390db1ff0c9", "stable_materials_r2scan_sha256": "6a811395b065f43ae7911597405eec0ecfa88251e918f4c0ba8e4e99a75656fd"}, "total_gnome_crystals_scanned": 554054, "qualified_pool_counts": {"total_safe_stable_pool": 369291, "Z4_RAD_HARD_COMPUTE": 16, "Z8_UHTC_MHD_RIM": 602, "Z6_OPTICAL_5D_SAPPHIRE": 13, "Z6_PIEZO_LAMB_SKIN": 25, "Z2_MSR_SHADOW_SHIELD": 190}, "r2scan_cross_checked": true, "hailmary_reference_baselines": [], "missions": {"Z4_RAD_HARD_COMPUTE": [{"role": "Z4_RAD_HARD_COMPUTE", "material_id": "9587fcb375", "formula": "Y2(CO3)3", "crystal_system": "trigonal", "spacegroup_symbol": "R3", "spacegroup_number": 146, "point_group": "3", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.122, "e_decomp_r2scan_ev": -0.1515, "r2scan_confirmed": true, "e_form_pbe_ev": -2.6787, "bandgap_pbe_ev": 4.514, "bandgap_exp_est_ev": 6.53, "density_g_cm3": 2.75, "mean_atomic_mass_amu": 39.64, "est_max_bath_temp_c": 380, "est_radiator_area_saving_pct": 93.6, "hailmary_score": 54.44}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "14ccd97160", "formula": "Y2Ti2SiO9", "crystal_system": "monoclinic", "spacegroup_symbol": "P2_1/c", "spacegroup_number": 14, "point_group": "2/m", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0072, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -3.6813, "bandgap_pbe_ev": 3.17, "bandgap_exp_est_ev": 4.62, "density_g_cm3": 4.33, "mean_atomic_mass_amu": 31.83, "est_max_bath_temp_c": 380, "est_radiator_area_saving_pct": 93.6, "hailmary_score": 50.39}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "71a54a8331", "formula": "Mg3ScP6N13", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1259, "e_decomp_r2scan_ev": -0.1377, "r2scan_confirmed": true, "e_form_pbe_ev": -1.0167, "bandgap_pbe_ev": 3.891, "bandgap_exp_est_ev": 5.64, "density_g_cm3": 2.93, "mean_atomic_mass_amu": 21.12, "est_max_bath_temp_c": 380, "est_radiator_area_saving_pct": 93.6, "hailmary_score": 42.98}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "a47a234ea5", "formula": "Mg3AlP6N13", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1186, "e_decomp_r2scan_ev": -0.1318, "r2scan_confirmed": true, "e_form_pbe_ev": -0.9651, "bandgap_pbe_ev": 4.381, "bandgap_exp_est_ev": 6.34, "density_g_cm3": 2.93, "mean_atomic_mass_amu": 20.34, "est_max_bath_temp_c": 380, "est_radiator_area_saving_pct": 93.6, "hailmary_score": 42.42}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "208198f10c", "formula": "Mg3AlP7N12", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1256, "e_decomp_r2scan_ev": -0.1452, "r2scan_confirmed": true, "e_form_pbe_ev": -0.9358, "bandgap_pbe_ev": 3.71, "bandgap_exp_est_ev": 5.39, "density_g_cm3": 2.81, "mean_atomic_mass_amu": 21.08, "est_max_bath_temp_c": 380, "est_radiator_area_saving_pct": 93.6, "hailmary_score": 42.02}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "331fb72896", "formula": "YMg3P7N12", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1329, "e_decomp_r2scan_ev": -0.1481, "r2scan_confirmed": true, "e_form_pbe_ev": -0.9832, "bandgap_pbe_ev": 3.574, "bandgap_exp_est_ev": 5.2, "density_g_cm3": 3.0, "mean_atomic_mass_amu": 23.77, "est_max_bath_temp_c": 380, "est_radiator_area_saving_pct": 93.6, "hailmary_score": 41.67}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "2f2409888c", "formula": "Al2Ga3BO9", "crystal_system": "orthorhombic", "spacegroup_symbol": "Cmc2_1", "spacegroup_number": 36, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.011, "e_decomp_r2scan_ev": 0.0086, "r2scan_confirmed": false, "e_form_pbe_ev": -2.7782, "bandgap_pbe_ev": 3.525, "bandgap_exp_est_ev": 5.13, "density_g_cm3": 3.85, "mean_atomic_mass_amu": 27.86, "est_max_bath_temp_c": 380, "est_radiator_area_saving_pct": 93.6, "hailmary_score": 41.49}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "347fc4f1a2", "formula": "Mg3GaP6N13", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1229, "e_decomp_r2scan_ev": -0.1355, "r2scan_confirmed": true, "e_form_pbe_ev": -0.8888, "bandgap_pbe_ev": 3.789, "bandgap_exp_est_ev": 5.5, "density_g_cm3": 3.16, "mean_atomic_mass_amu": 22.2, "est_max_bath_temp_c": 380, "est_radiator_area_saving_pct": 93.6, "hailmary_score": 40.84}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "8b2ccc11f4", "formula": "Mg3GaP7N12", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1312, "e_decomp_r2scan_ev": -0.1467, "r2scan_confirmed": true, "e_form_pbe_ev": -0.8757, "bandgap_pbe_ev": 3.238, "bandgap_exp_est_ev": 4.72, "density_g_cm3": 3.04, "mean_atomic_mass_amu": 22.94, "est_max_bath_temp_c": 380, "est_radiator_area_saving_pct": 93.6, "hailmary_score": 40.68}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "06f686aa59", "formula": "YP4N7", "crystal_system": "triclinic", "spacegroup_symbol": "P-1", "spacegroup_number": 2, "point_group": "-1", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.1273, "e_decomp_r2scan_ev": -0.1402, "r2scan_confirmed": true, "e_form_pbe_ev": -0.8634, "bandgap_pbe_ev": 3.037, "bandgap_exp_est_ev": 4.43, "density_g_cm3": 3.51, "mean_atomic_mass_amu": 25.9, "est_max_bath_temp_c": 369, "est_radiator_area_saving_pct": 93.2, "hailmary_score": 39.05}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "cd5391d016", "formula": "Al3Ga7(BO9)2", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0099, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -2.6753, "bandgap_pbe_ev": 3.415, "bandgap_exp_est_ev": 4.97, "density_g_cm3": 3.99, "mean_atomic_mass_amu": 36.19, "est_max_bath_temp_c": 380, "est_radiator_area_saving_pct": 93.6, "hailmary_score": 36.46}, {"role": "Z4_RAD_HARD_COMPUTE", "material_id": "ff16239bad", "formula": "B13CN", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0332, "e_decomp_r2scan_ev": -0.0413, "r2scan_confirmed": true, "e_form_pbe_ev": -0.2639, "bandgap_pbe_ev": 2.712, "bandgap_exp_est_ev": 3.97, "density_g_cm3": 2.51, "mean_atomic_mass_amu": 11.1, "est_max_bath_temp_c": 322, "est_radiator_area_saving_pct": 90.8, "hailmary_score": 34.75}], "Z8_UHTC_MHD_RIM": [{"role": "Z8_UHTC_MHD_RIM", "material_id": "df9745f21c", "formula": "Hf10BN8", "crystal_system": "triclinic", "spacegroup_symbol": "P-1", "spacegroup_number": 2, "point_group": "-1", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0109, "e_decomp_r2scan_ev": -0.0066, "r2scan_confirmed": true, "e_form_pbe_ev": -1.7427, "bandgap_pbe_ev": 0.01, "bandgap_exp_est_ev": 0.13, "density_g_cm3": 13.29, "mean_atomic_mass_amu": 100.41, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 69.75}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "18c5a41532", "formula": "Hf4Ta5WN12", "crystal_system": "orthorhombic", "spacegroup_symbol": "Amm2", "spacegroup_number": 38, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.096, "e_decomp_r2scan_ev": -0.074, "r2scan_confirmed": true, "e_form_pbe_ev": -1.5848, "bandgap_pbe_ev": 0.028, "bandgap_exp_est_ev": 0.16, "density_g_cm3": 12.81, "mean_atomic_mass_amu": 89.57, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 69.67}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "cee104cf78", "formula": "Hf2Ta2NbN6", "crystal_system": "orthorhombic", "spacegroup_symbol": "Amm2", "spacegroup_number": 38, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.076, "e_decomp_r2scan_ev": -0.0587, "r2scan_confirmed": true, "e_form_pbe_ev": -1.6196, "bandgap_pbe_ev": 0.01, "bandgap_exp_est_ev": 0.13, "density_g_cm3": 11.51, "mean_atomic_mass_amu": 81.44, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 68.5}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "70848a31d7", "formula": "Hf3Ta7N12", "crystal_system": "trigonal", "spacegroup_symbol": "P312", "spacegroup_number": 149, "point_group": "32", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0729, "e_decomp_r2scan_ev": -0.0569, "r2scan_confirmed": true, "e_form_pbe_ev": -1.5763, "bandgap_pbe_ev": 0.012, "bandgap_exp_est_ev": 0.14, "density_g_cm3": 12.86, "mean_atomic_mass_amu": 89.55, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 68.34}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "4157fb9c6b", "formula": "Hf2Ta2WN6", "crystal_system": "orthorhombic", "spacegroup_symbol": "Amm2", "spacegroup_number": 38, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0981, "e_decomp_r2scan_ev": -0.0703, "r2scan_confirmed": true, "e_form_pbe_ev": -1.513, "bandgap_pbe_ev": 0.008, "bandgap_exp_est_ev": 0.13, "density_g_cm3": 12.95, "mean_atomic_mass_amu": 89.71, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 68.09}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "5ce526068e", "formula": "Hf6CN4", "crystal_system": "monoclinic", "spacegroup_symbol": "C2/m", "spacegroup_number": 12, "point_group": "2/m", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0197, "e_decomp_r2scan_ev": -0.0031, "r2scan_confirmed": true, "e_form_pbe_ev": -1.6529, "bandgap_pbe_ev": 0.003, "bandgap_exp_est_ev": 0.12, "density_g_cm3": 13.32, "mean_atomic_mass_amu": 103.54, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 67.97}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "8ce93dccae", "formula": "Hf3Ta6NbN12", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0751, "e_decomp_r2scan_ev": -0.0591, "r2scan_confirmed": true, "e_form_pbe_ev": -1.569, "bandgap_pbe_ev": 0.01, "bandgap_exp_est_ev": 0.13, "density_g_cm3": 12.27, "mean_atomic_mass_amu": 85.55, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 67.79}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "d7fc1c253f", "formula": "Hf3Ta5(NbN6)2", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0759, "e_decomp_r2scan_ev": -0.0599, "r2scan_confirmed": true, "e_form_pbe_ev": -1.5603, "bandgap_pbe_ev": 0.016, "bandgap_exp_est_ev": 0.14, "density_g_cm3": 11.69, "mean_atomic_mass_amu": 107.81, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 67.15}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "6186b533ca", "formula": "Hf2Nb2WN6", "crystal_system": "orthorhombic", "spacegroup_symbol": "Ama2", "spacegroup_number": 40, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1113, "e_decomp_r2scan_ev": -0.0994, "r2scan_confirmed": true, "e_form_pbe_ev": -1.4882, "bandgap_pbe_ev": 0.005, "bandgap_exp_est_ev": 0.13, "density_g_cm3": 10.6, "mean_atomic_mass_amu": 73.7, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 66.25}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "14ffb25143", "formula": "Hf6BN4", "crystal_system": "monoclinic", "spacegroup_symbol": "C2", "spacegroup_number": 5, "point_group": "2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0138, "e_decomp_r2scan_ev": -0.0053, "r2scan_confirmed": true, "e_form_pbe_ev": -1.6034, "bandgap_pbe_ev": 0.014, "bandgap_exp_est_ev": 0.14, "density_g_cm3": 13.0, "mean_atomic_mass_amu": 103.43, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 66.17}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "673cafb5a4", "formula": "HfVN2", "crystal_system": "orthorhombic", "spacegroup_symbol": "Pnma", "spacegroup_number": 62, "point_group": "mmm", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0247, "e_decomp_r2scan_ev": -0.0427, "r2scan_confirmed": true, "e_form_pbe_ev": -1.659, "bandgap_pbe_ev": 0.012, "bandgap_exp_est_ev": 0.14, "density_g_cm3": 10.46, "mean_atomic_mass_amu": 64.36, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 66.08}, {"role": "Z8_UHTC_MHD_RIM", "material_id": "b9e16e5d90", "formula": "Hf4Nb5WN12", "crystal_system": "orthorhombic", "spacegroup_symbol": "Amm2", "spacegroup_number": 38, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0952, "e_decomp_r2scan_ev": -0.0827, "r2scan_confirmed": true, "e_form_pbe_ev": -1.5345, "bandgap_pbe_ev": 0.025, "bandgap_exp_est_ev": 0.15, "density_g_cm3": 9.89, "mean_atomic_mass_amu": 69.56, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 66.03}], "Z6_OPTICAL_5D_SAPPHIRE": [{"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "53f0fe0b36", "formula": "Sc3AlO6", "crystal_system": "trigonal", "spacegroup_symbol": "R-3", "spacegroup_number": 148, "point_group": "-3", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0027, "e_decomp_r2scan_ev": 0.0001, "r2scan_confirmed": true, "e_form_pbe_ev": -3.8365, "bandgap_pbe_ev": 4.352, "bandgap_exp_est_ev": 6.3, "density_g_cm3": 3.8, "mean_atomic_mass_amu": 25.78, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 94.93}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "ae0fc8e95a", "formula": "HfPO4F", "crystal_system": "orthorhombic", "spacegroup_symbol": "Pnma", "spacegroup_number": 62, "point_group": "mmm", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0149, "e_decomp_r2scan_ev": 0.0005, "r2scan_confirmed": true, "e_form_pbe_ev": -3.4664, "bandgap_pbe_ev": 4.85, "bandgap_exp_est_ev": 7.01, "density_g_cm3": 4.92, "mean_atomic_mass_amu": 41.78, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 93.23}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "8543c6fb57", "formula": "LiLuSiO4", "crystal_system": "orthorhombic", "spacegroup_symbol": "Pnma", "spacegroup_number": 62, "point_group": "mmm", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0107, "e_decomp_r2scan_ev": -0.0062, "r2scan_confirmed": true, "e_form_pbe_ev": -3.4546, "bandgap_pbe_ev": 4.851, "bandgap_exp_est_ev": 7.01, "density_g_cm3": 5.52, "mean_atomic_mass_amu": 39.14, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 92.9}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "a7dba209fe", "formula": "HfSc2O5", "crystal_system": "orthorhombic", "spacegroup_symbol": "Cmcm", "spacegroup_number": 63, "point_group": "mmm", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0077, "e_decomp_r2scan_ev": 0.015, "r2scan_confirmed": false, "e_form_pbe_ev": -3.9962, "bandgap_pbe_ev": 4.606, "bandgap_exp_est_ev": 6.66, "density_g_cm3": 5.28, "mean_atomic_mass_amu": 43.55, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 83.89}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "52274fb10b", "formula": "BeAlGaO4", "crystal_system": "orthorhombic", "spacegroup_symbol": "Pnma", "spacegroup_number": 62, "point_group": "mmm", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0061, "e_decomp_r2scan_ev": -0.0135, "r2scan_confirmed": true, "e_form_pbe_ev": -2.9377, "bandgap_pbe_ev": 4.282, "bandgap_exp_est_ev": 6.2, "density_g_cm3": 4.52, "mean_atomic_mass_amu": 24.24, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 82.06}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "7aad729b1b", "formula": "Li12TaNb3O16", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0091, "e_decomp_r2scan_ev": 0.0002, "r2scan_confirmed": true, "e_form_pbe_ev": -2.7602, "bandgap_pbe_ev": 3.837, "bandgap_exp_est_ev": 5.57, "density_g_cm3": 4.31, "mean_atomic_mass_amu": 24.97, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 77.03}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "cf028811a1", "formula": "Li3Mg2TaO6", "crystal_system": "orthorhombic", "spacegroup_symbol": "Fddd", "spacegroup_number": 70, "point_group": "mmm", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0169, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -2.9359, "bandgap_pbe_ev": 4.314, "bandgap_exp_est_ev": 6.25, "density_g_cm3": 5.02, "mean_atomic_mass_amu": 28.86, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 67.67}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "a82e27586c", "formula": "Li12Ta3NbO16", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0085, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -2.8266, "bandgap_pbe_ev": 4.043, "bandgap_exp_est_ev": 5.86, "density_g_cm3": 5.29, "mean_atomic_mass_amu": 30.47, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 64.17}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "65e2fb1197", "formula": "Li6TaNbO8", "crystal_system": "orthorhombic", "spacegroup_symbol": "Fmm2", "spacegroup_number": 42, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.009, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -2.7936, "bandgap_pbe_ev": 3.912, "bandgap_exp_est_ev": 5.67, "density_g_cm3": 4.8, "mean_atomic_mass_amu": 27.72, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 62.94}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "a47a234ea5", "formula": "Mg3AlP6N13", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1186, "e_decomp_r2scan_ev": -0.1318, "r2scan_confirmed": true, "e_form_pbe_ev": -0.9651, "bandgap_pbe_ev": 4.381, "bandgap_exp_est_ev": 6.34, "density_g_cm3": 2.93, "mean_atomic_mass_amu": 20.34, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 59.54}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "71a54a8331", "formula": "Mg3ScP6N13", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1259, "e_decomp_r2scan_ev": -0.1377, "r2scan_confirmed": true, "e_form_pbe_ev": -1.0167, "bandgap_pbe_ev": 3.891, "bandgap_exp_est_ev": 5.64, "density_g_cm3": 2.93, "mean_atomic_mass_amu": 21.12, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 57.61}, {"role": "Z6_OPTICAL_5D_SAPPHIRE", "material_id": "d7611a6a8e", "formula": "LuMg3P7N12", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1416, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -0.993, "bandgap_pbe_ev": 3.952, "bandgap_exp_est_ev": 5.73, "density_g_cm3": 3.5, "mean_atomic_mass_amu": 27.51, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 43.28}], "Z6_PIEZO_LAMB_SKIN": [{"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "7ab6c9980e", "formula": "Y4Hf2ZrO12", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0221, "e_decomp_r2scan_ev": -0.0208, "r2scan_confirmed": true, "e_form_pbe_ev": -3.9936, "bandgap_pbe_ev": 4.345, "bandgap_exp_est_ev": 6.29, "density_g_cm3": 6.44, "mean_atomic_mass_amu": 52.41, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 89.07}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "7aad729b1b", "formula": "Li12TaNb3O16", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0091, "e_decomp_r2scan_ev": 0.0002, "r2scan_confirmed": true, "e_form_pbe_ev": -2.7602, "bandgap_pbe_ev": 3.837, "bandgap_exp_est_ev": 5.57, "density_g_cm3": 4.31, "mean_atomic_mass_amu": 24.97, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 78.0}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "30c2f3fa4a", "formula": "La6AlGa5O18", "crystal_system": "orthorhombic", "spacegroup_symbol": "Amm2", "spacegroup_number": 38, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0057, "e_decomp_r2scan_ev": -0.0003, "r2scan_confirmed": true, "e_form_pbe_ev": -3.2354, "bandgap_pbe_ev": 3.727, "bandgap_exp_est_ev": 5.41, "density_g_cm3": 5.35, "mean_atomic_mass_amu": 49.9, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 76.73}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "9587fcb375", "formula": "Y2(CO3)3", "crystal_system": "trigonal", "spacegroup_symbol": "R3", "spacegroup_number": 146, "point_group": "3", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.122, "e_decomp_r2scan_ev": -0.1515, "r2scan_confirmed": true, "e_form_pbe_ev": -2.6787, "bandgap_pbe_ev": 4.514, "bandgap_exp_est_ev": 6.53, "density_g_cm3": 2.75, "mean_atomic_mass_amu": 39.64, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 75.17}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "f9ed1dc33c", "formula": "Nb2P3NO11", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0152, "e_decomp_r2scan_ev": -0.0146, "r2scan_confirmed": true, "e_form_pbe_ev": -2.6876, "bandgap_pbe_ev": 2.386, "bandgap_exp_est_ev": 3.51, "density_g_cm3": 3.06, "mean_atomic_mass_amu": 27.57, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 70.4}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "b482c730ca", "formula": "Li12Hf3ZrO14", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0128, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -2.9557, "bandgap_pbe_ev": 4.254, "bandgap_exp_est_ev": 6.16, "density_g_cm3": 4.93, "mean_atomic_mass_amu": 31.13, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 65.56}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "c84dcde3ec", "formula": "Li12HfZr3O14", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0123, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -2.9038, "bandgap_pbe_ev": 3.995, "bandgap_exp_est_ev": 5.79, "density_g_cm3": 3.94, "mean_atomic_mass_amu": 25.31, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 65.54}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "a82e27586c", "formula": "Li12Ta3NbO16", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0085, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -2.8266, "bandgap_pbe_ev": 4.043, "bandgap_exp_est_ev": 5.86, "density_g_cm3": 5.29, "mean_atomic_mass_amu": 30.47, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 63.1}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "65e2fb1197", "formula": "Li6TaNbO8", "crystal_system": "orthorhombic", "spacegroup_symbol": "Fmm2", "spacegroup_number": 42, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.009, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -2.7936, "bandgap_pbe_ev": 3.912, "bandgap_exp_est_ev": 5.67, "density_g_cm3": 4.8, "mean_atomic_mass_amu": 27.72, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 62.94}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "2f2409888c", "formula": "Al2Ga3BO9", "crystal_system": "orthorhombic", "spacegroup_symbol": "Cmc2_1", "spacegroup_number": 36, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.011, "e_decomp_r2scan_ev": 0.0086, "r2scan_confirmed": false, "e_form_pbe_ev": -2.7782, "bandgap_pbe_ev": 3.525, "bandgap_exp_est_ev": 5.13, "density_g_cm3": 3.85, "mean_atomic_mass_amu": 27.86, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 61.14}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "cd5391d016", "formula": "Al3Ga7(BO9)2", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0099, "e_decomp_r2scan_ev": null, "r2scan_confirmed": false, "e_form_pbe_ev": -2.6753, "bandgap_pbe_ev": 3.415, "bandgap_exp_est_ev": 4.97, "density_g_cm3": 3.99, "mean_atomic_mass_amu": 36.19, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 56.76}, {"role": "Z6_PIEZO_LAMB_SKIN", "material_id": "a47a234ea5", "formula": "Mg3AlP6N13", "crystal_system": "trigonal", "spacegroup_symbol": "R3m", "spacegroup_number": 160, "point_group": "3m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1186, "e_decomp_r2scan_ev": -0.1318, "r2scan_confirmed": true, "e_form_pbe_ev": -0.9651, "bandgap_pbe_ev": 4.381, "bandgap_exp_est_ev": 6.34, "density_g_cm3": 2.93, "mean_atomic_mass_amu": 20.34, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 56.43}], "Z2_MSR_SHADOW_SHIELD": [{"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "681975ce8b", "formula": "Li3Ta7B20", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0847, "e_decomp_r2scan_ev": -0.0861, "r2scan_confirmed": true, "e_form_pbe_ev": -0.6125, "bandgap_pbe_ev": 0.004, "bandgap_exp_est_ev": 0.13, "density_g_cm3": 9.24, "mean_atomic_mass_amu": 50.12, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 63.91}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "ede8cc9dab", "formula": "LiTa3(Ti3B10)2", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0303, "e_decomp_r2scan_ev": -0.0366, "r2scan_confirmed": true, "e_form_pbe_ev": -0.8982, "bandgap_pbe_ev": 0.008, "bandgap_exp_est_ev": 0.13, "density_g_cm3": 6.64, "mean_atomic_mass_amu": 47.15, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 61.5}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "537129044b", "formula": "LiTa9B20", "crystal_system": "triclinic", "spacegroup_symbol": "P-1", "spacegroup_number": 2, "point_group": "-1", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0568, "e_decomp_r2scan_ev": -0.0599, "r2scan_confirmed": true, "e_form_pbe_ev": -0.6655, "bandgap_pbe_ev": 0.006, "bandgap_exp_est_ev": 0.13, "density_g_cm3": 11.2, "mean_atomic_mass_amu": 61.72, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 60.75}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "3d8dd1a9eb", "formula": "YTaCrB6", "crystal_system": "orthorhombic", "spacegroup_symbol": "Pbam", "spacegroup_number": 55, "point_group": "mmm", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0609, "e_decomp_r2scan_ev": -0.072, "r2scan_confirmed": true, "e_form_pbe_ev": -0.7128, "bandgap_pbe_ev": 0.002, "bandgap_exp_est_ev": 0.12, "density_g_cm3": 7.48, "mean_atomic_mass_amu": 42.97, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 60.27}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "3da8bd1e92", "formula": "LiHf(Ta2B5)4", "crystal_system": "triclinic", "spacegroup_symbol": "P1", "spacegroup_number": 1, "point_group": "1", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0568, "e_decomp_r2scan_ev": -0.0605, "r2scan_confirmed": true, "e_form_pbe_ev": -0.7049, "bandgap_pbe_ev": 0.004, "bandgap_exp_est_ev": 0.12, "density_g_cm3": 11.11, "mean_atomic_mass_amu": 66.82, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 59.96}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "ad8b35c866", "formula": "YZrCrB6", "crystal_system": "orthorhombic", "spacegroup_symbol": "Pbam", "spacegroup_number": 55, "point_group": "mmm", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0008, "e_decomp_r2scan_ev": -0.0162, "r2scan_confirmed": true, "e_form_pbe_ev": -0.7654, "bandgap_pbe_ev": 0.008, "bandgap_exp_est_ev": 0.13, "density_g_cm3": 5.49, "mean_atomic_mass_amu": 33.0, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 58.81}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "8f5f524a29", "formula": "Li3Hf(Ta2N3)4", "crystal_system": "trigonal", "spacegroup_symbol": "P312", "spacegroup_number": 149, "point_group": "32", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0175, "e_decomp_r2scan_ev": -0.0167, "r2scan_confirmed": true, "e_form_pbe_ev": -1.434, "bandgap_pbe_ev": 0.009, "bandgap_exp_est_ev": 0.13, "density_g_cm3": 12.12, "mean_atomic_mass_amu": 67.03, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 56.51}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "61dc4ff3a2", "formula": "Y4B16Mo3W", "crystal_system": "monoclinic", "spacegroup_symbol": "Pm", "spacegroup_number": 6, "point_group": "m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0007, "e_decomp_r2scan_ev": -0.0196, "r2scan_confirmed": true, "e_form_pbe_ev": -0.6119, "bandgap_pbe_ev": 0.315, "bandgap_exp_est_ev": 0.57, "density_g_cm3": 6.5, "mean_atomic_mass_amu": 41.68, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 56.04}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "ec389c149a", "formula": "Y4B16MoW3", "crystal_system": "monoclinic", "spacegroup_symbol": "Pm", "spacegroup_number": 6, "point_group": "m", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0007, "e_decomp_r2scan_ev": -0.0574, "r2scan_confirmed": true, "e_form_pbe_ev": -0.5954, "bandgap_pbe_ev": 0.284, "bandgap_exp_est_ev": 0.52, "density_g_cm3": 7.63, "mean_atomic_mass_amu": 49.0, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 55.75}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "9c07b58644", "formula": "Li3Zr(Ta2N3)4", "crystal_system": "trigonal", "spacegroup_symbol": "P312", "spacegroup_number": 149, "point_group": "32", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.0062, "e_decomp_r2scan_ev": -0.0096, "r2scan_confirmed": true, "e_form_pbe_ev": -1.4131, "bandgap_pbe_ev": 0.034, "bandgap_exp_est_ev": 0.17, "density_g_cm3": 11.49, "mean_atomic_mass_amu": 57.33, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 55.68}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "76446013d2", "formula": "Li4Ta5(MoN4)3", "crystal_system": "orthorhombic", "spacegroup_symbol": "Amm2", "spacegroup_number": 38, "point_group": "mm2", "is_piezo_active_symmetry": true, "e_decomp_pbe_ev": -0.1267, "e_decomp_r2scan_ev": -0.1504, "r2scan_confirmed": true, "e_form_pbe_ev": -1.2241, "bandgap_pbe_ev": 0.043, "bandgap_exp_est_ev": 0.18, "density_g_cm3": 9.73, "mean_atomic_mass_amu": 77.46, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 54.96}, {"role": "Z2_MSR_SHADOW_SHIELD", "material_id": "8a576066c5", "formula": "LiHf2TiN4", "crystal_system": "orthorhombic", "spacegroup_symbol": "Cmmm", "spacegroup_number": 65, "point_group": "mmm", "is_piezo_active_symmetry": false, "e_decomp_pbe_ev": -0.0565, "e_decomp_r2scan_ev": -0.065, "r2scan_confirmed": true, "e_form_pbe_ev": -1.7818, "bandgap_pbe_ev": 0.029, "bandgap_exp_est_ev": 0.16, "density_g_cm3": 9.01, "mean_atomic_mass_amu": 58.48, "est_max_bath_temp_c": null, "est_radiator_area_saving_pct": null, "hailmary_score": 54.96}]}};
+    const ROLE_COLORS = {
+        "Z4_RAD_HARD_COMPUTE": "#f7931a",
+        "Z8_UHTC_MHD_RIM": "#00e5ff",
+        "Z6_OPTICAL_5D_SAPPHIRE": "#e040fb",
+        "Z6_PIEZO_LAMB_SKIN": "#44ee77",
+        "Z2_MSR_SHADOW_SHIELD": "#ffcc00"
+    };
+
+    let activeRole = "Z4_RAD_HARD_COMPUTE";
+    const tbody = document.getElementById("gnome-explorer-tbody");
+    const r2Check = document.getElementById("gnome-only-r2scan");
+    const scatterCv = document.getElementById("gnome-scatter-cv") || document.getElementById("gnomeScatterCanvas");
+
+    window.copyGnomeReproCmds = function() {
+        const pre = document.getElementById("gnome-repro-pre");
+        if (!pre) return;
+        const txt = pre.innerText || pre.textContent;
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        const t = document.getElementById("sun-toast");
+        if (t) {
+            t.textContent = document.body.classList.contains("lang-en")
+                ? "📋 GNoME reproduction commands copied!"
+                : "📋 Commandes de reproduction GNoME copiées !";
+            t.style.opacity = "1";
+            t.style.transform = "translateY(0)";
+            setTimeout(() => { t.style.opacity = "0"; t.style.transform = "translateY(12px)"; }, 2800);
+        }
+    };
+
+    window.applyGnomeBathToSaucer = function(formula, estBathTemp) {
+        const tIn = document.getElementById("saucer-sic-temp");
+        if (!tIn) return;
+        const maxSlider = parseFloat(tIn.max || "240");
+        const targetT = Math.min(maxSlider, Math.max(55, Math.round(estBathTemp * 0.62)));
+        tIn.value = targetT;
+        tIn.dispatchEvent(new Event("input", { bubbles: true }));
+        const simSec = document.getElementById("crystalline-saucer-sim");
+        if (simSec) simSec.scrollIntoView({ behavior: "smooth", block: "center" });
+        const t = document.getElementById("sun-toast");
+        if (t) {
+            const isEn = document.body.classList.contains("lang-en");
+            t.textContent = isEn
+                ? `🛸 ${formula} loaded into Saucer Lab (operating bath set to ${targetT} °C, max ceiling ~${estBathTemp} °C)`
+                : `🛸 ${formula} injecté dans le Labo Soucoupe (bain réglé à ${targetT} °C, plafond ~${estBathTemp} °C)`;
+            t.style.opacity = "1";
+            t.style.transform = "translateY(0)";
+            setTimeout(() => { t.style.opacity = "0"; t.style.transform = "translateY(12px)"; }, 3400);
+        }
+    };
+
+    function renderGnomeScatter() {
+        if (!scatterCv) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = scatterCv.clientWidth || 780;
+        const H = scatterCv.clientHeight || 220;
+        scatterCv.width = W * dpr;
+        scatterCv.height = H * dpr;
+        const ctx = scatterCv.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+
+        const isEn = document.body.classList.contains("lang-en");
+        const onlyR2 = r2Check && r2Check.checked;
+        const padL = 54, padR = 24, padT = 24, padB = 34;
+        const pw = W - padL - padR, ph = H - padT - padB;
+
+        // Axes ranges: E_form in [-4.2, 0.0], Bandgap PBE in [-0.2, 5.2]
+        const xMin = -4.2, xMax = 0.0, yMin = -0.2, yMax = 5.2;
+        const toX = v => padL + ((v - xMin) / (xMax - xMin)) * pw;
+        const toY = v => padT + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+        // Grid
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+        ctx.lineWidth = 1;
+        [-4, -3, -2, -1, 0].forEach(xv => {
+            const x = toX(xv);
+            ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ph); ctx.stroke();
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = '10px "Fira Code", monospace';
+            ctx.textAlign = "center";
+            ctx.fillText(xv.toFixed(1) + " eV", x, H - 10);
+        });
+        [0, 1.5, 3.0, 4.5].forEach(yv => {
+            const y = toY(yv);
+            ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = '10px "Fira Code", monospace';
+            ctx.textAlign = "right";
+            ctx.fillText(yv.toFixed(1), padL - 7, y + 3);
+        });
+
+        // Axis titles
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = '600 10.5px "Fira Code", monospace';
+        ctx.textAlign = "left";
+        ctx.fillText(
+            isEn
+                ? "DFT-PBE Bandgap (eV) vs Formation Energy (eV/atom) — Highlighted: " + activeRole
+                : "Gap DFT-PBE (eV) vs Énergie de formation (eV/atome) — Zone active : " + activeRole,
+            padL, 15
+        );
+
+        // Plot background roles faintly, then active role brightly
+        const roles = Object.keys(HAILMARY_GNOME_DATA.missions);
+        roles.sort((a, b) => (a === activeRole ? 1 : b === activeRole ? -1 : 0));
+
+        roles.forEach(r => {
+            const items = HAILMARY_GNOME_DATA.missions[r] || [];
+            const isAct = (r === activeRole);
+            const col = ROLE_COLORS[r] || "#38bdf8";
+            items.forEach((it, idx) => {
+                if (onlyR2 && !it.r2scan_confirmed) return;
+                if (it.e_form_pbe_ev === null || it.bandgap_pbe_ev === null) return;
+                const px = toX(it.e_form_pbe_ev);
+                const py = toY(it.bandgap_pbe_ev);
+                ctx.beginPath();
+                ctx.arc(px, py, isAct ? 5.6 : 3.3, 0, Math.PI * 2);
+                ctx.fillStyle = isAct ? col : col + "38";
+                ctx.fill();
+                if (isAct) {
+                    ctx.strokeStyle = it.r2scan_confirmed ? "#ffffff" : col;
+                    ctx.lineWidth = it.r2scan_confirmed ? 1.3 : 0.8;
+                    ctx.stroke();
+                    if (idx < 4) {
+                        ctx.fillStyle = "#f8fafc";
+                        ctx.font = '600 9.5px "Fira Code", monospace';
+                        ctx.textAlign = "left";
+                        ctx.fillText(it.formula, px + 7, py + 3);
+                    }
+                }
+            });
+        });
+    }
+
+    function renderGnomeTable() {
+        if (!tbody) return;
+        const isEn = document.body.classList.contains("lang-en");
+        const onlyR2 = r2Check && r2Check.checked;
+        const list = (HAILMARY_GNOME_DATA.missions[activeRole] || []).filter(
+            it => !onlyR2 || it.r2scan_confirmed
+        );
+        const col = ROLE_COLORS[activeRole] || "#00e5ff";
+
+        tbody.innerHTML = list.map(it => {
+            const r2Badge = it.r2scan_confirmed
+                ? `<span class="badge" style="background:rgba(68,238,119,0.16); color:#44ee77; border:1px solid rgba(68,238,119,0.45);">✓ r²SCAN (${(it.e_decomp_r2scan_ev * 1000).toFixed(1)} meV)</span>`
+                : `<span class="badge" style="background:rgba(148,163,184,0.12); color:#94a3b8;">PBE seul</span>`;
+
+            let actionHtml = r2Badge;
+            if (activeRole === "Z4_RAD_HARD_COMPUTE" && it.est_max_bath_temp_c) {
+                const safeFormula = it.formula.replace(/'/g, "");
+                actionHtml = `${r2Badge} <button type="button" class="gnome-inject-btn" style="margin-left:5px;" onclick="applyGnomeBathToSaucer('${safeFormula}', ${it.est_max_bath_temp_c})">🛸 ${isEn ? "Test in Lab" : "Tester Labo"}</button>`;
+            } else if (it.is_piezo_active_symmetry) {
+                actionHtml += ` <span class="badge" style="color:#e040fb; font-size:0.70rem;">⚡ Piézo</span>`;
+            }
+
+            const edPbe = it.e_decomp_pbe_ev !== null ? `${(it.e_decomp_pbe_ev * 1000).toFixed(1)} meV` : "n/a";
+            const gapTxt = it.bandgap_pbe_ev !== null
+                ? `${it.bandgap_pbe_ev.toFixed(2)} → <strong>${it.bandgap_exp_est_ev.toFixed(2)} eV</strong>`
+                : "0 eV";
+
+            return `<tr>
+                <td style="font-family:var(--font-mono); color:#94a3b8; font-size:0.76rem;"><code>${it.material_id}</code></td>
+                <td style="font-family:var(--font-mono); font-weight:700; color:${col};">${it.formula}</td>
+                <td style="font-family:var(--font-mono); font-size:0.77rem;">${it.crystal_system} · <code>${it.spacegroup_symbol}</code> (#${it.spacegroup_number})</td>
+                <td style="font-family:var(--font-mono);">${it.e_form_pbe_ev !== null ? it.e_form_pbe_ev.toFixed(2) + " eV" : "n/a"}</td>
+                <td style="font-family:var(--font-mono); font-size:0.77rem;">${edPbe}</td>
+                <td style="font-family:var(--font-mono); font-size:0.78rem;">${gapTxt}</td>
+                <td style="font-family:var(--font-mono);">${it.density_g_cm3 !== null ? it.density_g_cm3.toFixed(2) + " g/cm³" : "n/a"}</td>
+                <td>${actionHtml}</td>
+            </tr>`;
+        }).join("");
+
+        renderGnomeScatter();
+    }
+
+    document.querySelectorAll(".gnome-tab-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            document.querySelectorAll(".gnome-tab-btn").forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            activeRole = this.getAttribute("data-grole");
+            renderGnomeTable();
+        });
+    });
+
+    if (r2Check) r2Check.addEventListener("change", renderGnomeTable);
+    if (scatterCv) new ResizeObserver(renderGnomeScatter).observe(scatterCv);
+    document.querySelectorAll(".lang-toggle button").forEach(b => b.addEventListener("click", () => setTimeout(renderGnomeTable, 30)));
+    window.addEventListener("DOMContentLoaded", renderGnomeTable);
+    renderGnomeTable();
+})();
+</script>
+
 <script defer src="../assets/js/corpus-atlas.js"></script>
 <script defer src="../assets/js/subscribe-bell.js"></script>
 </body>
