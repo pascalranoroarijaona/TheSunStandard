@@ -1,12 +1,12 @@
 {
-  "id": "4ab156d80e7b807f9e0fb193c58edcd1bbb8ccb13619d76df4812eb0ddacc7c0",
+  "id": "9bd0f4b069227d286e7a4d9982a1d046108a2977c7a43d76ccc83c7b58f368b1",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798498780,
+  "created_at": 1798512566,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "a72b5fc3c8a7cea532424d2f0aca48911da7b1ae268a84a33a3b2148aa17a80f"
+      "a8c918f478b84f90f435117acb29cf94809c4ef34e3b2e2952eb0bb298254305"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "10"
+      "11"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 10)\n\n• SHA256: a72b5fc3c8a7cea532424d2f0aca48911da7b1ae268a84a33a3b2148aa17a80f\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "574acb3abaef8f2affa247609ba09f3eef4f3eb2a6c3c51cbb6efb52a79a7213a7658b0c2f80b7693a2c7edd7de5f7a7b18bac01fcd91119a38f01c065beadf4"
+  "content": "📄 Trinity Proof of Provenance: l-univers-participatif.html (rev 11)\n\n• SHA256: a8c918f478b84f90f435117acb29cf94809c4ef34e3b2e2952eb0bb298254305\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/l-univers-participatif.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "c377c85797fc780da0d180010b70377a903f5a78f1d82e5aa3f1ce800fe81a2e6baaf34010e00c74f72fcaa475f4395400f103a157fe9e6e1f85b2ced37dcc62"
 }
