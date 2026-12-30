@@ -1,12 +1,12 @@
 {
-  "id": "898ed148fd6823a1dc3054352879edba3922537b10c4491abb15d8f9365537de",
+  "id": "f64e947cfc29aa996c7aefe20b017b70291bfce787625ec694de05c72bc23f09",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798546347,
+  "created_at": 1798591834,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "ad205194691e4007168baa02e93aec6c7a2ce2fa0cf307a9e3c197e28241b628"
+      "daf506b0218ef257aec889c13190ae193fb4e32d2e70067e2808ebadddb10e07"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "1"
+      "2"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/assets/animation/lemuria_blade_x_3d_digital_twin_studio.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: lemuria_blade_x_3d_digital_twin_studio.html (rev 1)\n\n• SHA256: ad205194691e4007168baa02e93aec6c7a2ce2fa0cf307a9e3c197e28241b628\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/assets/animation/lemuria_blade_x_3d_digital_twin_studio.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/assets/animation/lemuria_blade_x_3d_digital_twin_studio.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "bab738a798ff1edcf4c49f116e2f6eca52cb1c70f8f3679773168321b0b8147c1082a1b998338c0a15074de9f29e9b7531267c4513b7af99ed7435a2a52f8d64"
+  "content": "📄 Trinity Proof of Provenance: lemuria_blade_x_3d_digital_twin_studio.html (rev 2)\n\n• SHA256: daf506b0218ef257aec889c13190ae193fb4e32d2e70067e2808ebadddb10e07\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/assets/animation/lemuria_blade_x_3d_digital_twin_studio.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/assets/animation/lemuria_blade_x_3d_digital_twin_studio.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "2b3f1e38cc18a0b207db87ee97131ba9f991f7802f9f8e6abdd602907c0eba7dcceaa466539ca1f976499f9f39619cf6e92fda8dd77764c3d4e8f381606cc8d9"
 }
