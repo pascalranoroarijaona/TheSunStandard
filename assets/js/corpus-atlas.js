@@ -154,7 +154,7 @@
         },
         // Track 5: Biophysical Analysis & Prognosis (Brown / Umber Theme)
         {
-            track: 'analysis', file: 'lievre-et-tortue.html', badge: 'ANALYSE · IA',
+            track: 'analysis', file: 'hare-and-tortoise.html', badge: 'ANALYSE · IA',
             fr: "Le Lièvre et la Tortue : Pronostic sur la Fin de la Course à l'IA",
             en: 'The Hare and the Tortoise: Prognosis on the End of the AI Race',
             enclave_title_fr: "Pourquoi une course de sprint avec des superpuces jetables tous les 3 ans s'essouffle bien avant la ligne d'arrivée",
