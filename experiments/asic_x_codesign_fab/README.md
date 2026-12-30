@@ -160,7 +160,7 @@ If you reference this co-design dossier, PCB stackup, `POD-125` rack architectur
   ```bibtex
   @misc{ranoroarijaona2026bladex,
     author       = {Ranoroarijaona, Pascal},
-    title        = {{LEMURIA BLADE-X v1.1 \& POD-125}: Constrained Multi-Objective Co-Design, 10-Layer PCB Fabrication, Multi-Blade Rack Independence \& Closed-Loop {Ouroboros} Dossier},
+    title        = "{LEMURIA BLADE-X v1.1 \& POD-125}: Constrained Multi-Objective Co-Design, 10-Layer PCB Fabrication, Multi-Blade Rack Independence \& Closed-Loop {Ouroboros} Dossier",
     year         = {2026},
     note         = {Rev. 1.1, \textit{The Sun Standard} / Lemuria Technologies},
     url          = {https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/asic_x_codesign_fab}
