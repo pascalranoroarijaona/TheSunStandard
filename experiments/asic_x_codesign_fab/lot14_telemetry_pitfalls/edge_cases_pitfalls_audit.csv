@@ -1,0 +1,13 @@
+edge_case_id,pitfall,unmitigated_outcome,mitigated_outcome,hardware_interlock
+EC-01,Cold-Start 15°C Ester Viscosity Surge,132.22 kPa (seal blowout),38.0 kPa (6.8 min ramp),DP_BLADE <= 38 kPa VFD cap
+EC-02,Open Bare-Die in 33-Domain Series Stack,340.9 mV (>330 mV oxide kill),288.4 mV (135.2 A/die),±24A Clamp + -18% I_stack trim
+EC-03,68->92.6°C CMOS Subthreshold Leakage Skew,D01=290.4 / D33=278.5 mV,285.0 ± 4.8 mV across D01..D33,32x Sync Buck-Boost Balancers
+EC-04,X8R DC-Bias/95°C Derating on FCAS Dump,+1512.4 mV (+45.83 mV/dom),288.6 mV peak (<328 mV clamp),"4,085 µF derated floor + sync brake"
+EC-05,Dry-Blade Immersion Foam Air-Bubble Trap,Tj = 114.2 °C local dry-spot,Tj <= 92.64 °C (0 gas lock),15 mm/s wet-in + 3x VFD purge pulses
+EC-06,15-Min Fast-FCAS Curtailment Exergy Drop,Drops to 48.0 °C (MOF stalls),Holds 86.25 °C (MOF active),40 m3 90°C buffer + Pod bypass
+EC-07,Loss of Surface HEX-101 Heat Rejection,+9.68 K/min (105°C in 93.0s),Clamped <= 94.0 °C (0 damage),T_in > 71.5°C ramp + Ti mine loop
+EC-08,90°C Ester Hydrolysis & TAN Acid Runaway,TAN > 0.50 @ >500 ppm H2O,"H2O < 100 ppm, TAN < 0.05",Dry-N2 headspace + 2% Biochar/3A loop
+EC-09,100 µm Indium Creep / Thermal Pump-Out,Lateral TIM extrusion on 20<->90°C swings,"ΔBLT < 4 µm over 85,000 h",Isothermal 90°C servo + 30 µm Ni/Au moat
+EC-10,SN100C Sub-Zero Tin Pest (β-Sn -> α-Sn),Brittle grey Sn powder < 13.2°C,0 α-Sn nucleation,60ppm Ge/500ppm Ni + >=15°C crate tag
+EC-11,480 mm PEEK vs 316L Thermal Expansion Bind,1.04 mm Z / 0.47 mm X hot binding,Cpk = 6.82 hot & cold,Round/Diamond pin pair + 0.65 mm play
+EC-12,SN100C Micro-Bump Electromigration @ 92.6°C,7.84 kA/cm2 (87603.1 kh MTTF),3.92 kA/cm2 (305051.8 kh MTTF),>=96 power/gnd Ø210 µm pillars/die

@@ -130,7 +130,7 @@
     <div id="webgl-container" class="fixed inset-0 z-0 cursor-grab active:cursor-grabbing"></div>
 
     <!-- TOP HEADER BAR : TITLE, TELEMETRY KPIs & LANG TOGGLE -->
-    <header class="fixed top-2.5 left-2.5 right-2.5 z-20 hud-panel hud-panel-gold rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <header class="fixed top-2.5 left-2.5 right-2.5 z-30 hud-panel hud-panel-gold rounded-xl px-3 py-2 flex items-center justify-between gap-2 overflow-hidden">
         <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-400/50 flex items-center justify-center text-amber-300 font-bold text-lg shadow-inner">
                 ⚡
@@ -152,7 +152,7 @@
         </div>
 
         <!-- Live Telemetry Strip -->
-        <div class="hidden xl:flex items-center gap-2.5 font-mono-tech text-xs">
+        <div class="hidden 2xl:flex items-center gap-2 font-mono-tech text-[11px] shrink-0">
             <div class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/70">
                 <span class="text-slate-400 text-[10px] block">POWER / HASH</span>
                 <span id="hud-kpi-power" class="text-amber-300 font-bold">5.00 kW · 427.8 TH/s</span>
@@ -171,8 +171,18 @@
             </div>
         </div>
 
-        <!-- Camera Reset, Panel Toggle & FR/EN Switch -->
-        <div class="flex items-center gap-1.5">
+        <!-- External Links (GitHub Repo & The Sun Standard), Camera Reset, Panel Toggle & FR/EN Switch -->
+        <div class="flex flex-wrap items-center gap-1.5">
+            <a href="https://github.com/pascalranoroarijaona/TheSunStandard/tree/main/experiments/asic_x_codesign_fab" target="_blank" rel="noopener noreferrer"
+               class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/50 text-xs font-mono-tech text-emerald-300 font-semibold transition flex items-center gap-1"
+               title="Open GitHub Repository (asic_x_codesign_fab)">
+                🐙 <span class="hidden md:inline">GitHub</span>
+            </a>
+            <a href="https://www.thesunstandard.net/pages/matrice-inversee.html" target="_blank" rel="noopener noreferrer"
+               class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/50 text-xs font-mono-tech text-amber-300 font-semibold transition flex items-center gap-1"
+               title="Open The Sun Standard — La Matrice Inversée">
+                ☀️ <span class="hidden md:inline">Sun Standard</span>
+            </a>
             <button id="btn-reset-cam" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-600/60 text-xs font-mono-tech text-slate-200 transition" title="Reset 3D Camera">
                 🎯 <span class="hidden sm:inline" data-lang="fr">Caméra</span><span class="hidden sm:inline" data-lang="en">Reset Cam</span>
             </button>
@@ -186,8 +196,8 @@
         </div>
     </header>
 
-    <!-- MODE SWITCHER BAR (4 INTERACTIVE WORKFLOWS) -->
-    <nav class="fixed top-[74px] sm:top-[76px] left-2.5 right-2.5 lg:right-[380px] z-20 flex flex-wrap gap-1.5">
+    <!-- MODE SWITCHER BAR (5 INTERACTIVE WORKFLOWS) -->
+    <nav class="fixed top-[74px] sm:top-[76px] left-2.5 md:left-[242px] right-2.5 lg:right-[380px] z-20 flex flex-nowrap overflow-x-auto gap-1.5 pb-0.5">
         <button type="button" onclick="switchStudioMode('explode')" id="tab-mode-explode" class="mode-tab active flex-1 min-w-[140px] hud-panel rounded-xl px-3 py-2 text-left">
             <div class="text-[10px] font-mono-tech text-amber-400 uppercase tracking-wider">Mode 01 · CAD 10L</div>
             <div class="text-xs font-bold text-white truncate">
@@ -209,17 +219,24 @@
                 <span data-lang="en">🔥 90°C Flow & Zero-Arc Test</span>
             </div>
         </button>
-        <button type="button" onclick="switchStudioMode('ouroboros')" id="tab-mode-ouroboros" class="mode-tab flex-1 min-w-[140px] hud-panel rounded-xl px-3 py-2 text-left">
+        <button type="button" onclick="switchStudioMode('ouroboros')" id="tab-mode-ouroboros" class="mode-tab flex-1 min-w-[130px] hud-panel rounded-xl px-3 py-2 text-left">
             <div class="text-[10px] font-mono-tech text-purple-400 uppercase tracking-wider">Mode 04 · FP-06 EOL</div>
             <div class="text-xs font-bold text-white truncate">
                 <span data-lang="fr">♻️ Dé-Fabrication Ouroboros</span>
                 <span data-lang="en">♻️ Ouroboros De-Manufacturing</span>
             </div>
         </button>
+        <button type="button" onclick="switchStudioMode('pod125')" id="tab-mode-pod125" class="mode-tab flex-1 min-w-[145px] hud-panel rounded-xl px-3 py-2 text-left">
+            <div class="text-[10px] font-mono-tech text-cyan-300 uppercase tracking-wider">Mode 05 · FP-09/10</div>
+            <div class="text-xs font-bold text-white truncate">
+                <span data-lang="fr">🗄️ Rack POD-125 (25 Lames · 5×5)</span>
+                <span data-lang="en">🗄️ POD-125 Rack (25 Blades · 5×5)</span>
+            </div>
+        </button>
     </nav>
 
     <!-- LEFT FLOATING SUBSYSTEM QUICK-SELECT PALETTE -->
-    <aside class="hidden md:flex fixed top-[142px] left-2.5 bottom-[154px] w-56 z-20 hud-panel rounded-xl p-3 flex-col">
+    <aside class="hidden md:flex fixed top-[76px] left-2.5 bottom-[154px] w-[226px] z-20 hud-panel rounded-xl p-3 flex-col">
         <div class="text-[10px] font-mono-tech uppercase tracking-wider text-cyan-300 font-bold mb-1.5 flex items-center justify-between">
             <span>
                 <span data-lang="fr">Sélection Rapide 3D</span>
@@ -396,6 +413,56 @@
                 <span id="ouro-stage-sub" class="text-[11px] font-mono-tech text-emerald-300"></span>
             </div>
             <input id="slider-ouroboros" type="range" min="0" max="1000" value="0" class="w-full slider-purple">
+        </div>
+
+        <!-- MODE 5 CONTROLS: POD-125 MULTI-BLADE RACK (25 BLADES, 5x5 ISLANDS, EFUSE & EDGE CASES) -->
+        <div id="ctrl-mode-pod125" class="hidden space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex-1 min-w-[200px]">
+                    <div class="flex justify-between text-[11px] font-mono-tech mb-1">
+                        <span class="text-cyan-300 font-bold">
+                            <span data-lang="fr">🎯 Sélection Slot (SLOT-01..25 · 5 Îlots 25 kW)</span>
+                            <span data-lang="en">🎯 Target Slot (SLOT-01..25 · 5× 25 kW Islands)</span>
+                        </span>
+                        <span id="lbl-pod-slot" class="text-amber-300 font-bold">SLOT-13 · ISL-C (Centre)</span>
+                    </div>
+                    <input id="slider-pod-slot" type="range" min="1" max="25" value="13" class="w-full slider-cyan">
+                </div>
+
+                <div class="flex-1 min-w-[200px]">
+                    <div class="flex justify-between text-[11px] font-mono-tech mb-1">
+                        <span class="text-emerald-300 font-bold">
+                            <span data-lang="fr">🏗️ Extraction Portique Lame Sélectionnée (Z mm)</span>
+                            <span data-lang="en">🏗️ Selected Blade Gantry Lift (Z mm)</span>
+                        </span>
+                        <span id="lbl-pod-lift" class="text-white font-bold">0 mm · MATED (5.00 kW)</span>
+                    </div>
+                    <input id="slider-pod-lift" type="range" min="0" max="260" value="0" class="w-full slider-green">
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" id="btn-pod-hotswap" onclick="triggerPodSlotHotSwap()" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/70 text-[11px] font-mono-tech text-emerald-200 font-bold">
+                        🤖 <span data-lang="fr">Hot-Swap Slot</span><span data-lang="en">Hot-Swap Slot</span>
+                    </button>
+                    <button type="button" id="btn-pod-short" onclick="togglePodSlotShort()" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/70 text-[11px] font-mono-tech text-rose-200 font-bold">
+                        ⚡ <span data-lang="fr">Court-Circuit Slot (eFuse 3.4µs)</span><span data-lang="en">Short Slot (3.4µs eFuse)</span>
+                    </button>
+                    <button type="button" id="btn-pod-brick" onclick="cycleIslandBrickFault()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/70 text-[11px] font-mono-tech text-amber-200 font-bold">
+                        🧱 <span id="lbl-pod-brick-btn">Alim Îlot: 6/6 (N+1 · 75.8%)</span>
+                    </button>
+                    <button type="button" id="btn-pod-cold" onclick="togglePodColdStart()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/70 text-[11px] font-mono-tech text-sky-200 font-bold">
+                        ❄️ <span data-lang="fr">EC-01 Froid 15°C (42 cSt)</span><span data-lang="en">EC-01 15°C Cold-Start</span>
+                    </button>
+                    <button type="button" id="btn-pod-fcas" onclick="togglePodClusterFcas()" class="px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/70 text-[11px] font-mono-tech text-purple-200 font-bold">
+                        🔋 <span data-lang="fr">EC-03 FCAS 15m (+13.5m³)</span><span data-lang="en">EC-03 15m FCAS Buffer</span>
+                    </button>
+                </div>
+                <span id="lbl-pod-status" class="text-[11px] font-mono-tech text-cyan-300">
+                    125.0 kW · 25/25 Lames · Z-Flow 0.18% skew · Zone D +8.5 kPa N₂
+                </span>
+            </div>
         </div>
     </footer>
 
@@ -641,6 +708,61 @@
             pfmeaFr: 'FM-22 & FM-23 (RPN 120→10 & 84→7) : Arrachement réel sous 104.2 A (capteur Niv.1 inhibé) + test Hélium 4.5 bar.',
             pfmeaEn: 'FM-22 & FM-23 (RPN 120→10 & 84→7): Live 104.2 A hot-unlatch test (Lvl-1 sensor bypassed) + 4.5 bar Helium leak test.',
             lean: 'theorem zero_arc_make_first_break_last : ∀ z ≥ 7.0mm, ganEnabled z = false'
+        },
+        POD125_TANK: {
+            ref: 'LEMURIA-POD125-R1', fp: 'FP-09 & FP-10 (Lots 13–14)', temp: '125.0 kW · 181.75 L/min',
+            mpn: 'LEM-POD125-316L-ZFLOW', mass: '400 L Ester + 25× 2.71 kg', cost: '$18,450 Châssis/Collecteurs', eol: 'Cuve 316L > 30 ans · Ester régénéré',
+            titleFr: 'Châssis Multi-Lames POD-125 (25 Lames × 5 kW · Immersion Dirigée en Bain Noyé)',
+            titleEn: 'POD-125 Multi-Blade Rack (25× 5 kW Blades · Flooded + Directed-Flow Immersion)',
+            descFr: 'Chaque lame BLADE-X est expédiée sèche (2.71 kg) et descendue verticalement dans le bain de 400 L d’ester polyol (profondeur 580 mm, +48 mm d’expansion 15→90°C). J_HYD1 injecte 7.27 L/min sous le capot PEEK à travers la mousse Cu OFHC, tandis que le bain refroidit naturellement la Face B (ΔT = +3.84 K vs +83.6 K à sec).',
+            descEn: 'Every BLADE-X ships dry (2.71 kg) and lowers vertically into the 400 L polyol ester bath (580 mm head, +48 mm expansion 15→90°C). J_HYD1 jets 7.27 L/min inside the PEEK hood through the porous OFHC foam while the flooded bath cools Face B (ΔT = +3.84 K vs +83.6 K in dry air).',
+            pfmeaFr: 'FP-10 (5 325 points télémétriques/pod) : EC-01 VFD ΔP ≤ 55 kPa à 15°C (42 cSt) ; EC-03 ballon tampon chaud 13.5 m³/MW maintenant ≥ 83.4°C vers MOF-303 pendant 15 min de délestage FCAS.',
+            pfmeaEn: 'FP-10 (5,325 telemetry points/pod): EC-01 VFD ΔP ≤ 55 kPa at 15°C (42 cSt); EC-03 13.5 m³/MW hot buffer holding ≥ 83.4°C to MOF-303 across 15-min Fast-FCAS curtailment.',
+            lean: 'pod125_dual_mode_face_b_interlock : (T_FaceB - T_in > 12.0 K) -> P_blade <= 1.50 kW'
+        },
+        POWER_ISLANDS_5X5: {
+            ref: 'ISL-A .. ISL-E (5× 25 kW)', fp: 'FP-09 Sec. 3', temp: '4.31 W I²R (-98.5% Perte)',
+            mpn: '5× (6× SIC-LLC-5K5-380-48)', mass: '4.43 kg Cu (30×8 mm C11000)', cost: 'Inclus Redresseurs N+1', eol: 'Barres Cu vissées A4 Nord-Lock',
+            titleFr: '5× Îlots de Puissance 48V Galvaniquement Isolés (5×5 Lames · Alims 5+1 SiC LLC)',
+            titleEn: '5× Galvanically Isolated 48V Power Islands (5×5 Blades · 5+1 SiC LLC Bricks)',
+            descFr: 'Remplace une barre monolithique de 2 604 A (285.5 W de pertes piégées, ΔV = 161.2 mV) par 5 îlots indépendants de 5 lames (520.8 A, alimentés au centre sur barres 30×8 mm : seulement 4.31 W de pertes totales et 2.48 mV de skew !). Chaque îlot dispose de 5+1 briques SiC LLC 5.5 kW (charge 75.8% en N+1, 90.9% si 1 brique tombe).',
+            descEn: 'Replaces a monolithic 2,604 A busbar (285.5 W trapped heat, 161.2 mV skew) with 5 independent 5-blade islands (520.8 A center-fed on 30×8 mm bars: 4.31 W total pod loss, 2.48 mV skew!). Each island runs 5+1 hot-swap 5.5 kW SiC LLC bricks (75.8% load at N+1, 90.9% with 1 brick offline).',
+            pfmeaFr: 'Surveillance active R_iso 1.2 Hz par îlot (Alerte < 500 kΩ, Coupure < 100 kΩ isolant uniquement les 5 lames de l’îlot ; les 20 autres lames continuent à 100%).',
+            pfmeaEn: 'Per-island 1.2 Hz active R_iso monitor (Warn < 500 kΩ, Trip < 100 kΩ isolating only that 5-blade island while 20 blades stay online).',
+            lean: 'cross_island_galvanic_coupling = 0 ∧ max_blast_radius <= 1_slot'
+        },
+        SLOT_EFUSE_150A: {
+            ref: 'EFUSE-01..25 (25× Cartes)', fp: 'FP-09 Sec. 4', temp: 'Coupure 3.40 µs · Dip 24.8 mV',
+            mpn: 'LEM-SLOT-EFUSE-150A', mass: '95 g / slot (Choke 1.5µH)', cost: '$38.50 / slot', eol: 'Démontable SN100C sans colle',
+            titleFr: '25× Isolateurs Solides par Slot (eFuse Bidirectionnel 155A + Self 1.5 µH + Précharge)',
+            titleEn: '25× Per-Slot Solid-State Isolators (155A BiDir eFuse + 1.5 µH Choke + Pre-Charge)',
+            descFr: 'Protège les 4 lames voisines d’un même îlot lors d’un court-circuit franc (3.5 mΩ) : la self 1.50 µH bride di/dt à 32 A/µs, le comparateur 155 A coupe les grilles en 3.40 µs (I_pic = 212 A, énergie passante 0.311 mJ). Le bus 48V de l’îlot ne fléchit que de 24.8 mV (47.975 V >> 42 V UVLO) et la diode idéale OR-ing bloque tout retour.',
+            descEn: 'Shields the 4 neighboring blades on the same island from a 3.5 mΩ dead short: the 1.50 µH choke caps di/dt at 32 A/µs while the 155 A comparator clears in 3.40 µs (212 A peak, 0.311 mJ let-through). Healthy neighbor bus dips only 24.8 mV (47.975 V >> 42 V UVLO).',
+            pfmeaFr: 'Précharge douce 3.30 Ω à l’insertion (14.55 A pic, 99% en 3.43 ms) validée avant fermeture de l’eFuse principal (bloque l’accostage sur lame en court-circuit).',
+            pfmeaEn: '3.30 Ω hot-insert pre-charge (14.55 A peak, 99% in 3.43 ms) verified prior to main eFuse closure (aborts turn-on into a shorted blade).',
+            lean: 'slot_short_neighbor_immunity : V_island_min (47.975 V) > V_UVLO (42.0 V)'
+        },
+        ZONE_WID_BULKHEAD: {
+            ref: 'BULKHEAD ZONE W / I / D', fp: 'FP-09 Sec. 2', temp: '+8.50 kPa N₂ vs 5.38 kPa Ester',
+            mpn: 'LEM-BULKHEAD-3ZONE-316L', mass: 'Inox 316L + Cloisons PEEK 3mm', cost: 'Inclus Cuve POD-125', eol: 'Joints FFKM sans adhésif',
+            titleFr: 'Cloison Double-Barrière Zone W (Bain) / Zone I (Galerie Égouttage) / Zone D (+8.5 kPa N₂)',
+            titleEn: 'Double-Barrier Bulkhead: Zone W (Bath) / Zone I (Weep Gallery) / Zone D (+8.5 kPa N₂)',
+            descFr: 'Sépare physiquement l’ester chaud (3.8 cSt, pression hydrostatique 5.38 kPa à 580 mm) du caisson électrique 48V : (1) galerie interstitielle atmosphérique de 12 mm pentée à 2° vers 2 capteurs optiques LIC-01/02 ; (2) caisson sec Zone D pressurisé à +8.50 kPa d’azote sec (marge sortante +3.12 kPa repoussant toute migration capillaire).',
+            descEn: 'Physically separates hot low-viscosity ester (3.8 cSt, 5.38 kPa head at 580 mm) from the 48V trough: (1) 12 mm atmospheric weep gallery sloped 2° to dual LIC-01/02 optical sensors; (2) Zone D dry trough pressurized to +8.50 kPa dry N2 (+3.12 kPa outward pressure margin opposing ingress).',
+            pfmeaFr: 'Cloisons anti-cheminement Victrex PEEK 450G (ép. 3.0 mm) entre pôles +48V, GND_PWR et châssis 316L + capteur point de rosée Zone D (< 22% HR).',
+            pfmeaEn: '3.0 mm Victrex PEEK 450G creepage barriers between +48V, GND_PWR, and 316L earth + Zone D dewpoint monitoring (< 22% RH).',
+            lean: 'positive_seal_margin : P_ZoneD_N2 (8.50 kPa) - P_ZoneW_Ester (5.38 kPa) = +3.12 kPa > 0'
+        },
+        TICHELMANN_Z_DN50: {
+            ref: 'MANIFOLD DN50 Z-FLOW', fp: 'FP-09 Sec. 5 & FP-10', temp: '0.1818% Skew · ΔP = 34.03 kPa',
+            mpn: 'LEM-DN50-SCH10S-ZFLOW', mass: 'Inox 316L ID 52.5 mm', cost: 'Inclus Tuyauterie Pod', eol: 'Inox 316L réemployable',
+            titleFr: 'Collecteurs Hydrauliques DN50 Tichelmann (Boucle Inversée en Z · 181.75 L/min)',
+            titleEn: 'DN50 Tichelmann Reverse-Return Z-Manifold (181.75 L/min · 0.182% Skew)',
+            descFr: 'Égalise rigoureusement la longueur hydraulique vue par chacune des 25 lames (première lame alimentée à 68.0°C = dernière lame collectée à 90.0°C) : dispersion réduite à [7.265..7.278] L/min (0.1818% de skew). Maintient 7.27 L/min sur les lames restantes lors de l’extraction simultanée de 1 à 3 lames par régulation VFD à ΔP = 34.0 kPa constant.',
+            descEn: 'Equalizes hydraulic path length across all 25 slots (first blade fed at 68.0°C is last blade returned at 90.0°C): slot flow spread tightened to [7.265..7.278] L/min (0.1818% skew). Constant-ΔP (34.0 kPa) VFD pump control preserves 7.27 L/min across remaining blades during multi-blade hot-swap.',
+            pfmeaFr: 'Indice d’encrassement normalisé K_hyd = ΔP / ΔP_clean(T,Q) (Alerte > 1.18 à 39.8 kPa ; Rétrolavage ultrasonique > 1.35 à 45.5 kPa).',
+            pfmeaEn: 'Normalized foam fouling index K_hyd = ΔP / ΔP_clean(T,Q) (Warn > 1.18 at 39.8 kPa; Ultrasonic flush > 1.35 at 45.5 kPa).',
+            lean: 'tichelmann_z_skew (0.1818%) < direct_u_skew (0.5289%)'
         }
     };
 
@@ -664,7 +786,12 @@
         { key: 'L7_PWR4', icon: '7️⃣', labelFr: 'L7_PWR4 (4oz Escalier Imp.)', labelEn: 'L7_PWR4 (4oz Odd Stairs)' },
         { key: 'L8_SIG2', icon: '8️⃣', labelFr: 'L8_SIG2 (1oz PWM & Kill)', labelEn: 'L8_SIG2 (1oz PWM & Kill)' },
         { key: 'L9_GND2', icon: '9️⃣', labelFr: 'L9_GND2 (2oz Masse Inf.)', labelEn: 'L9_GND2 (2oz Bot Shield)' },
-        { key: 'L10_BOT', icon: '🔟', labelFr: 'L10_BOT (2oz + Laser UID)', labelEn: 'L10_BOT (2oz + Laser UID)' }
+        { key: 'L10_BOT', icon: '🔟', labelFr: 'L10_BOT (2oz + Laser UID)', labelEn: 'L10_BOT (2oz + Laser UID)' },
+        { key: 'POD125_TANK', icon: '🗄️', labelFr: 'Rack POD-125 (25 Lames)', labelEn: 'POD-125 Rack (25 Blades)' },
+        { key: 'POWER_ISLANDS_5X5', icon: '🔋', labelFr: '5× Îlots 48V & Alims 5+1', labelEn: '5× 48V Islands & 5+1 PSUs' },
+        { key: 'SLOT_EFUSE_150A', icon: '🛡️', labelFr: '25× Cartes eFuse 3.40 µs', labelEn: '25× 3.40 µs Slot eFuses' },
+        { key: 'ZONE_WID_BULKHEAD', icon: '🧱', labelFr: 'Cloison Zone W/I/D (+8.5kPa)', labelEn: 'Zone W/I/D Bulkhead (+8.5kPa)' },
+        { key: 'TICHELMANN_Z_DN50', icon: '🌊', labelFr: 'Collecteur Tichelmann DN50', labelEn: 'DN50 Tichelmann Z-Manifold' }
     ];
 
     // =========================================================================
@@ -675,8 +802,8 @@
     scene.background = new THREE.Color(0x04070d);
     scene.fog = new THREE.FogExp2(0x04070d, 0.0085);
 
-    // Coordinate mapping: 1 Three.js unit = 10 mm (Blade = 22.0 wide X, 48.0 tall Y, thickness along Z)
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 400);
+    // Coordinate mapping: 1 Three.js unit = 10 mm (Blade = 22.0 wide, 48.0 tall; POD-125 = 132.0 long x 36.0 wide x 68.0 tall)
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 750);
     camera.position.set(34, 6, 48);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -691,7 +818,7 @@
     controls.dampingFactor = 0.06;
     controls.target.set(0, -1, 0);
     controls.minDistance = 12;
-    controls.maxDistance = 135;
+    controls.maxDistance = 260;
 
     // Lighting Studio (Aerospace cleanroom + golden warm rim + cyan subterranean glow)
     scene.add(new THREE.AmbientLight(0xdbeafe, 0.55));
@@ -1297,6 +1424,241 @@
     ouroborosLabGroup.add(vatCyl, cuCathodePlate, goldIngot, shotcreteBlock, indiumDrops);
 
     // =========================================================================
+    // 4.10 LOT 13 & LOT 14: POD-125 MULTI-BLADE RACK (25 BLADES, 5x5 ISLANDS, ZONE W/I/D, Z-FLOW)
+    // =========================================================================
+    const pod125RackGroup = new THREE.Group();
+    pod125RackGroup.visible = false;
+    scene.add(pod125RackGroup);
+
+    const ISLAND_COLORS = [0x38bdf8, 0x34d399, 0xfbbf24, 0xf97316, 0xc084fc];
+    const ISLAND_NAMES = ['ISL-A', 'ISL-B', 'ISL-C', 'ISL-D', 'ISL-E'];
+    const podSlotBlades = [];
+    const podSlotEfuses = [];
+    const podIslandBricks = []; // [islandIdx][brickIdx 0..5]
+    let podTargetSlot = 13;     // 1..25
+    let podFaultedSlots = new Set();
+    let podIslandBrickState = [6, 6, 6, 6, 6]; // 6 = N+1, 5 = N, 4 = N-1 auto-derate
+    let podColdStartActive = false;
+    let podClusterFcasActive = false;
+    let podAutoSwapAnim = false;
+
+    // 1. Zone W: Translucent 316L / Sight-Glass Immersion Tank (132.0 L x 53.0 H x 30.0 W)
+    const podTankMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0ea5e9, roughness: 0.18, metalness: 0.1, transparent: true, opacity: 0.14, side: THREE.DoubleSide
+    });
+    const podTankShell = new THREE.Mesh(new THREE.BoxGeometry(122.0, 52.0, 27.5), podTankMat);
+    podTankShell.position.set(0, 3.0, 0);
+    pod125RackGroup.add(podTankShell);
+    registerSelectable(podTankShell, 'POD125_TANK', 'Zone W · Cuve Immersion Inox 316L POD-125 (400 L Ester Polyol · 580 mm)');
+
+    // Shimmering 90.0°C Top Polyol Ester Free Surface (+48 mm thermal expansion headroom)
+    const podEsterSurface = new THREE.Mesh(
+        new THREE.PlaneGeometry(121.0, 26.8),
+        new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, roughness: 0.12, metalness: 0.15, transparent: true, opacity: 0.30, side: THREE.DoubleSide })
+    );
+    podEsterSurface.rotation.x = -Math.PI / 2;
+    podEsterSurface.position.set(0, 26.5, 0);
+    pod125RackGroup.add(podEsterSurface);
+    registerSelectable(podEsterSurface, 'POD125_TANK', 'Surface Libre Ester Polyol 90.0°C (Expansion thermique +48 mm sous ciel N₂)');
+
+    // 2. Zone I: 12 mm Sloped Atmospheric Interstitial Weep Gallery + LIC-01 / LIC-02 Optical Leak Sensors
+    const wetSumpPlate = new THREE.Mesh(new THREE.BoxGeometry(123.0, 0.7, 28.5), MATS.stainless316L);
+    wetSumpPlate.position.set(0, -23.2, 0);
+    const dryBulkheadPlate = new THREE.Mesh(new THREE.BoxGeometry(123.0, 0.7, 28.5), MATS.stainless316L);
+    dryBulkheadPlate.position.set(0, -24.8, 0);
+    pod125RackGroup.add(wetSumpPlate, dryBulkheadPlate);
+    registerSelectable(wetSumpPlate, 'ZONE_WID_BULKHEAD', 'Plancher Sump Humide Zone W (Pression hydrostatique ester = 5.38 kPa)');
+    registerSelectable(dryBulkheadPlate, 'ZONE_WID_BULKHEAD', 'Cloison Étanche Supérieure Zone D (+8.50 kPa N₂ > 5.38 kPa Ester = +3.12 kPa marge)');
+
+    for (const [lx, lName] of [[-56.0, 'LIC-01'], [56.0, 'LIC-02']]) {
+        const licSensor = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.7, 0.7, 1.3, 16),
+            new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.7 })
+        );
+        licSensor.position.set(lx, -24.0, 13.5);
+        pod125RackGroup.add(licSensor);
+        registerSelectable(licSensor, 'ZONE_WID_BULKHEAD', `${lName} · Capteur Optique/Capacitif Galerie d’Égouttage Zone I (0.0 kPa atm · Pente 2°)`);
+    }
+
+    // 3. Zone D: Pressurized (+8.50 kPa Dry N2) Lower 48V Trough + PEEK 450G Phase Barriers
+    const zoneDTrough = new THREE.Mesh(
+        new THREE.BoxGeometry(123.0, 5.2, 28.5),
+        new THREE.MeshPhysicalMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.3, transparent: true, opacity: 0.55 })
+    );
+    zoneDTrough.position.set(0, -27.8, 0);
+    pod125RackGroup.add(zoneDTrough);
+    registerSelectable(zoneDTrough, 'ZONE_WID_BULKHEAD', 'Zone D · Caisson Sec 48V Pressurisé Azote (+8.50 kPa · Point de rosée < 22% HR)');
+
+    // 4. Five Galvanically Isolated 48V Center-Fed Power Islands (ISL-A..E) + 5x (5+1) SiC LLC PSU Shelves
+    for (let isl = 0; isl < 5; isl++) {
+        const xIslCenter = -44.0 + isl * 22.0; // Each 5-blade island spans 5 * 4.4 = 22.0 units (220 mm), with air/PEEK gap between islands!
+        const islCol = ISLAND_COLORS[isl];
+        const islName = ISLAND_NAMES[isl];
+
+        // Center-fed 30x8 mm C11000 Copper Busbars (+48V front & GND_PWR rear, 18.8 units wide -> physical gap between islands!)
+        const busMat = new THREE.MeshStandardMaterial({ color: islCol, metalness: 0.88, roughness: 0.22 });
+        const barPos = new THREE.Mesh(new THREE.BoxGeometry(18.8, 0.85, 0.55), busMat);
+        barPos.position.set(xIslCenter, -27.4, -1.8);
+        const barNeg = new THREE.Mesh(new THREE.BoxGeometry(18.8, 0.85, 0.55), MATS.heavyCuPlane);
+        barNeg.position.set(xIslCenter, -27.4, 1.8);
+        // Center feeder drop from rear SiC LLC shelf
+        const centerFeeder = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.9, 16.0), busMat);
+        centerFeeder.position.set(xIslCenter, -28.4, -9.5);
+
+        pod125RackGroup.add(barPos, barNeg, centerFeeder);
+        [barPos, barNeg, centerFeeder].forEach(m =>
+            registerSelectable(m, 'POWER_ISLANDS_5X5', `${islName} · Barre 48V Isolée Alimentée au Centre (30×8 mm Cu · 520.8 A · 0.86 W I²R · Skew 2.48 mV)`)
+        );
+
+        // Victrex PEEK 450G inter-island galvanic isolation barrier wall
+        if (isl < 4) {
+            const peekWall = new THREE.Mesh(new THREE.BoxGeometry(0.45, 4.8, 27.6), MATS.peekRail);
+            peekWall.position.set(xIslCenter + 11.0, -27.8, 0);
+            pod125RackGroup.add(peekWall);
+            registerSelectable(peekWall, 'ZONE_WID_BULKHEAD', `Cloison Isolante PEEK 450G (Ép. 3.0 mm) entre ${islName} et ${ISLAND_NAMES[isl+1]} (0% couplage DC)`);
+        }
+
+        // External Rear Shelf of 6x (5+1) Hot-Swap 5.5 kW SiC LLC (380 Vdc -> 48 Vdc) Bricks
+        const bricksArr = [];
+        for (let b = 0; b < 6; b++) {
+            const bx = xIslCenter - 7.5 + b * 3.0;
+            const bMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x064e3b, emissiveIntensity: 0.55, metalness: 0.6, roughness: 0.32 });
+            const brick = new THREE.Mesh(new THREE.BoxGeometry(2.55, 3.8, 5.2), bMat);
+            brick.position.set(bx, -27.8, -18.2);
+            pod125RackGroup.add(brick);
+            bricksArr.push(brick);
+            registerSelectable(brick, 'POWER_ISLANDS_5X5', `${islName}-PSU${b+1} · Brique Redresseur SiC LLC 5.5 kW (380 Vdc → 48 Vdc · η=98.6% · Hot-Swap N+1)`);
+        }
+        podIslandBricks.push(bricksArr);
+    }
+
+    // 5. 25 Vertical BLADE-X Units (Slots 1..25) + 25 Per-Slot Solid-State eFuse Cards
+    for (let sIdx = 0; sIdx < 25; sIdx++) {
+        const slotNum = sIdx + 1;
+        const islIdx = Math.floor(sIdx / 5);
+        const islName = ISLAND_NAMES[islIdx];
+        const xSlot = -52.8 + sIdx * 4.4; // 44 mm pitch, rotated YZ so 220 mm blade width lies along Z and 480 mm height along Y!
+
+        // Per-Slot Solid-State eFuse & 1.5 uH Choke Card right under the bulkhead in Zone D
+        const efMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x065f46, emissiveIntensity: 0.7, metalness: 0.5, roughness: 0.3 });
+        const efCard = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.7, 5.6), efMat);
+        efCard.position.set(xSlot, -25.9, 0);
+        pod125RackGroup.add(efCard);
+        podSlotEfuses.push(efCard);
+        registerSelectable(efCard, 'SLOT_EFUSE_150A', `EFUSE-SLOT-${String(slotNum).padStart(2,'0')} (${islName}) · eFuse Bidirectionnel 155A + Self 1.5 µH (Coupure 3.40 µs)`);
+
+        // Individual Blade Assembly inside POD-125 (oriented in YZ plane: thickness along X, width 22.0 along Z, height 48.0 along Y)
+        const bSlotGrp = new THREE.Group();
+        bSlotGrp.position.set(xSlot, 1.2, 0);
+        bSlotGrp.userData.baseY = 1.2;
+        bSlotGrp.userData.slotNum = slotNum;
+        bSlotGrp.userData.islIdx = islIdx;
+
+        const pcbMat = new THREE.MeshStandardMaterial({ color: 0x065f46, metalness: 0.45, roughness: 0.35 });
+        const pcbSlab = new THREE.Mesh(new THREE.BoxGeometry(0.26, 48.0, 22.0), pcbMat);
+
+        const foamMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.78, roughness: 0.45 });
+        const foamCore = new THREE.Mesh(new THREE.BoxGeometry(0.62, 29.5, 18.6), foamMat);
+        foamCore.position.set(0.45, 3.8, 0);
+
+        const hoodMesh = new THREE.Mesh(new THREE.BoxGeometry(0.88, 30.2, 19.6), MATS.peekCover);
+        hoodMesh.position.set(0.55, 3.8, 0);
+
+        // Top Island Color Spine Badge & ISO Ø22 mm Stainless Gantry Eye
+        const topBadgeMat = new THREE.MeshStandardMaterial({ color: ISLAND_COLORS[islIdx], emissive: ISLAND_COLORS[islIdx], emissiveIntensity: 0.28, metalness: 0.5, roughness: 0.3 });
+        const topSpine = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.8, 22.0), topBadgeMat);
+        topSpine.position.set(0.2, 23.1, 0);
+
+        const eyeRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.22, 12, 24), MATS.stainless316L);
+        eyeRing.rotation.y = Math.PI / 2;
+        eyeRing.position.set(0.2, 24.6, 0);
+
+        // Bottom SPT08 Dual-Mode Fluid Couplings (J_HYD1 & J_HYD2) + Barklip Zero-Arc Foot
+        const sptA = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 2.2, 16), MATS.stainless316L);
+        sptA.position.set(0.2, -23.5, -6.0);
+        const sptB = sptA.clone();
+        sptB.position.set(0.2, -23.5, 6.0);
+        const barkFoot = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.0, 3.4), MATS.barklipGold);
+        barkFoot.position.set(0.0, -23.6, 0);
+
+        bSlotGrp.add(pcbSlab, foamCore, hoodMesh, topSpine, eyeRing, sptA, sptB, barkFoot);
+        bSlotGrp.userData.foamMat = foamMat;
+        bSlotGrp.userData.topBadgeMat = topBadgeMat;
+        bSlotGrp.userData.pcbMat = pcbMat;
+        pod125RackGroup.add(bSlotGrp);
+        podSlotBlades.push(bSlotGrp);
+
+        const slotLbl = `BLADE SLOT-${String(slotNum).padStart(2,'0')} (${islName} · 5.00 kW · 7.27 L/min · Expédiée Sèche 2.71 kg)`;
+        [pcbSlab, foamCore, hoodMesh, topSpine, eyeRing].forEach(m => registerSelectable(m, 'POD125_TANK', slotLbl));
+        [sptA, sptB, barkFoot].forEach(m => registerSelectable(m, 'BLINDMATE_ZEROARC', `Pied Blind-Mate SLOT-${String(slotNum).padStart(2,'0')} (J_HYD1 Forcé + J_HYD2 Balayage Face B + Barklip Zéro-Arc)`));
+    }
+
+    // 6. DN50 Tichelmann (Z-Flow) Reverse-Return Headers + 13.5 m³ Stratified Hot-Buffer Pipe Stub
+    const supPipeMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.75, roughness: 0.25 });
+    const retPipeMat = new THREE.MeshStandardMaterial({ color: 0xea580c, metalness: 0.75, roughness: 0.25 });
+
+    // Supply enters Left (-64) -> flows Left-to-Right along bottom front (Z = +15.8)
+    const dn50Supply = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 128.0, 24), supPipeMat);
+    dn50Supply.rotation.z = Math.PI / 2;
+    dn50Supply.position.set(0, -22.2, 15.8);
+
+    // Return exits Right (+64) -> flows Left-to-Right along top rear (Z = -15.8) = TRUE TICHELMANN Z-FLOW!
+    const dn50Return = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 128.0, 24), retPipeMat);
+    dn50Return.rotation.z = Math.PI / 2;
+    dn50Return.position.set(0, 24.5, -15.8);
+
+    // Stratified Hot-Buffer Accumulator Mini-Tower representation on Right (+68) for EC-03
+    const bufferTankMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(5.2, 5.2, 26.0, 28),
+        new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.72, roughness: 0.28, transparent: true, opacity: 0.86 })
+    );
+    bufferTankMesh.position.set(70.0, 12.0, -15.8);
+
+    pod125RackGroup.add(dn50Supply, dn50Return, bufferTankMesh);
+    registerSelectable(dn50Supply, 'TICHELMANN_Z_DN50', 'Collecteur Admission DN50 Sch 10S (68.0°C · Entrée Gauche SLOT-01 → SLOT-25 · 181.75 L/min)');
+    registerSelectable(dn50Return, 'TICHELMANN_Z_DN50', 'Collecteur Retour Tichelmann Z-Flow DN50 (90.0°C · Sortie Droite SLOT-01 → SLOT-25 · Skew 0.1818%)');
+    registerSelectable(bufferTankMesh, 'POD125_TANK', 'Accumulateur Thermique Stratifié 90.0°C (13.5 m³ / MW · Maintient ≥ 83.4°C vers MOF-303 durant FCAS 15 min)');
+
+    // 7. Overhead Robotic Zero-Arc Gantry Carriage (tracks X of selected slot!)
+    const gantryRail = new THREE.Mesh(new THREE.BoxGeometry(132.0, 1.4, 2.8), MATS.bellevilleSteel);
+    gantryRail.position.set(0, 56.0, 0);
+    const gantryTrolley = new THREE.Group();
+    const trolleyBody = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.6, 5.2), MATS.stainless316L);
+    const hoistCable = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 28.0, 10), MATS.bellevilleSteel);
+    hoistCable.position.y = -14.0;
+    const hoistHook = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.20, 10, 20), MATS.viaGold);
+    hoistHook.rotation.y = Math.PI / 2;
+    hoistHook.position.y = -28.0;
+    gantryTrolley.add(trolleyBody, hoistCable, hoistHook);
+    gantryTrolley.position.set(0, 54.2, 0);
+    pod125RackGroup.add(gantryRail, gantryTrolley);
+    [gantryRail, trolleyBody, hoistHook].forEach(m =>
+        registerSelectable(m, 'POD125_TANK', 'Portique Robotisé Souterrain 24/7 (Extraction Hot-Swap Zéro-Arc < 6 min + Égouttage 90 s)')
+    );
+
+    // 8. 650 Ester Flow Particles Across All 25 Slots of POD-125
+    const POD_FLOW_COUNT = 650;
+    const podFlowGeo = new THREE.BufferGeometry();
+    const podFlowPos = new Float32Array(POD_FLOW_COUNT * 3);
+    const podFlowCol = new Float32Array(POD_FLOW_COUNT * 3);
+    const podFlowSlot = new Uint8Array(POD_FLOW_COUNT);
+    for (let i = 0; i < POD_FLOW_COUNT; i++) {
+        const s = i % 25;
+        podFlowSlot[i] = s;
+        podFlowPos[i * 3] = -52.8 + s * 4.4 + 0.45;
+        podFlowPos[i * 3 + 1] = -21.0 + Math.random() * 46.0;
+        podFlowPos[i * 3 + 2] = (Math.random() - 0.5) * 18.0;
+        podFlowCol[i * 3] = 0.0; podFlowCol[i * 3 + 1] = 0.85; podFlowCol[i * 3 + 2] = 1.0;
+    }
+    podFlowGeo.setAttribute('position', new THREE.BufferAttribute(podFlowPos, 3));
+    podFlowGeo.setAttribute('color', new THREE.BufferAttribute(podFlowCol, 3));
+    const podFlowPoints = new THREE.Points(
+        podFlowGeo,
+        new THREE.PointsMaterial({ size: 0.46, vertexColors: true, transparent: true, opacity: 0.88 })
+    );
+    pod125RackGroup.add(podFlowPoints);
+
+    // =========================================================================
     // 5. RAYCASTING CLICK-TO-SELECT & INSPECTOR HUD LOGIC
     // =========================================================================
     const raycaster = new THREE.Raycaster();
@@ -1494,8 +1856,14 @@
         });
     };
 
-    // Reset blade transforms between modes
+    // Reset blade & POD-125 rack transforms between modes
     function resetAllTransforms() {
+        const isRack = (studioMode === 'pod125');
+        bladeRoot.visible = !isRack;
+        podDockGroup.visible = !isRack;
+        pod125RackGroup.visible = isRack;
+        scene.fog.density = isRack ? 0.0028 : 0.0085;
+
         bladeRoot.position.set(0, 0, 0);
         bladeRoot.rotation.set(0, 0, 0);
         bladeRoot.scale.set(1, 1, 1);
@@ -1765,7 +2133,7 @@
         updatePlayButtonsUI();
         resetAllTransforms();
 
-        ['explode', 'assembly', 'operation', 'ouroboros'].forEach(m => {
+        ['explode', 'assembly', 'operation', 'ouroboros', 'pod125'].forEach(m => {
             document.getElementById(`tab-mode-${m}`).classList.toggle('active', m === newMode);
             document.getElementById(`ctrl-mode-${m}`).classList.toggle('hidden', m !== newMode);
         });
@@ -1791,7 +2159,180 @@
             isPlaying = true;
             updatePlayButtonsUI();
             updateOuroborosAnimation(0.0, 0);
+        } else if (newMode === 'pod125') {
+            camera.position.set(84, 42, 108);
+            controls.target.set(0, -2, 0);
+            controls.update();
+            selectSubsystem('POD125_TANK');
+            refreshPod125Telemetry();
         }
+    };
+
+    // POD-125 MULTI-BLADE RACK INTERACTIVE HANDLERS (LOT 13 & LOT 14)
+    function refreshPod125Telemetry() {
+        const sIdx = podTargetSlot - 1;
+        const islIdx = Math.floor(sIdx / 5);
+        const islName = ISLAND_NAMES[islIdx];
+        const liftMm = parseInt(document.getElementById('slider-pod-lift').value, 10);
+        const xSlot = -52.8 + sIdx * 4.4;
+
+        // Position gantry trolley directly over selected slot & adjust cable/hook
+        gantryTrolley.position.x = xSlot;
+        const liftUnits = liftMm / 10.0;
+        hoistHook.position.y = -28.0 + liftUnits;
+        hoistCable.scale.y = Math.max(0.15, (28.0 - liftUnits) / 28.0);
+        hoistCable.position.y = -14.0 + liftUnits * 0.5;
+
+        document.getElementById('lbl-pod-slot').textContent =
+            `SLOT-${String(podTargetSlot).padStart(2,'0')} · ${islName} (Bricks ${podIslandBrickState[islIdx]}/6)`;
+
+        // Compute total pod active power & per-slot visual states
+        let totalKw = 0.0;
+        let activeCount = 0;
+        podSlotBlades.forEach((bGrp, idx) => {
+            const sn = idx + 1;
+            const iIdx = Math.floor(idx / 5);
+            const isTarget = (sn === podTargetSlot);
+            const zMm = isTarget ? liftMm : 0;
+            bGrp.position.y = bGrp.userData.baseY + (zMm / 10.0);
+
+            const isShorted = podFaultedSlots.has(sn);
+            const bricksOk = podIslandBrickState[iIdx];
+            const efMesh = podSlotEfuses[idx];
+
+            let slotKw = 5.00;
+            if (isShorted) {
+                slotKw = 0.0;
+                efMesh.material.color.setHex(0xef4444);
+                efMesh.material.emissive.setHex(0x991b1b);
+                bGrp.userData.foamMat.color.setHex(0x475569);
+                bGrp.userData.pcbMat.color.setHex(0x7f1d1d);
+            } else if (zMm >= 0.4) {
+                slotKw = 0.0;
+                efMesh.material.color.setHex(0xfbbf24);
+                efMesh.material.emissive.setHex(0x92400e);
+                bGrp.userData.foamMat.color.setHex(0x94a3b8);
+                bGrp.userData.pcbMat.color.setHex(0x065f46);
+            } else {
+                efMesh.material.color.setHex(0x10b981);
+                efMesh.material.emissive.setHex(0x065f46);
+                bGrp.userData.pcbMat.color.setHex(0x065f46);
+                if (podColdStartActive) {
+                    slotKw = 1.75; // EC-01 35% warm-up self-heat cap @ 15°C (42 cSt, ΔP capped at 55.0 kPa)
+                    bGrp.userData.foamMat.color.setHex(0x38bdf8);
+                } else if (podClusterFcasActive) {
+                    slotKw = 0.92; // EC-03 AEMO Fast-FCAS floor
+                    bGrp.userData.foamMat.color.setHex(0xa855f7);
+                } else if (bricksOk <= 4) {
+                    slotKw = 4.40; // N-1 island auto-trim (22.0 kW / 5 blades)
+                    bGrp.userData.foamMat.color.setHex(0xf59e0b);
+                } else {
+                    slotKw = 5.00;
+                    bGrp.userData.foamMat.color.setHex(0xd97706);
+                }
+                activeCount++;
+            }
+            totalKw += slotKw;
+        });
+
+        // Update PSU brick LEDs on all 5 islands
+        podIslandBricks.forEach((arr, iIdx) => {
+            const okCnt = podIslandBrickState[iIdx];
+            arr.forEach((br, bIdx) => {
+                const alive = bIdx < okCnt;
+                br.material.color.setHex(alive ? 0x1e293b : 0x7f1d1d);
+                br.material.emissive.setHex(alive ? 0x065f46 : 0xdc2626);
+            });
+        });
+
+        const curBricks = podIslandBrickState[islIdx];
+        const brickLoadTxt = curBricks === 6 ? '6/6 (N+1 · 75.8%)' : (curBricks === 5 ? '5/6 (N · 90.9% · 0 Loss)' : '4/6 (N-1 · Trim 4.4kW)');
+        document.getElementById('lbl-pod-brick-btn').textContent = `${islName} PSU: ${brickLoadTxt}`;
+
+        // Lift status label
+        let liftTxt = '';
+        if (podFaultedSlots.has(podTargetSlot)) {
+            liftTxt = `EFUSE TRIPPED (3.40 µs · Voisins 47.975 V OK !)`;
+        } else if (liftMm === 0) {
+            liftTxt = `0 mm · MATED`;
+        } else if (liftMm < 3.5) {
+            liftTxt = `${liftMm} mm · LATCH CUT (0.0 A)`;
+        } else if (liftMm < 7.0) {
+            liftTxt = `${liftMm} mm · KILL_N OPEN (-3.5mm)`;
+        } else if (liftMm < 11.5) {
+            liftTxt = `${liftMm} mm · 48V OPEN (0.00 J ARC)`;
+        } else {
+            liftTxt = `${liftMm} mm · SPT08 DRY-SEALED (Drip 90s)`;
+        }
+        document.getElementById('lbl-pod-lift').textContent = liftTxt;
+
+        // Global Header & Footer KPIs in POD-125 Rack Mode
+        const thsTotal = (totalKw * 1000.0) / 11.69;
+        document.getElementById('hud-kpi-power').textContent = `${totalKw.toFixed(1)} kW · ${(thsTotal/1000).toFixed(2)} PH/s`;
+        if (podColdStartActive) {
+            document.getElementById('hud-kpi-temp').textContent = `15→68°C (42 cSt · ΔP=55kPa)`;
+        } else if (podClusterFcasActive) {
+            document.getElementById('hud-kpi-temp').textContent = `83.4°C Buffer (MOF OK!)`;
+        } else {
+            document.getElementById('hud-kpi-temp').textContent = `90.0°C · Z-Flow 0.18%`;
+        }
+        document.getElementById('hud-kpi-arc').textContent = `${activeCount}/25 ON · +8.5kPa N₂`;
+
+        document.getElementById('lbl-pod-status').textContent =
+            `${totalKw.toFixed(1)} kW (${activeCount}/25 Lames) · Pertes Barres 5×5 = 4.31 W · Zone D +8.50 kPa N₂ (> 5.38 kPa Ester)`;
+    }
+
+    document.getElementById('slider-pod-slot').addEventListener('input', e => {
+        podAutoSwapAnim = false;
+        podTargetSlot = parseInt(e.target.value, 10);
+        document.getElementById('slider-pod-lift').value = 0;
+        refreshPod125Telemetry();
+    });
+
+    document.getElementById('slider-pod-lift').addEventListener('input', () => {
+        podAutoSwapAnim = false;
+        refreshPod125Telemetry();
+    });
+
+    window.triggerPodSlotHotSwap = function() {
+        podFaultedSlots.delete(podTargetSlot);
+        document.getElementById('slider-pod-lift').value = 0;
+        podAutoSwapAnim = true;
+        selectSubsystem('BLINDMATE_ZEROARC');
+    };
+
+    window.togglePodSlotShort = function() {
+        if (podFaultedSlots.has(podTargetSlot)) {
+            podFaultedSlots.delete(podTargetSlot);
+        } else {
+            podFaultedSlots.add(podTargetSlot);
+            selectSubsystem('SLOT_EFUSE_150A');
+        }
+        refreshPod125Telemetry();
+    };
+
+    window.cycleIslandBrickFault = function() {
+        const islIdx = Math.floor((podTargetSlot - 1) / 5);
+        const cur = podIslandBrickState[islIdx];
+        podIslandBrickState[islIdx] = (cur === 6) ? 5 : (cur === 5 ? 4 : 6);
+        selectSubsystem('POWER_ISLANDS_5X5');
+        refreshPod125Telemetry();
+    };
+
+    window.togglePodColdStart = function() {
+        podColdStartActive = !podColdStartActive;
+        if (podColdStartActive) podClusterFcasActive = false;
+        document.getElementById('btn-pod-cold').classList.toggle('bg-sky-500/40', podColdStartActive);
+        document.getElementById('btn-pod-fcas').classList.remove('bg-purple-500/40');
+        refreshPod125Telemetry();
+    };
+
+    window.togglePodClusterFcas = function() {
+        podClusterFcasActive = !podClusterFcasActive;
+        if (podClusterFcasActive) podColdStartActive = false;
+        document.getElementById('btn-pod-fcas').classList.toggle('bg-purple-500/40', podClusterFcasActive);
+        document.getElementById('btn-pod-cold').classList.remove('bg-sky-500/40');
+        refreshPod125Telemetry();
     };
 
     // Language & Responsive HUD Controls
@@ -1810,8 +2351,13 @@
     };
 
     document.getElementById('btn-reset-cam').addEventListener('click', () => {
-        camera.position.set(34, 6, 48);
-        controls.target.set(0, -1, 0);
+        if (studioMode === 'pod125') {
+            camera.position.set(84, 42, 108);
+            controls.target.set(0, -2, 0);
+        } else {
+            camera.position.set(34, 6, 48);
+            controls.target.set(0, -1, 0);
+        }
         controls.update();
     });
 
@@ -1890,6 +2436,42 @@
             }
             flowGeo.attributes.position.needsUpdate = true;
             flowGeo.attributes.color.needsUpdate = true;
+        }
+
+        // 2B. Mode 5: POD-125 25-Blade Rack Ester Flow, Hot-Swap Lift & EC-01/EC-03 Dynamics
+        if (studioMode === 'pod125') {
+            const liftSl = document.getElementById('slider-pod-lift');
+            let liftMm = parseInt(liftSl.value, 10);
+            if (podAutoSwapAnim) {
+                liftMm = Math.min(260, liftMm + dt * 65.0);
+                liftSl.value = Math.round(liftMm);
+                refreshPod125Telemetry();
+                if (liftMm >= 260) podAutoSwapAnim = false;
+            }
+
+            const pArr = podFlowGeo.attributes.position.array;
+            const cArr = podFlowGeo.attributes.color.array;
+            const cTmp = new THREE.Color();
+            const baseSpd = podColdStartActive ? 3.2 : (podClusterFcasActive ? 5.5 : 13.5);
+
+            for (let i = 0; i < POD_FLOW_COUNT; i++) {
+                const sIdx = podFlowSlot[i];
+                const sn = sIdx + 1;
+                const slotStopped = podFaultedSlots.has(sn) || (sn === podTargetSlot && liftMm >= 115);
+                if (!slotStopped) {
+                    let y = pArr[i * 3 + 1] + dt * baseSpd;
+                    if (y > 24.5) y = -21.5;
+                    pArr[i * 3 + 1] = y;
+                    const frac = (y + 21.5) / 46.0;
+                    const hue = podColdStartActive
+                        ? (0.58 * (1.0 - frac) + 0.45 * frac)
+                        : (0.54 * (1.0 - frac) + 0.07 * frac);
+                    cTmp.setHSL(hue, 0.95, 0.54);
+                    cArr[i * 3] = cTmp.r; cArr[i * 3 + 1] = cTmp.g; cArr[i * 3 + 2] = cTmp.b;
+                }
+            }
+            podFlowGeo.attributes.position.needsUpdate = true;
+            podFlowGeo.attributes.color.needsUpdate = true;
         }
 
         // 3. Mode 4: Falling droplets animation (Stage 0 Ester drip-off & Stage 1 165°C molten Indium drain)

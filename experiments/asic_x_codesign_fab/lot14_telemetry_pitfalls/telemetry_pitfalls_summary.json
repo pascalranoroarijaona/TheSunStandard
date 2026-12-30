@@ -1,0 +1,48 @@
+{
+  "telemetry_channel_counts_per_pod125": {
+    "blade_channels_25x70": 1750,
+    "slot_isolator_channels_25x2": 50,
+    "island_shelf_channels_5x2": 10,
+    "pod_master_bulkhead_chemistry": 9,
+    "total_monitored_points_per_pod": 1819
+  },
+  "ec01_cold_start": {
+    "nu_15c_cst": 247.41,
+    "nu_85c_cst": 46.64,
+    "unmitigated_dp_15c_kpa": 132.22,
+    "mitigated_max_dp_kpa": 38.0,
+    "initial_safe_flow_15c_lpm": 2.2,
+    "warmup_to_68c_min": 10.43
+  },
+  "ec02_ec03_domains": {
+    "unbalanced_cold_d01_mv": 290.4,
+    "unbalanced_hot_d33_mv": 278.5,
+    "balanced_window_mv": [
+      280.2,
+      289.8
+    ],
+    "unmitigated_open_die_d17_mv": 340.9,
+    "mitigated_open_die_d17_mv": 288.4,
+    "surviving_die_current_a": 135.2
+  },
+  "ec04_ec06_ec07_transients": {
+    "fcas_overshoot_nominal_caps_mv": 1231.3,
+    "fcas_overshoot_derated_caps_mv": 1512.4,
+    "fcas_overshoot_per_domain_derated_mv": 45.83,
+    "fcas_15min_temp_unbuffered_c": 48.0,
+    "fcas_15min_temp_40m3_buffer_c": 86.25,
+    "mof303_desorption_preserved": true,
+    "loss_of_sink_adiabatic_rate_k_min": 9.68,
+    "loss_of_sink_time_to_105c_s": 93.0
+  },
+  "dual_mode_face_b_and_ec12_em": {
+    "face_b_heat_flux_w_m2": 710.2,
+    "face_b_dry_air_trap_temp_c": 158.8,
+    "face_b_flooded_bath_temp_c": 81.8,
+    "face_b_jhyd2_sweep_pkg_temp_c": 73.8,
+    "em_j_48_power_bumps_ka_cm2": 7.84,
+    "em_mttf_48_bumps_kh": 87603.1,
+    "em_j_96_power_bumps_ka_cm2": 3.92,
+    "em_mttf_96_bumps_kh": 305051.8
+  }
+}
