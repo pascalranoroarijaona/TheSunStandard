@@ -1,0 +1,66 @@
+{
+  "id": "22c8e77e391f04b625d934011504d1ed0edf2db8fc451b0dd4f0c97c88081149",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798614312,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "f6fae313868a36b3e61fa8d776b92a9f0d2f7cbc95e02b28f8d946a32e7a3b65"
+    ],
+    [
+      "filename",
+      "HareAndTortoiseBiophysics.lean"
+    ],
+    [
+      "path",
+      "articles/HareAndTortoiseBiophysics.lean"
+    ],
+    [
+      "revision",
+      "1"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HareAndTortoiseBiophysics.lean"
+    ],
+    [
+      "m",
+      "text/plain"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HareAndTortoiseBiophysics.lean.ots"
+    ],
+    [
+      "title",
+      "HareAndTortoiseBiophysics.lean"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for HareAndTortoiseBiophysics.lean"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "lean4"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HareAndTortoiseBiophysics.lean"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: HareAndTortoiseBiophysics.lean (rev 1)\n\n• SHA256: f6fae313868a36b3e61fa8d776b92a9f0d2f7cbc95e02b28f8d946a32e7a3b65\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HareAndTortoiseBiophysics.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HareAndTortoiseBiophysics.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "40b8d2fb4eb32578cbd7cccb538be61ad4da3002fa54fbc473b6586fd619795b4c76bd0ccca43d8d9882cb77a0d1967e48ad15b665b9ae605d6364670cc4977b"
+}
