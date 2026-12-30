@@ -151,6 +151,16 @@
             enclave_title_en: 'Your "Digital Twin" Is Not a Clone Replacing You: It Is Your Lighthouse on the Shared Map',
             enclave_fr: "Chaque humain garde sa vie privée à l'intérieur de sa maison (sa couverture de Markov), tandis que son double pair-à-pair n'expose sur la sphère céleste commune S² que ses engagements vérifiés, ses canaux de réciprocité Lightning et son heure partagée.",
             enclave_en: "Each human keeps private life inside their home (Markov blanket), while their peer-to-peer twin exposes only verifiable commitments, bilateral Lightning reciprocity channels, and shared clock time on the celestial sphere S²."
+        },
+        // Track 5: Biophysical Analysis & Prognosis (Brown / Umber Theme)
+        {
+            track: 'analysis', file: 'lievre-et-tortue.html', badge: 'ANALYSE · IA',
+            fr: "Le Lièvre et la Tortue : Pronostic sur la Fin de la Course à l'IA",
+            en: 'The Hare and the Tortoise: Prognosis on the End of the AI Race',
+            enclave_title_fr: "Pourquoi une course de sprint avec des superpuces jetables tous les 3 ans s'essouffle bien avant la ligne d'arrivée",
+            enclave_title_en: 'Why a Megawatt Sprint Built on Disposable 3-Year Superchips Hits a Physical Wall Well Before the Finish Line',
+            enclave_fr: "Les superpuces actuelles (CoWoS/HBM4) concentrent chaleur et métaux rares dans un assemblage irréversible, tandis que les transformateurs haute tension exigent des années de délai. À l'horizon 2029–2033, le Lièvre linéaire s'épuise sur le tapis roulant du remplacement ; seule la Tortue — bouclage Ouroboros, exergie 90 °C et IA frugale vérifiée — tient la distance.",
+            enclave_en: "Modern CoWoS/HBM4 superchips fuse scarce elements inside irreversible packages while high-voltage transformers face multi-year queues. By 2029–2033, the linear Hare stalls on its own replacement treadmill; only the Tortoise—Ouroboros circularity, 90 °C exergy, and verified frugal AI—endures."
         }
     ];
 
@@ -179,7 +189,7 @@
             hex: '#00e5ff',
             rgb: [0.0, 0.90, 1.0],
             orbitR: 7.8,
-            baseAngle: Math.PI * 0.5,
+            baseAngle: Math.PI * 0.4,
             tiltX: -0.12,
             tiltZ: 0.08
         },
@@ -193,7 +203,7 @@
             hex: '#44ee77',
             rgb: [0.27, 0.93, 0.47],
             orbitR: 8.3,
-            baseAngle: Math.PI,
+            baseAngle: Math.PI * 0.8,
             tiltX: 0.09,
             tiltZ: 0.10
         },
@@ -206,10 +216,24 @@
             shortEn: 'IV. Poetics',
             hex: '#ff2e93',
             rgb: [0.96, 0.25, 0.72],
-            orbitR: 7.5,
-            baseAngle: Math.PI * 1.5,
+            orbitR: 7.6,
+            baseAngle: Math.PI * 1.2,
             tiltX: -0.10,
             tiltZ: -0.09
+        },
+        {
+            key: 'analysis',
+            roman: 'V',
+            fr: 'V. Analyse & Diagnostic Biophysique',
+            en: 'V. Biophysical Analysis & Prognosis',
+            shortFr: 'V. Analyse',
+            shortEn: 'V. Analysis',
+            hex: '#b87a4b',
+            rgb: [0.72, 0.48, 0.29],
+            orbitR: 8.6,
+            baseAngle: Math.PI * 1.6,
+            tiltX: 0.13,
+            tiltZ: -0.07
         }
     ];
 
