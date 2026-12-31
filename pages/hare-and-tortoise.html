@@ -808,7 +808,16 @@
 
         .plotly-stage {
             width: 100%;
-            min-height: 410px;
+            min-height: 430px;
+        }
+
+        @media (max-width: 680px) {
+            .plotly-card {
+                padding: 0.95rem 0.65rem 0.85rem;
+            }
+            .plotly-stage {
+                min-height: 470px;
+            }
         }
 
         .plotly-caption {
@@ -1351,7 +1360,7 @@
 
 <!-- BARRE DE NAVIGATION FIXE BILINGUE -->
 <nav class="top-nav" aria-label="Navigation principale">
-    <a href="blog.html" class="logo">🐢 L'Étalon Solaire · Lièvre &amp; Tortue</a>
+    <a href="blog.html" class="logo">🐢 <span lang="fr">L'Étalon Solaire · Lièvre &amp; Tortue</span><span lang="en">The Sun Standard · Hare &amp; Tortoise</span></a>
     <div class="nav-links">
         <a href="#architecture-metabolisme"><span lang="fr">1. Métabolismes</span><span lang="en">1. Metabolisms</span></a>
         <a href="#niveau-1-nvidia"><span lang="fr">2. Escalier Nvidia</span><span lang="en">2. Nvidia Ladder</span></a>
@@ -1430,10 +1439,10 @@
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:0.9rem;"><code style="background:rgba(0,229,255,0.08); color:#00e5ff; border:1px solid rgba(0,229,255,0.25); padding:2px 8px; border-radius:999px; font-size:0.74rem;">⊢ add_zero_lit</code><code style="background:rgba(0,229,255,0.08); color:#00e5ff; border:1px solid rgba(0,229,255,0.25); padding:2px 8px; border-radius:999px; font-size:0.74rem;">⊢ zero_add_lit</code><code style="background:rgba(0,229,255,0.08); color:#00e5ff; border:1px solid rgba(0,229,255,0.25); padding:2px 8px; border-radius:999px; font-size:0.74rem;">⊢ add_neg_lit</code><code style="background:rgba(0,229,255,0.08); color:#00e5ff; border:1px solid rgba(0,229,255,0.25); padding:2px 8px; border-radius:999px; font-size:0.74rem;">⊢ neg_add_lit</code><code style="background:rgba(0,229,255,0.08); color:#00e5ff; border:1px solid rgba(0,229,255,0.25); padding:2px 8px; border-radius:999px; font-size:0.74rem;">⊢ mul_zero_lit</code><code style="background:rgba(0,229,255,0.08); color:#00e5ff; border:1px solid rgba(0,229,255,0.25); padding:2px 8px; border-radius:999px; font-size:0.74rem;">⊢ zero_mul_lit</code><code style="background:rgba(0,229,255,0.08); color:#00e5ff; border:1px solid rgba(0,229,255,0.25); padding:2px 8px; border-radius:999px; font-size:0.74rem;">⊢ sisyphean_wall_zero_net_growth</code><code style="background:rgba(0,229,255,0.08); color:#00e5ff; border:1px solid rgba(0,229,255,0.25); padding:2px 8px; border-radius:999px; font-size:0.74rem;">⊢ steady_state_exact_balance</code><code style="background:rgba(0,229,255,0.08); color:#00e5ff; border:1px solid rgba(0,229,255,0.25); padding:2px 8px; border-radius:999px; font-size:0.74rem;">⊢ mineral_shock_induces_contraction</code><code style="background:rgba(0,229,255,0.08); color:#00e5ff; border:1px solid rgba(0,229,255,0.25); padding:2px 8px; border-radius:999px; font-size:0.74rem;">⊢ tortoise_lifetime_expands_steady_ceiling</code></div>
     <div style="display:flex; flex-wrap:wrap; gap:0.9rem; font-family:var(--font-mono, 'Fira Code', monospace); font-size:0.76rem;">
-        <a href="index.html#lean4-constellation" style="color:#c084fc; text-decoration:none;">✨ Explorer dans la Constellation 3D →</a>
+        <a href="index.html#lean4-constellation" style="color:#c084fc; text-decoration:none;">✨ <span lang="fr">Explorer dans la Constellation 3D →</span><span lang="en">Explore in 3D Constellation →</span></a>
         <a href="../articles/HareAndTortoiseBiophysics.lean" target="_blank" rel="noopener" style="color:#00e5ff; text-decoration:none;">📄 Source .lean →</a>
         <a href="../articles/HareAndTortoiseBiophysics.lean.ots" target="_blank" rel="noopener" style="color:#ffcc00; text-decoration:none;">⛓️ Bitcoin .ots →</a>
-        <a href="../articles/HareAndTortoiseBiophysics.lean.provenance.json" target="_blank" rel="noopener" style="color:#44ee77; text-decoration:none;">👁️ Trinité Nostr →</a>
+        <a href="../articles/HareAndTortoiseBiophysics.lean.provenance.json" target="_blank" rel="noopener" style="color:#44ee77; text-decoration:none;">👁️ <span lang="fr">Trinité Nostr →</span><span lang="en">Nostr Trinity →</span></a>
     </div>
 </section>
 <!-- LEAN4_PROOF_BANNER_END -->
@@ -1527,7 +1536,7 @@
                 Contrairement aux récits simplistes qui n'attendent qu'un épuisement géologique absolu du cuivre vers 2050, l'arrêt du <em>Lièvre Linéaire</em> survient beaucoup plus tôt par la collision séquentielle de <strong>quatre murs physiques et comptables</strong> : <strong>(1) dès $2027\text{–}2030$</strong>, le mur électromécanique des transformateurs de puissance ($128\text{ à }240\text{ semaines}$ de délai, déficit de $30\,\%$ d'acier électrique à grains orientés GOES) et des salles « échouées » (<em>stranded facilities</em> obsolètes avant leur mise sous tension) ; <strong>(2) vers $2030\text{–}2033$</strong>, le <em>Piège de Sisyphe du remplacement</em> où plus de $75\text{ à }85\,\%$ des livraisons de puces et du CAPEX ne servent plus qu'à remplacer le parc vieillissant tandis qu'éclate la bulle d'amortissement comptable GAAP de $6\text{ ans}$ ($>200\text{ Md\$}$ d'écart) ; <strong>(3) entre $2028\text{ et }2035$</strong>, l'inélasticité des sous-produits miniers critiques (Indium plafonné à $\sim 1\,100\text{ t/an}$ par le zinc pour les optiques InP $800\text{G}/1,6\text{T}$, Gallium à $\sim 900\text{ t/an}$ raffiné à $98\,\%$ en Chine, Tantale des condensateurs GPU) ; et <strong>(4)</strong> l'asymptote des rendements décroissants des lois d'échelle neuronales ($\mathcal{L}(C) \propto C^{-0,06}$) face à un cerveau biologique humain opérant à <strong>$20\text{ Watts}$</strong>. Seule la <em>Tortue Symbiotique</em> — co-conception démontable sans halogène (<em>Ouroboros</em> $>98\,\%$), immersion haute exergie ($90\,^\circ\text{C}$) régénérant eau et humus (<em>La Matrice Inversée</em>) et IA frugale vérifiée — franchit l'horizon 2044.
             </p>
             <p lang="en" style="margin-bottom: 0;">
-                Contrary to naive projections that only look at ultimate crustal copper exhaustion after 2050, the <em>Linear Hare</em> stalls much earlier through a sequential collision with <strong>four coupled physical and financial walls</strong>: <strong>(1) $2027\text{–}2030$</strong>, the electromechanical bottleneck of large power transformers ($128\text{–}240\text{-week}$ lead times, $30\%$ GOES electrical steel deficit) and <em>stranded data center halls</em> obsolete before energization; <strong>(2) $2030\text{–}2033$</strong>, the <em>Sisyphean Replacement Treadmill</em> where $75\text{–}85\%$ of gross chip shipments merely replace retiring racks while the $6\text{-year}$ GAAP depreciation mirage ($>\$200\text{B}$ gap) unwinds; <strong>(3) $2028\text{–}2035$</strong>, byproduct mineral inelasticity (Indium locked to $\sim 1,100\text{ t/yr}$ zinc smelting for $800\text{G}/1.6\text{T}$ InP optics, Gallium at $\sim 900\text{ t/yr}$ with $98\%$ Chinese refining share, Tantalum capacitors); and <strong>(4)</strong> diminishing neural scaling returns ($\mathcal{L}(C) \propto C^{-0.06}$) versus the <strong>$20\text{-Watt}$</strong> human cortex. Only the <em>Symbiotic Tortoise</em>—halogen-free *Ouroboros* circularity ($>98\%$), $90^\circ\text{C}$ exergetic cogeneration (*The Inverted Matrix*), and verified frugal Edge-AI—crosses the 2044 horizon.
+                Contrary to naive projections that only look at ultimate crustal copper exhaustion after 2050, the <em>Linear Hare</em> stalls much earlier through a sequential collision with <strong>four coupled physical and financial walls</strong>: <strong>(1) $2027\text{–}2030$</strong>, the electromechanical bottleneck of large power transformers ($128\text{–}240\text{-week}$ lead times, $30\%$ GOES electrical steel deficit) and <em>stranded data center halls</em> obsolete before energization; <strong>(2) $2030\text{–}2033$</strong>, the <em>Sisyphean Replacement Treadmill</em> where $75\text{–}85\%$ of gross chip shipments merely replace retiring racks while the $6\text{-year}$ GAAP depreciation mirage ($>\$200\text{B}$ gap) unwinds; <strong>(3) $2028\text{–}2035$</strong>, byproduct mineral inelasticity (Indium locked to $\sim 1,100\text{ t/yr}$ zinc smelting for $800\text{G}/1.6\text{T}$ InP optics, Gallium at $\sim 900\text{ t/yr}$ with $98\%$ Chinese refining share, Tantalum capacitors); and <strong>(4)</strong> diminishing neural scaling returns ($\mathcal{L}(C) \propto C^{-0.06}$) versus the <strong>$20\text{-Watt}$</strong> human cortex. Only the <em>Symbiotic Tortoise</em>—halogen-free <strong>Ouroboros</strong> circularity ($>98\%$), $90^\circ\text{C}$ exergetic cogeneration (<strong>The Inverted Matrix</strong>), and verified frugal Edge-AI—crosses the 2044 horizon.
             </p>
         </div>
     </div>
@@ -1563,27 +1572,27 @@
         </h3>
         <div class="nomenclature-grid">
             <div class="nom-card" style="border-left-color: var(--crimson-err);">
-                <strong>$\tau_{\text{GPU}}$ · Durée de Vie Effective</strong>
+                <strong>$\tau_{\text{GPU}}$ · <span lang="fr">Durée de Vie Effective</span><span lang="en">Effective Service Lifetime</span></strong>
                 <p><span lang="fr">Horizon de service réel d'un accélérateur IA : $\tau_{\text{train}} \approx 1,8\text{–}3,0\text{ ans}$ en frontière d'entraînement, $\tau_{\text{tot}} \approx 3,5\text{–}5,0\text{ ans}$ après cascade vers l'inférence, face à $\tau_{\text{GAAP}} = 5\text{–}6\text{ ans}$.</span><span lang="en">Effective service lifetime of an AI accelerator: $\tau_{\text{train}} \approx 1.8\text{–}3.0\text{ yr}$ at training frontier, $\tau_{\text{tot}} \approx 3.5\text{–}5.0\text{ yr}$ with inference cascade, versus $\tau_{\text{GAAP}} = 5\text{–}6\text{ yr}$ accounting schedules.</span></p>
             </div>
             <div class="nom-card" style="border-left-color: var(--sun-orange);">
-                <strong>$\mathcal{R}_{\text{churn}}(t)$ · Ratio de Sisyphe</strong>
+                <strong>$\mathcal{R}_{\text{churn}}(t)$ · <span lang="fr">Ratio de Sisyphe</span><span lang="en">Sisyphean Churn Ratio</span></strong>
                 <p><span lang="fr">Part du flux annuel brut de fabrication $F_{\text{fab}}(t)$ absorbée par le simple remplacement du parc obsolète : $\mathcal{R}_{\text{churn}} = \frac{K(t)/\tau_{\text{GPU}}}{F_{\text{fab}}(t)}$. À $\mathcal{R}_{\text{churn}} \to 1$, la croissance nette s'arrête.</span><span lang="en">Fraction of gross annual hardware shipments $F_{\text{fab}}(t)$ consumed merely replacing retiring stock: $\mathcal{R}_{\text{churn}} = \frac{K(t)/\tau_{\text{GPU}}}{F_{\text{fab}}(t)}$. At $\mathcal{R}_{\text{churn}} \to 1$, net expansion halts.</span></p>
             </div>
             <div class="nom-card" style="border-left-color: var(--sun-yellow);">
-                <strong>$\eta_{\text{EOL}, m}$ · Taux de Bouclage Fonctionnel</strong>
+                <strong>$\eta_{\text{EOL}, m}$ · <span lang="fr">Taux de Bouclage Fonctionnel</span><span lang="en">Functional Loop Recovery Rate</span></strong>
                 <p><span lang="fr">Fraction d'un élément critique $m$ récupérée en fin de vie à pureté électronique : $\sim 88\text{–}92\,\%$ pour $\text{Cu, Au}$, mais $&lt; 1\text{–}2\,\%$ pour $\text{Ga, In, Ge, Ta, Si}_{11\text{N}}$ en pyrométallurgie actuelle.</span><span lang="en">End-of-life functional recovery rate at semiconductor grade: $\sim 88\text{–}92\%$ for $\text{Cu, Au}$, yet $&lt; 1\text{–}2\%$ for $\text{Ga, In, Ge, Ta, Si}_{11\text{N}}$ in conventional pyrometallurgical smelters.</span></p>
             </div>
             <div class="nom-card" style="border-left-color: var(--purple-l4);">
-                <strong>$\Delta S_{\text{mix}}$ · Entropie de Mélange CoWoS</strong>
+                <strong>$\Delta S_{\text{mix}}$ · <span lang="fr">Entropie de Mélange CoWoS</span><span lang="en">CoWoS Mixing Entropy</span></strong>
                 <p><span lang="fr">Barrière thermodynamique de séparation $\Delta S_{\text{mix}} = -R \sum_i x_i \ln x_i$ de $>55$ éléments alliés à l'échelle nanométrique sous résine époxy réticulée (loi de dilution de Dahmus–Gutowski).</span><span lang="en">Thermodynamic separation barrier $\Delta S_{\text{mix}} = -R \sum_i x_i \ln x_i$ across $>55$ elements alloyed at nanometer scale beneath cross-linked epoxy underfill (Dahmus–Gutowski dilution law).</span></p>
             </div>
             <div class="nom-card" style="border-left-color: var(--cyan-l2);">
-                <strong>$\tau_{\text{LPT}}$ · Mur des Transformateurs</strong>
+                <strong>$\tau_{\text{LPT}}$ · <span lang="fr">Mur des Transformateurs</span><span lang="en">Transformer Lead-Time Wall</span></strong>
                 <p><span lang="fr">Délai de livraison des transformateurs haute tension ($&gt;100\text{ MVA}$, acier GOES + cuivre) : $128\text{ à }240\text{ semaines}$ en 2026, créant une désynchronisation fatale avec le cycle annuel des GPU.</span><span lang="en">Lead time for Large Power Transformers ($&gt;100\text{ MVA}$, GOES electrical steel + copper): $128\text{ to }240\text{ weeks}$ in 2026, fatally desynchronized from annual GPU product cycles.</span></p>
             </div>
             <div class="nom-card" style="border-left-color: var(--bio-green);">
-                <strong>$b_{\text{ch}}$ · Exergie Chimique (Thanatia)</strong>
+                <strong>$b_{\text{ch}}$ · <span lang="fr">Exergie Chimique (Thanatia)</span><span lang="en">Chemical Exergy (Thanatia)</span></strong>
                 <p><span lang="fr">Potentiel thermodynamique de concentration minérale par rapport à la croûte morte de référence (<em>Thanatia</em> d'Antonio Valero), irréversiblement détruit à chaque vitrification en scories.</span><span lang="en">Mineral concentration chemical exergy relative to Antonio Valero's reference dispersed crust (<em>Thanatia</em>), irreversibly destroyed whenever strategic minor metals vitrify into slag.</span></p>
             </div>
         </div>
@@ -1597,8 +1606,8 @@
                 <span lang="en">🏗️ Comparative Biophysical Cross-Section: The Hare's Linear Pipeline vs The Tortoise's Closed Loop</span>
             </h2>
             <p style="color: #94a3b8; font-size: 0.92rem; max-width: 850px; margin: 0 auto; text-align: center;">
-                <span lang="fr">En haut : l'extractivisme linéaire actuel (mine basse teneur $\to$ lithographie EUV + CoWoS époxy $\to$ rack $220\text{–}1\,000\text{ kW}$ dissipé à perte $\to$ obsolescence $3\text{ ans}$ $\to$ scories de *Thanatia*). En bas : l'architecture régénérative *Ouroboros* &amp; *Matrice Inversée* ($99,5\,\%$ de circularité douce + cogénération eau/sols à $90\,^\circ\text{C}$).</span>
-                <span lang="en">Top: current linear extractivism (low-grade ore $\to$ EUV + epoxy-sealed CoWoS $\to$ $220\text{–}1,000\text{ kW}$ rack vented to air/water $\to$ $3\text{-yr}$ churn $\to$ *Thanatia* smelter slag). Bottom: regenerative *Ouroboros* &amp; *Inverted Matrix* architecture ($99.5\%$ gentle bioleaching + $90^\circ\text{C}$ water/soil cogeneration).</span>
+                <span lang="fr">En haut : l'extractivisme linéaire actuel (mine basse teneur $\to$ lithographie EUV + CoWoS époxy $\to$ rack $220\text{–}1\,000\text{ kW}$ dissipé à perte $\to$ obsolescence $3\text{ ans}$ $\to$ scories de <strong>Thanatia</strong>). En bas : l'architecture régénérative <strong>Ouroboros</strong> &amp; <strong>Matrice Inversée</strong> ($99,5\,\%$ de circularité douce + cogénération eau/sols à $90\,^\circ\text{C}$).</span>
+                <span lang="en">Top: current linear extractivism (low-grade ore $\to$ EUV + epoxy-sealed CoWoS $\to$ $220\text{–}1,000\text{ kW}$ rack vented to air/water $\to$ $3\text{-yr}$ churn $\to$ <strong>Thanatia</strong> smelter slag). Bottom: regenerative <strong>Ouroboros</strong> &amp; <strong>Inverted Matrix</strong> architecture ($99.5\%$ gentle bioleaching + $90^\circ\text{C}$ water/soil cogeneration).</span>
             </p>
         </div>
 
@@ -1619,86 +1628,86 @@
             <!-- VOIE SUPÉRIEURE : LE LIÈVRE LINÉAIRE (EXTRACTEUR D'EXERGIE & PRODUCTEUR D'ENTROPIE) -->
             <rect x="20" y="20" width="920" height="238" rx="12" fill="rgba(244, 63, 94, 0.045)" stroke="rgba(244, 63, 94, 0.35)" stroke-width="1.5"/>
             <text x="480" y="46" font-family="'Fira Code', monospace" font-size="12.5" font-weight="bold" fill="#fda4af" text-anchor="middle">
-                🐇 VOIE A — LE LIÈVRE HYPER-LINÉAIRE : CRADLE-TO-SLAG (DURÉE UTILE 24–42 MOIS · DISPERSION ENTROPIQUE)
+                <tspan lang="fr">🐇 VOIE A — LE LIÈVRE HYPER-LINÉAIRE : CRADLE-TO-SLAG (DURÉE UTILE 24–42 MOIS · DISPERSION ENTROPIQUE)</tspan><tspan lang="en">🐇 LANE A — THE HYPER-LINEAR HARE: CRADLE-TO-SLAG (24–42 MO LIFESPAN · ENTROPIC DISPERSION)</tspan>
             </text>
 
             <!-- Boîte A1 : Mines & Sous-produits -->
             <rect x="42" y="72" width="185" height="118" rx="8" fill="rgba(15, 20, 32, 0.92)" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="134" y="94" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#ffcc00" text-anchor="middle">1. EXTRACTION PRIMAIRE</text>
-            <text x="134" y="114" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Cuivre (teneur 0,42% ↓)</text>
-            <text x="134" y="131" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Ga (900 t/an, 98% Chine)</text>
-            <text x="134" y="148" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• In (1 100 t/an), Ge, Ta, Sn</text>
-            <text x="134" y="165" font-family="'Inter', sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle">• Quartz HPQ &amp; Acier GOES</text>
+            <text x="134" y="94" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#ffcc00" text-anchor="middle"><tspan lang="fr">1. EXTRACTION PRIMAIRE</tspan><tspan lang="en">1. PRIMARY EXTRACTION</tspan></text>
+            <text x="134" y="114" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Cuivre (teneur 0,42% ↓)</tspan><tspan lang="en">• Copper (0.42% grade ↓)</tspan></text>
+            <text x="134" y="131" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Ga (900 t/an, 98% Chine)</tspan><tspan lang="en">• Ga (900 t/yr, 98% China)</tspan></text>
+            <text x="134" y="148" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• In (1 100 t/an), Ge, Ta, Sn</tspan><tspan lang="en">• In (1,100 t/yr), Ge, Ta, Sn</tspan></text>
+            <text x="134" y="165" font-family="'Inter', sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle"><tspan lang="fr">• Quartz HPQ &amp; Acier GOES</tspan><tspan lang="en">• HPQ Quartz &amp; GOES Steel</tspan></text>
 
             <!-- Boîte A2 : Fonderie EUV & CoWoS -->
             <rect x="268" y="72" width="196" height="118" rx="8" fill="rgba(15, 20, 32, 0.92)" stroke="#e040fb" stroke-width="1.5"/>
-            <text x="366" y="94" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#f0abfc" text-anchor="middle">2. FUSION IRRÉVERSIBLE</text>
-            <text x="366" y="114" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Wafer 3nm EUV (4,5 MWh/w)</text>
+            <text x="366" y="94" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#f0abfc" text-anchor="middle"><tspan lang="fr">2. FUSION IRRÉVERSIBLE</tspan><tspan lang="en">2. IRREVERSIBLE FUSION</tspan></text>
+            <text x="366" y="114" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Wafer 3nm EUV (4,5 MWh/w)</tspan><tspan lang="en">• 3nm EUV Wafer (4.5 MWh/w)</tspan></text>
             <text x="366" y="131" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• 8–12× HBM3e/HBM4 (TSVs)</text>
-            <text x="366" y="148" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• CoWoS + Underfill Époxy</text>
-            <text x="366" y="165" font-family="'Inter', sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle">• PCB FR-4 Bromé (55 élém.)</text>
+            <text x="366" y="148" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• CoWoS + Underfill Époxy</tspan><tspan lang="en">• CoWoS + Epoxy Underfill</tspan></text>
+            <text x="366" y="165" font-family="'Inter', sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle"><tspan lang="fr">• PCB FR-4 Bromé (55 élém.)</tspan><tspan lang="en">• Brominated FR-4 (55 elem.)</tspan></text>
 
             <!-- Boîte A3 : Méga-Cluster 1 MW/rack -->
             <rect x="505" y="72" width="196" height="118" rx="8" fill="rgba(15, 20, 32, 0.92)" stroke="#f43f5e" stroke-width="1.5"/>
-            <text x="603" y="94" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#fda4af" text-anchor="middle">3. SPRINT &amp; SURCHAUFFE</text>
+            <text x="603" y="94" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#fda4af" text-anchor="middle"><tspan lang="fr">3. SPRINT &amp; SURCHAUFFE</tspan><tspan lang="en">3. SPRINT &amp; OVERHEAT</tspan></text>
             <text x="603" y="114" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Rack 132 → 600 → 1000 kW</text>
-            <text x="603" y="131" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Transfos LPT : 128–240 sem.</text>
-            <text x="603" y="148" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Eau évaporée : 3,8 L/kWh</text>
-            <text x="603" y="165" font-family="'Inter', sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle">• Déclassement : 18–36 mois</text>
+            <text x="603" y="131" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Transfos LPT : 128–240 sem.</tspan><tspan lang="en">• LPT Transf.: 128–240 wks</tspan></text>
+            <text x="603" y="148" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Eau évaporée : 3,8 L/kWh</tspan><tspan lang="en">• Evaporated Water: 3.8 L/kWh</tspan></text>
+            <text x="603" y="165" font-family="'Inter', sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle"><tspan lang="fr">• Déclassement : 18–36 mois</tspan><tspan lang="en">• Retirement: 18–36 months</tspan></text>
 
             <!-- Boîte A4 : Fonderie Pyrométallurgique & Thanatia -->
             <rect x="742" y="72" width="178" height="118" rx="8" fill="rgba(28, 14, 18, 0.95)" stroke="#64748b" stroke-width="1.5"/>
-            <text x="831" y="94" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#94a3b8" text-anchor="middle">4. SCORIES &amp; THANATIA</text>
-            <text x="831" y="114" font-family="'Inter', sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle">• Cu, Au, Pd : ~88% sauvés</text>
-            <text x="831" y="131" font-family="'Inter', sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle">• Ga, In, Ge, Ta : &lt;2% (perdus)</text>
-            <text x="831" y="148" font-family="'Inter', sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle">• Si 11N &amp; HBM : 0% (vitrifiés)</text>
-            <text x="831" y="165" font-family="'Inter', sans-serif" font-size="9.5" fill="#f43f5e" text-anchor="middle">• 5 à 19 Mt E-Waste IA (2035)</text>
+            <text x="831" y="94" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#94a3b8" text-anchor="middle"><tspan lang="fr">4. SCORIES &amp; THANATIA</tspan><tspan lang="en">4. SLAG &amp; THANATIA</tspan></text>
+            <text x="831" y="114" font-family="'Inter', sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle"><tspan lang="fr">• Cu, Au, Pd : ~88% sauvés</tspan><tspan lang="en">• Cu, Au, Pd: ~88% recovered</tspan></text>
+            <text x="831" y="131" font-family="'Inter', sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle"><tspan lang="fr">• Ga, In, Ge, Ta : &lt;2% (perdus)</tspan><tspan lang="en">• Ga, In, Ge, Ta: &lt;2% (lost)</tspan></text>
+            <text x="831" y="148" font-family="'Inter', sans-serif" font-size="9.5" fill="#fca5a5" text-anchor="middle"><tspan lang="fr">• Si 11N &amp; HBM : 0% (vitrifiés)</tspan><tspan lang="en">• 11N Si &amp; HBM: 0% (slagged)</tspan></text>
+            <text x="831" y="165" font-family="'Inter', sans-serif" font-size="9.5" fill="#f43f5e" text-anchor="middle"><tspan lang="fr">• 5 à 19 Mt E-Waste IA (2035)</tspan><tspan lang="en">• 5–19 Mt AI E-Waste (2035)</tspan></text>
 
             <!-- Flèches Linéaires Voie A -->
             <path d="M 227 131 L 268 131" fill="none" stroke="#f59e0b" stroke-width="2.6" class="flow-line"/>
             <path d="M 464 131 L 505 131" fill="none" stroke="#e040fb" stroke-width="2.6" class="flow-line"/>
             <path d="M 701 131 L 742 131" fill="none" stroke="#f43f5e" stroke-width="2.6" class="flow-line"/>
             <text x="480" y="232" font-family="'Fira Code', monospace" font-size="10" fill="#fca5a5" text-anchor="middle">
-                ⚠ IMPASSE THERMODYNAMIQUE : ΔS_matériel &gt;&gt; 0 · Émission Chaleur Perdue 100% · Mur de Sisyphe R_churn → 100% (2031–2035)
+                <tspan lang="fr">⚠ IMPASSE THERMODYNAMIQUE : ΔS_matériel &gt;&gt; 0 · Émission Chaleur Perdue 100% · Mur de Sisyphe R_churn → 100% (2031–2035)</tspan><tspan lang="en">⚠ THERMODYNAMIC DEAD-END: ΔS_matter &gt;&gt; 0 · 100% Waste Heat · Sisyphean Wall R_churn → 100% (2031–2035)</tspan>
             </text>
 
             <!-- VOIE INFÉRIEURE : LA TORTUE SYMBIOTIQUE (OUROBOROS + MATRICE INVERSÉE) -->
             <rect x="20" y="284" width="920" height="256" rx="12" fill="rgba(68, 238, 119, 0.045)" stroke="rgba(68, 238, 119, 0.38)" stroke-width="1.5"/>
             <text x="480" y="310" font-family="'Fira Code', monospace" font-size="12.5" font-weight="bold" fill="#44ee77" text-anchor="middle">
-                🐢 VOIE B — LA TORTUE SYMBIOTIQUE : CO-DESIGN DfB OUROBOROS (99,5%) &amp; EXERGIE 90 °C (HORIZON 2044+)
+                <tspan lang="fr">🐢 VOIE B — LA TORTUE SYMBIOTIQUE : CO-DESIGN DfB OUROBOROS (99,5%) &amp; EXERGIE 90 °C (HORIZON 2044+)</tspan><tspan lang="en">🐢 LANE B — THE SYMBIOTIC TORTOISE: OUROBOROS DfB CO-DESIGN (99.5%) &amp; 90 °C EXERGY (2044+ HORIZON)</tspan>
             </text>
 
             <!-- Boîte B1 : Énergie Solaire Surplus & Mine Brownfield -->
             <rect x="42" y="334" width="185" height="118" rx="8" fill="rgba(8, 20, 16, 0.94)" stroke="#ffcc00" stroke-width="1.5"/>
-            <text x="134" y="356" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#ffcc00" text-anchor="middle">1. FLUX SOLAIRE &amp; CLR</text>
-            <text x="134" y="376" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Surplus VRE écrêtés (&lt;50 ms)</text>
-            <text x="134" y="393" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Galeries Brownfield (-35 m)</text>
-            <text x="134" y="410" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Zéro béton de surface</text>
-            <text x="134" y="427" font-family="'Inter', sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle">• Bus 800 VDC local sans LPT</text>
+            <text x="134" y="356" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#ffcc00" text-anchor="middle"><tspan lang="fr">1. FLUX SOLAIRE &amp; CLR</tspan><tspan lang="en">1. SOLAR FLUX &amp; CLR</tspan></text>
+            <text x="134" y="376" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Surplus VRE écrêtés (&lt;50 ms)</tspan><tspan lang="en">• Curtailed VRE (&lt;50 ms)</tspan></text>
+            <text x="134" y="393" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Galeries Brownfield (-35 m)</tspan><tspan lang="en">• Brownfield Galleries (-35 m)</tspan></text>
+            <text x="134" y="410" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Zéro béton de surface</tspan><tspan lang="en">• Zero surface concrete</tspan></text>
+            <text x="134" y="427" font-family="'Inter', sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle"><tspan lang="fr">• Bus 800 VDC local sans LPT</tspan><tspan lang="en">• Local 800 VDC bus, no LPT</tspan></text>
 
             <!-- Boîte B2 : Lame Modulaire DfB -->
             <rect x="268" y="334" width="196" height="118" rx="8" fill="rgba(8, 20, 16, 0.94)" stroke="#00e5ff" stroke-width="1.5"/>
-            <text x="366" y="356" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#00e5ff" text-anchor="middle">2. CO-DESIGN DÉMONTABLE</text>
-            <text x="366" y="376" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Isola P95 Sans Halogène</text>
-            <text x="366" y="393" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• TIM Indium 4N (fusion 165°C)</text>
-            <text x="366" y="410" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Brasure SN100C + Caps 150°C</text>
-            <text x="366" y="427" font-family="'Inter', sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle">• Durée utile étendue : 8–10 ans</text>
+            <text x="366" y="356" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#00e5ff" text-anchor="middle"><tspan lang="fr">2. CO-DESIGN DÉMONTABLE</tspan><tspan lang="en">2. REVERSIBLE CO-DESIGN</tspan></text>
+            <text x="366" y="376" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Isola P95 Sans Halogène</tspan><tspan lang="en">• Halogen-Free Isola P95</tspan></text>
+            <text x="366" y="393" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• TIM Indium 4N (fusion 165°C)</tspan><tspan lang="en">• 4N Indium TIM (165°C melt)</tspan></text>
+            <text x="366" y="410" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Brasure SN100C + Caps 150°C</tspan><tspan lang="en">• SN100C Solder + 150°C Caps</tspan></text>
+            <text x="366" y="427" font-family="'Inter', sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle"><tspan lang="fr">• Durée utile étendue : 8–10 ans</tspan><tspan lang="en">• Extended lifespan: 8–10 yrs</tspan></text>
 
             <!-- Boîte B3 : Cogénération 90°C & IA Frugale -->
             <rect x="505" y="334" width="196" height="118" rx="8" fill="rgba(8, 20, 16, 0.94)" stroke="#44ee77" stroke-width="1.5"/>
-            <text x="603" y="356" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#44ee77" text-anchor="middle">3. EXERGIE 90 °C &amp; EDGE-AI</text>
-            <text x="603" y="376" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• IA Neuro-symbolique + Lean 4</text>
-            <text x="603" y="393" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Carnot 20,65% (Ester 90 °C)</text>
-            <text x="603" y="410" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• Eau MOF-303 : 2 200 L/j/MW</text>
-            <text x="603" y="427" font-family="'Inter', sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle">• Biochar &amp; Serres 180 t/an/MW</text>
+            <text x="603" y="356" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#44ee77" text-anchor="middle"><tspan lang="fr">3. EXERGIE 90 °C &amp; EDGE-AI</tspan><tspan lang="en">3. 90 °C EXERGY &amp; EDGE-AI</tspan></text>
+            <text x="603" y="376" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• IA Neuro-symbolique + Lean 4</tspan><tspan lang="en">• Neuro-symbolic AI + Lean 4</tspan></text>
+            <text x="603" y="393" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Carnot 20,65% (Ester 90 °C)</tspan><tspan lang="en">• 20.65% Carnot (90 °C Ester)</tspan></text>
+            <text x="603" y="410" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• Eau MOF-303 : 2 200 L/j/MW</tspan><tspan lang="en">• MOF-303 Water: 2,200 L/d/MW</tspan></text>
+            <text x="603" y="427" font-family="'Inter', sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle"><tspan lang="fr">• Biochar &amp; Serres 180 t/an/MW</tspan><tspan lang="en">• Biochar &amp; Greenhouses 180 t/y</tspan></text>
 
             <!-- Boîte B4 : Raffinerie Inverse Ouroboros -->
             <rect x="742" y="334" width="178" height="118" rx="8" fill="rgba(16, 14, 30, 0.95)" stroke="#b366ff" stroke-width="1.5"/>
-            <text x="831" y="356" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#d8b4fe" text-anchor="middle">4. BOUCLE OUROBOROS</text>
-            <text x="831" y="376" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• 165°C : Indium drainé 99,8%</text>
-            <text x="831" y="393" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• 235°C : Dies &amp; Ta intacts</text>
-            <text x="831" y="410" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle">• 65°C : Sulfolobus Cu 99,6%</text>
-            <text x="831" y="427" font-family="'Inter', sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle">• 55°C : GlyCat Au/Pd + Béton</text>
+            <text x="831" y="356" font-family="'Fira Code', monospace" font-size="10.5" font-weight="bold" fill="#d8b4fe" text-anchor="middle"><tspan lang="fr">4. BOUCLE OUROBOROS</tspan><tspan lang="en">4. OUROBOROS LOOP</tspan></text>
+            <text x="831" y="376" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• 165°C : Indium drainé 99,8%</tspan><tspan lang="en">• 165°C: Indium drained 99.8%</tspan></text>
+            <text x="831" y="393" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• 235°C : Dies &amp; Ta intacts</tspan><tspan lang="en">• 235°C: Intact Dies &amp; Ta</tspan></text>
+            <text x="831" y="410" font-family="'Inter', sans-serif" font-size="9.5" fill="#cbd5e1" text-anchor="middle"><tspan lang="fr">• 65°C : Sulfolobus Cu 99,6%</tspan><tspan lang="en">• 65°C: Sulfolobus Cu 99.6%</tspan></text>
+            <text x="831" y="427" font-family="'Inter', sans-serif" font-size="9.5" fill="#86efac" text-anchor="middle"><tspan lang="fr">• 55°C : GlyCat Au/Pd + Béton</tspan><tspan lang="en">• 55°C: GlyCat Au/Pd + Shotcrete</tspan></text>
 
             <!-- Flèches & Boucle de Retour Fermée Ouroboros -->
             <path d="M 227 393 L 268 393" fill="none" stroke="#ffcc00" stroke-width="2.6" class="flow-line"/>
@@ -1706,7 +1715,7 @@
             <path d="M 701 393 L 742 393" fill="none" stroke="#44ee77" stroke-width="2.6" class="flow-line"/>
             <path d="M 831 452 L 831 495 L 366 495 L 366 452" fill="none" stroke="#b366ff" stroke-width="2.6" class="flow-line"/>
             <text x="600" y="518" font-family="'Fira Code', monospace" font-size="10.2" font-weight="bold" fill="#86efac" text-anchor="middle">
-                ↺ BOUCLE FERMÉE À 99,58% EN MASSE : APPORT MINÉRAL VIERGE DIVISÉ PAR ×30 · EXERGIE VALORISÉE DEUX FOIS (CALCUL + VIVANT)
+                <tspan lang="fr">↺ BOUCLE FERMÉE À 99,58% EN MASSE : APPORT MINÉRAL VIERGE DIVISÉ PAR ×30 · EXERGIE VALORISÉE DEUX FOIS (CALCUL + VIVANT)</tspan><tspan lang="en">↺ 99.58% CLOSED MASS LOOP: VIRGIN MINERAL INPUT CUT BY ×30 · EXERGY USED TWICE (COMPUTE + LIVING SYSTEMS)</tspan>
             </text>
         </svg>
     </section>
@@ -1902,7 +1911,7 @@
                 <span lang="fr">Niveau 1 · Physique Microélectronique de l'Usure : De Hopper ($700\text{ W}$) à Rubin Ultra ($600\text{ kW/rack}$) et Feynman ($1\text{ MW}$)</span>
                 <span lang="en">Level 1 · Microelectronic Wear-Out Physics: From Hopper ($700\text{ W}$) to Rubin Ultra ($600\text{ kW/rack}$) and Feynman ($1\text{ MW}$)</span>
             </div>
-            <span class="epistemic-badge status-a">A · Physique Silicium</span>
+            <span class="epistemic-badge status-a">A · <span lang="fr">Physique Silicium</span><span lang="en">Silicon Physics</span></span>
         </summary>
         <div class="drawer-content">
             <p lang="fr">
@@ -1965,9 +1974,9 @@
                     <tbody>
                         <tr>
                             <td><span class="badge" style="color:#94a3b8;">A100 Ampere (2020)</span></td>
-                            <td>TSMC 7nm · CoWoS-S ($1\times$ rét.)</td>
+                            <td>TSMC 7nm · CoWoS-S ($1\times$ <span lang="fr">rét.</span><span lang="en">ret.</span>)</td>
                             <td>$400\text{ W}$</td>
-                            <td>$40\text{–}80\text{ Go}$ HBM2e ($5\text{–}6$ piles)</td>
+                            <td>$40\text{–}80\text{ Go}$ HBM2e ($5\text{–}6$ <span lang="fr">piles</span><span lang="en">stacks</span>)</td>
                             <td>$10\text{–}15\text{ kW}$ (DGX Air)</td>
                             <td><span lang="fr">Air forcé · Cu standard · $200\text{G}$</span><span lang="en">Air cooled · Std Cu · $200\text{G}$</span></td>
                         </tr>
@@ -1975,48 +1984,48 @@
                             <td><span class="badge" style="color:var(--cyan-l2);">H100 / H200 Hopper (2022–24)</span></td>
                             <td>TSMC 4N · CoWoS-S ($814\text{ mm}^2$)</td>
                             <td>$700\text{ W}$</td>
-                            <td>$80\text{–}141\text{ Go}$ HBM3/3e ($6$ piles)</td>
+                            <td>$80\text{–}141\text{ Go}$ HBM3/3e ($6$ <span lang="fr">piles</span><span lang="en">stacks</span>)</td>
                             <td>$40\text{–}45\text{ kW}$ (Air / Hybride)</td>
                             <td><span lang="fr">Début goulot optique $400\text{G}/800\text{G}$ InP</span><span lang="en">Onset of $400\text{G}/800\text{G}$ InP optical bottleneck</span></td>
                         </tr>
                         <tr>
                             <td><span class="badge" style="color:var(--sun-yellow);">GB200 Blackwell NVL72 (2025)</span></td>
-                            <td>TSMC 4NP · CoWoS-L ($2\times$ rét. cousus)</td>
+                            <td>TSMC 4NP · CoWoS-L ($2\times$ <span lang="fr">rét. cousus</span><span lang="en">stitched ret.</span>)</td>
                             <td>$1\,200\text{ W}$ (B200)<br>$2\,700\text{ W}$ (Grace+2B)</td>
-                            <td>$192\text{ Go}$ HBM3e ($8$ piles 8-Hi)</td>
-                            <td>$120\text{–}132\text{ kW}$ (DLC Eau obligatoire)</td>
+                            <td>$192\text{ Go}$ HBM3e ($8$ <span lang="fr">piles 8-Hi</span><span lang="en">8-Hi stacks</span>)</td>
+                            <td>$120\text{–}132\text{ kW}$ (<span lang="fr">DLC Eau obligatoire</span><span lang="en">Mandatory water DLC</span>)</td>
                             <td><span lang="fr">$&gt;3,2\text{ km}$ câbles Cu ($&gt;200\text{ kg Cu}$/baie) + $800\text{G}$</span><span lang="en">$&gt;3.2\text{ km}$ Cu cables ($&gt;200\text{ kg Cu}$/rack) + $800\text{G}$</span></td>
                         </tr>
                         <tr>
                             <td><span class="badge" style="color:var(--sun-orange);">GB300 Blackwell Ultra (2025–26)</span></td>
-                            <td>TSMC 4NP · CoWoS-L étendu</td>
+                            <td>TSMC 4NP · CoWoS-L <span lang="fr">étendu</span><span lang="en">extended</span></td>
                             <td>$1\,400\text{ W}$ (B300)</td>
-                            <td>$288\text{ Go}$ HBM3e ($8$ piles 12-Hi)</td>
+                            <td>$288\text{ Go}$ HBM3e ($8$ <span lang="fr">piles 12-Hi</span><span lang="en">12-Hi stacks</span>)</td>
                             <td>$140\text{–}160\text{ kW}$ (DLC $45\,^\circ\text{C}$)</td>
                             <td><span lang="fr">Condensateurs Ta polymère + Optique $800\text{G}/1,6\text{T}$</span><span lang="en">Polymer Ta caps + $800\text{G}/1.6\text{T}$ InP optics</span></td>
                         </tr>
                         <tr>
                             <td><span class="badge" style="color:var(--analysis-ochre);">Vera Rubin NVL144 (2026–27)</span></td>
-                            <td>TSMC 3nm (N3P) · CoWoS-L ($4\times$ rét.)</td>
+                            <td>TSMC 3nm (N3P) · CoWoS-L ($4\times$ <span lang="fr">rét.</span><span lang="en">ret.</span>)</td>
                             <td>$1\,800\text{–}2\,300\text{ W}$</td>
-                            <td>$288\text{ Go}$ HBM4 ($8\text{–}12$ piles, base logique)</td>
-                            <td>$190\text{–}250\text{ kW}$ (DLC haute densité)</td>
+                            <td>$288\text{ Go}$ HBM4 ($8\text{–}12$ <span lang="fr">piles, base logique</span><span lang="en">stacks, logic base</span>)</td>
+                            <td>$190\text{–}250\text{ kW}$ (<span lang="fr">DLC haute densité</span><span lang="en">High-density DLC</span>)</td>
                             <td><span lang="fr">Transition Bus $48\text{ V} \to \pm 400\text{ V}_{\text{DC}}$ · $1,6\text{T}$ SiPh/InP</span><span lang="en">$48\text{ V} \to \pm 400\text{ V}_{\text{DC}}$ transition · $1.6\text{T}$ SiPh/InP</span></td>
                         </tr>
                         <tr>
                             <td><span class="badge" style="color:var(--crimson-err);">Rubin Ultra Kyber NVL576 (2027–28)</span></td>
-                            <td>TSMC N3P/N2 · CoWoS-L géant ($&gt;4\times$ rét.)</td>
-                            <td>$3\,600\text{ W}$ (4 dies GPU/mod.)</td>
-                            <td>$1\,024\text{ Go}$ HBM4e ($12\text{–}16$ piles)</td>
-                            <td><strong>$600\text{ kW}$</strong> (Châssis Kyber rotatif)</td>
+                            <td>TSMC N3P/N2 · <span lang="fr">CoWoS-L géant</span><span lang="en">Giant CoWoS-L</span> ($&gt;4\times$ <span lang="fr">rét.</span><span lang="en">ret.</span>)</td>
+                            <td>$3\,600\text{ W}$ (<span lang="fr">4 dies GPU/mod.</span><span lang="en">4 GPU dies/mod.</span>)</td>
+                            <td>$1\,024\text{ Go}$ HBM4e ($12\text{–}16$ <span lang="fr">piles</span><span lang="en">stacks</span>)</td>
+                            <td><strong>$600\text{ kW}$</strong> (<span lang="fr">Châssis Kyber rotatif</span><span lang="en">Rotated Kyber chassis</span>)</td>
                             <td><span lang="fr">Bus $800\text{ V}_{\text{DC}}$ SiC/GaN obligatoire · Co-Packaged Optics</span><span lang="en">Mandatory $800\text{ V}_{\text{DC}}$ SiC/GaN · Co-Packaged Optics</span></td>
                         </tr>
                         <tr>
                             <td><span class="badge" style="color:var(--purple-l4);">Feynman Architecture (2029–30, est.)</span></td>
                             <td>TSMC A16 / A14 ($1,6\text{–}1,4\text{ nm}$ Backside PDN)</td>
                             <td>$&gt;4\,500\text{ W}$ (Multi-chiplet 3D)</td>
-                            <td>HBM5 / 3D-SRAM hybride</td>
-                            <td><strong>$1\,000\text{ kW}$ ($1\text{ MW}$)</strong> / baie cible</td>
+                            <td><span lang="fr">HBM5 / 3D-SRAM hybride</span><span lang="en">HBM5 / hybrid 3D-SRAM</span></td>
+                            <td><strong>$1\,000\text{ kW}$ ($1\text{ MW}$)</strong> / <span lang="fr">baie cible</span><span lang="en">target rack</span></td>
                             <td><span lang="fr">Limite physique de transfert diphasique &amp; sous-station par salle</span><span lang="en">Two-phase boiling flux limit &amp; dedicated grid substation/hall</span></td>
                         </tr>
                     </tbody>
@@ -2068,7 +2077,7 @@
                 <span lang="fr">Niveau 2 · Équation de Stock-Flux, Coût par Token (J/Token) et Écart d'Amortissement Comptable ($&gt;200\text{ Md\$}$)</span>
                 <span lang="en">Level 2 · Stock-Flow Differential Equation, Energy-per-Token Cutoff &amp; The $&gt;\$200\text{B}$ GAAP Depreciation Gap</span>
             </div>
-            <span class="epistemic-badge status-b">B/C · Éconophysique &amp; Bilans</span>
+            <span class="epistemic-badge status-b">B/C · <span lang="fr">Éconophysique &amp; Bilans</span><span lang="en">Econophysics &amp; Accounting</span></span>
         </summary>
         <div class="drawer-content">
             <p lang="fr">
@@ -2171,7 +2180,7 @@
                         </tr>
                         <tr>
                             <td><strong>2031–2034</strong></td>
-                            <td>$\sim 500\text{–}550\text{ Md\$/an}$ (plafond)</td>
+                            <td>$\sim 500\text{–}550\text{ Md\$/an}$ (<span lang="fr">plafond</span><span lang="en">ceiling</span>)</td>
                             <td><span class="badge" style="color:var(--crimson-err);">$85\text{–}96\,\%$</span></td>
                             <td>$&lt; 5\text{–}15\,\%$ (Stagnation)</td>
                             <td><span lang="fr">Purge / Restructuration</span><span lang="en">Write-off / Restructuring</span></td>
@@ -2221,7 +2230,7 @@
                 <span lang="fr">Niveau 3 · Loi de Dahmus–Gutowski, Piège Pyrométallurgique d'Ellingham et Duel CoWoS Époxy vs <em>LEMURIA BLADE-X</em></span>
                 <span lang="en">Level 3 · Dahmus–Gutowski Dilution Law, Ellingham Smelter Slag Trap &amp; Epoxy CoWoS vs. <em>LEMURIA BLADE-X</em></span>
             </div>
-            <span class="epistemic-badge status-a">A/D · Métallurgie &amp; Entropie</span>
+            <span class="epistemic-badge status-a">A/D · <span lang="fr">Métallurgie &amp; Entropie</span><span lang="en">Metallurgy &amp; Entropy</span></span>
         </summary>
         <div class="drawer-content">
             <p lang="fr">
@@ -2234,8 +2243,8 @@
             <div class="chip-autopsy-grid">
                 <div class="chip-layer-card">
                     <h5>
-                        <span>1. Dies Logiques $3\text{ nm}$ &amp; HBM4</span>
-                        <span class="badge" style="color:var(--crimson-err);">0 % Recyclé</span>
+                        <span>1. <span lang="fr">Dies Logiques $3\text{ nm}$ &amp; HBM4</span><span lang="en">$3\text{ nm}$ Logic Dies &amp; HBM4</span></span>
+                        <span class="badge" style="color:var(--crimson-err);"><span lang="fr">0 % Recyclé</span><span lang="en">0% Recycled</span></span>
                     </h5>
                     <p>
                         <span lang="fr">Silicium monocristallin $11\text{N}$ ($99,999999999\,\%$) dopé $\text{B, P, As}$, grilles $\text{HfO}_2/\text{TiN}/\text{La}_2\text{O}_3$, contacts $\text{Co, Ru, Mo, W}$, 12–16 tranches DRAM amincies à $30\,\mu\text{m}$ percées de milliers de TSVs $\text{Cu/TaN}$ et collées par fusion hybride $\text{Cu-Cu}$ ou film NCF irréversible.</span>
@@ -2245,8 +2254,8 @@
 
                 <div class="chip-layer-card">
                     <h5>
-                        <span>2. Interposeur CoWoS &amp; Underfill</span>
-                        <span class="badge" style="color:var(--crimson-err);">Irréversible</span>
+                        <span>2. <span lang="fr">Interposeur CoWoS &amp; Underfill</span><span lang="en">CoWoS Interposer &amp; Underfill</span></span>
+                        <span class="badge" style="color:var(--crimson-err);"><span lang="fr">Irréversible</span><span lang="en">Irreversible</span></span>
                     </h5>
                     <p>
                         <span lang="fr">Ponts silicium (LSI), tranchées de condensateurs profonds, micro-billes $\text{Sn-Ag-Cu}$ noyées par capillarité dans une résine époxy thermodurcissable chargée à $70\,\%$ de nanosilice $\text{SiO}_2$. Une fois réticulée, cette résine ne fond plus : tout arrachement mécanique pulvérise le silicium en poussière toxique mélangée.</span>
@@ -2256,8 +2265,8 @@
 
                 <div class="chip-layer-card">
                     <h5>
-                        <span>3. Étage VRM, Condensateurs &amp; PCB</span>
-                        <span class="badge" style="color:var(--sun-yellow);">Partiel (Cu/Au)</span>
+                        <span>3. <span lang="fr">Étage VRM, Condensateurs &amp; PCB</span><span lang="en">VRM Stage, Capacitors &amp; PCB</span></span>
+                        <span class="badge" style="color:var(--sun-yellow);"><span lang="fr">Partiel (Cu/Au)</span><span lang="en">Partial (Cu/Au)</span></span>
                     </h5>
                     <p>
                         <span lang="fr">Substrat ABF 16–20 couches + PCB haute densité FR-4 ignifugé au <strong>brome</strong> (TBBPA), centaines de condensateurs MLCC ($\text{BaTiO}_3$, $\text{Ni}$, terres rares $\text{Dy, Tb, Ho, Y}$) et condensateurs au <strong>Tantale</strong> polymère, étages de puissance $\text{GaN}$ / $\text{SiC}$ et aimants $\text{NdFeB}$.</span>
@@ -2267,7 +2276,7 @@
 
                 <div class="chip-layer-card">
                     <h5>
-                        <span>4. Optique Réseau $800\text{G} / 1,6\text{T}$</span>
+                        <span>4. <span lang="fr">Optique Réseau $800\text{G} / 1,6\text{T}$</span><span lang="en">Network Optics $800\text{G} / 1,6\text{T}$</span></span>
                         <span class="badge" style="color:var(--crimson-err);">&lt; 1 % In/Ga/Ge</span>
                     </h5>
                     <p>
@@ -2327,52 +2336,52 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>Silicium $11\text{N}$ &amp; Piles HBM</strong></td>
-                            <td>Dies GPU 3nm, Interposeur CoWoS, DRAM</td>
+                            <td><strong><span lang="fr">Silicium $11\text{N}$ &amp; Piles HBM</span><span lang="en">$11\text{N}$ Silicon &amp; HBM Stacks</span></strong></td>
+                            <td><span lang="fr">Dies GPU 3nm, Interposeur CoWoS, DRAM</span><span lang="en">3nm GPU Dies, CoWoS Interposer, DRAM</span></td>
                             <td><span lang="fr">Brûlé &amp; oxydé en laitier $\text{SiO}_2$ routier</span><span lang="en">Oxidized into $\text{SiO}_2$ road-fill slag</span></td>
-                            <td><span class="badge" style="color:var(--crimson-err);">0,0 %</span></td>
+                            <td><span class="badge" style="color:var(--crimson-err);"><span lang="fr">0,0 %</span><span lang="en">0.0%</span></span></td>
                             <td><span lang="fr">Bare-die sans époxy dessoudé intact à $235\,^\circ\text{C}$ (réemploi cascade / refonte solaire)</span><span lang="en">Epoxy-free bare die detached intact at $235^\circ\text{C}$ (cascade reuse / solar-grade remelt)</span></td>
                         </tr>
                         <tr>
                             <td><strong>Gallium ($\text{Ga}$) &amp; Germanium ($\text{Ge}$)</strong></td>
-                            <td>PSU/VRM $\text{GaN}$, Optique $\text{GaAs}/\text{SiGe}$</td>
+                            <td>PSU/VRM $\text{GaN}$, <span lang="fr">Optique</span><span lang="en">Optics</span> $\text{GaAs}/\text{SiGe}$</td>
                             <td><span lang="fr">Dilué irréversiblement dans scories &amp; fumées</span><span lang="en">Dispersed into silicate slag &amp; flue dust</span></td>
-                            <td><span class="badge" style="color:var(--crimson-err);">&lt; 1,0 %</span></td>
+                            <td><span class="badge" style="color:var(--crimson-err);"><span lang="fr">&lt; 1,0 %</span><span lang="en">&lt; 1.0%</span></span></td>
                             <td><span lang="fr">Dépopulement sélectif centrifuge $235\,^\circ\text{C}$ avant lixiviation ($&gt;92\,\%$ composants triés)</span><span lang="en">Centrifugal component sorting at $235^\circ\text{C}$ prior to leaching ($&gt;92\%$ sorted recovery)</span></td>
                         </tr>
                         <tr>
                             <td><strong>Indium ($\text{In}$)</strong></td>
-                            <td>Lasers $\text{InP}$ $800\text{G}/1,6\text{T}$, joints TIM</td>
+                            <td>Lasers $\text{InP}$ $800\text{G}/1,6\text{T}$, <span lang="fr">joints TIM</span><span lang="en">TIM joints</span></td>
                             <td><span lang="fr">Volatilisé / perdu hors fonderies Zn primaires</span><span lang="en">Fumed / lost outside primary Zn smelters</span></td>
-                            <td><span class="badge" style="color:var(--crimson-err);">&lt; 1,5 %</span></td>
+                            <td><span class="badge" style="color:var(--crimson-err);"><span lang="fr">&lt; 1,5 %</span><span lang="en">&lt; 1.5%</span></span></td>
                             <td><span lang="fr"><strong>Palier 1 ($165\,^\circ\text{C}$) :</strong> drainage liquide de la feuille d'Indium $4\text{N}$ à <strong>$99,8\,\%$</strong></span><span lang="en"><strong>Tier 1 ($165^\circ\text{C}$):</strong> direct liquid drainage of $4\text{N}$ Indium TIM at <strong>$99.8\%$</strong></span></td>
                         </tr>
                         <tr>
-                            <td><strong>Tantale ($\text{Ta}$) &amp; Terres Rares</strong></td>
-                            <td>Condensateurs $\text{Ta}$ polymère, MLCC ($\text{Dy, Y}$), TSV</td>
+                            <td><strong><span lang="fr">Tantale ($\text{Ta}$) &amp; Terres Rares</span><span lang="en">Tantalum ($\text{Ta}$) &amp; Rare Earths</span></strong></td>
+                            <td><span lang="fr">Condensateurs $\text{Ta}$ polymère</span><span lang="en">Polymer $\text{Ta}$ capacitors</span>, MLCC ($\text{Dy, Y}$), TSV</td>
                             <td><span lang="fr">Oxydé à $100\,\%$ dans le laitier ($\text{Ta}_2\text{O}_5$)</span><span lang="en">$100\%$ vitrified into smelter slag ($\text{Ta}_2\text{O}_5$)</span></td>
-                            <td><span class="badge" style="color:var(--crimson-err);">&lt; 1,0 %</span></td>
+                            <td><span class="badge" style="color:var(--crimson-err);"><span lang="fr">&lt; 1,0 %</span><span lang="en">&lt; 1.0%</span></span></td>
                             <td><span lang="fr">Condensateurs $\text{Ta}$ $150\,^\circ\text{C}$ extraits entiers par centrifugation $\text{SN100C}$ ($&gt;95\,\%$)</span><span lang="en">$150^\circ\text{C}$ $\text{Ta}$ caps harvested intact via $\text{SN100C}$ centrifuge ($&gt;95\%$)</span></td>
                         </tr>
                         <tr>
-                            <td><strong>Cuivre ($\text{Cu}$) &amp; Étain ($\text{Sn}$)</strong></td>
-                            <td>Busbars, câbles NVLink, plans PCB, brasures</td>
+                            <td><strong><span lang="fr">Cuivre ($\text{Cu}$) &amp; Étain ($\text{Sn}$)</span><span lang="en">Copper ($\text{Cu}$) &amp; Tin ($\text{Sn}$)</span></strong></td>
+                            <td><span lang="fr">Busbars, câbles NVLink, plans PCB, brasures</span><span lang="en">Busbars, NVLink cables, PCB planes, solders</span></td>
                             <td><span lang="fr">Pyrométallurgie haute énergie + émissions $\text{Br}$</span><span lang="en">High-carbon smelting + brominated off-gas</span></td>
                             <td><span class="badge" style="color:var(--sun-yellow);">85 – 90 %</span></td>
                             <td><span lang="fr"><strong>Palier 3 ($65\,^\circ\text{C}$) :</strong> biolixiviation <em>Sulfolobus</em> sur Isola P95 sans brome : <strong>$99,6\,\%$</strong> en $48\text{ h}$</span><span lang="en"><strong>Tier 3 ($65^\circ\text{C}$):</strong> <em>Sulfolobus</em> bioleaching on halogen-free Isola P95: <strong>$99.6\%$</strong> in $48\text{ h}$</span></td>
                         </tr>
                         <tr>
-                            <td><strong>Or ($\text{Au}$) &amp; Palladium ($\text{Pd}$)</strong></td>
-                            <td>Finitions ENEPIG, connecteurs haute fréquence</td>
+                            <td><strong><span lang="fr">Or ($\text{Au}$) &amp; Palladium ($\text{Pd}$)</span><span lang="en">Gold ($\text{Au}$) &amp; Palladium ($\text{Pd}$)</span></strong></td>
+                            <td><span lang="fr">Finitions ENEPIG, connecteurs haute fréquence</span><span lang="en">ENEPIG finishes, RF connectors</span></td>
                             <td><span lang="fr">Affinage électrolytique / hydrométallurgie cyanurée</span><span lang="en">Electro-refining / cyanide-acid stripping</span></td>
                             <td><span class="badge" style="color:var(--bio-green);">90 – 94 %</span></td>
                             <td><span lang="fr"><strong>Palier 4 ($55\,^\circ\text{C}$) :</strong> lixiviation douce à la glycine (<em>GlyCat</em>, zéro cyanure) : <strong>$98,9\,\%$</strong></span><span lang="en"><strong>Tier 4 ($55^\circ\text{C}$):</strong> cyanide-free amino-acid glycine elution (<em>GlyCat</em>): <strong>$98.9\%$</strong></span></td>
                         </tr>
                         <tr>
-                            <td><strong>Trame Fibre de Verre PCB</strong></td>
-                            <td>Isolant structurel des cartes mères</td>
+                            <td><strong><span lang="fr">Trame Fibre de Verre PCB</span><span lang="en">PCB Fiberglass Weave</span></strong></td>
+                            <td><span lang="fr">Isolant structurel des cartes mères</span><span lang="en">Motherboard structural substrate</span></td>
                             <td><span lang="fr">Incinéré (dioxines bromées) / scories</span><span lang="en">Incinerated (brominated dioxins) / slag</span></td>
-                            <td><span class="badge" style="color:var(--crimson-err);">0,0 %</span></td>
+                            <td><span class="badge" style="color:var(--crimson-err);"><span lang="fr">0,0 %</span><span lang="en">0.0%</span></span></td>
                             <td><span lang="fr">Silice E-Glass lavée $\to$ <strong>béton géopolymère</strong> de soutènement minier ($50,7\text{ MPa}$)</span><span lang="en">Washed E-Glass silica $\to$ $50.7\text{ MPa}$ mine-support <strong>geopolymer shotcrete</strong></span></td>
                         </tr>
                     </tbody>
@@ -2422,7 +2431,7 @@
                 <span lang="fr">Niveau 4 · Équation d'Inélasticité des Compagnons ($\varepsilon_{S,m} \ll 0,1$), Loi de Rittinger–Kick du Cuivre &amp; Quartz HPQ</span>
                 <span lang="en">Level 4 · Companion Price Inelasticity ($\varepsilon_{S,m} \ll 0.1$), Copper Comminution Energy &amp; High-Purity Quartz</span>
             </div>
-            <span class="epistemic-badge status-b">B · Bilans USGS / AIE 2026</span>
+            <span class="epistemic-badge status-b">B · <span lang="fr">Bilans USGS / AIE 2026</span><span lang="en">USGS / IEA 2026 Data</span></span>
         </summary>
         <div class="drawer-content">
             <p lang="fr">
@@ -2492,11 +2501,11 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="badge" style="color:var(--sun-orange);">Cuivre ($\text{Cu}$)</span></td>
+                            <td><span class="badge" style="color:var(--sun-orange);"><span lang="fr">Cuivre</span><span lang="en">Copper</span> ($\text{Cu}$)</span></td>
                             <td>$\sim 22,5\text{–}23,5\text{ Mt/an}$</td>
                             <td><span lang="fr">Primaire (Chili/Pérou/RDC) · Teneur $\sim 0,45\,\%$</span><span lang="en">Primary porphyry · Ore grade $\sim 0.45\%$</span></td>
                             <td>$\sim 27\,000\text{–}45\,000\text{ t/GW}$</td>
-                            <td>$\sim 85\text{–}90\,\%$ (mais immobilisé)</td>
+                            <td>$\sim 85\text{–}90\,\%$ (<span lang="fr">mais immobilisé</span><span lang="en">locked in stock</span>)</td>
                             <td><strong>2028–2035</strong> (<span lang="fr">Déficit 5–8 Mt</span><span lang="en">5–8 Mt gap</span>)</td>
                         </tr>
                         <tr>
@@ -2504,7 +2513,7 @@
                             <td>$\sim 1\,050\text{–}1\,150\text{ t/an}$</td>
                             <td><span lang="fr">$\sim 95\,\%$ sous-produit $\text{Zn}$ · $\sim 65\text{–}70\,\%$ Chine</span><span lang="en">$\sim 95\%$ $\text{Zn}$ byproduct · $\sim 65\text{–}70\%$ China</span></td>
                             <td><span lang="fr">Substrats $\text{InP}$ $800\text{G}/1,6\text{T}$ + TIM</span><span lang="en">$800\text{G}/1.6\text{T}$ $\text{InP}$ optics + TIMs</span></td>
-                            <td>$&lt; 1,5\,\%$ (hors boucles ITO usine)</td>
+                            <td>$&lt; 1,5\,\%$ (<span lang="fr">hors boucles ITO usine</span><span lang="en">excl. fab ITO scrap</span>)</td>
                             <td><strong>2027–2031</strong> (<span lang="fr">Inélasticité Zn</span><span lang="en">Zn inelasticity</span>)</td>
                         </tr>
                         <tr>
@@ -2512,15 +2521,15 @@
                             <td>$\sim 780\text{–}920\text{ t/an}$</td>
                             <td><span lang="fr">$\sim 100\,\%$ sous-produit Bauxite · $\sim 98\,\%$ Chine</span><span lang="en">$\sim 100\%$ Bauxite byproduct · $\sim 98\%$ China</span></td>
                             <td><span lang="fr">Étages VRM $800\text{ V}$ $\text{GaN}$ + VCSEL</span><span lang="en">$800\text{ V}$ $\text{GaN}$ stages + VCSELs</span></td>
-                            <td>$&lt; 1,0\,\%$ (perdu en scories)</td>
+                            <td>$&lt; 1,0\,\%$ (<span lang="fr">perdu en scories</span><span lang="en">lost to slag</span>)</td>
                             <td><strong>2026–2030</strong> (<span lang="fr">Géopolitique</span><span lang="en">Export controls</span>)</td>
                         </tr>
                         <tr>
-                            <td><span class="badge" style="color:var(--purple-l4);">Tantale ($\text{Ta}$)</span></td>
+                            <td><span class="badge" style="color:var(--purple-l4);"><span lang="fr">Tantale</span><span lang="en">Tantalum</span> ($\text{Ta}$)</span></td>
                             <td>$\sim 2\,100\text{–}2\,500\text{ t/an}$</td>
                             <td><span lang="fr">Coltan RDC/Rwanda ($\sim 60\,\%$) + sous-produit Sn</span><span lang="en">DRC/Rwanda coltan ($\sim 60\%$) + Sn slag</span></td>
                             <td>$\sim 1,8\text{–}3,5\text{ t/GW}$ (Caps + TSVs)</td>
-                            <td>$&lt; 1,0\,\%$ (oxydé en $\text{Ta}_2\text{O}_5$)</td>
+                            <td>$&lt; 1,0\,\%$ (<span lang="fr">oxydé en </span><span lang="en">oxidized to </span>$\text{Ta}_2\text{O}_5$)</td>
                             <td><strong>2028–2033</strong> (<span lang="fr">Vitrification EOL</span><span lang="en">Slag loss</span>)</td>
                         </tr>
                         <tr>
@@ -2528,14 +2537,14 @@
                             <td>$\sim 140\text{–}180\text{ t/an}$</td>
                             <td><span lang="fr">Sous-produit $\text{Zn}$ &amp; charbon · $&gt;65\,\%$ Chine</span><span lang="en">$\text{Zn}$ &amp; coal ash byproduct · $&gt;65\%$ China</span></td>
                             <td><span lang="fr">Fibres optiques + Détecteurs $\text{SiGe}$</span><span lang="en">Optical fibers + $\text{SiGe}$ detectors</span></td>
-                            <td>$&lt; 2,0\,\%$ (post-consommateur)</td>
+                            <td>$&lt; 2,0\,\%$ (<span lang="fr">post-consommateur</span><span lang="en">post-consumer</span>)</td>
                             <td><strong>2027–2032</strong> (<span lang="fr">Plafond physique</span><span lang="en">Byproduct cap</span>)</td>
                         </tr>
                         <tr>
-                            <td><span class="badge" style="color:var(--analysis-ochre);">Acier Électrique GOES</span></td>
+                            <td><span class="badge" style="color:var(--analysis-ochre);"><span lang="fr">Acier Électrique GOES</span><span lang="en">GOES Electrical Steel</span></span></td>
                             <td>$\sim 3,8\text{–}4,2\text{ Mt/an}$</td>
                             <td><span lang="fr">Laminage Fe-3%Si haute perméabilité ($&lt;10$ usines)</span><span lang="en">High-grade Fe-3%Si laminations ($&lt;10$ mills)</span></td>
-                            <td>$\sim 4\,500\text{–}7\,500\text{ t/GW}$ (Transfos LPT)</td>
+                            <td>$\sim 4\,500\text{–}7\,500\text{ t/GW}$ (<span lang="fr">Transfos LPT</span><span lang="en">LPT Transformers</span>)</td>
                             <td><span lang="fr">Vie $35\text{ ans}$ (zéro stock libre 2026)</span><span lang="en">$35\text{-yr}$ life (zero scrap surplus now)</span></td>
                             <td><strong>2026–2030</strong> (<span lang="fr">Goulot immédiat</span><span lang="en">Immediate wall</span>)</td>
                         </tr>
@@ -2599,7 +2608,7 @@
                 <span lang="fr">Niveau 5 · Goulot de l'Acier GOES, Désynchronisation $\tau_{\text{LPT}} > \tau_{\text{GPU}}$, Transitoires $\text{MW/s}$ &amp; Eau Evaporée</span>
                 <span lang="en">Level 5 · GOES Electrical Steel Deficit, $\tau_{\text{LPT}} > \tau_{\text{GPU}}$ Desynchronization, $\text{MW/s}$ Load Swings &amp; Water Loss</span>
             </div>
-            <span class="epistemic-badge status-b">B · Réseaux, GOES &amp; Hydrologie</span>
+            <span class="epistemic-badge status-b">B · <span lang="fr">Réseaux, GOES &amp; Hydrologie</span><span lang="en">Grids, GOES &amp; Hydrology</span></span>
         </summary>
         <div class="drawer-content">
             <h4>
@@ -2698,7 +2707,7 @@
                 <span lang="fr">Niveau 6 · Coût Marginal Exergétique Divergent ($\partial C / \partial (-\mathcal{L}) \propto C^{17}$), Épuisement des Données Humaines &amp; Tortue Neuro-Symbolique</span>
                 <span lang="en">Level 6 · Diverging Exergetic Marginal Cost ($\partial C / \partial (-\mathcal{L}) \propto C^{17}$), Data Exhaustion &amp; The Neuro-Symbolic Tortoise</span>
             </div>
-            <span class="epistemic-badge status-a">A · Théorie de l'Information &amp; Biophysique</span>
+            <span class="epistemic-badge status-a">A · <span lang="fr">Théorie de l'Information &amp; Biophysique</span><span lang="en">Information Theory &amp; Biophysics</span></span>
         </summary>
         <div class="drawer-content">
             <p lang="fr">
@@ -2944,7 +2953,7 @@
                 <span lang="fr">Niveau 7 · Formulation Mathématique du Système d'EDO à 5 Variables d'État &amp; Matrices des Scénarios H1, H2, H3, H4</span>
                 <span lang="en">Level 7 · 5-State Coupled ODE Formulation &amp; Detailed H1, H2, H3, H4 Scenario Matrices (2026–2045)</span>
             </div>
-            <span class="epistemic-badge status-c">C · Modélisation Scénarios H1–H4</span>
+            <span class="epistemic-badge status-c">C · <span lang="fr">Modélisation Scénarios H1–H4</span><span lang="en">H1–H4 Scenario Modeling</span></span>
         </summary>
         <div class="drawer-content">
             <h4>
@@ -2984,8 +2993,8 @@
                     <span lang="en"><strong>Hyperbolic Circularity Leverage $\frac{1}{1 - \eta_{\text{circ}}}$:</strong> At steady state ($\frac{dK}{dt} = 0 \implies F_{\text{eff}} = K^*/\tau_{\text{GPU}}$), virgin mineral draw equals $\dot{M}_{\text{virgin}} = \mu_m\,(1 - \eta_{\text{circ}})\,K^*/\tau_{\text{GPU}}$. Shifting from linear CoWoS disposal ($\eta_{\text{circ}} \approx 0.02$ on minor strategic metals with $\tau_{\text{GPU}} \approx 3.0\text{ yr}$) to modular <em>Ouroboros</em> co-design ($\eta_{\text{circ}} \approx 0.96\text{–}0.985$ and $\tau_{\text{GPU}} \approx 8.5\text{ yr}$) <strong>reduces virgin mineral demand per active GW by a factor of $70\times\text{ to }180\times$</strong>!</span>
                 </li>
                 <li>
-                    <span lang="fr"><strong>Croisement d'utilité civilisationnelle nette $U_{\text{net}}(t)$ :</strong> Tandis que le gain cognitif des modèles denses ne croît que logarithmiquement avec les gigawatts engloutis ($\propto \ln(1 + K/K_0)$ d'après la loi de Chinchilla), les pénalités entropiques (eau évaporée, déstabilisation réseau, scories de *Thanatia*) croissent linéairement ou sur-linéairement avec $K(t)$ chez le Lièvre, mais changent de signe ($\beta_{\text{cogen}} > 0$) lorsque la Tortue valorise ses $90\,^\circ\text{C}$ en eau douce et en humus.</span>
-                    <span lang="en"><strong>Net Civilizational Utility Crossover $U_{\text{net}}(t)$:</strong> Because brute-force dense capability scales only logarithmically with raw power ($\propto \ln(1 + K/K_0)$ under Chinchilla scaling), whereas entropic externalities (evaporated freshwater, grid stress, *Thanatia* slag) grow linearly or superlinearly with $K(t)$ for the Hare—yet flip positive ($\beta_{\text{cogen}} > 0$) when the Tortoise cascades $90^\circ\text{C}$ heat into clean water and soil—the Tortoise overtakes the Hare in net societal utility well before 2035.</span>
+                    <span lang="fr"><strong>Croisement d'utilité civilisationnelle nette $U_{\text{net}}(t)$ :</strong> Tandis que le gain cognitif des modèles denses ne croît que logarithmiquement avec les gigawatts engloutis ($\propto \ln(1 + K/K_0)$ d'après la loi de Chinchilla), les pénalités entropiques (eau évaporée, déstabilisation réseau, scories de <strong>Thanatia</strong>) croissent linéairement ou sur-linéairement avec $K(t)$ chez le Lièvre, mais changent de signe ($\beta_{\text{cogen}} > 0$) lorsque la Tortue valorise ses $90\,^\circ\text{C}$ en eau douce et en humus.</span>
+                    <span lang="en"><strong>Net Civilizational Utility Crossover $U_{\text{net}}(t)$:</strong> Because brute-force dense capability scales only logarithmically with raw power ($\propto \ln(1 + K/K_0)$ under Chinchilla scaling), whereas entropic externalities (evaporated freshwater, grid stress, <strong>Thanatia</strong> slag) grow linearly or superlinearly with $K(t)$ for the Hare—yet flip positive ($\beta_{\text{cogen}} > 0$) when the Tortoise cascades $90^\circ\text{C}$ heat into clean water and soil—the Tortoise overtakes the Hare in net societal utility well before 2035.</span>
                 </li>
             </ol>
 
@@ -3013,9 +3022,9 @@
                         </p>
                     </div>
                     <div class="scenario-param-strip">
-                        <span class="scenario-param-chip">τ_GPU ≈ 2,8 a</span>
-                        <span class="scenario-param-chip">η_circ ≈ 3 %</span>
-                        <span class="scenario-param-chip">Inflexion : 2029–2032</span>
+                        <span class="scenario-param-chip"><span lang="fr">τ_GPU ≈ 2,8 a</span><span lang="en">τ_GPU ≈ 2.8 yr</span></span>
+                        <span class="scenario-param-chip">η_circ ≈ 3%</span>
+                        <span class="scenario-param-chip"><span lang="fr">Inflexion : 2029–2032</span><span lang="en">Inflection: 2029–2032</span></span>
                         <span class="scenario-param-chip">Cogen : 0 %</span>
                     </div>
                 </article>
@@ -3038,7 +3047,7 @@
                         </p>
                     </div>
                     <div class="scenario-param-strip">
-                        <span class="scenario-param-chip">τ_GPU ≈ 4,5 a</span>
+                        <span class="scenario-param-chip"><span lang="fr">τ_GPU ≈ 4,5 a</span><span lang="en">τ_GPU ≈ 4.5 yr</span></span>
                         <span class="scenario-param-chip">η_circ ≈ 22 %</span>
                         <span class="scenario-param-chip">Plateau : 2033–2037</span>
                         <span class="scenario-param-chip">Cogen : ~12 %</span>
@@ -3063,9 +3072,9 @@
                         </p>
                     </div>
                     <div class="scenario-param-strip">
-                        <span class="scenario-param-chip">τ_GPU : 3 → 6,8 a</span>
-                        <span class="scenario-param-chip">η_circ : 5 → 78 %</span>
-                        <span class="scenario-param-chip">Choc &amp; Pivot : 2030</span>
+                        <span class="scenario-param-chip"><span lang="fr">τ_GPU : 3 → 6,8 a</span><span lang="en">τ_GPU: 3 → 6.8 yr</span></span>
+                        <span class="scenario-param-chip">η_circ: 5 → 78%</span>
+                        <span class="scenario-param-chip"><span lang="fr">Choc &amp; Pivot : 2030</span><span lang="en">Shock &amp; Pivot: 2030</span></span>
                         <span class="scenario-param-chip">Cogen : → 60 %</span>
                     </div>
                 </article>
@@ -3088,7 +3097,7 @@
                         </p>
                     </div>
                     <div class="scenario-param-strip">
-                        <span class="scenario-param-chip">τ_GPU ≈ 8,5–10 a</span>
+                        <span class="scenario-param-chip"><span lang="fr">τ_GPU ≈ 8,5–10 a</span><span lang="en">τ_GPU ≈ 8.5–10 yr</span></span>
                         <span class="scenario-param-chip">η_circ ≈ 98 %</span>
                         <span class="scenario-param-chip">Horizon : 2044+ Stable</span>
                         <span class="scenario-param-chip">Cogen 90°C : 85 %</span>
@@ -3121,24 +3130,24 @@
                         </tr>
                         <tr>
                             <td><strong><span lang="fr">Taux de bouclage critique $\eta_{\text{circ}}$</span><span lang="en">Critical Functional Circularity $\eta_{\text{circ}}$</span></strong></td>
-                            <td>$&lt; 3\text{–}5\,\%$ (Scories)</td>
+                            <td>$&lt; 3\text{–}5\,\%$ (<span lang="fr">Scories</span><span lang="en">Slag</span>)</td>
                             <td>$\sim 20\text{–}25\,\%$ (Pyro.)</td>
                             <td>$5\,\% \to 78\,\%$ (Hybride)</td>
-                            <td><strong>$96\text{–}99,5\,\%$ (DfB Doux)</strong></td>
+                            <td><strong>$96\text{–}99,5\,\%$ (<span lang="fr">DfB Doux</span><span lang="en">Gentle DfB</span>)</strong></td>
                         </tr>
                         <tr>
                             <td><strong><span lang="fr">Fenêtre d'inflexion / Mur physique</span><span lang="en">Hard Inflection / Stall Window</span></strong></td>
                             <td><span class="badge" style="color:var(--crimson-err);">2029 – 2033</span></td>
                             <td><span class="badge" style="color:var(--sun-orange);">2033 – 2037</span></td>
-                            <td><span class="badge" style="color:var(--cyan-l2);">Choc 2030 → Reb. 2036</span></td>
-                            <td><span class="badge" style="color:var(--bio-green);">Homéostasie 2044+</span></td>
+                            <td><span class="badge" style="color:var(--cyan-l2);"><span lang="fr">Choc 2030 → Reb. 2036</span><span lang="en">2030 Shock → 2036 Reb.</span></span></td>
+                            <td><span class="badge" style="color:var(--bio-green);"><span lang="fr">Homéostasie 2044+</span><span lang="en">2044+ Homeostasis</span></span></td>
                         </tr>
                         <tr>
                             <td><strong><span lang="fr">Ratio de Sisyphe $\mathcal{R}_{\text{churn}}$ en 2034</span><span lang="en">2034 Sisyphean Churn Ratio $\mathcal{R}_{\text{churn}}$</span></strong></td>
-                            <td>$88\text{–}97\,\%$ (Paralysie)</td>
+                            <td>$88\text{–}97\,\%$ (<span lang="fr">Paralysie</span><span lang="en">Gridlock</span>)</td>
                             <td>$72\text{–}80\,\%$ (Stagnation)</td>
-                            <td>$54\text{–}62\,\%$ (En baisse)</td>
-                            <td><strong>$22\text{–}30\,\%$ (Soutenable)</strong></td>
+                            <td>$54\text{–}62\,\%$ (<span lang="fr">En baisse</span><span lang="en">Declining</span>)</td>
+                            <td><strong>$22\text{–}30\,\%$ (<span lang="fr">Soutenable</span><span lang="en">Sustainable</span>)</strong></td>
                         </tr>
                         <tr>
                             <td><strong><span lang="fr">E-Waste IA haute densité cumulé (2045)</span><span lang="en">Cumul. High-Density AI E-Waste (2045)</span></strong></td>
@@ -3149,24 +3158,24 @@
                         </tr>
                         <tr>
                             <td><strong><span lang="fr">Bilan Hydrique sur site ($\text{WUE}_{\text{net}}$)</span><span lang="en">On-Site Net Water Balance ($\text{WUE}_{\text{net}}$)</span></strong></td>
-                            <td>$-1,5\text{ L/kWh}$ (Évaporé)</td>
-                            <td>$-1,1\text{ L/kWh}$ (Conflits)</td>
-                            <td>$-0,3\text{ L/kWh}$ (Boucles secs)</td>
+                            <td>$-1,5\text{ L/kWh}$ (<span lang="fr">Évaporé</span><span lang="en">Evaporated</span>)</td>
+                            <td>$-1,1\text{ L/kWh}$ (<span lang="fr">Conflits</span><span lang="en">Conflicts</span>)</td>
+                            <td>$-0,3\text{ L/kWh}$ (<span lang="fr">Boucles sèches</span><span lang="en">Dry loops</span>)</td>
                             <td><strong>$+1,8\text{ m}^3/\text{j/MW}$ (MOF-303)</strong></td>
                         </tr>
                         <tr>
                             <td><strong><span lang="fr">Valorisation Exergie Thermique</span><span lang="en">Thermal Exergy Valorization</span></strong></td>
                             <td>$\sim 0\text{–}3\,\%$ ($40\,^\circ\text{C}$ air)</td>
                             <td>$\sim 10\text{–}15\,\%$</td>
-                            <td>$\sim 45\text{–}60\,\%$ (Urbain)</td>
-                            <td><strong>$\sim 82\text{–}88\,\%$ ($90\,^\circ\text{C}$ Agro/Eau)</strong></td>
+                            <td>$\sim 45\text{–}60\,\%$ (<span lang="fr">Urbain</span><span lang="en">District</span>)</td>
+                            <td><strong>$\sim 82\text{–}88\,\%$ ($90\,^\circ\text{C}$ <span lang="fr">Agro/Eau</span><span lang="en">Agro/Water</span>)</strong></td>
                         </tr>
                         <tr>
                             <td><strong><span lang="fr">Gouvernance &amp; Accès Cognitif</span><span lang="en">Governance &amp; Cognitive Access</span></strong></td>
-                            <td>Bulle &amp; faillites en chaîne</td>
-                            <td>Féodalisme algorithmique</td>
-                            <td>Régulation d'urgence</td>
-                            <td><strong>Fédération Ouverte + Lean 4</strong></td>
+                            <td><span lang="fr">Bulle &amp; faillites en chaîne</span><span lang="en">Bubble &amp; cascading defaults</span></td>
+                            <td><span lang="fr">Féodalisme algorithmique</span><span lang="en">Algorithmic feudalism</span></td>
+                            <td><span lang="fr">Régulation d'urgence</span><span lang="en">Emergency regulation</span></td>
+                            <td><strong><span lang="fr">Fédération Ouverte + Lean 4</span><span lang="en">Open Federation + Lean 4</span></strong></td>
                         </tr>
                     </tbody>
                 </table>
@@ -3185,8 +3194,8 @@
         </div>
         <div id="plotly-fig8-scenarios" class="plotly-stage" role="img" aria-label="Graphique Plotly comparant de 2024 à 2045 les quatre scénarios H1 Lièvre linéaire, H2 Cartel rationné, H3 Pivot post-choc et H4 Tortue Ouroboros, montrant le point de croisement décisif vers 2031-2033 où la Tortue dépasse définitivement le Lièvre"></div>
         <div class="plotly-caption">
-            <span lang="fr">Intégration numérique RK4 ($2024\text{–}2045$, pas $\Delta t = 0,1\text{ an}$) : le Lièvre linéaire (`H1`, cramoisi) domine en puissance brute apparente jusqu'en $2029$, puis s'effondre sous l'effet conjugué du ratio de Sisyphe, de la contrainte LPT/minérale et des coûts entropiques ; la Tortue symbiotique (`H4`, vert émeraude) croise `H1` autour de $2031\text{–}2033$ et maintient une pente positive durable jusqu'en $2045$.</span>
-            <span lang="en">RK4 numerical integration ($2024\text{–}2045$, step $\Delta t = 0.1\text{ yr}$): the Linear Hare (`H1`, crimson) leads in raw headline burn through $2029$ before stalling under Sisyphean churn, LPT/mineral throttling, and entropic penalties; the Symbiotic Tortoise (`H4`, emerald) crosses `H1` around $2031\text{–}2033$ and sustains positive regenerative growth through $2045$.</span>
+            <span lang="fr">Intégration numérique RK4 ($2024\text{–}2045$, pas $\Delta t = 0,1\text{ an}$) : le Lièvre linéaire (<strong>H1</strong>, cramoisi) domine en puissance brute apparente jusqu'en $2029$, puis s'effondre sous l'effet conjugué du ratio de Sisyphe, de la contrainte LPT/minérale et des coûts entropiques ; la Tortue symbiotique (<strong>H4</strong>, vert émeraude) croise <strong>H1</strong> autour de $2031\text{–}2033$ et maintient une pente positive durable jusqu'en $2045$.</span>
+            <span lang="en">RK4 numerical integration ($2024\text{–}2045$, step $\Delta t = 0.1\text{ yr}$): the Linear Hare (<strong>H1</strong>, crimson) leads in raw headline burn through $2029$ before stalling under Sisyphean churn, LPT/mineral throttling, and entropic penalties; the Symbiotic Tortoise (<strong>H4</strong>, emerald) crosses <strong>H1</strong> around $2031\text{–}2033$ and sustains positive regenerative growth through $2045$.</span>
         </div>
     </div>
 
@@ -3200,14 +3209,14 @@
                 <span lang="fr">Niveau 8 · Protocole Industriel de Migration vers la Tortue : Les 6 Chantiers d'Ingénierie Concrète (2026–2035)</span>
                 <span lang="en">Level 8 · Industrial Migration Blueprint to the Tortoise: Six Concrete Engineering Workstreams (2026–2035)</span>
             </div>
-            <span class="epistemic-badge status-d">D · Ingénierie Régénérative Cible</span>
+            <span class="epistemic-badge status-d">D · <span lang="fr">Ingénierie Régénérative Cible</span><span lang="en">Target Regenerative Engineering</span></span>
         </summary>
         <div class="drawer-content">
             <p lang="fr">
-                Comment transformer concrètement un secteur aujourd'hui enfermé dans le paradigme `H1` en une infrastructure `H4` avant que la fenêtre minérale de $2028\text{–}2032$ ne se referme ? Six leviers d'ingénierie matérielle et logicielle — déjà prototypés séparément entre TRL 4 et TRL 8 — forment la carapace technique de la Tortue :
+                Comment transformer concrètement un secteur aujourd'hui enfermé dans le paradigme <strong>H1</strong> en une infrastructure <strong>H4</strong> avant que la fenêtre minérale de $2028\text{–}2032$ ne se referme ? Six leviers d'ingénierie matérielle et logicielle — déjà prototypés séparément entre TRL 4 et TRL 8 — forment la carapace technique de la Tortue :
             </p>
             <p lang="en">
-                How can engineering teams concretely migrate digital infrastructure from trajectory `H1` onto trajectory `H4` before the $2028\text{–}2032$ mineral and grid window closes? Six hardware and algorithmic levers—each already demonstrated individually across TRL 4 to TRL 8—form the Tortoise's technical shell:
+                How can engineering teams concretely migrate digital infrastructure from trajectory <strong>H1</strong> onto trajectory <strong>H4</strong> before the $2028\text{–}2032$ mineral and grid window closes? Six hardware and algorithmic levers—each already demonstrated individually across TRL 4 to TRL 8—form the Tortoise's technical shell:
             </p>
 
             <div class="migration-steps-grid">
@@ -4065,7 +4074,7 @@ if __name__ == "__main__":
             <li>Ilyas, S., &amp; Lee, J. C. (2014). Biometallurgical recovery of metals from waste electrical and electronic equipment (<em>Sulfolobus</em> thermophilic bioleaching). <em>Hydrometallurgy</em>, 149, 50–62.</li>
             <li>Oraby, E. A., &amp; Eksteen, J. J. (2015). The selective leaching of gold using alkaline glycine-peroxide solutions (<em>GlyCat</em> process). <em>Hydrometallurgy</em>, 156, 81–88.</li>
             <li>Daly, H. E. (1991). <em>Steady-State Economics</em> (2nd ed.). Island Press, Washington, D.C.; Odum, H. T. (1996). <em>Environmental Accounting: EMERGY and Environmental Decision Making</em>. Wiley.</li>
-            <li>Hakimi, A., Pazuki, M. M., Mohammadi, M., &amp;렬 (2024). Mitigating solar cannibalization via co-located flexible compute loads; Lal, A., &amp; You, F. (2024). Climate sustainability through a dynamic duo of green hydrogen and crypto-compute. <em>PNAS</em>, 121(13).</li>
+            <li>Hakimi, A., Pazuki, M. M., &amp; Mohammadi, M. (2024). Mitigating solar cannibalization via co-located flexible compute loads; Lal, A., &amp; You, F. (2024). Climate sustainability through a dynamic duo of green hydrogen and crypto-compute. <em>PNAS</em>, 121(13).</li>
             <li>Ranoroarijaona, P., &amp; Yii, J. (2026). <em>A Phenomenological Statistical-Physics Framework for Distributed Consensus: Phase Transitions and Thermodynamic Stability</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.19160047" target="_blank" rel="noopener">doi:10.5281/zenodo.19160047</a>.</li>
             <li>Ranoroarijaona, P. (2026). <em>La Matrice Inversée (Acte IV), L'Invariant Critique (Riemann–Nakamoto) &amp; De l'Or Noir à l'Or Numérique</em>. L'Étalon Solaire / Lemuria Technologies. <a href="https://www.thesunstandard.net/" target="_blank" rel="noopener">thesunstandard.net</a>.</li>
         </ol>
@@ -4084,7 +4093,7 @@ if __name__ == "__main__":
             </button>
         </div>
         <p style="font-family: var(--font-main); font-size: 0.94rem; color: #cbd5e1; margin-bottom: 1rem; text-align: left;">
-            Ranoroarijaona, P. (2026). <em>Le Lièvre et la Tortue : Pronostic Biophysique sur la Fin de la Course Linéaire à l'IA (Obsolescence CoWoS/HBM, Métaux Critiques USGS, Transformateurs GOES &amp; Architecture Ouroboros)</em>. L'Étalon Solaire — Piste V (Analyse). <a href="https://www.thesunstandard.net/pages/hare-and-tortoise.html" target="_blank" rel="noopener" style="color: var(--analysis-ochre); text-decoration: none;">https://www.thesunstandard.net/pages/hare-and-tortoise.html</a>
+            Ranoroarijaona, P. (2026). <span lang="fr"><em>Le Lièvre et la Tortue : Pronostic Biophysique sur la Fin de la Course Linéaire à l'IA (Obsolescence CoWoS/HBM, Métaux Critiques USGS, Transformateurs GOES &amp; Architecture Ouroboros)</em>. L'Étalon Solaire — Piste V (Analyse).</span><span lang="en"><em>The Hare and the Tortoise: Biophysical Prognosis on the End of the Linear AI Data Center Race (CoWoS/HBM Obsolescence, USGS Critical Minerals, GOES Transformers &amp; Ouroboros Architecture)</em>. The Sun Standard — Track V (Biophysical Analysis).</span> <a href="https://www.thesunstandard.net/pages/hare-and-tortoise.html" target="_blank" rel="noopener" style="color: var(--analysis-ochre); text-decoration: none;">https://www.thesunstandard.net/pages/hare-and-tortoise.html</a>
         </p>
         <pre id="bibtex-hare-block" style="background: #04060b; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 1rem 1.2rem; color: #44ee77; font-family: var(--font-mono); font-size: 0.79rem; overflow-x: auto; margin: 0;">@article{Ranoroarijaona2026HareAndTortoise,
   author    = {Ranoroarijaona, Pascal},
@@ -4413,7 +4422,7 @@ if __name__ == "__main__":
                 <a href="https://pascalranoroarijaona.github.io/Trinity/" target="_blank" rel="noopener" class="unified-social-pill">🔱 Trinity to Survive Synthetic Hallucination Era : What - When - Who</a>
                 <a href="https://github.com/pascalranoroarijaona/wellbeing-framework" target="_blank" rel="noopener" class="unified-social-pill">🌿🧘🏻‍♀️🧖🏻‍♀️ Scientific Wellbeing Unit (WU) Framework - From Human Flourishing to Planetary Resource Stocks via Thermodynamic Consensus.</a>
                 <a href="https://pascalranoroarijaona.github.io/noosphere-scientifique/" target="_blank" rel="noopener" class="unified-social-pill">⚛️ Noosphere Scientifique - Remind Pokemons and Geralt who the True Bosses are on Earth.</a>
-                <a href="https://pascalranoroarijaona.github.io/Republique6/" target="_blank" rel="noopener" class="unified-social-pill">6️⃣ République 6 - Few critical vulnerabilities identified in civilization operating system by IA.</a>
+                <a href="https://pascalranoroarijaona.github.io/Republique6/" target="_blank" rel="noopener" class="unified-social-pill">6️⃣ République 6 - Critical vulnerabilities identified in civilization's operating system by AI.</a>
                 <span class="unified-social-pill" style="cursor:default; color:#44ee77; border-color:rgba(68,238,119,0.3);">📍 French/Australian/Madagascan located Sydney/Antsirabe, Lemuria - Born in Nairobi Kenya, Married to China/Indonesia/Malaysia, Middle-Earth Human · Fihavanana</span>
             </div>
         </div>
@@ -4494,7 +4503,7 @@ if __name__ == "__main__":
                     </p>
                 </div>
                 <div class="unified-card-footer">
-                    <span class="unified-repo-tag">🌐 Voir le site</span>
+                    <span class="unified-repo-tag">🌐 <span lang="fr">Voir le site</span><span lang="en">Visit Website</span></span>
                 </div>
             </a>
 
@@ -4503,7 +4512,7 @@ if __name__ == "__main__":
                 <div>
                     <div class="unified-card-head">
                         <img src="../assets/images/logo-trinity.png" alt="Protocole Trinité" class="unified-card-logo" onerror="this.style.display='none'">
-                        <h4>👁️ Protocole Trinité</h4>
+                        <h4>👁️ <span lang="fr">Protocole Trinité</span><span lang="en">Trinity Protocol</span></h4>
                     </div>
                     <p>
                         <span lang="fr">Comme dans <em>Matrix</em>, il faut toujours <strong>Trinity</strong> pour nous sauver de la folie des hallucinations synthétiques et nous ouvrir l'accès direct à <strong>la Source</strong> : intégrité prouvée par le triplet <strong>Qui · Quoi · Quand</strong> (Nostr + SHA-256 + OpenTimestamps).</span>
@@ -4511,7 +4520,7 @@ if __name__ == "__main__":
                     </p>
                 </div>
                 <div class="unified-card-footer">
-                    <span class="unified-repo-tag">🕶️ Qui · Quoi · Quand → La Source</span>
+                    <span class="unified-repo-tag">🕶️ <span lang="fr">Qui · Quoi · Quand → La Source</span><span lang="en">Who · What · When → The Source</span></span>
                 </div>
             </a>
         </div>
@@ -4555,7 +4564,7 @@ if __name__ == "__main__":
                 <div>
                     <div class="unified-card-head">
                         <img src="../assets/images/logo-sufficiencyprotocol.png" alt="Sufficiency Protocol" class="unified-card-logo" onerror="this.style.display='none'">
-                        <h4>⚙️ Protocole de Suffisance</h4>
+                        <h4>⚙️ <span lang="fr">Protocole de Suffisance</span><span lang="en">Sufficiency Protocol</span></h4>
                     </div>
                     <p>
                         <span lang="fr">Limites planétaires, budgets exergétiques et gouvernance écologique open-source auditables par Preuve de Travail.</span>
@@ -4848,7 +4857,7 @@ if __name__ == "__main__":
 
 <footer>
     <div style="font-size: 1.02rem; font-weight: 700; letter-spacing: 3px; color: var(--analysis-ochre); margin-bottom: 0.65rem;">
-        🪵 PISTE V · ANALYSE BIOPHYSIQUE — ☀ L'ÉTALON SOLAIRE · THE SUN STANDARD
+        🪵 <span lang="fr">PISTE V · ANALYSE BIOPHYSIQUE — ☀ L'ÉTALON SOLAIRE</span><span lang="en">TRACK V · BIOPHYSICAL ANALYSIS — ☀ THE SUN STANDARD</span>
     </div>
     <p style="text-align: center; margin: 0;">Pascal Ranoroarijaona (Ranaora) · Information Physics &amp; Lemuria Technologies · 2026</p>
 </footer>
@@ -5748,20 +5757,44 @@ window.solveHareTortoiseRK4 = function (params) {
 /* ===========================================================================
    4. FIGURES SCIENTIFIQUES PLOTLY (PARTIE A : FIGURES 1 À 5)
    =========================================================================== */
+function isMobileViewport() {
+    return window.innerWidth <= 680;
+}
+
 function basePlotlyLayout(extra) {
+    const mobile = isMobileViewport();
     const base = {
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(4, 7, 14, 0.78)',
-        font: { family: 'Inter, sans-serif', color: '#cbd5e1', size: 11.5 },
-        margin: { t: 38, r: 58, b: 54, l: 62 },
-        legend: {
-            orientation: 'h',
-            y: 1.13,
-            x: 0.0,
-            font: { size: 10.5, color: '#e2e8f0' },
-            bgcolor: 'rgba(0,0,0,0)'
-        },
-        hovermode: 'x unified'
+        font: { family: 'Inter, sans-serif', color: '#cbd5e1', size: mobile ? 10 : 11.5 },
+        margin: mobile
+            ? { t: 18, r: 44, b: 135, l: 46 }
+            : { t: 64, r: 58, b: 54, l: 62 },
+        legend: mobile
+            ? {
+                orientation: 'h',
+                x: 0,
+                y: -0.24,
+                xanchor: 'left',
+                yanchor: 'top',
+                font: { size: 9.5, color: '#e2e8f0' },
+                bgcolor: 'rgba(4, 7, 14, 0.65)'
+            }
+            : {
+                orientation: 'h',
+                x: 0,
+                y: 1.03,
+                xanchor: 'left',
+                yanchor: 'bottom',
+                font: { size: 10.5, color: '#e2e8f0' },
+                bgcolor: 'rgba(0,0,0,0)'
+            },
+        hovermode: mobile ? 'closest' : 'x unified',
+        hoverlabel: {
+            bgcolor: 'rgba(6, 10, 18, 0.96)',
+            bordercolor: '#b87a4b',
+            font: { family: 'Fira Code, monospace', size: mobile ? 10 : 11, color: '#f8fafc' }
+        }
     };
     return Object.assign({}, base, extra || {});
 }
@@ -5885,7 +5918,7 @@ function renderFig3Entropy() {
     if (!el || typeof Plotly === 'undefined') return;
     const fr = isFr();
 
-    const mats = [
+    const mats = fr ? [
         'Si 11N (Dies/HBM)',
         'Hafnium (Grilles)',
         'Gallium (GaN/VCSEL)',
@@ -5898,6 +5931,19 @@ function renderFig3Entropy() {
         'Cuivre (Bus/PCB)',
         'Palladium (ENEPIG)',
         'Or (Connecteurs)'
+    ] : [
+        '11N Si (Dies/HBM)',
+        'Hafnium (Gates)',
+        'Gallium (GaN/VCSEL)',
+        'Tantalum (Caps/TSV)',
+        'Rare Earths (MLCC)',
+        'Indium (InP Optics)',
+        'Germanium (SiGe)',
+        'PCB Fiberglass',
+        'Tin (Solders)',
+        'Copper (Bus/PCB)',
+        'Palladium (ENEPIG)',
+        'Gold (Connectors)'
     ];
     const pyroCurrent = [0.0, 0.1, 0.6, 0.8, 0.9, 1.4, 1.6, 0.0, 52.0, 88.0, 91.0, 93.5];
     const ouroborosDfB = [94.0, 86.0, 92.5, 95.5, 89.0, 99.8, 93.0, 99.0, 98.5, 99.6, 98.9, 99.2];
@@ -6127,7 +6173,7 @@ function renderFig6Grid() {
 
     Plotly.react(el, [trBase, trSpan], basePlotlyLayout({
         barmode: 'stack',
-        margin: { t: 40, r: 34, b: 52, l: 250 },
+        margin: isMobileViewport() ? { t: 24, r: 18, b: 120, l: 135 } : { t: 64, r: 34, b: 52, l: 250 },
         shapes: shapes,
         annotations: annotations,
         xaxis: {
@@ -6241,13 +6287,14 @@ function renderFig8Scenarios() {
         targetGrowthPct: 24.0, algoFrugality: 9.5, exergyCogenPct: 85.0, adaptivePivot2030: false
     });
 
+    const mob = isMobileViewport();
     const traces = [
         {
             x: sH1.years,
             y: sH1.utility,
             type: 'scatter',
             mode: 'lines',
-            name: fr ? 'H1 · Lièvre Linéaire (Utilité Nette)' : 'H1 · Linear Hare (Net Utility)',
+            name: mob ? (fr ? 'H1 · Lièvre (Utilité)' : 'H1 · Linear Hare') : (fr ? 'H1 · Lièvre Linéaire (Utilité Nette)' : 'H1 · Linear Hare (Net Utility)'),
             line: { color: '#f43f5e', width: 3 }
         },
         {
@@ -6255,7 +6302,7 @@ function renderFig8Scenarios() {
             y: sH2.utility,
             type: 'scatter',
             mode: 'lines',
-            name: fr ? 'H2 · Cartel Rationné (Plateau Oligopole)' : 'H2 · Rationed Cartel (Oligopoly Plateau)',
+            name: mob ? (fr ? 'H2 · Cartel Rationné' : 'H2 · Rationed Cartel') : (fr ? 'H2 · Cartel Rationné (Plateau Oligopole)' : 'H2 · Rationed Cartel (Oligopoly Plateau)'),
             line: { color: '#f7931a', width: 2.6, dash: 'dash' }
         },
         {
@@ -6263,7 +6310,7 @@ function renderFig8Scenarios() {
             y: sH3.utility,
             type: 'scatter',
             mode: 'lines',
-            name: fr ? 'H3 · Pivot Tardif Post-Choc 2030' : 'H3 · Post-2030 Adaptive Pivot',
+            name: mob ? (fr ? 'H3 · Pivot 2030' : 'H3 · 2030 Pivot') : (fr ? 'H3 · Pivot Tardif Post-Choc 2030' : 'H3 · Post-2030 Adaptive Pivot'),
             line: { color: '#00e5ff', width: 2.8 }
         },
         {
@@ -6271,7 +6318,7 @@ function renderFig8Scenarios() {
             y: sH4.utility,
             type: 'scatter',
             mode: 'lines',
-            name: fr ? 'H4 · Tortue Symbiotique Ouroboros (98% Circ. + 90°C)' : 'H4 · Symbiotic Tortoise Ouroboros (98% Circ. + 90°C)',
+            name: mob ? (fr ? 'H4 · Tortue Ouroboros' : 'H4 · Ouroboros Tortoise') : (fr ? 'H4 · Tortue Symbiotique Ouroboros (98% Circ. + 90°C)' : 'H4 · Symbiotic Tortoise Ouroboros (98% Circ. + 90°C)'),
             line: { color: '#44ee77', width: 3.6 }
         },
         {
@@ -6280,8 +6327,8 @@ function renderFig8Scenarios() {
             yaxis: 'y2',
             type: 'scatter',
             mode: 'lines',
-            name: fr ? 'E-Waste Cumulé H1 Lièvre (Mt, axe droit)' : 'H1 Hare Cumul. E-Waste (Mt, right axis)',
-            line: { color: 'rgba(244, 63, 94, 0.45)', width: 2, dash: 'dot' }
+            name: mob ? (fr ? 'E-Waste H1 (Mt, dr.)' : 'H1 E-Waste (Mt, R)') : (fr ? 'E-Waste Cumulé H1 Lièvre (Mt, axe droit)' : 'H1 Hare Cumul. E-Waste (Mt, right axis)'),
+            line: { color: 'rgba(244, 63, 94, 0.55)', width: 2, dash: 'dot' }
         },
         {
             x: sH4.years,
@@ -6289,27 +6336,34 @@ function renderFig8Scenarios() {
             yaxis: 'y2',
             type: 'scatter',
             mode: 'lines',
-            name: fr ? 'E-Waste Cumulé H4 Tortue (Mt, axe droit)' : 'H4 Tortoise Cumul. E-Waste (Mt, right axis)',
-            line: { color: 'rgba(68, 238, 119, 0.55)', width: 2, dash: 'dot' }
+            name: mob ? (fr ? 'E-Waste H4 (Mt, dr.)' : 'H4 E-Waste (Mt, R)') : (fr ? 'E-Waste Cumulé H4 Tortue (Mt, axe droit)' : 'H4 Tortoise Cumul. E-Waste (Mt, right axis)'),
+            line: { color: 'rgba(68, 238, 119, 0.65)', width: 2, dash: 'dot' }
         }
     ];
 
     Plotly.react(el, traces, basePlotlyLayout({
+        margin: mob ? { t: 20, r: 42, b: 175, l: 44 } : { t: 78, r: 62, b: 54, l: 62 },
+        legend: mob
+            ? { orientation: 'h', x: 0, y: -0.24, xanchor: 'left', yanchor: 'top', font: { size: 9.5, color: '#e2e8f0' }, bgcolor: 'rgba(4,7,14,0.65)' }
+            : { orientation: 'h', x: 0, y: 1.04, xanchor: 'left', yanchor: 'bottom', font: { size: 10.5, color: '#e2e8f0' }, bgcolor: 'rgba(0,0,0,0)' },
         xaxis: {
-            title: fr ? 'Horizon Temporel (2024–2045)' : 'Projection Horizon (2024–2045)',
-            dtick: 2,
+            title: { text: fr ? 'Horizon Temporel (2024–2045)' : 'Projection Horizon (2024–2045)', standoff: 10 },
+            dtick: mob ? 4 : 2,
+            tickangle: mob ? -45 : 0,
             gridcolor: 'rgba(255,255,255,0.06)'
         },
         yaxis: {
-            title: fr ? 'Indice d’Utilité Cognitive & Biophysique Nette (/100)' : 'Net Cognitive-Biophysical Utility Index (/100)',
-            range: [0, 105],
+            title: mob ? (fr ? 'Utilité Nette (/100)' : 'Net Utility (/100)') : (fr ? 'Indice d’Utilité Cognitive & Biophysique Nette (/100)' : 'Net Cognitive-Biophysical Utility Index (/100)'),
+            range: [0, 108],
+            automargin: true,
             gridcolor: 'rgba(255,255,255,0.07)'
         },
         yaxis2: {
-            title: fr ? 'E-Waste IA Haute Densité Cumulé (Mt)' : 'Cumul. High-Density AI E-Waste (Mt)',
+            title: mob ? 'E-Waste (Mt)' : (fr ? 'E-Waste IA Haute Densité Cumulé (Mt)' : 'Cumul. High-Density AI E-Waste (Mt)'),
             overlaying: 'y',
             side: 'right',
             color: '#d69e6e',
+            automargin: true,
             range: [0, Math.max(18, sH1.ewasteMt[sH1.ewasteMt.length - 1] * 1.12)],
             gridcolor: 'rgba(0,0,0,0)'
         }
@@ -6327,6 +6381,20 @@ window.renderAllScientificFigures = function () {
     renderFig7Scaling();
     renderFig8Scenarios();
 };
+
+(function bindResponsivePlotlyBreakpoint() {
+    let wasMobile = isMobileViewport();
+    window.addEventListener('resize', function () {
+        const nowMobile = isMobileViewport();
+        if (nowMobile !== wasMobile) {
+            wasMobile = nowMobile;
+            window.renderAllScientificFigures();
+            if (typeof window.runInteractiveOdeLab === 'function') {
+                window.runInteractiveOdeLab();
+            }
+        }
+    });
+})();
 
 /* ===========================================================================
    6. LABORATOIRE INTERACTIF EDO À 6 CURSEURS & 8 COMPTEURS KPI (#simulateur-lievre-tortue)
