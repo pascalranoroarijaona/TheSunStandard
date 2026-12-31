@@ -1,12 +1,12 @@
 {
-  "id": "e935677f0743f1cc265191037bca601891095e70dde2dfafbbb75aba1cf1ca63",
+  "id": "4746f1f892820a7f0c599529fa9ea051b8352b5be476bd541a345bd4af93eaa6",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798241179,
+  "created_at": 1798701719,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "21a1f42c16c8e030ce889ad04347ca7408c5b0275a6e1d23b10682555b841ecd"
+      "108e474d46b817f35845abd81ea912a60129eb475bdfe98ef28799e723d3a961"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "1"
+      "2"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/CelestialDigitalTwin.lean"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: CelestialDigitalTwin.lean (rev 1)\n\n• SHA256: 21a1f42c16c8e030ce889ad04347ca7408c5b0275a6e1d23b10682555b841ecd\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/CelestialDigitalTwin.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/CelestialDigitalTwin.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "d249d54afedd716b27c69393ea0069f1c42b39ad155a8c5fabb294677ac6c29c9962754825b43e02684a0c2e2b27d8da9f0fb2dcb3716e9d2da097e51ecc31e6"
+  "content": "📄 Trinity Proof of Provenance: CelestialDigitalTwin.lean (rev 2)\n\n• SHA256: 108e474d46b817f35845abd81ea912a60129eb475bdfe98ef28799e723d3a961\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/CelestialDigitalTwin.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/CelestialDigitalTwin.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "6c316c9ba150ae164305b9a2279646c22ed277239c3aa716e9d963065c632de50f094e9922d295bf8795d389e824fd5d5a847da013e25b3411f0731c533c4a24"
 }
