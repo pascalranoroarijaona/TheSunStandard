@@ -1373,7 +1373,8 @@
         <a href="#lightning-witten"><span lang="fr">3. HTLC & Audit</span><span lang="en">3. HTLC & Audit</span></a>
         <a href="#etude-terre-mars"><span lang="fr">4. Terre–Mars</span><span lang="en">4. Earth–Mars</span></a>
         <a href="#lean4-celestial-proof"><span lang="fr">5. Lean 4 & Pytest</span><span lang="en">5. Lean 4 & Pytest</span></a>
-        <a href="#docker-analogy-lab"><span lang="fr">6. Lab Docker</span><span lang="en">6. Docker Lab</span></a>
+        <a href="#serment-deux-horizons"><span lang="fr">6. WebGL S²</span><span lang="en">6. WebGL S²</span></a>
+        <a href="#docker-analogy-lab"><span lang="fr">7. Lab Docker</span><span lang="en">7. Docker Lab</span></a>
     </div>
     <div class="nav-right-tools">
         <button id="sun-bell-btn" type="button" aria-label="S'abonner à la lettre">
@@ -1818,7 +1819,7 @@
     (function() {
         'use strict';
 
-        window. SunCelestialTwin = window.SunCelestialTwin || {};
+        window.SunCelestialTwin = window.SunCelestialTwin || {};
         const App = window.SunCelestialTwin;
         App.currentLang = 'fr';
         App.currentRegister = 'engineer';
@@ -4186,8 +4187,8 @@
             <p lang="fr">La majorité des foyers humains résident derrière des traducteurs d'adresses (NAT domestiques ou CGNAT mobiles 4G/5G) qui réécrivent les en-têtes IP et interdisent les connexions entrantes directes sans relais Tor, hole-punching ou chemins aveugles (*blinded paths* BOLT #12).</p>
             <p lang="en">Most residential and mobile users sit behind NAT or carrier-grade CGNAT middleboxes that rewrite IP headers and block inbound sockets unless bridged via Tor onion services, hole punching, or BOLT #12 blinded paths.</p>
             <div class="net-impact-note">
-                <span lang="fr"><strong>Conséquence Spectrale :</strong> `lncli describegraph` n'observe que le sous-graphe des canaux <em>annoncés publiquement</em> ; les canaux privés de bordure (mobile / foyer) agissent comme des feuilles protégées derrière des nœuds relais LSP.</span>
-                <span lang="en"><strong>Spectral Audit Impact:</strong> `lncli describegraph` samples only <em>publicly announced</em> routing channels; unannounced edge channels act as private leaves behind LSP routing gateways.</span>
+                <span lang="fr"><strong>Conséquence Spectrale :</strong> <code>lncli describegraph</code> n'observe que le sous-graphe des canaux <em>annoncés publiquement</em> ; les canaux privés de bordure (mobile / foyer) agissent comme des feuilles protégées derrière des nœuds relais LSP.</span>
+                <span lang="en"><strong>Spectral Audit Impact:</strong> <code>lncli describegraph</code> samples only <em>publicly announced</em> routing channels; unannounced edge channels act as private leaves behind LSP routing gateways.</span>
             </div>
         </article>
 
@@ -5025,7 +5026,7 @@
         <article class="lncli-step-card">
             <span class="lncli-step-num">Étape 01 · Acquisition & Biais</span>
             <h4><span lang="fr">Snapshot & Biais de Visibilité</span><span lang="en">Gossip Snapshot & Visibility Bias</span></h4>
-            <p lang="fr">Exporter <code>lncli describegraph --include_unannounced=false > ln_graph.json</code>. Documenter le <em>biais de survie et d'annonce</em> : seuls les canaux publics routables ayant propagé un <code>channel_update</code> récent (ex. $\le 14\text{ jours}$, non désactivés) doivent être retenus, en excluant les canaux zombies zombies fermés ou gelés.</p>
+            <p lang="fr">Exporter <code>lncli describegraph --include_unannounced=false > ln_graph.json</code>. Documenter le <em>biais de survie et d'annonce</em> : seuls les canaux publics routables ayant propagé un <code>channel_update</code> récent (ex. $\le 14\text{ jours}$, non désactivés) doivent être retenus, en excluant les canaux zombies fermés ou gelés.</p>
             <p lang="en">Export <code>lncli describegraph --include_unannounced=false > ln_graph.json</code>. Explicitly log <em>announcement and survivorship bias</em>: filter for active channels carrying fresh <code>channel_update</code> timestamps (e.g., $\le 14\text{ days}$, non-disabled) to purge abandoned zombie edges.</p>
         </article>
 
@@ -6073,6 +6074,25 @@ end CelestialDigitalTwin`;
          ===================================================================== -->
     <style id="celestial-part05-stylesheet">
         /* Styles dédiés à la Part 05 (préfixés glstage- / qa- pour éviter toute collision d'ID) */
+        .philosophical-tablet h3 {
+            color: var(--sun-yellow);
+            font-family: var(--font-ui);
+            font-size: clamp(1.24rem, 2.4vw, 1.72rem);
+            text-transform: uppercase;
+            letter-spacing: 1.25px;
+            margin-bottom: 1.15rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+        }
+        .punchline-monument {
+            text-align: center;
+            margin: 2.1rem 0 0.4rem;
+            padding: 1.95rem 1.3rem;
+            border-top: 1px solid rgba(0, 229, 255, 0.55);
+            border-bottom: 1px solid rgba(255, 204, 0, 0.45);
+            background: linear-gradient(180deg, rgba(0, 229, 255, 0.14) 0%, rgba(99, 102, 241, 0.08) 100%);
+            border-radius: 12px;
+        }
         .glstage-monument-shell {
             margin: 3.1rem 0 2.8rem;
             border-radius: 18px;
@@ -6417,7 +6437,7 @@ end CelestialDigitalTwin`;
         <div class="lean-header-bar">
             <div>
                 <div style="font-family:var(--font-mono); font-size:0.84rem; font-weight:800; color:#fff;">
-                    🛠️ scripts/build_and_qa_celestial.py <span style="color:var(--cosmic-cyan); font-weight:500;">· Assembleur `part-01..06` + Linter HTML/MathJax/i18n</span>
+                    🛠️ scripts/build_and_qa_celestial.py <span style="color:var(--cosmic-cyan); font-weight:500;">· Assembleur <code>part-01..06</code> + Linter HTML/MathJax/i18n</span>
                 </div>
                 <div style="font-size:0.75rem; color:#bae6fd;">
                     <span lang="fr">Concatène les fragments aux points d'insertion, bloque tout <code><!doctype</code> imbriqué, vérifie l'unicité des <code>id</code> et génère un rapport JSON de recette</span>
@@ -7764,8 +7784,8 @@ if __name__ == "__main__":
         <span lang="en">7. Reproducible Docker Experimentation Lab & Theoretical Physics Watch: Simulating and Visualizing Celestial Twin Analogies</span>
     </h2>
 
-    <p lang="fr">Une métaphore scientifique gagne toute sa valeur pédagogique lorsqu'un lecteur sceptique peut lancer une seule commande dans un conteneur isolé, inspecter les spectres, perturber les hypothèses et observer de ses propres yeux où l'analogie tient et où elle casse. Cette section finale associe une <strong>veille méthodologique balisée en physique théorique</strong> à une <strong>pile Docker multi-services reproductible</strong> (`lab-physics`, `lab-l2-mesh`, `lab-viz`) reliée à un tableau de bord comparatif directement intégré à cette page.</p>
-    <p lang="en">A scientific analogy earns its keep when a skeptical reader can run a single isolated container command, inspect the resulting spectra, perturb the assumptions, and observe firsthand both where the mapping holds and where it breaks down. This closing technical section pairs a <strong>scoped theoretical-physics literature watch</strong> with a <strong>hardened multi-service Docker testbed</strong> (`lab-physics`, `lab-l2-mesh`, `lab-viz`) wired directly to an interactive comparison dashboard below.</p>
+    <p lang="fr">Une métaphore scientifique gagne toute sa valeur pédagogique lorsqu'un lecteur sceptique peut lancer une seule commande dans un conteneur isolé, inspecter les spectres, perturber les hypothèses et observer de ses propres yeux où l'analogie tient et où elle casse. Cette section finale associe une <strong>veille méthodologique balisée en physique théorique</strong> à une <strong>pile Docker multi-services reproductible</strong> (<code>lab-physics</code>, <code>lab-l2-mesh</code>, <code>lab-viz</code>) reliée à un tableau de bord comparatif directement intégré à cette page.</p>
+    <p lang="en">A scientific analogy earns its keep when a skeptical reader can run a single isolated container command, inspect the resulting spectra, perturb the assumptions, and observe firsthand both where the mapping holds and where it breaks down. This closing technical section pairs a <strong>scoped theoretical-physics literature watch</strong> with a <strong>hardened multi-service Docker testbed</strong> (<code>lab-physics</code>, <code>lab-l2-mesh</code>, <code>lab-viz</code>) wired directly to an interactive comparison dashboard below.</p>
 
     <!-- =====================================================================
          SOUS-SECTION 7.1 : VEILLE EN PHYSIQUE THÉORIQUE (AVEC GARDE-FOUS)
