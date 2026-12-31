@@ -1,0 +1,66 @@
+{
+  "id": "582847b1f9cdd0aa675db10ea83feeb5dcf3181bc01d1d8e8d701a973029a562",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798702160,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "e2959428948ffef8a1715adcb84ade6a8792173e1832684ded1a93ee59c92d96"
+    ],
+    [
+      "filename",
+      "jumeau-numerique-celeste.html"
+    ],
+    [
+      "path",
+      "pages/jumeau-numerique-celeste.html"
+    ],
+    [
+      "revision",
+      "5"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html.ots"
+    ],
+    [
+      "title",
+      "jumeau-numerique-celeste.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for jumeau-numerique-celeste.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: jumeau-numerique-celeste.html (rev 5)\n\n• SHA256: e2959428948ffef8a1715adcb84ade6a8792173e1832684ded1a93ee59c92d96\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "b790fa68db379a9085451199ab5253820d71858ad191ec0f32da3a4dc687b5a9ba77992b6fa0fc8be081f320befda9769eeebda2c72ece033e3d7a585752cfa8"
+}

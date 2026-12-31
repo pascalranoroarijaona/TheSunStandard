@@ -1,12 +1,12 @@
 {
-  "id": "582847b1f9cdd0aa675db10ea83feeb5dcf3181bc01d1d8e8d701a973029a562",
+  "id": "514cffad64be0e3006af74337fb6b4096175040752a64e16d3cc415e19889e08",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798702160,
+  "created_at": 1798704720,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "e2959428948ffef8a1715adcb84ade6a8792173e1832684ded1a93ee59c92d96"
+      "b8dc3f13b372d2080a4cd857cf3e67eb53329b4564336c4e341e46a719eb70f4"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "5"
+      "6"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: jumeau-numerique-celeste.html (rev 5)\n\n• SHA256: e2959428948ffef8a1715adcb84ade6a8792173e1832684ded1a93ee59c92d96\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "b790fa68db379a9085451199ab5253820d71858ad191ec0f32da3a4dc687b5a9ba77992b6fa0fc8be081f320befda9769eeebda2c72ece033e3d7a585752cfa8"
+  "content": "📄 Trinity Proof of Provenance: jumeau-numerique-celeste.html (rev 6)\n\n• SHA256: b8dc3f13b372d2080a4cd857cf3e67eb53329b4564336c4e341e46a719eb70f4\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "d679507c58aa50edb6171d94e35437c641659747264a982ec7b119bb1f551d49fac8b891d00dba336491281e871061a3a397a9b4d01eedbfacef9f6efcc8a446"
 }
