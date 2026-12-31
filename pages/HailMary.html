@@ -531,6 +531,73 @@
     });
 })();
 </script>
+<style id="mobile-header-lang-fix">
+  /* Responsive mobile header & compact EN/FR switcher */
+  nav, nav.top-nav, nav.primary-navbar, nav.top-tetralogy-nav {
+    flex-wrap: wrap !important;
+    min-height: 56px;
+  }
+  nav .logo, nav.top-nav .logo, nav.primary-navbar .logo, nav.top-tetralogy-nav .logo {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nav-right-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .lang-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .lang-toggle button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    nav, nav.top-nav, nav.primary-navbar, nav.top-tetralogy-nav {
+      padding: 0.55rem 0.75rem !important;
+      gap: 0.45rem !important;
+    }
+    nav .nav-links, nav ul, nav .nav-center {
+      display: none !important;
+    }
+    nav .logo, nav.top-nav .logo, nav.primary-navbar .logo, nav.top-tetralogy-nav .logo {
+      max-width: 52vw;
+      font-size: clamp(0.66rem, 3.1vw, 0.8rem) !important;
+      letter-spacing: 0.6px !important;
+    }
+    .nav-dl-btn, #sun-bell-btn {
+      padding: 4px 7px !important;
+      font-size: 0.68rem !important;
+    }
+    .lang-toggle {
+      border-left: none !important;
+      padding-left: 0 !important;
+      gap: 3px !important;
+    }
+    .lang-toggle button {
+      padding: 4px 6px !important;
+      font-size: 0.68rem !important;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .nav-dl-btn {
+      display: none !important;
+    }
+    nav .logo, nav.top-nav .logo, nav.primary-navbar .logo, nav.top-tetralogy-nav .logo {
+      max-width: 48vw;
+    }
+  }
+</style>
 </head>
 <body class="lang-fr">
 <div id="reading-progress"></div>
@@ -4293,5 +4360,121 @@ end HailMaryCrystallineArk`;
 
 <script defer src="../assets/js/corpus-atlas.js"></script>
 <script defer src="../assets/js/subscribe-bell.js"></script>
+<script id="sun-lang-persistence-fix">
+(function () {
+  const STORAGE_KEY = "sun-std-lang";
+  const COOKIE_NAME = "sun_std_lang";
+
+  function normalizeLang(val) {
+    return String(val || "").toLowerCase() === "en" ? "en" : "fr";
+  }
+
+  function readCookieLang() {
+    const match = document.cookie.match(new RegExp("(?:^|; )" + COOKIE_NAME + "=([^;]+)"));
+    return match ? decodeURIComponent(match[1]) : null;
+  }
+
+  function writePersistedLang(lang) {
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+    try {
+      document.cookie = COOKIE_NAME + "=" + encodeURIComponent(lang) + ";path=/;max-age=31536000;SameSite=Lax";
+    } catch (_) {}
+  }
+
+  function getSavedLang() {
+    try {
+      const ls = localStorage.getItem(STORAGE_KEY);
+      if (ls === "en" || ls === "fr") return ls;
+    } catch (_) {}
+    const ck = readCookieLang();
+    if (ck === "en" || ck === "fr") return ck;
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("lg");
+    if (q && (q.toLowerCase() === "en" || q.toLowerCase() === "fr")) {
+      return q.toLowerCase();
+    }
+    return "fr";
+  }
+
+  function applyLangClass(lang) {
+    const norm = normalizeLang(lang);
+    document.documentElement.setAttribute("lang", norm);
+    document.body.classList.remove("lang-fr", "lang-en");
+    document.body.classList.add("lang-" + norm);
+
+    const btnEn = document.getElementById("btn-en");
+    const btnFr = document.getElementById("btn-fr");
+    if (btnEn) btnEn.setAttribute("aria-current", norm === "en" ? "true" : "false");
+    if (btnFr) btnFr.setAttribute("aria-current", norm === "fr" ? "true" : "false");
+  }
+
+  function syncInternalLinks(lang) {
+    const lgParam = lang.toUpperCase();
+    document.querySelectorAll("a[href]").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+      try {
+        const url = new URL(href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        if (!url.pathname.endsWith(".html")) return;
+        url.searchParams.set("lg", lgParam);
+        const rel = url.pathname.split("/").pop() + url.search + url.hash;
+        if (href.startsWith("./") || !href.includes("/")) {
+          a.setAttribute("href", rel);
+        }
+      } catch (_) {}
+    });
+  }
+
+  const origSetLang = typeof window.setLang === "function" ? window.setLang : null;
+
+  window.setLang = function (lang) {
+    const norm = normalizeLang(lang);
+    writePersistedLang(norm);
+    if (origSetLang) {
+      origSetLang(norm);
+    } else {
+      applyLangClass(norm);
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lg", norm.toUpperCase());
+        window.history.replaceState({}, "", url);
+      } catch (_) {}
+      window.dispatchEvent(new Event("sun-lang-change"));
+    }
+    syncInternalLinks(norm);
+  };
+
+  function restoreLang() {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get("lg");
+    let chosen = getSavedLang();
+
+    // Respect explicit ?lg= only if localStorage/cookie has not yet been set
+    let hasStored = false;
+    try { hasStored = !!localStorage.getItem(STORAGE_KEY); } catch (_) {}
+    if (!hasStored && !readCookieLang() && urlLang && (urlLang.toLowerCase() === "en" || urlLang.toLowerCase() === "fr")) {
+      chosen = urlLang.toLowerCase();
+    }
+
+    writePersistedLang(chosen);
+    applyLangClass(chosen);
+    syncInternalLinks(chosen);
+  }
+
+  document.addEventListener("DOMContentLoaded", restoreLang);
+  window.addEventListener("pageshow", restoreLang);
+
+  // Also hook explicit EN/FR buttons in case inline handlers bypass window.setLang
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("#btn-en, #btn-fr, [data-lang-switch]");
+    if (!btn) return;
+    const target = btn.id === "btn-en" || btn.getAttribute("data-lang-switch") === "en" ? "en" : "fr";
+    writePersistedLang(target);
+    applyLangClass(target);
+    syncInternalLinks(target);
+  });
+})();
+</script>
 </body>
 </html>
