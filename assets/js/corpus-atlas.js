@@ -958,12 +958,12 @@
                     </div>
                 </div>
 
-                <!-- SYSTÈME PLANÉTAIRE 3D WEBGL : 1 ÉTOILE JAUNE CENTRALE -> 4 ÉTOILES-PISTES -> 15 PLANÈTES-ARTICLES -->
+                <!-- SYSTÈME PLANÉTAIRE 3D WEBGL : 1 ÉTOILE JAUNE CENTRALE -> 4 ÉTOILES-PISTES -> 17 PLANÈTES-ARTICLES -->
                 <div class="atlas-galaxy-shell" id="atlas-galaxy-shell">
                     <div class="atlas-galaxy-toolbar">
                         <div class="galaxy-focus-pills">
                             <button type="button" class="galaxy-pill-btn is-active" data-galaxy-focus="sun" style="--pill-color:#ffcc00;">
-                                ☀ <span lang="fr">Système Solaire (15)</span><span lang="en">Full Solar System (15)</span>
+                                ☀ <span lang="fr">Système Solaire (17)</span><span lang="en">Full Solar System (17)</span>
                             </button>
                             ${focusPillsHTML}
                         </div>
