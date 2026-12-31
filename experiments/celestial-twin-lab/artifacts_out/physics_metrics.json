@@ -1,0 +1,18 @@
+{
+  "seed": 20261231,
+  "bms_eigenvalues": {
+    "l0": 0,
+    "l1": 0,
+    "l2": 24,
+    "l3": 120,
+    "l4": 360,
+    "l5": 840,
+    "l6": 1680
+  },
+  "lqg_puncture_toy": {
+    "punctures_count": 32,
+    "mean_spin_j": 1.1875,
+    "dimensionless_area_sum": 51.2426
+  },
+  "uv_cutoff_subtraction_residual": 1.4016565685892601e-15
+}

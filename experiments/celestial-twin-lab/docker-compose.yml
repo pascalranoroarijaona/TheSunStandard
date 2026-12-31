@@ -1,0 +1,103 @@
+# docker-lab/docker-compose.yml
+# Orchestration multi-services reproductible des analogies du Jumeau Numérique Céleste.
+# Lancement complet : docker compose --profile sim --profile viz --profile audit up --build
+
+name: celestial-twin-lab
+
+x-hardened-defaults: &hardened
+  user: "10001:10001"
+  read_only: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  tmpfs:
+    - /tmp:size=64m,noexec,nosuid,nodev
+
+services:
+  # 1. Simulateur physique : BMS (l >= 2), ponctuations jouets LQG S², dépliage RMT & coupure UV
+  lab-physics:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["sim", "audit"]
+    environment:
+      CELESTIAL_SEED: "20261231"
+      PYTHONHASHSEED: "20261231"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      LAB_ROLE: "physics"
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - lab_artifacts:/artifacts:rw
+    command: ["python3", "/app/scripts/lab_viz_server.py", "--mode", "physics", "--out", "/artifacts/physics_metrics.json"]
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    networks:
+      - celestial_internal
+
+  # 2. Simulateur réseau L2 : étoile dépositaire (b1=0) vs maillage HTLC cyclique (b1>=1) & Mora-Mora
+  lab-l2-mesh:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["sim", "audit"]
+    environment:
+      CELESTIAL_SEED: "20261231"
+      PYTHONHASHSEED: "20261231"
+      OMP_NUM_THREADS: "1"
+      LAB_ROLE: "l2_mesh"
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - lab_artifacts:/artifacts:rw
+    command: ["python3", "/app/scripts/lab_viz_server.py", "--mode", "l2_mesh", "--out", "/artifacts/l2_mesh_metrics.json"]
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    networks:
+      - celestial_internal
+
+  # 3. Serveur de visualisation & d'agrégation d'artefacts (expose /api/report.json & /api/stream SSE)
+  lab-viz:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["viz", "audit"]
+    depends_on:
+      - lab-physics
+      - lab-l2-mesh
+    ports:
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - lab_artifacts:/artifacts:ro
+    command: ["python3", "/app/scripts/lab_viz_server.py", "--mode", "serve", "--artifacts-dir", "/artifacts", "--port", "8088"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/healthz', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    networks:
+      - celestial_internal
+
+volumes:
+  lab_artifacts:
+
+networks:
+  celestial_internal:
+    driver: bridge
+    internal: false
