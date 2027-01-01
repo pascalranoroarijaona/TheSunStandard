@@ -161,6 +161,17 @@
             enclave_title_en: 'Why a Megawatt Sprint Built on Disposable 3-Year Superchips Hits a Physical Wall Well Before the Finish Line',
             enclave_fr: "Les superpuces actuelles (CoWoS/HBM4) concentrent chaleur et métaux rares dans un assemblage irréversible, tandis que les transformateurs haute tension exigent des années de délai. À l'horizon 2029–2033, le Lièvre linéaire s'épuise sur le tapis roulant du remplacement ; seule la Tortue — bouclage Ouroboros, exergie 90 °C et IA frugale vérifiée — tient la distance.",
             enclave_en: "Modern CoWoS/HBM4 superchips fuse scarce elements inside irreversible packages while high-voltage transformers face multi-year queues. By 2029–2033, the linear Hare stalls on its own replacement treadmill; only the Tortoise—Ouroboros circularity, 90 °C exergy, and verified frugal AI—endures."
+        },
+        {
+            track: 'analysis',
+            file: 'vulnerability-scarcity.html',
+            badge: 'CVE · BIP360',
+            fr: "Être Rare ou ne pas l'Être : Thermodynamique des Failles, BIP-360 & Rareté Prouvée",
+            en: 'To Be Scarce or Not to Be Scarce: Vulnerability Thermodynamics, BIP-360 & Proven Scarcity',
+            enclave_title_fr: "Pourquoi colmater un mur poreux tous les mois ne tarit pas les fuites — et comment changer l'architecture de la maison",
+            enclave_title_en: 'Why Patching a Porous Wall Every Month Rarely Stops the Leaks—and How to Redesign the Foundation',
+            enclave_fr: "Pendant des années, on a espéré qu'en corrigeant des dizaines de failles informatiques chaque deuxième mardi du mois, il finirait par ne plus en rester. En pratique, empiler à grande vitesse du code non vérifié (surtout généré automatiquement) ouvre de nouvelles portes dérobées plus vite qu'on ne les ferme : c'est un échiquier où le défenseur recule sans cesse. La rareté des failles critiques ne se décrète pas par des rustines ; elle se construit sur les briques vitales grâce à trois verrous complémentaires : la preuve mathématique du code (Lean 4), des cadenas résistants aux futurs ordinateurs quantiques (comme Bitcoin BIP-360 bc1z) et un sceau de provenance infalsifiable (Qui · Quoi · Quand) contre les contrefaçons synthétiques.",
+            enclave_en: "For years, many hoped that patching dozens of software flaws every second Tuesday of the month would eventually drain the bug supply. In practice, shipping millions of lines of unverified code—now accelerated by AI—opens hidden side doors faster than reactive patches close them, trapping defenders on the back foot. Vulnerability scarcity on critical systems is achieved not by endless band-aids, but through an architectural castling move built on three locks: mechanically checked mathematical proofs (Lean 4), quantum-resilient key commitments (such as Bitcoin BIP-360 bc1z), and verifiable cryptographic provenance (Who · What · When) against synthetic spoofing."
         }
     ];
 
