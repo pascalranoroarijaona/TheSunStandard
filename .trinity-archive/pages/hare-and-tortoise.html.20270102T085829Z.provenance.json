@@ -1,0 +1,66 @@
+{
+  "id": "2597a299e8ec2813432bbe43f094c82943150a9cdb41d8505f307f87225f0d8d",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798789246,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "be202c40cc3e9fb6125ed990cccd400f7ec176d5ca25b47a6768075b28ad843d"
+    ],
+    [
+      "filename",
+      "hare-and-tortoise.html"
+    ],
+    [
+      "path",
+      "pages/hare-and-tortoise.html"
+    ],
+    [
+      "revision",
+      "5"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/hare-and-tortoise.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/hare-and-tortoise.html.ots"
+    ],
+    [
+      "title",
+      "hare-and-tortoise.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for hare-and-tortoise.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/hare-and-tortoise.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: hare-and-tortoise.html (rev 5)\n\n• SHA256: be202c40cc3e9fb6125ed990cccd400f7ec176d5ca25b47a6768075b28ad843d\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/hare-and-tortoise.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/hare-and-tortoise.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "07092a9c7ec8c94624a4a19b6d67b213a0c25dbc71c9b7854d04f82eb04199fed1f0015891722a6635d60d9b42e9930dcba9d6dcc873fff59f2b3ee5abd16026"
+}
