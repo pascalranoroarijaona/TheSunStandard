@@ -70,13 +70,15 @@
 
         // Track 3: Applied Energy & Living Ecology
         {
-            track: 'ecology', file: 'HailMary.html', badge: 'MARS · 0.38g',
-            fr: 'Projet Hail Mary : Soucoupe Cristalline, SiC & Aquaponie Terre–Mars',
-            en: 'Project Hail Mary: Crystalline Saucer, SiC & Earth–Mars Aquaponics',
-            enclave_title_fr: "Ne jamais emporter une « masse morte » vers Mars : l'ordinateur chauffe l'eau, nourrit l'équipage et sert de bouclier",
-            enclave_title_en: 'Never Haul "Dead Mass" to Mars: Computers Warm the Water, Feed the Crew, and Shield the Hull',
-            enclave_fr: "Dans un vaisseau en route vers Mars pendant huit mois, chaque kilo compte double. Au lieu d'emporter d'un côté des radiateurs inertes, d'un autre des plaques de plomb contre les radiations et dans la soute des serveurs éteints, l'Arche cristalline fusionne tout : des puces en carbure de silicium immergées chauffent l'anneau d'aquaponie en rotation à 0,38 g (qui nourrit et oxygène les astronautes tout en arrêtant les protons solaires), tandis que des lasers cristallins et des mémoires sur quartz 5D synchronisent la chaîne martienne avec la Terre malgré les 22 minutes de décalage de la lumière.",
-            enclave_en: "Aboard a spacecraft cruising eight months to Mars, every kilogram must earn its keep twice. Instead of hauling dumb heaters, dead lead shielding, and powered-down servers separately, the Crystalline Ark merges all three: immersed silicon-carbide chips warm a 0.38 g spinning aquaponic ring (feeding and oxygenating the crew while absorbing solar protons), while solid-state crystal lasers and 5D quartz memory synchronize the Martian Spacechain with Earth across the 22-minute speed-of-light delay."
+            track: 'engineering',
+            file: 'HailMary.html',
+            badge: 'MARS · L0–L7',
+            fr: "Projet Hail Mary : L'Étalon Solaire de la Terre à Mars (L0–L7)",
+            en: 'Project Hail Mary: The Sun Standard from Earth to Mars (L0–L7)',
+            enclave_title_fr: "Pourquoi une Soucoupe Cristalline vers Mars n'emporte aucune « Masse Morte » : L'Ordinateur Chauffe l'Eau, Nourrit l'Équipage et Arrête les Radiations",
+            enclave_title_en: 'Why a Crystalline Saucer to Mars Carries Zero "Dead Mass": Computers Warm the Water, Feed the Crew, and Block Cosmic Rays',
+            enclave_fr: "Sur un transit de huit mois vers Mars, additionner radiateurs inertes, blindages de plomb, vivres lyophilisés et serveurs éteints explose le devis de Tsiolkovski. La Soucoupe Cristalline (L5) et au Thorium MSR (L6) fusionne ces masses en un seul métabolisme à 0,38 g : les puces 4H-SiC chauffent un tore d'eau aquaponique (Spiruline, Wolffia, Tilapia) qui nourrit l'équipage et arrête les protons solaires sans rayons X secondaires, le laser Nd:YAG/DTN L4-L5 ancre la Spacechain martienne (144 blocs/sol), et la comptabilité en Émergie Solaire d'Odum associée aux communs d'Ostrom/Fihavanana s'applique dès aujourd'hui aux micro-réseaux régénératifs de Madagascar.",
+            enclave_en: "Across an eight-month Mars cruise, stacking separate heaters, lead shields, freeze-dried rations, and powered-off servers compounds Tsiolkovsky propellant mass. The Crystalline (L5) and Thorium MSR (L6) Saucer merges all four into one 0.38g living loop: rad-hard 4H-SiC chips warm an outer aquaponic water torus (Spirulina, Wolffia, Tilapia) that feeds the crew and blocks solar protons without Bremsstrahlung X-rays, Nd:YAG/L4-L5 DTN relays anchor the 144-block/sol Martian Spacechain, and Odum Solar Emergy paired with Ostrom/Fihavanana commons governance directly powers rural microgrids in Madagascar today."
         },
         {
             track: 'ecology', file: 'ornoir_ornum.html', badge: 'L0–L5',
