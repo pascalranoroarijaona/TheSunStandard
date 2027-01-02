@@ -1,0 +1,66 @@
+{
+  "id": "ff621c7f212aeaaadf9ae981ee7ce5943aed04e199631a9092a86882c2f17c4d",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798704796,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "2d313f1468e4803c896ce13c7b791221cf32141c25647fc4d3929e28b6dd09d9"
+    ],
+    [
+      "filename",
+      "wood-wide-web.html"
+    ],
+    [
+      "path",
+      "pages/wood-wide-web.html"
+    ],
+    [
+      "revision",
+      "9"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/wood-wide-web.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/wood-wide-web.html.ots"
+    ],
+    [
+      "title",
+      "wood-wide-web.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for wood-wide-web.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/wood-wide-web.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: wood-wide-web.html (rev 9)\n\n• SHA256: 2d313f1468e4803c896ce13c7b791221cf32141c25647fc4d3929e28b6dd09d9\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/wood-wide-web.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/wood-wide-web.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "e6432dbf44b24120ce5c6ec5c7c08c956eb2d7cba07ceb48a8186eddc48daad38ef4af45d2bd809dc2dc520a91ee33a7ecf872c1411cbd18168447af2d94cf8c"
+}

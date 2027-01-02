@@ -1,0 +1,66 @@
+{
+  "id": "50e6ecefb438fcde333d9fb45c95a39f9eba49c6bfc4fd363d97f1c03d808516",
+  "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
+  "created_at": 1798789254,
+  "kind": 1063,
+  "tags": [
+    [
+      "x",
+      "95579a37b71deb6e4043d3abec317a3d378bc2b95f128dc64abbb2cacefeff05"
+    ],
+    [
+      "filename",
+      "jumeau-numerique-celeste.html"
+    ],
+    [
+      "path",
+      "pages/jumeau-numerique-celeste.html"
+    ],
+    [
+      "revision",
+      "7"
+    ],
+    [
+      "url",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html"
+    ],
+    [
+      "m",
+      "text/html"
+    ],
+    [
+      "ots",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html.ots"
+    ],
+    [
+      "title",
+      "jumeau-numerique-celeste.html"
+    ],
+    [
+      "alt",
+      "Trinity OpenTimestamps proof and Nostr signature for jumeau-numerique-celeste.html"
+    ],
+    [
+      "t",
+      "opentimestamps"
+    ],
+    [
+      "t",
+      "Trinity"
+    ],
+    [
+      "t",
+      "html"
+    ],
+    [
+      "t",
+      "thesunstandard"
+    ],
+    [
+      "r",
+      "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html"
+    ]
+  ],
+  "content": "📄 Trinity Proof of Provenance: jumeau-numerique-celeste.html (rev 7)\n\n• SHA256: 95579a37b71deb6e4043d3abec317a3d378bc2b95f128dc64abbb2cacefeff05\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/jumeau-numerique-celeste.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "c9ac985da0884c8c51888fbacd01642b8c1b2b6abf1ce120bdbcc416c5eb1308015d88d3d6fd07a79f0b6010cbdb67b17689df6d8fdb69b5c0eb06607380ee91"
+}

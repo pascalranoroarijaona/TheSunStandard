@@ -1,12 +1,12 @@
 {
-  "id": "940ce3dbc050c76904654f6ca061d623e46d68b49204472d2b4d61af8d9aad35",
+  "id": "081a398b3ecdfffc0b23b8fb264664285d917790435d5c97bb77857e8e3b7507",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798704647,
+  "created_at": 1798890927,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "c3b627869bcd2a284264f2f814b8b0bbad64b82ec23e5494cb4f7c4f4dcb09f7"
+      "4ae03d43224ffb5aa599de9bcb42a8c9e0758ab788c5caa252dd2ceb916e071f"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "7"
+      "8"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: HorizonZeroArchitecture.html (rev 7)\n\n• SHA256: c3b627869bcd2a284264f2f814b8b0bbad64b82ec23e5494cb4f7c4f4dcb09f7\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "41872d9859af8c6f426c730d3608c2b8a5f92069ee0762f5166a7e0f38a2de240b4e86d55922a233b30a13fd8308e9cce88c531f8baedef08f7487fac260a7ce"
+  "content": "📄 Trinity Proof of Provenance: HorizonZeroArchitecture.html (rev 8)\n\n• SHA256: 4ae03d43224ffb5aa599de9bcb42a8c9e0758ab788c5caa252dd2ceb916e071f\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/HorizonZeroArchitecture.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "045f50a798f8a915c837dbc788932941b7cf31f80fca1d9b3f464b131b3621d69a2440e8e73604ead4d79a0c5ac64b8f986eb2211485f04c307607766d0298a0"
 }

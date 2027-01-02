@@ -1,12 +1,12 @@
 {
-  "id": "35606436caacc9b80c6c8785f9e1efd041291440678f17fad126328773ae0a6f",
+  "id": "be641b568a998b5dc9fff771685bafddf9096ada17a0c8eeabfc1d5c3c35310b",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1798704705,
+  "created_at": 1798890982,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "286c7eb89f76d8d070b84eabd6158fb7bde260bcc406417fb3ff5834102cf45b"
+      "0b869b73862e99318525afaea20298476d5904d905d86b890883490ecf9a9975"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "15"
+      "16"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horloge-cosmo-btc-cadran-mu.html"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: horloge-cosmo-btc-cadran-mu.html (rev 15)\n\n• SHA256: 286c7eb89f76d8d070b84eabd6158fb7bde260bcc406417fb3ff5834102cf45b\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horloge-cosmo-btc-cadran-mu.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horloge-cosmo-btc-cadran-mu.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "44b42b847d08f873d9e0baa16723b77a3a712b4f468d419670ee2c55a5d2b5d92f52379a16a1bd32cba7f2d5eac32821f0edbc73370d9576609cc297d0009b49"
+  "content": "📄 Trinity Proof of Provenance: horloge-cosmo-btc-cadran-mu.html (rev 16)\n\n• SHA256: 0b869b73862e99318525afaea20298476d5904d905d86b890883490ecf9a9975\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horloge-cosmo-btc-cadran-mu.html\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/pages/horloge-cosmo-btc-cadran-mu.html.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "fc081b5438699b27dacf20255a8d795744e4dc253751abcf59a80b5ecc3018fb8e3541f030d73c3dff37a8e516244b1e32aee9336d2f3b7259a464189a48081b"
 }

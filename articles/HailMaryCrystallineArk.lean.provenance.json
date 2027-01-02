@@ -1,12 +1,12 @@
 {
-  "id": "86f503d7b21d962caee45d5494d523e631299efc199a3d917a7131aa588b1eac",
+  "id": "b7a0b12b1a82b557f609630e2af1c43004cceb8ed2bba1e500decc54308e871b",
   "pubkey": "929b62d1d54090b224f6e73f31e78ebe76df5e3822f891a4a542343dba8eed51",
-  "created_at": 1797657835,
+  "created_at": 1798890909,
   "kind": 1063,
   "tags": [
     [
       "x",
-      "72f0c43ad37de4875400a04ea0873eed31a4556da0306a8b9ff17c99bd591460"
+      "df5c3557eac846950bfca55cb95fe9ef9eb19c0470012c6c82d29b491fde835b"
     ],
     [
       "filename",
@@ -18,7 +18,7 @@
     ],
     [
       "revision",
-      "3"
+      "4"
     ],
     [
       "url",
@@ -61,6 +61,6 @@
       "https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean"
     ]
   ],
-  "content": "📄 Trinity Proof of Provenance: HailMaryCrystallineArk.lean (rev 3)\n\n• SHA256: 72f0c43ad37de4875400a04ea0873eed31a4556da0306a8b9ff17c99bd591460\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
-  "sig": "fb4d3a6d510524c99d2762e1202260ca1beeb0af43998ee58e4460ae75c046070bbb02dcb5229409bb49a094f7262f2dacb1aa7835501637945272d1f6652018"
+  "content": "📄 Trinity Proof of Provenance: HailMaryCrystallineArk.lean (rev 4)\n\n• SHA256: df5c3557eac846950bfca55cb95fe9ef9eb19c0470012c6c82d29b491fde835b\n• Direct File: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean\n• OpenTimestamps Proof: https://raw.githubusercontent.com/pascalranoroarijaona/TheSunStandard/main/articles/HailMaryCrystallineArk.lean.ots\n• Repository: https://github.com/pascalranoroarijaona/TheSunStandard",
+  "sig": "7ec53c942cf0276edc137d5ebd339b3f174c85d240c8178ecdff7786789cef51fac84e10b9b58f11a8432f8ea49fabfba2e317a6ea3f78e27c7b2b63803f59f8"
 }
