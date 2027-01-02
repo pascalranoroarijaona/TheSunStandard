@@ -252,6 +252,64 @@
         .sankey-box { background: #05080f; border: 1px solid rgba(68, 238, 119, 0.28); border-radius: 16px; padding: 1.5rem; margin: 1.8rem 0 3.8rem; box-shadow: 0 18px 50px rgba(0,0,0,0.7); font-family: var(--font-ui); }
         #sankeyCanvas { width: 100%; height: 390px; display: block; border-radius: 12px; background: #03050a; border: 1px solid rgba(255,255,255,0.08); margin: 1rem 0; }
 
+        /* Inline Citations & Consolidated Bibliography */
+        a.cite-ref {
+            color: var(--cyan-l2);
+            font-family: var(--font-mono);
+            font-size: 0.78em;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 0 2px;
+            border-radius: 3px;
+            vertical-align: baseline;
+            transition: color 0.18s ease, background-color 0.18s ease;
+        }
+        a.cite-ref:hover {
+            color: var(--sun-yellow);
+            background: rgba(255, 204, 0, 0.14);
+            text-decoration: underline;
+        }
+        .references-section {
+            margin: 3.5rem 0;
+            padding: 2.1rem;
+            background: rgba(8, 12, 20, 0.90);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 12px;
+            font-size: 0.89rem;
+            font-family: var(--font-ui);
+            scroll-margin-top: 5.6rem;
+        }
+        .references-section h3 {
+            color: var(--sun-yellow);
+            margin-bottom: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-size: 1.08rem;
+        }
+        .references-section ol {
+            padding-left: 1.7rem;
+            color: #cbd5e1;
+            line-height: 1.65;
+        }
+        .references-section li {
+            margin-bottom: 0.65rem;
+            scroll-margin-top: 6rem;
+            transition: background-color 0.25s ease;
+        }
+        .references-section li:target {
+            background: rgba(255, 204, 0, 0.10);
+            border-left: 3px solid var(--sun-yellow);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .references-section a {
+            color: var(--cyan-l2);
+            text-decoration: none;
+        }
+        .references-section a:hover {
+            text-decoration: underline;
+        }
+
         /* Closing Tablet, Nav & Footer */
         .philosophical-tablet { margin: 3.8rem 0; padding: 2.4rem; background: linear-gradient(145deg, rgba(18,22,30,0.9) 0%, rgba(5,6,10,0.97) 100%); border: 1px solid rgba(255,204,0,0.24); border-top: 4px solid var(--sun-yellow); border-radius: 16px; box-shadow: 0 22px 58px rgba(0,0,0,0.78); }
         .philosophical-tablet h3 { color: var(--sun-yellow); font-family: var(--font-ui); font-size: clamp(1.3rem, 2.6vw, 1.8rem); text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 1.2rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,204,0,0.16); }
@@ -522,11 +580,11 @@
         </div>
     </div>
 
-    <p lang="fr">Pendant plus de deux siècles, le métabolisme industriel a reposé sur un acte thermodynamique irréversible : extraire de la lithosphère des hydrocarbures fossiles accumulés sur $300\text{ millions}$ d'années, les brûler dans des moteurs thermiques bridés par le rendement de Carnot, et rejeter plus de $60\,\%$ de l'énergie primaire en chaleur perdue et gaz à effet de serre. Ce règne de l'<strong>Or Noir</strong> — scellé en 1971–1974 par l'architecture du pétrodollar — indexait la monnaie sur notre vitesse de combustion d'un stock fini.</p>
-    <p lang="en">For over two centuries, industrial metabolism rested upon an irreversible thermodynamic act: extracting subsurface hydrocarbons accumulated over $300\text{ million}$ years, burning them inside Carnot-limited heat engines, and venting over $60\%$ of primary energy into the sky as unrecovered heat and greenhouse gases. That reign of <strong>Black Gold</strong>—cemented in 1971–1974 through the petrodollar architecture—indexed money to the speed at which humanity depleted a finite carbon stock.</p>
+    <p lang="fr">Pendant plus de deux siècles, le métabolisme industriel a reposé sur un acte thermodynamique irréversible : extraire de la lithosphère des hydrocarbures fossiles accumulés sur $300\text{ millions}$ d'années, les brûler dans des moteurs thermiques bridés par le rendement de Carnot <a href="#ref-1" class="cite-ref">[1]</a>, et rejeter plus de $60\,\%$ de l'énergie primaire en chaleur perdue et gaz à effet de serre <a href="#ref-2" class="cite-ref">[2]</a>. Ce règne de l'<strong>Or Noir</strong> — scellé en 1971–1974 par l'architecture du pétrodollar <a href="#ref-3" class="cite-ref">[3]</a> — indexait la monnaie sur notre vitesse de combustion d'un stock fini.</p>
+    <p lang="en">For over two centuries, industrial metabolism rested upon an irreversible thermodynamic act: extracting subsurface hydrocarbons accumulated over $300\text{ million}$ years, burning them inside Carnot-limited heat engines <a href="#ref-1" class="cite-ref">[1]</a>, and venting over $60\%$ of primary energy into the sky as unrecovered heat and greenhouse gases <a href="#ref-2" class="cite-ref">[2]</a>. That reign of <strong>Black Gold</strong>—cemented in 1971–1974 through the petrodollar architecture <a href="#ref-3" class="cite-ref">[3]</a>—indexed money to the speed at which humanity depleted a finite carbon stock.</p>
 
-    <p lang="fr">À l'heure où l'érosion du taux de retour énergétique (EROI), le stress hydrique et l'inflation fiduciaire poussent les blocs géopolitiques vers la guerre d'usure, une bifurcation physique s'opère : le passage de la <em>combustion entropique</em> au <strong>calcul thermodynamique régénératif</strong>, couplant la Preuve de Travail (Or Numérique) et l'Intelligence Artificielle locale (Edge AI) aux cycles de l'eau et de l'humus.</p>
-    <p lang="en">As declining fossil EROI, hydrological stress, and fiat monetary debasement push geopolitical blocs toward attrition warfare, a concrete physical bifurcation emerges: transitioning from <em>entropic combustion</em> to <strong>regenerative thermodynamic compute</strong>, coupling Proof-of-Work (Digital Gold) and local Edge AI directly to water and soil cycles.</p>
+    <p lang="fr">À l'heure où l'érosion du taux de retour énergétique (EROI) <a href="#ref-4" class="cite-ref">[4]</a>, le stress hydrique et l'inflation fiduciaire poussent les blocs géopolitiques vers la guerre d'usure, une bifurcation physique s'opère : le passage de la <em>combustion entropique</em> au <strong>calcul thermodynamique régénératif</strong>, couplant la Preuve de Travail (Or Numérique) <a href="#ref-5" class="cite-ref">[5]</a> et l'Intelligence Artificielle locale (Edge AI) aux cycles de l'eau et de l'humus.</p>
+    <p lang="en">As declining fossil EROI <a href="#ref-4" class="cite-ref">[4]</a>, hydrological stress, and fiat monetary debasement push geopolitical blocs toward attrition warfare, a concrete physical bifurcation emerges: transitioning from <em>entropic combustion</em> to <strong>regenerative thermodynamic compute</strong>, coupling Proof-of-Work (Digital Gold) <a href="#ref-5" class="cite-ref">[5]</a> and local Edge AI directly to water and soil cycles.</p>
 
     <div class="quote-block">
         <span lang="fr">« Un baril de pétrole ne se brûle qu'une seule fois ; un photon solaire traversant du silicium immergé engendre simultanément une preuve mathématique infalsifiable, de la chaleur vitale à $60\,^\circ\text{C}$, de l'eau pure condensée et du Biochar fertile. »</span>
@@ -543,10 +601,10 @@
             $$ \underbrace{\eta_{\text{nette}} = 1 - \frac{1}{\text{EROI}(t)} \downarrow \;\land\; \sigma_{\text{Cantillon}} > 0}_{\text{Pétrodollar 1971 · Fokker-Planck}} \;\longrightarrow\; \underbrace{\text{Shtuka } (\text{Puits Brownfield} \oplus \text{MOF-303})}_{\text{Acte IV & Tisserand de Lémurie}} \;\longrightarrow\; \underbrace{\delta\mathcal{A}_{\text{Filtre}} = 0 \;\; (144\text{ blocs/j})}_{\text{Horizon Zéro 2044 & Arche Mars L5}} $$
         </div>
         <p lang="fr" style="margin: 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.65; text-align: justify;">
-            Cet essai constitue la charnière macro-énergétique reliant la dérive d'inégalité de <a href="fokker-planck.html" style="color:var(--sun-yellow);">Fokker–Planck</a> (effet Cantillon du pétrodollar) à l'ingénierie souterraine de <a href="matrice-inversee.html" style="color:var(--bio-green);">La Matrice Inversée</a>, au « métier à tisser » sans table rase du <a href="tisserand-lemurie-cristaux.html" style="color:var(--magenta-l3);">Tisserand de Lémurie</a> (qui réhabilite les mines Brownfield maille après maille), au registre biophysique de <a href="weboflife.html" style="color:var(--cyan-l2);">La Toile de la Vie</a> et aux arches interplanétaires de <a href="HailMary.html" style="color:var(--sun-orange);">Projet Hail Mary</a>.
+            Cet essai constitue la charnière macro-énergétique reliant la dérive d'inégalité de <a href="fokker-planck.html" style="color:var(--sun-yellow);">Fokker–Planck</a> <a href="#ref-6" class="cite-ref">[6]</a> (effet Cantillon du pétrodollar <a href="#ref-7" class="cite-ref">[7]</a>) à l'ingénierie souterraine de <a href="matrice-inversee.html" style="color:var(--bio-green);">La Matrice Inversée</a>, au « métier à tisser » sans table rase du <a href="tisserand-lemurie-cristaux.html" style="color:var(--magenta-l3);">Tisserand de Lémurie</a> (qui réhabilite les mines Brownfield maille après maille), au registre biophysique de <a href="weboflife.html" style="color:var(--cyan-l2);">La Toile de la Vie</a> et aux arches interplanétaires de <a href="HailMary.html" style="color:var(--sun-orange);">Projet Hail Mary</a> <a href="#ref-8" class="cite-ref">[8]</a>.
         </p>
         <p lang="en" style="margin: 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.65; text-align: justify;">
-            This treatise serves as the macro-energetic hinge linking the <a href="fokker-planck.html" style="color:var(--sun-yellow);">Fokker–Planck</a> wealth-condensation drift (petrodollar Cantillon effect) to the subterranean engineering of <a href="matrice-inversee.html" style="color:var(--bio-green);">The Inverted Matrix</a>, the non-destructive Shtuka loom of <a href="tisserand-lemurie-cristaux.html" style="color:var(--magenta-l3);">The Weaver of Lemuria</a> (rehabilitating Brownfield mines node by node), the planetary ledger of <a href="weboflife.html" style="color:var(--cyan-l2);">Web of Life</a>, and the interplanetary arks of <a href="HailMary.html" style="color:var(--sun-orange);">Project Hail Mary</a>.
+            This treatise serves as the macro-energetic hinge linking the <a href="fokker-planck.html" style="color:var(--sun-yellow);">Fokker–Planck</a> wealth-condensation drift <a href="#ref-6" class="cite-ref">[6]</a> (petrodollar Cantillon effect <a href="#ref-7" class="cite-ref">[7]</a>) to the subterranean engineering of <a href="matrice-inversee.html" style="color:var(--bio-green);">The Inverted Matrix</a>, the non-destructive Shtuka loom of <a href="tisserand-lemurie-cristaux.html" style="color:var(--magenta-l3);">The Weaver of Lemuria</a> (rehabilitating Brownfield mines node by node), the planetary ledger of <a href="weboflife.html" style="color:var(--cyan-l2);">Web of Life</a>, and the interplanetary arks of <a href="HailMary.html" style="color:var(--sun-orange);">Project Hail Mary</a> <a href="#ref-8" class="cite-ref">[8]</a>.
         </p>
     </div>
 
@@ -567,38 +625,38 @@
             <article class="model-card">
                 <span class="epistemic-badge status-a">A · Loi de Joule</span>
                 <h4><span lang="fr">Conversion 100 % en chaleur</span><span lang="en">100% Electro-Thermal Conversion</span></h4>
-                <p lang="fr">Toute puissance électrique dissipée dans une puce CMOS se transforme intégralement en enthalpie thermique ($Q_{\text{th}} = P_{\text{élec}}$), captée à $96\,\%$ par immersion liquide à $60\,^\circ\text{C}$.</p>
-                <p lang="en">Every electrical watt traversing CMOS logic converts 100% into thermal enthalpy ($Q_{\text{th}} = P_{\text{elec}}$), captured at $96\%$ efficiency via $60\,^\circ\text{C}$ liquid immersion.</p>
+                <p lang="fr">Toute puissance électrique dissipée dans une puce CMOS se transforme intégralement en enthalpie thermique ($Q_{\text{th}} = P_{\text{élec}}$) <a href="#ref-9" class="cite-ref">[9]</a>, captée à $96\,\%$ par immersion liquide à $60\,^\circ\text{C}$ <a href="#ref-10" class="cite-ref">[10]</a>.</p>
+                <p lang="en">Every electrical watt traversing CMOS logic converts 100% into thermal enthalpy ($Q_{\text{th}} = P_{\text{elec}}$) <a href="#ref-9" class="cite-ref">[9]</a>, captured at $96\%$ efficiency via $60\,^\circ\text{C}$ liquid immersion <a href="#ref-10" class="cite-ref">[10]</a>.</p>
             </article>
             <article class="model-card">
                 <span class="epistemic-badge status-b">B · MOF-303 & Torchères</span>
                 <h4><span lang="fr">Eau atmosphérique & Méthane</span><span lang="en">Atmospheric Water & Methane</span></h4>
-                <p lang="fr">Les réseaux métallo-organiques $\text{MOF-303}$ $[\text{Al(OH)(PZDC)}]$ captent $0,7\text{ à }1,3\text{ L}/\text{kg}/\text{cycle}$ dès $15\,\%$ d'humidité ; le minage sur torchère abat $>63\,\%$ des émissions $\text{CO}_2\text{e}$.</p>
-                <p lang="en">Crystalline $\text{MOF-303}$ $[\text{Al(OH)(PZDC)}]$ harvests $0.7\text{–}1.3\text{ L}/\text{kg}/\text{cycle}$ down to $15\%$ RH; flare-gas compute cuts methane $\text{CO}_2\text{e}$ emissions by $>63\%$.</p>
+                <p lang="fr">Les réseaux métallo-organiques $\text{MOF-303}$ $[\text{Al(OH)(PZDC)}]$ captent $0,7\text{ à }1,3\text{ L}/\text{kg}/\text{cycle}$ dès $15\,\%$ d'humidité <a href="#ref-11" class="cite-ref">[11]</a> ; le minage sur torchère abat $>63\,\%$ des émissions $\text{CO}_2\text{e}$ <a href="#ref-12" class="cite-ref">[12]</a>.</p>
+                <p lang="en">Crystalline $\text{MOF-303}$ $[\text{Al(OH)(PZDC)}]$ harvests $0.7\text{–}1.3\text{ L}/\text{kg}/\text{cycle}$ down to $15\%$ RH <a href="#ref-11" class="cite-ref">[11]</a>; flare-gas compute cuts methane $\text{CO}_2\text{e}$ emissions by $>63\%$ <a href="#ref-12" class="cite-ref">[12]</a>.</p>
             </article>
             <article class="model-card">
                 <span class="epistemic-badge status-c">C · Puits Miniers & CLR</span>
                 <h4><span lang="fr">Tirage convectif & Réponse < 50 ms</span><span lang="en">Shaft Draft & Sub-50ms Response</span></h4>
-                <p lang="fr">Réhabilitation de mines désaffectées (Lemuria Technologies) : tirage thermique assisté ($\Delta p \approx 60\text{ Pa}$ à $50\text{ m}$ jusqu'à $\sim 550\text{ Pa}$ sur puits isolé de $400\text{ m}$) et effacement électrique en $<50\text{ ms}$.</p>
-                <p lang="en">Rehabilitating decommissioned mine shafts (Lemuria Technologies): buoyancy-assisted draft ($\Delta p \approx 60\text{ Pa}$ at $50\text{ m}$ up to $\sim 550\text{ Pa}$ in a $400\text{ m}$ insulated shaft) and sub-50ms grid response.</p>
+                <p lang="fr">Réhabilitation de mines désaffectées (Lemuria Technologies) : tirage thermique assisté ($\Delta p \approx 60\text{ Pa}$ à $50\text{ m}$ jusqu'à $\sim 550\text{ Pa}$ sur puits isolé de $400\text{ m}$) <a href="#ref-13" class="cite-ref">[13]</a> et effacement électrique en $<50\text{ ms}$ <a href="#ref-14" class="cite-ref">[14]</a>.</p>
+                <p lang="en">Rehabilitating decommissioned mine shafts (Lemuria Technologies): buoyancy-assisted draft ($\Delta p \approx 60\text{ Pa}$ at $50\text{ m}$ up to $\sim 550\text{ Pa}$ in a $400\text{ m}$ insulated shaft) <a href="#ref-13" class="cite-ref">[13]</a> and sub-50ms grid response <a href="#ref-14" class="cite-ref">[14]</a>.</p>
             </article>
             <article class="model-card">
                 <span class="epistemic-badge status-a">A · Borne de Landauer</span>
                 <h4><span lang="fr">Plancher cognitif $k_B T \ln 2$</span><span lang="en">Cognitive Floor $k_B T \ln 2$</span></h4>
-                <p lang="fr">Sous concurrence ouverte (<em>open-weights</em>), le coût marginal réel d'un bien sans exergie matérielle ($E_{\text{phys}}=0$) décroît vers le coût physique d'inférence borné par Landauer ($\sim 2,87\times 10^{-21}\text{ J/bit}$ à $300\text{ K}$).</p>
-                <p lang="en">Under open-weights competition, the real marginal cost of any good without irreducible physical exergy ($E_{\text{phys}}=0$) compresses toward physical inference energy bounded below by Landauer ($\sim 2.87\times 10^{-21}\text{ J/bit}$ at $300\text{ K}$).</p>
+                <p lang="fr">Sous concurrence ouverte (<em>open-weights</em>), le coût marginal réel d'un bien sans exergie matérielle ($E_{\text{phys}}=0$) décroît vers le coût physique d'inférence borné par Landauer ($\sim 2,87\times 10^{-21}\text{ J/bit}$ à $300\text{ K}$) <a href="#ref-15" class="cite-ref">[15]</a>.</p>
+                <p lang="en">Under open-weights competition, the real marginal cost of any good without irreducible physical exergy ($E_{\text{phys}}=0$) compresses toward physical inference energy bounded below by Landauer ($\sim 2.87\times 10^{-21}\text{ J/bit}$ at $300\text{ K}$) <a href="#ref-15" class="cite-ref">[15]</a>.</p>
             </article>
             <article class="model-card">
                 <span class="epistemic-badge status-c">C · Ciseau Booth–Jevons</span>
                 <h4><span lang="fr">Déflation IA & Rareté Exergétique</span><span lang="en">AI Deflation & Exergy Scarcity</span></h4>
-                <p lang="fr">Modélisation éconophysique : compenser la déflation technologique $-\delta_{\text{IA}}$ pour défendre une cible d'inflation $\pi^\star > 0$ implique typiquement une expansion monétaire qui renchérit nominalement les actifs énergétiques rares.</p>
-                <p lang="en">Econophysical modeling: offsetting technological deflation $-\delta_{\text{IA}}$ to defend a positive inflation target $\pi^\star > 0$ typically requires monetary expansion that reprices scarce energetic assets upward in fiat terms.</p>
+                <p lang="fr">Modélisation éconophysique : compenser la déflation technologique $-\delta_{\text{IA}}$ pour défendre une cible d'inflation $\pi^\star > 0$ implique typiquement une expansion monétaire qui renchérit nominalement les actifs énergétiques rares <a href="#ref-16" class="cite-ref">[16]</a>.</p>
+                <p lang="en">Econophysical modeling: offsetting technological deflation $-\delta_{\text{IA}}$ to defend a positive inflation target $\pi^\star > 0$ typically requires monetary expansion that reprices scarce energetic assets upward in fiat terms <a href="#ref-16" class="cite-ref">[16]</a>.</p>
             </article>
             <article class="model-card">
                 <span class="epistemic-badge status-d">D · Géodésique 2044</span>
                 <h4><span lang="fr">Démonétisation des guerres</span><span lang="en">Demonetizing Attrition Wars</span></h4>
-                <p lang="fr">Ancrage thermodynamique empêchant le financement inflationniste occulte des conflits, enfouissement du silicium sous roche et déploiement d'arches interplanétaires.</p>
-                <p lang="en">Thermodynamic monetary anchoring ending covert inflationary war-financing, burying heavy compute underground, and extending closed-loop life support to Mars.</p>
+                <p lang="fr">Ancrage thermodynamique empêchant le financement inflationniste occulte des conflits <a href="#ref-17" class="cite-ref">[17]</a>, enfouissement du silicium sous roche et déploiement d'arches interplanétaires.</p>
+                <p lang="en">Thermodynamic monetary anchoring ending covert inflationary war-financing <a href="#ref-17" class="cite-ref">[17]</a>, burying heavy compute underground, and extending closed-loop life support to Mars.</p>
             </article>
         </div>
     </section>
@@ -616,18 +674,18 @@
         $$ \dot{S}_{\text{interne}}(L) + \dot{S}_{\text{calcul}}(L) \le \dot{S}_{\text{export, biosphère}}(L) \quad \forall L \in [\text{L0},\, \text{L5}], \qquad \Delta p_{\text{tirage}} = \rho_0\, g\, H \left(\frac{T_{\text{int}} - T_{\text{ext}}}{T_{\text{int}}}\right) $$
     </div>
 
-    <p lang="fr">En absorbant les surplus renouvelables écrêtés (prix négatifs) et le méthane fatal des torchères, cet acheteur de dernier ressort <strong>inverse le paradoxe de Jevons</strong> : chaque gain d'efficacité en $\text{J/TH}$ finance en amont de nouvelles capacités solaires et hydroélectriques tout en restituant la puissance au réseau civil en moins de $50\text{ millisecondes}$. Simultanément, l'étalon énergétique ($k_{\text{Nak}} \equiv h$) neutralise l'<strong>Effet Cantillon</strong> en rendant impossible l'impression monétaire sans dépense physique vérifiable.</p>
-    <p lang="en">By monetizing curtailed renewable surpluses (negative spot prices) and stranded flare methane, this location-agnostic buyer of last resort <strong>inverts Jevons' Paradox</strong>: every silicon efficiency gain ($\text{J/TH}$) underwrites new solar and hydro buildouts upfront while surrendering power back to citizens in under $50\text{ milliseconds}$. Simultaneously, thermodynamic proof ($k_{\text{Nak}} \equiv h$) neutralizes the <strong>Cantillon Effect</strong> by making unbacked money printing physically impossible.</p>
+    <p lang="fr">En absorbant les surplus renouvelables écrêtés (prix négatifs) et le méthane fatal des torchères, cet acheteur de dernier ressort <strong>inverse le paradoxe de Jevons</strong> <a href="#ref-18" class="cite-ref">[18]</a> : chaque gain d'efficacité en $\text{J/TH}$ finance en amont de nouvelles capacités solaires et hydroélectriques <a href="#ref-19" class="cite-ref">[19]</a> tout en restituant la puissance au réseau civil en moins de $50\text{ millisecondes}$. Simultanément, l'étalon énergétique ($k_{\text{Nak}} \equiv h$) neutralise l'<strong>Effet Cantillon</strong> en rendant impossible l'impression monétaire sans dépense physique vérifiable.</p>
+    <p lang="en">By monetizing curtailed renewable surpluses (negative spot prices) and stranded flare methane, this location-agnostic buyer of last resort <strong>inverts Jevons' Paradox</strong> <a href="#ref-18" class="cite-ref">[18]</a>: every silicon efficiency gain ($\text{J/TH}$) underwrites new solar and hydro buildouts upfront <a href="#ref-19" class="cite-ref">[19]</a> while surrendering power back to citizens in under $50\text{ milliseconds}$. Simultaneously, thermodynamic proof ($k_{\text{Nak}} \equiv h$) neutralizes the <strong>Cantillon Effect</strong> by making unbacked money printing physically impossible.</p>
 
     <h3 class="sub-heading" style="color: var(--cyan-l2);">
         <span lang="fr">La Falaise d'Énergie Nette (Hall–Murphy), Dérive de Cantillon &amp; Équation d'Oscillation Réseau (&lt; 50 ms)</span>
         <span lang="en">The Net-Energy Cliff (Hall–Murphy), Cantillon Drift &amp; Sub-50ms Grid Swing Equation</span>
     </h3>
     <p lang="fr">
-        Trois lois différentielles couplées gouvernent la bascule de l'Or Noir vers l'Or Numérique. Premièrement, la <strong>falaise d'énergie nette</strong> (Charles Hall &amp; David Murphy) : la fraction d'exergie réellement disponible pour la civilisation vaut $\eta_{\text{nette}} = 1 - \frac{1}{\text{EROI}(t)}$. Passée de $\text{EROI} \approx 100:1$ en 1930 à $\sim 12:1$ (voire $4:1$ pour les schistes bitumineux), la rente fossile s'autodévore en énergie d'extraction. Deuxièmement, compenser cette contraction biophysique par l'expansion monétaire fiduciaire $\dot{M}_{\text{fiat}} > 0$ injecte un terme d'advection asymétrique (effet Cantillon) dans l'<a href="fokker-planck.html" style="color:var(--sun-yellow);">équation de Fokker–Planck</a> des patrimoines, concentrant mécaniquement le capital vers les émetteurs de dette. Troisièmement, sur un réseau électrique renouvelable à faible inertie mécanique $H_{\text{syn}}$, la charge de calcul interruptible $P_{\text{CLR}}(t)$ stabilise l'<strong>équation d'oscillation (Swing Equation)</strong> $\frac{2 H_{\text{syn}}}{f_0}\frac{df}{dt} = P_{\text{VRE}} - P_{\text{civil}} - P_{\text{CLR}}$ en s'effaçant en $\tau_{\text{resp}} < 50\text{ ms}$ avant tout décrochage de fréquence :
+        Trois lois différentielles couplées gouvernent la bascule de l'Or Noir vers l'Or Numérique. Premièrement, la <strong>falaise d'énergie nette</strong> (Charles Hall &amp; David Murphy) : la fraction d'exergie réellement disponible pour la civilisation vaut $\eta_{\text{nette}} = 1 - \frac{1}{\text{EROI}(t)}$. Passée de $\text{EROI} \approx 100:1$ en 1930 à $\sim 12:1$ (voire $4:1$ pour les schistes bitumineux), la rente fossile s'autodévore en énergie d'extraction. Deuxièmement, compenser cette contraction biophysique par l'expansion monétaire fiduciaire $\dot{M}_{\text{fiat}} > 0$ injecte un terme d'advection asymétrique (effet Cantillon) dans l'<a href="fokker-planck.html" style="color:var(--sun-yellow);">équation de Fokker–Planck</a> des patrimoines, concentrant mécaniquement le capital vers les émetteurs de dette. Troisièmement, sur un réseau électrique renouvelable à faible inertie mécanique $H_{\text{syn}}$, la charge de calcul interruptible $P_{\text{CLR}}(t)$ stabilise l'<strong>équation d'oscillation (Swing Equation)</strong> <a href="#ref-20" class="cite-ref">[20]</a> $\frac{2 H_{\text{syn}}}{f_0}\frac{df}{dt} = P_{\text{VRE}} - P_{\text{civil}} - P_{\text{CLR}}$ en s'effaçant en $\tau_{\text{resp}} < 50\text{ ms}$ avant tout décrochage de fréquence :
     </p>
     <p lang="en">
-        Three coupled differential laws govern the shift from Black Gold to Digital Gold. First, the <strong>Net-Energy Cliff</strong> (Charles Hall &amp; David Murphy): the net exergy fraction delivered to society is $\eta_{\text{net}} = 1 - \frac{1}{\text{EROI}(t)}$. Falling from $\text{EROI} \approx 100:1$ in 1930 toward $\sim 12:1$ (and $\sim 4:1$ for tight oil/tar sands), fossil extraction cannibalizes its own surplus. Second, masking biophysical decline via fiat credit expansion $\dot{M}_{\text{fiat}} > 0$ introduces a regressive advection drift (the Cantillon effect) into the <a href="fokker-planck.html" style="color:var(--sun-yellow);">Fokker–Planck</a> wealth distribution, funneling real assets toward debt issuers. Third, on low-inertia renewable grids, sub-50ms interruptible compute load $P_{\text{CLR}}(t)$ stabilizes the grid <strong>Swing Equation</strong> $\frac{2 H_{\text{syn}}}{f_0}\frac{df}{dt} = P_{\text{VRE}} - P_{\text{civil}} - P_{\text{CLR}}$ far faster than gas peaker turbines:
+        Three coupled differential laws govern the shift from Black Gold to Digital Gold. First, the <strong>Net-Energy Cliff</strong> (Charles Hall &amp; David Murphy): the net exergy fraction delivered to society is $\eta_{\text{net}} = 1 - \frac{1}{\text{EROI}(t)}$. Falling from $\text{EROI} \approx 100:1$ in 1930 toward $\sim 12:1$ (and $\sim 4:1$ for tight oil/tar sands), fossil extraction cannibalizes its own surplus. Second, masking biophysical decline via fiat credit expansion $\dot{M}_{\text{fiat}} > 0$ introduces a regressive advection drift (the Cantillon effect) into the <a href="fokker-planck.html" style="color:var(--sun-yellow);">Fokker–Planck</a> wealth distribution, funneling real assets toward debt issuers. Third, on low-inertia renewable grids, sub-50ms interruptible compute load $P_{\text{CLR}}(t)$ stabilizes the grid <strong>Swing Equation</strong> <a href="#ref-20" class="cite-ref">[20]</a> $\frac{2 H_{\text{syn}}}{f_0}\frac{df}{dt} = P_{\text{VRE}} - P_{\text{civil}} - P_{\text{CLR}}$ far faster than gas peaker turbines:
     </p>
     <div class="math-block">
         $$ E_{\text{nette}}(t) = E_{\text{brute}}(t)\!\left(1 - \frac{1}{\text{EROI}(t)}\right), \qquad \partial_t p(x,t) = -\partial_x\!\Big[\big(\mu_{\text{Cantillon}}(x,\dot{M}) + r\big)p\Big] + \frac{\sigma^2}{2}\partial_{xx}p, \qquad \frac{2 H_{\text{syn}}}{f_0}\frac{df}{dt} = P_{\text{VRE}}(t) - P_{\text{civil}}(t) - P_{\text{CLR}}(t) $$
@@ -644,15 +702,15 @@
                 </tr>
             </thead>
             <tbody>
-                <tr><td><span class="badge" style="color:var(--sun-yellow);">1. Source</span></td><td><span lang="fr">Stock fossile lithosphérique épuisable.</span><span lang="en">Depletable subsurface fossil carbon stock.</span></td><td><span lang="fr">Flux solaire ($173\,000\text{ TW}$), hydro, géothermie & torchères captées.</span><span lang="en">Continuous solar flux ($173,000\text{ TW}$), hydro, geothermal & flare capture.</span></td></tr>
+                <tr><td><span class="badge" style="color:var(--sun-yellow);">1. Source</span></td><td><span lang="fr">Stock fossile lithosphérique épuisable.</span><span lang="en">Depletable subsurface fossil carbon stock.</span></td><td><span lang="fr">Flux solaire ($173\,000\text{ TW}$) <a href="#ref-21" class="cite-ref">[21]</a>, hydro, géothermie & torchères captées.</span><span lang="en">Continuous solar flux ($173,000\text{ TW}$) <a href="#ref-21" class="cite-ref">[21]</a>, hydro, geothermal & flare capture.</span></td></tr>
                 <tr><td><span class="badge" style="color:var(--sun-orange);">2. Monnaie</span></td><td><span lang="fr">Dette fiduciaire élastique & Effet Cantillon.</span><span lang="en">Elastic fiat credit & Cantillon insider privilege.</span></td><td><span lang="fr">Preuve de Travail ($k_{\text{Nak}} \equiv h$), plafond fixe $21\text{ M}$.</span><span lang="en">Thermodynamic Proof of Work ($k_{\text{Nak}} \equiv h$), hard $21\text{ M}$ cap.</span></td></tr>
                 <tr><td><span class="badge" style="color:var(--magma-orange);">3. Exergie</span></td><td><span lang="fr">$\sim 36\,\%$ utile ; $\sim 64\,\%$ perdus en fumées et tours froides.</span><span lang="en">$\sim 36\%$ work; $\sim 64\%$ vented via exhausts and cooling towers.</span></td><td><span lang="fr">$100\,\%$ effet Joule capté par immersion à $60\,^\circ\text{C}$ ($\text{PUE} \approx 1,02$).</span><span lang="en">$100\%$ Joule heat captured at $60\,^\circ\text{C}$ ($\text{PUE} \approx 1.02$).</span></td></tr>
                 <tr><td><span class="badge" style="color:var(--danger-red);">4. Émissions</span></td><td><span lang="fr">$\text{CO}_2$, $\text{CH}_4$, $\text{NO}_x$, particules $\text{PM}_{2.5}$.</span><span lang="en">$\text{CO}_2$, $\text{CH}_4$, $\text{NO}_x$, and $\text{PM}_{2.5}$ particulates.</span></td><td><span lang="fr">Abattement $>63\,\%$ sur torchères + séquestration solide en Biochar.</span><span lang="en">$>63\%$ flare methane cut + solid carbon locked in Biochar.</span></td></tr>
-                <tr><td><span class="badge" style="color:var(--water-blue);">5. Cycle Eau</span></td><td><span lang="fr">Contamination de nappes (fracking) et évaporation thermique.</span><span lang="en">Aquifer fracking contamination and evaporative tower losses.</span></td><td><span lang="fr">Roues dessiccantes $\text{MOF-303}$ + distillation thermique MED fermée.</span><span lang="en">Closed-loop $\text{MOF-303}$ air harvesting + MED thermal desalination.</span></td></tr>
-                <tr><td><span class="badge" style="color:var(--bio-green);">6. Pédologie</span></td><td><span lang="fr">Engrais fossiles Haber-Bosch et minéralisation des sols.</span><span lang="en">Fossil-gas Haber-Bosch fertilizers and topsoil depletion.</span></td><td><span lang="fr">Séchage biomasse $65\,^\circ\text{C}$ $\to$ pyrolyse <em>Terra Preta</em> &amp; aquaponie.</span><span lang="en">$65\,^\circ\text{C}$ biomass drying $\to$ <em>Terra Preta</em> pyrolysis &amp; aquaponics.</span></td></tr>
+                <tr><td><span class="badge" style="color:var(--water-blue);">5. Cycle Eau</span></td><td><span lang="fr">Contamination de nappes (fracking) et évaporation thermique.</span><span lang="en">Aquifer fracking contamination and evaporative tower losses.</span></td><td><span lang="fr">Roues dessiccantes $\text{MOF-303}$ + distillation thermique MED fermée <a href="#ref-22" class="cite-ref">[22]</a>.</span><span lang="en">Closed-loop $\text{MOF-303}$ air harvesting + MED thermal desalination <a href="#ref-22" class="cite-ref">[22]</a>.</span></td></tr>
+                <tr><td><span class="badge" style="color:var(--bio-green);">6. Pédologie</span></td><td><span lang="fr">Engrais fossiles Haber-Bosch <a href="#ref-23" class="cite-ref">[23]</a> et minéralisation des sols.</span><span lang="en">Fossil-gas Haber-Bosch fertilizers <a href="#ref-23" class="cite-ref">[23]</a> and topsoil depletion.</span></td><td><span lang="fr">Séchage biomasse $65\,^\circ\text{C}$ $\to$ pyrolyse <em>Terra Preta</em> <a href="#ref-24" class="cite-ref">[24]</a> &amp; aquaponie <a href="#ref-25" class="cite-ref">[25]</a>.</span><span lang="en">$65\,^\circ\text{C}$ biomass drying $\to$ <em>Terra Preta</em> pyrolysis <a href="#ref-24" class="cite-ref">[24]</a> &amp; aquaponics <a href="#ref-25" class="cite-ref">[25]</a>.</span></td></tr>
                 <tr><td><span class="badge" style="color:var(--cyan-l2);">7. Topologie</span></td><td><span lang="fr">Détroits maritimes vulnérables (Ormuz, Malacca) &amp; pipelines.</span><span lang="en">Vulnerable maritime chokepoints (Hormuz, Malacca) &amp; pipelines.</span></td><td><span lang="fr">Maillage fractal sans goulet d'étranglement, transfert à vitesse $c$.</span><span lang="en">Chokepoint-free fractal mesh, value settlement at light speed $c$.</span></td></tr>
                 <tr><td><span class="badge" style="color:var(--purple-l4);">8. Réseau Élec.</span></td><td><span lang="fr">Centrales rigides peinant à absorber l'intermittence VRE.</span><span lang="en">Rigid baseload plants struggling with solar/wind intermittency.</span></td><td><span lang="fr">Batterie virtuelle interruptible en $&lt;50\text{ ms}$ (CLR).</span><span lang="en">Sub-50ms interruptible virtual battery (<em>Controllable Load</em>).</span></td></tr>
-                <tr><td><span class="badge" style="color:var(--teal-l0);">9. Matériaux</span></td><td><span lang="fr">Cendres, boues toxiques et plastiques à usage unique.</span><span lang="en">Toxic sludges, fly ash, and single-use petro-plastics.</span></td><td><span lang="fr">Ouroboros biolixiviation douce : $99\,\%$ $\text{Cu, Au, Ag, Pd, Si}$ recyclés.</span><span lang="en">Gentle bioleaching Ouroboros: $99\%$ $\text{Cu, Au, Ag, Pd, Si}$ recovery.</span></td></tr>
+                <tr><td><span class="badge" style="color:var(--teal-l0);">9. Matériaux</span></td><td><span lang="fr">Cendres, boues toxiques et plastiques à usage unique.</span><span lang="en">Toxic sludges, fly ash, and single-use petro-plastics.</span></td><td><span lang="fr">Ouroboros biolixiviation douce : $99\,\%$ $\text{Cu, Au, Ag, Pd, Si}$ recyclés <a href="#ref-26" class="cite-ref">[26]</a>.</span><span lang="en">Gentle bioleaching Ouroboros: $99\%$ $\text{Cu, Au, Ag, Pd, Si}$ recovery <a href="#ref-26" class="cite-ref">[26]</a>.</span></td></tr>
                 <tr><td><span class="badge" style="color:var(--magenta-l3);">10. Horizon</span></td><td><span lang="fr">Actualisation court-termiste et guerres de capture énergétique.</span><span lang="en">Short-term discounting and resource-capture wars.</span></td><td><span lang="fr">Préférence temporelle basse, Halvings quadriennaux & Temps Profond.</span><span lang="en">Low time preference, quadrennial Halvings & Deep Time stewardship.</span></td></tr>
                 <tr><td><span class="badge" style="color:var(--cyan-l2);">11. Cognition & Prix</span></td><td><span lang="fr">Rentes d'IA propriétaires fermées & dilution M2 masquant la déflation technologique.</span><span lang="en">Closed proprietary AI rents & M2 dilution masking technological deflation.</span></td><td><span lang="fr">Bifurcation de Landauer : cognition ouverte $\to k_B T \ln 2 \approx 0$ ; valeur ancrée sur l'exergie ($E_{\text{phys}} > 0$).</span><span lang="en">Landauer bifurcation: open cognition $\to k_B T \ln 2 \approx 0$; purchasing power anchored in real exergy ($E_{\text{phys}} > 0$).</span></td></tr>
             </tbody>
@@ -723,10 +781,10 @@
                 $$ \Delta G_{\text{CO}_2\text{e}} = \dot{m}_{\text{CH}_4}\Big[\big(1 - \eta_{\text{torchère}}\big)\,\text{PRG}_{20}(\text{CH}_4) + \frac{44}{16}\eta_{\text{torchère}} - \frac{44}{16}\eta_{\text{moteur}}\Big] > 0 \;\; (\text{PRG}_{20} \approx 82,5), \qquad \ln\!\left(\frac{P_{\text{dés}}}{P_{\text{ads}}}\right) = \frac{\Delta H_{\text{ads}}}{R}\!\left(\frac{1}{T_{\text{amb}}} - \frac{1}{T_{\text{ASIC}}}\right) $$
             </div>
             <p lang="fr" style="font-size: 0.9rem; margin-bottom: 0.6rem;">
-                <strong>Thermochimie MOF-303 &amp; Méthane :</strong> Une torchère ouverte ventant $8\text{ à }15\,\%$ de méthane imbrûlé ($\text{PRG}_{20} = 82,5$) présente une empreinte radiative presque trois fois supérieure à sa combustion stœchiométrique complète ($\eta_{\text{moteur}} \ge 99,8\,\%$, $\text{CH}_4 + 2\text{O}_2 \to \text{CO}_2 + 2\text{H}_2\text{O}$). Parallèlement, selon la relation de <strong>Clausius–Clapeyron</strong> ($\Delta H_{\text{ads}} \approx 52\text{ kJ/mol}$ pour $\text{MOF-303}$), l'enthalpie à $T_{\text{ASIC}} = 338\text{ K}$ ($65\,^\circ\text{C}$) suffit à désorber et condenser l'eau captée dans l'air désertique nocturne dès $15\,\%$ d'humidité relative.
+                <strong>Thermochimie MOF-303 &amp; Méthane :</strong> Une torchère ouverte ventant $8\text{ à }15\,\%$ de méthane imbrûlé ($\text{PRG}_{20} = 82,5$ <a href="#ref-27" class="cite-ref">[27]</a>) présente une empreinte radiative presque trois fois supérieure à sa combustion stœchiométrique complète ($\eta_{\text{moteur}} \ge 99,8\,\%$, $\text{CH}_4 + 2\text{O}_2 \to \text{CO}_2 + 2\text{H}_2\text{O}$). Parallèlement, selon la relation de <strong>Clausius–Clapeyron</strong> ($\Delta H_{\text{ads}} \approx 52\text{ kJ/mol}$ pour $\text{MOF-303}$), l'enthalpie à $T_{\text{ASIC}} = 338\text{ K}$ ($65\,^\circ\text{C}$) suffit à désorber et condenser l'eau captée dans l'air désertique nocturne dès $15\,\%$ d'humidité relative.
             </p>
             <p lang="en" style="font-size: 0.9rem; margin-bottom: 0.6rem;">
-                <strong>MOF-303 &amp; Flare Thermochemistry:</strong> An open oilfield flare slipping $8\text{–}15\%$ unburned methane ($\text{GWP}_{20} = 82.5$) inflicts nearly triple the radiative forcing of enclosed engine oxidation ($\eta_{\text{engine}} \ge 99.8\%$, $\text{CH}_4 + 2\text{O}_2 \to \text{CO}_2 + 2\text{H}_2\text{O}$). Meanwhile, by the <strong>Clausius–Clapeyron</strong> adsorption law ($\Delta H_{\text{ads}} \approx 52\text{ kJ/mol}$ in $\text{MOF-303}$), $T_{\text{ASIC}} = 338\text{ K}$ ($65^\circ\text{C}$) immersion heat cleanly drives continuous desorption and pure water condensation down to $15\%$ desert relative humidity.
+                <strong>MOF-303 &amp; Flare Thermochemistry:</strong> An open oilfield flare slipping $8\text{–}15\%$ unburned methane ($\text{GWP}_{20} = 82.5$ <a href="#ref-27" class="cite-ref">[27]</a>) inflicts nearly triple the radiative forcing of enclosed engine oxidation ($\eta_{\text{engine}} \ge 99.8\%$, $\text{CH}_4 + 2\text{O}_2 \to \text{CO}_2 + 2\text{H}_2\text{O}$). Meanwhile, by the <strong>Clausius–Clapeyron</strong> adsorption law ($\Delta H_{\text{ads}} \approx 52\text{ kJ/mol}$ in $\text{MOF-303}$), $T_{\text{ASIC}} = 338\text{ K}$ ($65^\circ\text{C}$) immersion heat cleanly drives continuous desorption and pure water condensation down to $15\%$ desert relative humidity.
             </p>
             <div class="bom-strip">
                 <span class="bom-chip">Si 11N : ~82 kg (25 MW)</span><span class="bom-chip">Cu : 54 t</span><span class="bom-chip">MOF-303 : 4,5 t</span><span class="bom-chip">Diélectrique : 145 m³</span><span class="bom-chip">Eau pure : ~62 000 L/j</span>
@@ -737,8 +795,8 @@
     <details id="drawer-l4" class="scale-drawer layer-4">
         <summary><span class="sum-left"><span class="sum-arrow">▶</span> <span lang="fr">Échelon L4 : Vaisseau Terre — Grille Planétaire Kardashev Type I (1 – 100+ GW)</span><span lang="en">Tier L4: Spaceship Earth — Kardashev Type I Planetary Grid (1 – 100+ GW)</span></span><span class="badge" style="color:var(--purple-l4);">1–100+ GW</span></summary>
         <div class="drawer-content">
-            <p lang="fr">À l'échelle planétaire, les datacenters thermodynamiques enfouis absorbent tous les surplus solaires désertiques, hydroélectriques fluviaux et géothermiques volcaniques, couplés à des usines de dessalement multi-effets basse température (LT-MED). La monnaie mondiale adossée au travail réel démonétise les bons du Trésor inflationnistes qui finançaient jadis les conflits mondiaux.</p>
-            <p lang="en">At planetary scale, subterranean thermodynamic clusters monetize remote desert solar, run-of-river hydro, and volcanic geothermal surpluses, driving Low-Temperature Multi-Effect Distillation (LT-MED) desalination coastlines while removing inflationary war-bond financing from global geopolitics.</p>
+            <p lang="fr">À l'échelle planétaire <a href="#ref-28" class="cite-ref">[28]</a>, les datacenters thermodynamiques enfouis absorbent tous les surplus solaires désertiques, hydroélectriques fluviaux et géothermiques volcaniques, couplés à des usines de dessalement multi-effets basse température (LT-MED). La monnaie mondiale adossée au travail réel démonétise les bons du Trésor inflationnistes qui finançaient jadis les conflits mondiaux.</p>
+            <p lang="en">At planetary scale <a href="#ref-28" class="cite-ref">[28]</a>, subterranean thermodynamic clusters monetize remote desert solar, run-of-river hydro, and volcanic geothermal surpluses, driving Low-Temperature Multi-Effect Distillation (LT-MED) desalination coastlines while removing inflationary war-bond financing from global geopolitics.</p>
             <div class="bom-strip">
                 <span class="bom-chip">Si 11N : ~3,2 t / GW</span><span class="bom-chip">Cu HVDC : ~2 100 t / GW</span><span class="bom-chip">Recyclage Biolixiviation : 99 %</span><span class="bom-chip">Dessalement MED : 2,8 M m³/an/GW</span>
             </div>
@@ -748,8 +806,8 @@
     <details id="drawer-l5" class="scale-drawer layer-5">
         <summary><span class="sum-left"><span class="sum-arrow">▶</span> <span lang="fr">Échelon L5 : Arche Centrifuge Interplanétaire & Serres Martiennes (25 kW – 10 MW)</span><span lang="en">Tier L5: Interplanetary Centrifugal Ark & Martian Greenhouses (25 kW – 10 MW)</span></span><span class="badge" style="color:var(--magenta-l3);">MARS 0,38 g</span></summary>
         <div class="drawer-content">
-            <p lang="fr">En croisière Terre–Mars (anneau centrifuge à $0,38\,g$) puis sous des tubes de lave martiens à $-63\,^\circ\text{C}$, la masse informatique cesse d'être un fret inerte : le fluide hydrocarboné hydrogéné forme un bouclier passif contre les rayons cosmiques (GCR/SPE), fond le pergélisol, chauffe l'aquaponie (<em>Wolffia</em>, tilapias, spiruline) et ancre une Spacechain locale asynchrone face à la latence relativiste de $3\text{ à }22\text{ minutes}$.</p>
-            <p lang="en">During Earth–Mars transit ($0.38\,g$ centrifugal ring) and inside $-63\,^\circ\text{C}$ Martian lava tubes, compute racks eliminate dead payload mass: hydrogen-rich dielectric fluid shields crew against cosmic rays (GCR/SPE), melts subsurface permafrost, warms <em>Wolffia</em>/tilapia aquaponics, and anchors an asynchronous local Spacechain across the $3\text{–}22\text{ minute}$ light-time gap.</p>
+            <p lang="fr">En croisière Terre–Mars (anneau centrifuge à $0,38\,g$) puis sous des tubes de lave martiens à $-63\,^\circ\text{C}$, la masse informatique cesse d'être un fret inerte : le fluide hydrocarboné hydrogéné forme un bouclier passif contre les rayons cosmiques (GCR/SPE) <a href="#ref-29" class="cite-ref">[29]</a>, fond le pergélisol, chauffe l'aquaponie (<em>Wolffia</em>, tilapias, spiruline) <a href="#ref-30" class="cite-ref">[30]</a> et ancre une Spacechain locale asynchrone face à la latence relativiste de $3\text{ à }22\text{ minutes}$.</p>
+            <p lang="en">During Earth–Mars transit ($0.38\,g$ centrifugal ring) and inside $-63\,^\circ\text{C}$ Martian lava tubes, compute racks eliminate dead payload mass: hydrogen-rich dielectric fluid shields crew against cosmic rays (GCR/SPE) <a href="#ref-29" class="cite-ref">[29]</a>, melts subsurface permafrost, warms <em>Wolffia</em>/tilapia aquaponics <a href="#ref-30" class="cite-ref">[30]</a>, and anchors an asynchronous local Spacechain across the $3\text{–}22\text{ minute}$ light-time gap.</p>
             <div class="bom-strip">
                 <span class="bom-chip">Échangeurs Titane Gr.5 : 180 kg</span><span class="bom-chip">Bouclier Fluide H₂ : 4,5 t</span><span class="bom-chip">O₂ Produit (100 kW) : ~34 kg/j</span><span class="bom-chip">Masse Morte : 0 %</span>
             </div>
@@ -868,8 +926,8 @@
         <article class="bridge-card wide-human">
             <h4 style="color:var(--sun-yellow); text-align:center;">🛡️ <span lang="fr">5. Le Pont Humain & Cognitif : Devenir l'Homo Biodiversitas</span><span lang="en">5. The Human & Cognitive Bridge: Becoming Homo Biodiversitas</span></h4>
             <p style="text-align:center; font-size:0.95rem; color:#e2e8f0; margin:0;">
-                <span lang="fr">Opposer aux méga-clusters d'IA opaques et centralisés une <strong>Edge-AI ouverte et locale</strong> couplée au protocole de provenance cryptographique <strong>Trinité</strong> (SHA-256 + Nostr + OpenTimestamps). Enfouie sous le roc, la machine silencieuse libère la surface terrestre pour la restauration du vivant, la contemplation et le lien fraternel (<em>Fihavanana, Ubuntu, Wu Wei</em>).</span>
-                <span lang="en">Countering opaque centralized mega-AI with <strong>open local Edge-AI</strong> anchored by <strong>Trinity</strong> cryptographic provenance (SHA-256 + Nostr + OpenTimestamps). Buried quietly beneath the bedrock, autonomous silicon frees Earth's sunlit surface for ecological restoration, craft, and human kinship (<em>Fihavanana, Ubuntu, Wu Wei</em>).</span>
+                <span lang="fr">Opposer aux méga-clusters d'IA opaques et centralisés une <strong>Edge-AI ouverte et locale</strong> couplée au protocole de provenance cryptographique <strong>Trinité</strong> (SHA-256 + Nostr + OpenTimestamps) <a href="#ref-31" class="cite-ref">[31]</a>. Enfouie sous le roc, la machine silencieuse libère la surface terrestre pour la restauration du vivant, la contemplation et le lien fraternel (<em>Fihavanana, Ubuntu, Wu Wei</em>).</span>
+                <span lang="en">Countering opaque centralized mega-AI with <strong>open local Edge-AI</strong> anchored by <strong>Trinity</strong> cryptographic provenance (SHA-256 + Nostr + OpenTimestamps) <a href="#ref-31" class="cite-ref">[31]</a>. Buried quietly beneath the bedrock, autonomous silicon frees Earth's sunlit surface for ecological restoration, craft, and human kinship (<em>Fihavanana, Ubuntu, Wu Wei</em>).</span>
             </p>
         </article>
     </div>
@@ -905,10 +963,10 @@
         <article class="bridge-card" style="border-top-color: var(--cyan-l2); border-color: rgba(0,229,255,0.24);">
             <h4 style="color: var(--cyan-l2); font-size: 0.96rem;">$\mathcal{H}_1$ · <span lang="fr">Concurrence Cognitive Ouverte ($\omega \to 1$)</span><span lang="en">Open-Weights Competition ($\omega \to 1$)</span></h4>
             <p lang="fr" style="font-size:0.86rem; color:#cbd5e1; margin:0; text-align:left;">
-                La diffusion de modèles ouverts (<em>open-weights</em> / Edge-AI) érode la rente monopolistique informationnelle $\mu_i(t) = (1 - \omega)\mu_{0,i}$, où $\omega \in [0,1]$ mesure le degré d'ouverture concurrentielle du secteur.
+                La diffusion de modèles ouverts (<em>open-weights</em> / Edge-AI) érode la rente monopolistique informationnelle $\mu_i(t) = (1 - \omega)\mu_{0,i}$, où $\omega \in [0,1]$ mesure le degré d'ouverture concurrentielle du secteur <a href="#ref-32" class="cite-ref">[32]</a>.
             </p>
             <p lang="en" style="font-size:0.86rem; color:#cbd5e1; margin:0; text-align:left;">
-                Open-weights and local Edge-AI diffusion erode proprietary informational markup $\mu_i(t) = (1 - \omega)\mu_{0,i}$, where $\omega \in [0,1]$ denotes the sector's competitive openness.
+                Open-weights and local Edge-AI diffusion erode proprietary informational markup $\mu_i(t) = (1 - \omega)\mu_{0,i}$, where $\omega \in [0,1]$ denotes the sector's competitive openness <a href="#ref-32" class="cite-ref">[32]</a>.
             </p>
         </article>
         <article class="bridge-card" style="border-top-color: var(--sun-yellow); border-color: rgba(255,204,0,0.24);">
@@ -1048,8 +1106,8 @@
         <span lang="en">6. The Great Filter Geodesic (2026–2044): Interactive Tactical Obstacle Course</span>
     </h2>
 
-    <p lang="fr">Entre le gouffre supérieur du <strong>Mordor Technocratique</strong> (surveillance panoptique, CBDC programmables et Super-IA prédatrice non alignée) et le gouffre inférieur de l'<strong>Effondrement Entropique</strong> (pénuries fossiles, hyperinflation et guerres d'eau), la crête de moindre souffrance exige de verrouiller <strong>21 clés symbiotiques</strong> sur 7 jalons décisifs. Cliquez sur les étapes ou directement sur les nœuds du radar, et activez/désactivez les clés pour tester la stabilité de la trajectoire humaine !</p>
-    <p lang="en">Between the upper chasm of <strong>Technocratic Mordor</strong> (panoptic surveillance, programmable CBDCs, and unaligned predatory Super-AI) and the lower chasm of <strong>Entropic Collapse</strong> (fossil scarcity, hyperinflation, and water wars), the minimum-suffering ridge requires locking <strong>21 symbiotic keys</strong> across 7 milestones. Click stages or canvas nodes directly, and toggle keys on/off to test humanity's trajectory!</p>
+    <p lang="fr">Entre le gouffre supérieur du <strong>Mordor Technocratique</strong> (surveillance panoptique, CBDC programmables et Super-IA prédatrice non alignée <a href="#ref-33" class="cite-ref">[33]</a>) et le gouffre inférieur de l'<strong>Effondrement Entropique</strong> (pénuries fossiles, hyperinflation et guerres d'eau), la crête de moindre souffrance exige de verrouiller <strong>21 clés symbiotiques</strong> sur 7 jalons décisifs. Cliquez sur les étapes ou directement sur les nœuds du radar, et activez/désactivez les clés pour tester la stabilité de la trajectoire humaine !</p>
+    <p lang="en">Between the upper chasm of <strong>Technocratic Mordor</strong> (panoptic surveillance, programmable CBDCs, and unaligned predatory Super-AI <a href="#ref-33" class="cite-ref">[33]</a>) and the lower chasm of <strong>Entropic Collapse</strong> (fossil scarcity, hyperinflation, and water wars), the minimum-suffering ridge requires locking <strong>21 symbiotic keys</strong> across 7 milestones. Click stages or canvas nodes directly, and toggle keys on/off to test humanity's trajectory!</p>
 
     <div class="math-block" style="border-left-color: var(--sun-yellow);">
         $$ \mathcal{A}_{\text{Filtre}}[q] = \int_{t_{2026}}^{t_{2044}} \Big[\frac{1}{2}M_{\text{inertie}}\dot{q}(t)^2 + V_{\text{Mordor}}(q) + V_{\text{Entropie}}(q)\Big]\,dt, \qquad \delta\mathcal{A}_{\text{Filtre}} = 0 \;\Longleftrightarrow\; q^*(t) = 0 \;\;\Big(\sum_{m=1}^{21} k_m = 21\Big) $$
@@ -1197,8 +1255,8 @@
                         ⚡ BlackGoldToDigitalGold.lean <span style="color:#ffcc00; font-weight:500;">· Lean v4.35.0 (Zero-Dependency Kernel)</span>
                     </div>
                     <div style="font-size:0.77rem; color:#cbd5e1;">
-                        <span lang="fr">Homogénéité L0–L5, Falaise d'EROI, Torchères $\text{CH}_4$, Déflation IA de Landauer, Jevons, Booth, Ouroboros & Géodésique 2044</span>
-                        <span lang="en">L0–L5 Homogeneity, EROI Cliff, $\text{CH}_4$ Flare Abatement, Landauer AI Deflation, Jevons, Booth, Ouroboros & 2044 Geodesic</span>
+                        <span lang="fr">Homogénéité L0–L5, Falaise d'EROI, Torchères $\text{CH}_4$, Déflation IA de Landauer, Jevons, Booth, Ouroboros & Géodésique 2044 <a href="#ref-35" class="cite-ref">[35]</a></span>
+                        <span lang="en">L0–L5 Homogeneity, EROI Cliff, $\text{CH}_4$ Flare Abatement, Landauer AI Deflation, Jevons, Booth, Ouroboros & 2044 Geodesic <a href="#ref-35" class="cite-ref">[35]</a></span>
                     </div>
                 </div>
             </div>
@@ -1305,6 +1363,113 @@
             — Pascal Ranoroarijaona (Ranaora) · Lemuria Technologies
         </div>
     </div>
+
+    <!-- ===================================================================== -->
+    <!-- BIBLIOGRAPHIE SCIENTIFIQUE CONSOLIDÉE (35 RÉFÉRENCES VÉRIFIABLES)     -->
+    <!-- ===================================================================== -->
+    <section class="references-section" id="bibliographie-ornoir">
+        <h3>
+            <span lang="fr">📚 Bibliographie Scientifique, Thermodynamique, Monétaire &amp; Biophysique (35 Références)</span>
+            <span lang="en">📚 Scientific, Thermodynamic, Monetary &amp; Biophysical References (35 Citations)</span>
+        </h3>
+        <ol>
+            <li id="ref-1">Carnot, S. (1824). <em>Réflexions sur la puissance motrice du feu et sur les machines propres à développer cette puissance</em>. Bachelier, Paris.</li>
+            <li id="ref-2">Smil, V. (2017). <em>Energy and Civilization: A History</em>. MIT Press, Cambridge, MA ; &amp; Lawrence Livermore National Laboratory (LLNL) / IEA Global Exergy &amp; Rejected Energy Flow Charts.</li>
+            <li id="ref-3">Spiro, D. E. (1999). <em>The Hidden Hand of American Hegemony: Petrodollar Recycling and International Markets</em>. Cornell University Press, Ithaca, NY ; voir aussi Alden, L. (2023), <em>Broken Money: Why Our Financial System is Failing Us and How We Can Make it Better</em>, Timestamp Press.</li>
+            <li id="ref-4">Murphy, D. J., &amp; Hall, C. A. S. (2010). Year in review—EROI or energy return on (energy) invested. <em>Annals of the New York Academy of Sciences</em>, 1185(1), 102–118. <a href="https://doi.org/10.1111/j.1749-6632.2009.05282.x" target="_blank" rel="noopener">doi:10.1111/j.1749-6632.2009.05282.x</a>.</li>
+            <li id="ref-5">Nakamoto, S. (2008). <em>Bitcoin: A Peer-to-Peer Electronic Cash System</em>. <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">bitcoin.org/bitcoin.pdf</a> ; voir aussi Szabo, N. (2005), <em>Bit Gold</em>.</li>
+            <li id="ref-6">Bouchaud, J.-P., &amp; Mézard, M. (2000). Wealth condensation in a simple model of economy. <em>Physica A: Statistical Mechanics and its Applications</em>, 282(3–4), 536–545 ; Risken, H. (1989), <em>The Fokker–Planck Equation</em> (2nd ed.), Springer.</li>
+            <li id="ref-7">Cantillon, R. (1755). <em>Essai sur la nature du commerce en général</em>. Fletcher Gyles, Londres (rééd. INED, Paris).</li>
+            <li id="ref-8">Ranoroarijaona, P., &amp; Yii, J. (2026). <em>A Phenomenological Statistical-Physics Framework for Distributed Consensus: Phase Transitions and Thermodynamic Stability</em>. Zenodo (<a href="https://doi.org/10.5281/zenodo.19160047" target="_blank" rel="noopener">doi:10.5281/zenodo.19160047</a>) ; &amp; Ranoroarijaona, P. (2026), Corpus <em>L'Étalon Solaire</em> (<em>La Matrice Inversée</em>, <em>Le Tisserand de Lémurie</em>, <em>La Toile de la Vie</em>, <em>Projet Hail Mary</em>), <a href="https://www.thesunstandard.net/" target="_blank" rel="noopener">thesunstandard.net</a>.</li>
+            <li id="ref-9">Joule, J. P. (1841). On the heat evolved by metallic conductors of electricity, and in the cells of a battery during electrolysis. <em>Philosophical Magazine</em>, 19(124), 260–277.</li>
+            <li id="ref-10">ASHRAE Technical Committee 9.9 (2021/2024). <em>Emergence and Expansion of Liquid Cooling in Mainstream Data Centers: Single-Phase and Two-Phase Immersion Thermal Recovery</em>. ASHRAE Whitepaper, Atlanta, GA.</li>
+            <li id="ref-11">Hanikel, N., Prévot, M. S., Fathieh, F., Kapustin, E. A., Lyu, H., Wang, H., Diercks, N. J., Glover, T. G., &amp; Yaghi, O. M. (2019). Rapid cycling and exceptional yield in a metal-organic framework water harvester (MOF-303). <em>ACS Central Science</em>, 5(10), 1699–1706 ; Hanikel, N., Prévot, M. S., &amp; Yaghi, O. M. (2020), MOF water harvesters, <em>Nature Nanotechnology</em>, 15, 348–355.</li>
+            <li id="ref-12">Plant, G., Kort, E. A., Brandt, A. R., Chen, Y., Fordice, G., Gorchov Negron, A. M., Schwietzke, S., Smith, M., &amp; Zavala-Araiza, D. (2022). Inefficient and unlit natural gas flares both emit large quantities of methane. <em>Science</em>, 377(6614), 1566–1571 ; &amp; Crusoe Energy Systems / World Bank Global Gas Flaring Reduction Partnership (2021–2024), <em>Digital Flare Mitigation Lifecycle GHG Assessment</em>.</li>
+            <li id="ref-13">McPherson, M. J. (1993). <em>Subsurface Ventilation and Environmental Engineering</em>. Chapman &amp; Hall / Springer, Londres (Chap. 8 : <em>Natural Ventilation and Buoyancy Draft in Mine Shafts</em>).</li>
+            <li id="ref-14">Menati, A., Zheng, X., Lee, K., Shi, R., Du, P., Singh, C., &amp; Xie, L. (2023). High resolution modeling and analysis of cryptocurrency mining's impact on power grids: Carbon footprint, reliability, and electricity price. <em>Advances in Applied Energy</em>, 10, 100136 (<a href="https://doi.org/10.1016/j.adapen.2023.100136" target="_blank" rel="noopener">doi:10.1016/j.adapen.2023.100136</a>) ; &amp; ERCOT (2024), <em>Controllable Load Resource (CLR) Technical Qualification</em>.</li>
+            <li id="ref-15">Landauer, R. (1961). Irreversibility and heat generation in the computing process. <em>IBM Journal of Research and Development</em>, 5(3), 183–191 ; Bérut, A., Arakelyan, A., Petrosyan, A., Ciliberto, S., Dillenschneider, R., &amp; Lutz, E. (2012), Experimental verification of Landauer's principle, <em>Nature</em>, 483, 187–189.</li>
+            <li id="ref-16">Booth, J. (2020). <em>The Price of Tomorrow: Why Deflation is the Key to an Abundant Future</em>. Stanley Press.</li>
+            <li id="ref-17">Ammous, S. (2018). <em>The Bitcoin Standard: The Decentralized Alternative to Central Banking</em>. John Wiley &amp; Sons, Hoboken, NJ.</li>
+            <li id="ref-18">Jevons, W. S. (1865). <em>The Coal Question: An Inquiry Concerning the Progress of the Nation, and the Probable Exhaustion of Our Coal-Mines</em>. Macmillan and Co., Londres.</li>
+            <li id="ref-19">Bruno, A., Weber, P., &amp; Yates, A. J. (2023). Can Bitcoin mining increase renewable electricity capacity? <em>Resource and Energy Economics</em>, 74, 101376 (<a href="https://doi.org/10.1016/j.reseneeco.2023.101376" target="_blank" rel="noopener">doi:10.1016/j.reseneeco.2023.101376</a>) ; Lal, A., &amp; You, F. (2024), <em>PNAS</em>, 121(13), e2313911121.</li>
+            <li id="ref-20">Kundur, P. (1994). <em>Power System Stability and Control</em>. McGraw-Hill, New York (Chap. 3 : <em>Synchronous Machine Rotor Swing Equation &amp; Frequency Dynamics</em>).</li>
+            <li id="ref-21">Stephens, G. L., Li, J., Wild, M., Clayson, C. A., Loeb, N., Kato, S., L'Ecuyer, T., Stackhouse, P. W., Lebsock, M., &amp; Andrews, T. (2012). An update on Earth's energy balance in light of the latest global observations. <em>Nature Geoscience</em>, 5(10), 691–696.</li>
+            <li id="ref-22">Al-Karaghouli, A., &amp; Kazmerski, L. L. (2013). Energy consumption and water production cost of conventional and renewable-energy-powered desalination processes (LT-MED). <em>Renewable and Sustainable Energy Reviews</em>, 24, 343–356.</li>
+            <li id="ref-23">Smil, V. (2001). <em>Enriching the Earth: Fritz Haber, Carl Bosch, and the Transformation of World Food Production</em>. MIT Press, Cambridge, MA.</li>
+            <li id="ref-24">Lehmann, J., &amp; Joseph, S. (2015). <em>Biochar for Environmental Management: Science, Technology and Implementation</em> (2nd ed.). Routledge, Londres ; Woolf, D., Amonette, J. E., Street-Perrott, F. A., Lehmann, J., &amp; Joseph, S. (2010), Sustainable biochar to mitigate global climate change, <em>Nature Communications</em>, 1, 56.</li>
+            <li id="ref-25">Rakocy, J. E., Masser, M. P., &amp; Losordo, T. M. (2006). <em>Recirculating Aquaculture Tank Production Systems: Aquaponics—Integrating Fish and Plant Culture</em>. SRAC Publication No. 454.</li>
+            <li id="ref-26">Ilyas, S., &amp; Lee, J. C. (2014). Biometallurgical recovery of metals from waste electrical and electronic equipment: A review. <em>Hydrometallurgy</em>, 149, 50–62 ; Yang, C., Zhu, N., Shen, W., Zhang, T., &amp; Wu, P. (2017), Bioleaching of copper from metal concentrates of waste printed circuit boards by <em>Acidithiobacillus ferrooxidans</em>, <em>Journal of Material Cycles and Waste Management</em>, 19(1), 247–255 (<a href="https://doi.org/10.1007/s10163-015-0414-7" target="_blank" rel="noopener">doi:10.1007/s10163-015-0414-7</a>).</li>
+            <li id="ref-27">Intergovernmental Panel on Climate Change — IPCC (2021). <em>Climate Change 2021: The Physical Science Basis (AR6 Working Group I, Chapter 7, Table 7.15: Fossil Methane $\text{GWP}_{20} = 82.5$)</em>. Cambridge University Press.</li>
+            <li id="ref-28">Kardashev, N. S. (1964). Transmission of information by extraterrestrial civilizations. <em>Soviet Astronomy</em>, 8(2), 217–221 ; Sagan, C. (1973), <em>The Cosmic Connection: An Extraterrestrial Perspective</em>, Anchor Press / Doubleday.</li>
+            <li id="ref-29">Zeitlin, C., Hassler, D. M., Cucinotta, F. A., Ehresmann, B., Wimmer-Schweingruber, R. F., Brinza, D. E., Kang, S., Weigle, G., Böttcher, S., Böhm, E., et al. (2013). Measurements of energetic particle radiation in transit to Mars on the Mars Science Laboratory. <em>Science</em>, 340(6136), 1080–1084 ; Simonsen, L. C., Slaba, T. C., Guida, P., &amp; Rusek, A. (2020), <em>PLOS Biology</em>, 18(5), e3000669.</li>
+            <li id="ref-30">Wheeler, R. M. (2017). Agriculture for space: People and places paving the way (CELSS / Bioregenerative Life Support). <em>Open Agriculture</em>, 2(1), 14–32.</li>
+            <li id="ref-31">Todd, P. (2016). <em>OpenTimestamps: Scalable, Trust-Minimized Distributed Timestamping with Bitcoin</em> (<a href="https://opentimestamps.org/" target="_blank" rel="noopener">opentimestamps.org</a>) ; &amp; fiatjaf (2020), <em>Nostr — Notes and Other Stuff Transmitted by Relays (NIP-01 Specification)</em>.</li>
+            <li id="ref-32">Cottier, B., Rahman, R., Fattorini, L., Maslej, N., &amp; Besiroglu, T. — Epoch AI (2024/2025). <em>LLM Inference Price Deflation and Open-Weights Diffusion Trends</em> ; &amp; International Energy Agency — IEA (2025/2026), <em>Energy and AI: World Energy Outlook Special Report</em>, Paris.</li>
+            <li id="ref-33">Hanson, R. (1998). <em>The Great Filter — Are We Almost Past It?</em> George Mason University ; Bostrom, N. (2014), <em>Superintelligence: Paths, Dangers, Strategies</em>, Oxford University Press.</li>
+            <li id="ref-34">Zhang, J., Gecevičius, M., Beresna, M., &amp; Kazansky, P. G. (2014). Seemingly unlimited lifetime data storage in nanostructured glass (5D quartz optical memory). <em>Physical Review Letters</em>, 112(3), 033901 (<a href="https://doi.org/10.1103/PhysRevLett.112.033901" target="_blank" rel="noopener">doi:10.1103/PhysRevLett.112.033901</a>).</li>
+            <li id="ref-35">de Moura, L., &amp; Ullrich, S. (2021). The Lean 4 theorem prover and programming language. <em>Automated Deduction – CADE 28</em>, Lecture Notes in Computer Science, vol. 12699, pp. 625–635, Springer (<a href="https://doi.org/10.1007/978-3-030-79876-5_37" target="_blank" rel="noopener">doi:10.1007/978-3-030-79876-5_37</a>).</li>
+        </ol>
+    </section>
+
+    <!-- ENCADRÉ CITATION ACADÉMIQUE & BIBTEX -->
+    <div style="margin: 3rem auto; padding: 1.8rem 2rem; background: rgba(247, 147, 26, 0.05); border: 1px solid rgba(247, 147, 26, 0.32); border-left: 4px solid var(--sun-orange); border-radius: 12px; font-family: var(--font-ui);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem;">
+            <h4 style="color: var(--sun-yellow); margin: 0; font-size: 1.02rem; text-transform: uppercase; letter-spacing: 1.5px;">
+                <span>📌</span>
+                <span lang="fr">Citer ce traité macro-énergétique</span>
+                <span lang="en">Cite This Macro-Energetic Treatise</span>
+            </h4>
+            <button type="button" onclick="copyOrNoirBibtex(this)" class="ui-btn" style="border-color: var(--sun-orange); color: var(--sun-yellow);">
+                📋 <span lang="fr">Copier le BibTeX</span><span lang="en">Copy BibTeX</span>
+            </button>
+        </div>
+        <p style="font-family: var(--font-main); font-size: 0.94rem; color: #cbd5e1; margin-bottom: 1rem; text-align: left;">
+            Ranoroarijaona, P. (2026). <span lang="fr"><em>De l'Or Noir à l'Or Numérique : La Géodésique du Grand Filtre (Invariance d'Échelle L0–L5, Déflation IA de Booth–Landauer, Eau MOF-303 &amp; Parcours Symbiotique 2026–2044)</em>. L'Étalon Solaire / Lemuria Technologies.</span><span lang="en"><em>From Black Gold to Digital Gold: The Great Filter Geodesic (L0–L5 Scale Invariance, Booth–Landauer AI Deflation, MOF-303 Water &amp; The 2026–2044 Symbiotic Course)</em>. The Sun Standard / Lemuria Technologies.</span> <a href="https://www.thesunstandard.net/pages/ornoir_ornum.html" target="_blank" rel="noopener" style="color: var(--sun-yellow); text-decoration: none;">https://www.thesunstandard.net/pages/ornoir_ornum.html</a>
+        </p>
+        <pre id="bibtex-ornoir-block" style="background: #04060b; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 1rem 1.2rem; color: #44ee77; font-family: var(--font-mono); font-size: 0.79rem; overflow-x: auto; margin: 0;">@article{Ranoroarijaona2026BlackGoldToDigitalGold,
+  author    = {Ranoroarijaona, Pascal},
+  title     = {From Black Gold to Digital Gold: The Great Filter Geodesic and L0--L5 Regenerative Thermodynamic Compute},
+  journal   = {The Sun Standard / Lemuria Technologies},
+  year      = {2026},
+  url       = {https://www.thesunstandard.net/pages/ornoir_ornum.html}
+}</pre>
+    </div>
+    <script id="ornoir-bibtex-helper">
+    window.copyOrNoirBibtex = function(btn) {
+        const el = document.getElementById('bibtex-ornoir-block');
+        if (!el) return;
+        const txt = el.innerText || el.textContent;
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(txt).catch(function() {});
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+        const fr = document.body.classList.contains('lang-fr');
+        if (btn) {
+            const orig = btn.innerHTML;
+            btn.innerHTML = fr ? '✅ BibTeX copié !' : '✅ BibTeX copied!';
+            setTimeout(function() { btn.innerHTML = orig; }, 2000);
+        }
+        const t = document.getElementById('sun-toast');
+        if (t) {
+            t.textContent = fr ? '📌 Citation BibTeX copiée !' : '📌 BibTeX citation copied!';
+            t.style.opacity = '1';
+            t.style.transform = 'translateY(0)';
+            setTimeout(function() {
+                t.style.opacity = '0';
+                t.style.transform = 'translateY(12px)';
+            }, 3000);
+        }
+    };
+    </script>
 
     <!-- FORMULAIRE FEEDBACK FORMSPREE UNIFIÉ -->
     <div style="margin: 4rem auto 3.2rem; padding: 2.2rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(247, 147, 26, 0.25); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); max-width: 720px; text-align: center; font-family: var(--font-ui);">
@@ -2589,7 +2754,7 @@ window.addEventListener('DOMContentLoaded', () => {
             keys: [
                 { fr: 'Enfouissement lithosphérique du calcul lourd', en: 'Subterranean placement of heavy compute clusters', on: true },
                 { fr: 'Démonétisation structurelle des guerres d’usure', en: 'Structural demonetization of inflationary warfare', on: true },
-                { fr: 'Archivage quartz 5D (Protocole de Temps Profond)', en: '5D quartz archiving (Deep Time Stewardship)', on: true }
+                { fr: 'Archivage quartz 5D (Protocole de Temps Profond) [34]', en: '5D quartz archiving (Deep Time Stewardship) [34]', on: true }
             ]
         }
     ];
